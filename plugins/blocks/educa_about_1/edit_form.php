@@ -22,8 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Settings form of the About block.
  *
@@ -38,25 +36,27 @@ class block_educa_about_1_edit_form extends \local_educacore\block\edit_form {
      * @param MoodleQuickForm $mform The form.
      */
     protected function content_definition($mform): void {
-        $mform->addElement('text', 'config_title', get_string('title', 'block_educa_about_1'));
-        $mform->setType('config_title', PARAM_TEXT);
-        $mform->setDefault('config_title', get_string('defaulttitle', 'block_educa_about_1'));
+        $component = 'block_educa_about_1';
 
-        $mform->addElement('editor', 'config_body', get_string('body', 'block_educa_about_1'), null,
-            ['maxfiles' => EDITOR_UNLIMITED_FILES, 'context' => $this->block->context]);
+        $mform->addElement('text', 'config_title', get_string('title', $component));
+        $mform->setType('config_title', PARAM_TEXT);
+        $mform->setDefault('config_title', get_string('defaulttitle', $component));
+
+        $options = ['maxfiles' => EDITOR_UNLIMITED_FILES, 'context' => $this->block->context];
+        $mform->addElement('editor', 'config_body', get_string('body', $component), null, $options);
         $mform->setType('config_body', PARAM_RAW); // Cleaned when the block is displayed.
 
-        $mform->addElement('filemanager', 'config_image', get_string('image', 'block_educa_about_1'), null,
-            ['subdirs' => 0, 'maxfiles' => 1, 'areamaxbytes' => 10485760, 'accepted_types' => ['web_image']]);
+        $options = ['subdirs' => 0, 'maxfiles' => 1, 'areamaxbytes' => 10485760, 'accepted_types' => ['web_image']];
+        $mform->addElement('filemanager', 'config_image', get_string('image', $component), null, $options);
 
-        $mform->addElement('text', 'config_imagealt', get_string('imagealt', 'block_educa_about_1'));
+        $mform->addElement('text', 'config_imagealt', get_string('imagealt', $component));
         $mform->setType('config_imagealt', PARAM_TEXT);
 
         $radios = [
-            $mform->createElement('radio', 'config_style', '', get_string('imageleft', 'block_educa_about_1'), 0),
-            $mform->createElement('radio', 'config_style', '', get_string('imageright', 'block_educa_about_1'), 1),
+            $mform->createElement('radio', 'config_style', '', get_string('imageleft', $component), 0),
+            $mform->createElement('radio', 'config_style', '', get_string('imageright', $component), 1),
         ];
-        $mform->addGroup($radios, 'stylegroup', get_string('layout', 'block_educa_about_1'), [' '], false);
+        $mform->addGroup($radios, 'stylegroup', get_string('layout', $component), [' '], false);
     }
 
     /**
@@ -65,20 +65,18 @@ class block_educa_about_1_edit_form extends \local_educacore\block\edit_form {
      * @param stdClass $defaults Block instance data.
      */
     public function set_data($defaults) {
+        $component = 'block_educa_about_1';
+        $contextid = $this->block->context->id;
+
         $draftid = file_get_submitted_draft_itemid('config_image');
-        file_prepare_draft_area($draftid, $this->block->context->id, 'block_educa_about_1', 'content', 0,
-            ['subdirs' => 0, 'maxfiles' => 1]);
+        file_prepare_draft_area($draftid, $contextid, $component, 'content', 0, ['subdirs' => 0, 'maxfiles' => 1]);
         $defaults->config_image = $draftid;
 
         $body = $this->block->config->body ?? null;
         if ($body !== null) {
             $draftid = file_get_submitted_draft_itemid('config_body');
-            $defaults->config_body = [
-                'text' => file_prepare_draft_area($draftid, $this->block->context->id, 'block_educa_about_1', 'body', 0,
-                    ['subdirs' => true], $body['text']),
-                'format' => $body['format'],
-                'itemid' => $draftid,
-            ];
+            $text = file_prepare_draft_area($draftid, $contextid, $component, 'body', 0, ['subdirs' => true], $body['text']);
+            $defaults->config_body = ['text' => $text, 'format' => $body['format'], 'itemid' => $draftid];
             // The parent would otherwise overwrite the prepared editor value.
             unset($this->block->config->body);
         }

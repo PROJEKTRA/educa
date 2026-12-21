@@ -30,8 +30,8 @@ final class theme_test extends \advanced_testcase {
      */
     public function test_frontpage_regions(): void {
         $theme = \theme_config::load('educa');
-        $this->assertSame(['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre'],
-            $theme->layouts['frontpage']['regions']);
+        $expected = ['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre'];
+        $this->assertSame($expected, $theme->layouts['frontpage']['regions']);
         $this->assertArrayHasKey('login', $theme->layouts);
     }
 
@@ -59,8 +59,8 @@ final class theme_test extends \advanced_testcase {
         require_once($CFG->dirroot . '/theme/educa/lib.php');
 
         $html = '<body><div id="topofscroll">x</div><footer id="page-footer"></footer></body>';
-        $this->assertSame('<body>T<div id="topofscroll">x</div>B<footer id="page-footer"></footer></body>',
-            theme_educa_insert_regions($html, 'T', 'B'));
+        $expected = '<body>T<div id="topofscroll">x</div>B<footer id="page-footer"></footer></body>';
+        $this->assertSame($expected, theme_educa_insert_regions($html, 'T', 'B'));
         $this->assertSame($html, theme_educa_insert_regions($html, '', ''));
         $this->assertSame('<body>T</body>', theme_educa_insert_regions('<body></body>', 'T', ''));
         $this->assertDebuggingCalled();

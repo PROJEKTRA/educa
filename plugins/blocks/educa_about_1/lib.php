@@ -34,6 +34,7 @@
  * @param array $options Send options.
  */
 function block_educa_about_1_pluginfile($course, $birecord, $context, $filearea, $args, $forcedownload, array $options = []) {
-    \local_educacore\block\files::serve('block_educa_about_1', ['content', 'body'], $course, $birecord, $context,
-        $filearea, $args, $forcedownload, $options);
+    $areas = ['content', 'body'];
+    $serve = '\local_educacore\block\files::serve';
+    $serve('block_educa_about_1', $areas, $course, $birecord, $context, $filearea, $args, $forcedownload, $options);
 }

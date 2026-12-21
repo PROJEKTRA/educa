@@ -33,13 +33,13 @@ final class block_test extends \advanced_testcase {
      * @return string
      */
     private function render_block(array $config, \context $context): string {
-        global $PAGE;
-        $PAGE->set_url('/');
+        $page = new \moodle_page();
+        $page->set_url('/');
         $record = $this->getDataGenerator()->create_block('educa_about_1', [
             'parentcontextid' => $context->id,
             'configdata' => base64_encode(serialize((object) $config)),
         ]);
-        return block_instance('educa_about_1', $record, $PAGE)->get_content()->text;
+        return block_instance('educa_about_1', $record, $page)->get_content()->text;
     }
 
     /**
@@ -70,8 +70,8 @@ final class block_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
 
-        $html = $this->render_block(['body' => ['text' => '<p>ok</p><script>alert(1)</script>', 'format' => FORMAT_HTML]],
-            \context_user::instance($user->id));
+        $body = ['text' => '<p>ok</p><script>alert(1)</script>', 'format' => FORMAT_HTML];
+        $html = $this->render_block(['body' => $body], \context_user::instance($user->id));
 
         $this->assertStringContainsString('<p>ok</p>', $html);
         $this->assertStringNotContainsString('<script', $html);
