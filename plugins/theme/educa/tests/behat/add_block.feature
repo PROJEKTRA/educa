@@ -24,9 +24,9 @@ Feature: Adding an Educa block
       | enablemyhome    | 1     |
     And I log in as "admin"
     And I am on site homepage
-    And I keep block drawer closed
     And I turn editing mode on
     And I add the "[Educa] Features" block
+    And I keep block drawer closed
     And I configure the "[Educa] Features" block
     And I set the following fields to these values:
       | config_title  | Why Educa |
