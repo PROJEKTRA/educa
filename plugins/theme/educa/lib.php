@@ -71,6 +71,7 @@ function theme_educa_insert_regions(string $html, string $top, string $bottom): 
         $position = strpos($html, $anchor);
         if ($position === false) {
             // Keep the blocks reachable even if a future version renames the anchor.
+            debugging('Educa: page anchor not found: ' . $anchor, DEBUG_DEVELOPER);
             $position = strripos($html, '</body>');
         }
         $html = $position === false ? $html . $region : substr_replace($html, $region, $position, 0);

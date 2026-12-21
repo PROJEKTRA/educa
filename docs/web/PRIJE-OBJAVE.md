@@ -9,6 +9,7 @@ Tekstovi `educa.bs.md` (glavni) i `educa.en.md` pisani su za trenutak lansiranja
 - [ ] Zaglavlja, podnožja, prijava, stilovi bloga i kursa, vizuelno uređivanje i izrada formi rade.
 - [ ] Novi dizajn postoji i provjeren je na telefonu, tastaturom i na kontrast.
 - [ ] Upisan je stvarni kontakt umjesto `[kontakt]` / `[contact]`.
+- [ ] Klijent iz priče zaista koristi Educu. To traži prenos njegovog sadržaja, a tekst kaže da alat za migraciju još ne postoji: uskladiti.
 
 ## Odluke naručioca
 

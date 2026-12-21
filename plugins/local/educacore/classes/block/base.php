@@ -56,9 +56,9 @@ abstract class base extends \block_base {
     }
 
     /**
-     * Moves a new block from the default region to the preferred one.
+     * Moves a new block from the default (side) region to the preferred one, as the original theme did.
      *
-     * A region chosen by the person adding the block is left alone.
+     * A block added to any other region stays there.
      *
      * @return bool
      */
