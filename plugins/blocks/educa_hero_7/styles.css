@@ -1,0 +1,40 @@
+.educa-hero {
+    position: relative;
+    padding: 4rem 1rem;
+    color: var(--educa-color-title, inherit);
+    background: linear-gradient(135deg, var(--educa-color-gradient-start, transparent), var(--educa-color-gradient-end, transparent));
+}
+
+.educa-hero__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .educa-hero__inner {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.educa-hero img {
+    max-width: 100%;
+    height: auto;
+}
+.educa-hero__btn-1 {
+    background: var(--educa-color-btn-1, var(--bs-primary, #0f6cbf));
+    color: #fff;
+}
+
+.educa-hero__btn-1:hover {
+    background: var(--educa-color-btn-1-hover, var(--educa-color-btn-1, var(--bs-primary, #0f6cbf)));
+}
+
+.educa-hero__btn-2 {
+    background: var(--educa-color-btn-2, transparent);
+    border: 1px solid currentColor;
+}
+
+.educa-hero__btn-2:hover {
+    background: var(--educa-color-btn-2-hover, var(--educa-color-btn-2, transparent));
+}

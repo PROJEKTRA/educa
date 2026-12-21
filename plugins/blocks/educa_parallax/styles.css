@@ -1,0 +1,15 @@
+.educa-parallax {
+    position: relative;
+    padding: 5rem 1rem;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--educa-color-title, #fff);
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .educa-parallax {
+        background-attachment: scroll;
+    }
+}

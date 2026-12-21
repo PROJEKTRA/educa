@@ -1,0 +1,33 @@
+.educa-dark {
+    background: var(--educa-color-bg, #0b1b2b);
+    color: #fff;
+    padding: 3rem 1rem;
+}
+
+.educa-dark .educa-section__title,
+.educa-dark .educa-section__subtitle {
+    color: var(--educa-color-title, #fff);
+}
+
+.educa-dark__item {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.educa-dark__item h3 {
+    color: var(--educa-color-item-title, #fff);
+}
+
+.educa-dark__item p {
+    color: var(--educa-color-item-body, rgba(255, 255, 255, 0.8));
+}
+
+.educa-dark__icon {
+    font-size: 2rem;
+    color: var(--educa-color-item-icon, currentColor);
+}
+
+.educa-dark__item:hover .educa-dark__icon {
+    color: var(--educa-color-item-icon-hover, var(--educa-color-item-icon, currentColor));
+}
