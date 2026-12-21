@@ -1,0 +1,185 @@
+# Gestufte Tests für Moodle-Plugins und -Themes (moodle-plugin-ci). Ersetzt ci.yml in Moodle-Repos.
+#   quick     eine Kombination (neueste Moodle-Version, höchstes PHP, PostgreSQL), ohne Behat
+#   standard  dazu Behat (Chrome) und eine MariaDB-Kombination mit niedrigstem PHP
+#   full      alle Versionen aus MOODLE_MATRIX, je PostgreSQL/Chrome und MariaDB/Firefox
+# Die Matrix lässt sich pro Repo über die Variable MOODLE_MATRIX überschreiben (gleiches JSON-Format).
+name: Moodle CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: ['**']
+    tags: ['v*']
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      level:
+        description: Teststufe
+        type: choice
+        options: [full, standard, quick]
+        default: full
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moodle-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Neueste Version zuerst, PHP jeweils höchste vor niedrigster unterstützter Version
+  MOODLE_MATRIX: >-
+    ${{ vars.MOODLE_MATRIX || '[{"branch":"MOODLE_503_STABLE","php":["8.4","8.3"]},{"branch":"MOODLE_502_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_501_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_500_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_405_STABLE","php":["8.3","8.1"]}]' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      tier: ${{ steps.tier.outputs.tier }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: tier
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          LEVEL: ${{ inputs.level }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: bash .github/scripts/resolve-tier.sh
+      - id: matrix
+        env:
+          TIER: ${{ steps.tier.outputs.tier }}
+        run: |
+          case "$TIER" in
+            full) f='[.[] | ({branch, php: .php[0], db: "pgsql", behat: "chrome"}, {branch, php: .php[-1], db: "mariadb", behat: "firefox"})]' ;;
+            standard) f='[(.[0] | {branch, php: .php[0], db: "pgsql", behat: "chrome"}), (.[0] | {branch, php: .php[-1], db: "mariadb", behat: "none"})]' ;;
+            *) f='[.[0] | {branch, php: .php[0], db: "pgsql", behat: "none"}]' ;;
+          esac
+          echo "matrix=$(echo "$MOODLE_MATRIX" | jq -c "{include: $f}")" >> "$GITHUB_OUTPUT"
+
+  moodle:
+    needs: plan
+    if: needs.plan.outputs.tier != 'docs'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ matrix.branch }} PHP ${{ matrix.php }} ${{ matrix.db }}
+    services:
+      postgres:
+        image: ${{ matrix.db == 'pgsql' && 'postgres:17' || '' }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
+      mariadb:
+        image: ${{ matrix.db == 'mariadb' && 'mariadb:11' || '' }}
+        env:
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: '1'
+          MYSQL_CHARACTER_SET_SERVER: utf8mb4
+          MYSQL_COLLATION_SERVER: utf8mb4_unicode_ci
+        ports:
+          - 3306:3306
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pgsql, mysqli, zip, gd, intl, soap, sodium
+          ini-values: max_input_vars=5000, opcache.enable_cli=1, opcache.jit=disable
+          coverage: none
+      - name: moodle-plugin-ci einrichten
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo "$(cd ci/bin; pwd)" >> "$GITHUB_PATH"
+          echo "$(cd ci/vendor/bin; pwd)" >> "$GITHUB_PATH"
+          sudo locale-gen en_AU.UTF-8
+          echo "NVM_DIR=$HOME/.nvm" >> "$GITHUB_ENV"
+      - name: Plugins sammeln, die mit dem Theme installiert werden
+        run: |
+          mkdir extra
+          cp -r repo/plugins/local/* repo/plugins/blocks/* extra/
+      - name: Moodle installieren
+        run: moodle-plugin-ci install --plugin ./repo/plugins/theme/educa --extra-plugins ./extra --db-host=127.0.0.1
+        env:
+          DB: ${{ matrix.db }}
+          MOODLE_BRANCH: ${{ matrix.branch }}
+      - name: Statische Prüfungen (Theme, local_educa*, block_educa_*)
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0
+          # Dort geprüft, wo installiert: der Mustache-Check braucht einen Pfad in Moodle (5.x: moodle/public).
+          moodle=moodle; [ -d moodle/public ] && moodle=moodle/public
+          for plugin in $moodle/theme/educa $moodle/local/educa* $moodle/blocks/educa_*; do
+            echo "::group::$plugin"
+            moodle-plugin-ci phplint "$plugin" || rc=1
+            moodle-plugin-ci phpcs --max-warnings 0 "$plugin" || rc=1
+            moodle-plugin-ci phpdoc --max-warnings 0 "$plugin" || rc=1
+            moodle-plugin-ci validate "$plugin" || rc=1
+            moodle-plugin-ci savepoints "$plugin" || rc=1
+            moodle-plugin-ci mustache "$plugin" || rc=1
+            echo "::endgroup::"
+          done
+          exit $rc
+      - name: Grunt (SCSS, Gherkin) im Theme
+        if: ${{ !cancelled() }}
+        run: moodle-plugin-ci grunt --max-lint-warnings 0 ./repo/plugins/theme/educa
+      - name: PHPUnit
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0
+          for plugin in repo/plugins/theme/educa extra/*; do
+            moodle-plugin-ci phpunit --fail-on-warning "$plugin" || rc=1
+          done
+          exit $rc
+      - name: Behat
+        id: behat
+        if: ${{ !cancelled() && matrix.behat != 'none' }}
+        run: moodle-plugin-ci behat --profile ${{ matrix.behat }} --scss-deprecations ./repo/plugins/theme/educa
+      - if: ${{ failure() && steps.behat.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: behat-dump-${{ matrix.branch }}-${{ matrix.php }}-${{ matrix.db }}
+          path: ${{ github.workspace }}/moodledata/behat_dump
+          retention-days: 7
+          if-no-files-found: ignore
+
+  security:
+    needs: plan
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+      actions: read
+      security-events: write
+    with:
+      tier: ${{ needs.plan.outputs.tier }}
+
+  gate:
+    if: always()
+    needs: [plan, moodle, security]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - env:
+          RESULTS: ${{ toJSON(needs) }}
+          TIER: ${{ needs.plan.outputs.tier }}
+        run: |
+          echo "Stufe: $TIER" >> "$GITHUB_STEP_SUMMARY"
+          echo "$RESULTS" | jq -r 'to_entries[] | "- \(.key): \(.value.result)"' >> "$GITHUB_STEP_SUMMARY"
+          if echo "$RESULTS" | jq -e 'to_entries | any(.value.result == "failure" or .value.result == "cancelled")' >/dev/null; then
+            echo "::error::Mindestens ein Job ist fehlgeschlagen."
+            exit 1
+          fi
