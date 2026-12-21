@@ -53,5 +53,4 @@ class block_educa_courses_slider extends \local_educacore\block\courses_block {
             ]),
         ];
     }
-
 }

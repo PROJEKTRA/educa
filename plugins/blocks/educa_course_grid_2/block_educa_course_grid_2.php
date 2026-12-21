@@ -55,5 +55,4 @@ class block_educa_course_grid_2 extends \local_educacore\block\courses_block {
             ]),
         ];
     }
-
 }

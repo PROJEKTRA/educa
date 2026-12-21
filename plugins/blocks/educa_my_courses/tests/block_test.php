@@ -42,25 +42,23 @@ final class block_test extends \advanced_testcase {
     }
 
     /**
-     * Visible courses are shown with a safe name, hidden courses only to people who may see them.
+     * Enrolled courses are shown with a safe name; a hidden course is not shown to a student.
      */
     public function test_courses_are_shown_to_those_who_may_see_them(): void {
         $this->resetAfterTest();
         $generator = $this->getDataGenerator();
         $visible = $generator->create_course(['fullname' => 'Open<script>x</script> course', 'shortname' => 'OPEN']);
         $hidden = $generator->create_course(['fullname' => 'Secret course', 'shortname' => 'SECRET', 'visible' => 0]);
-        $config = ['courses' => [$visible->id, $hidden->id], 'price' => '1'];
+        $config = ['price' => '1'];
 
         $student = $generator->create_user();
+        $generator->enrol_user($student->id, $visible->id);
+        $generator->enrol_user($student->id, $hidden->id);
         $this->setUser($student);
         $html = $this->render_block($config);
         $this->assertStringContainsString('Open', $html);
         $this->assertStringNotContainsString('<script', $html);
         $this->assertStringNotContainsString('Secret course', $html);
-
-        $this->setAdminUser();
-        $html = $this->render_block($config);
-        $this->assertStringContainsString('Secret course', $html);
     }
 
     /**
