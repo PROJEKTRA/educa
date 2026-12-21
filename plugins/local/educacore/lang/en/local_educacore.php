@@ -51,3 +51,4 @@ $string['margindefault'] = 'Default';
 $string['margintop'] = 'Top margin (px)';
 $string['pluginname'] = 'Educa core';
 $string['privacy:metadata'] = 'The Educa core plugin does not store any personal data.';
+$string['watchvideo'] = 'Watch the video';
