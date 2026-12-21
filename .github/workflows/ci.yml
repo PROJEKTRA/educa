@@ -1,0 +1,102 @@
+name: Moodle CI
+
+on:
+  push:
+    paths: ['plugins/**', '.github/workflows/ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.moodle-branch }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest and newest supported branch. The ones in between are added before a release.
+        moodle-branch: [MOODLE_405_STABLE, MOODLE_503_STABLE]
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pgsql, zip, gd, intl, soap, sodium
+          ini-values: max_input_vars=5000
+          coverage: none
+
+      - name: Collect the plugins that are installed with the theme
+        run: |
+          mkdir extra
+          cp -r repo/plugins/local/* repo/plugins/blocks/* extra/
+
+      - name: Install moodle-plugin-ci
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo "$(cd ci/bin; pwd)" >> "$GITHUB_PATH"
+          echo "$(cd ci/vendor/bin; pwd)" >> "$GITHUB_PATH"
+          sudo locale-gen en_AU.UTF-8
+          echo "NVM_DIR=$HOME/.nvm" >> "$GITHUB_ENV"
+
+      - name: Install Moodle and the plugins
+        run: moodle-plugin-ci install --plugin ./repo/plugins/theme/educa --extra-plugins ./extra --db-host=127.0.0.1
+        env:
+          DB: pgsql
+          MOODLE_BRANCH: ${{ matrix.moodle-branch }}
+
+      - name: Static checks
+        run: |
+          rc=0
+          for plugin in repo/plugins/theme/educa extra/*; do
+            echo "::group::$plugin"
+            moodle-plugin-ci phplint "$plugin" || rc=1
+            moodle-plugin-ci phpcs --max-warnings 0 "$plugin" || rc=1
+            moodle-plugin-ci phpdoc --max-warnings 0 "$plugin" || rc=1
+            moodle-plugin-ci validate "$plugin" || rc=1
+            moodle-plugin-ci savepoints "$plugin" || rc=1
+            moodle-plugin-ci mustache "$plugin" || rc=1
+            echo "::endgroup::"
+          done
+          exit $rc
+
+      - name: PHPUnit
+        if: ${{ !cancelled() }}
+        run: |
+          rc=0
+          for plugin in repo/plugins/theme/educa extra/*; do
+            moodle-plugin-ci phpunit --fail-on-warning "$plugin" || rc=1
+          done
+          exit $rc
+
+      - name: Behat
+        if: ${{ !cancelled() }}
+        run: moodle-plugin-ci behat --profile chrome ./repo/plugins/theme/educa
+
+      - name: Upload Behat failure dumps
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: behat-${{ matrix.moodle-branch }}
+          path: ${{ github.workspace }}/moodledata/behat_dump
+          if-no-files-found: ignore
+          retention-days: 7
