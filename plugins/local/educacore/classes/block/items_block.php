@@ -198,7 +198,7 @@ abstract class items_block extends base {
      * @param string $name Field name.
      * @param string $key Name of the stored setting.
      * @param int $itemid Item number, 0 for the block.
-     * @return string|array Text, or a list of images for an images field.
+     * @return string|array Text, or a list for an images or courses field.
      */
     protected function value(array $def, string $name, string $key, int $itemid) {
         $raw = $this->config->$key ?? ($def['default'] ?? '');
@@ -222,6 +222,9 @@ abstract class items_block extends base {
                 return array_key_exists((string) $raw, $def['options'] ?? []) ? (string) $raw : '';
             case 'icon':
                 return safe::icons()[(string) $raw] ?? '';
+            case 'courses':
+                $ids = is_array($raw) ? $raw : [];
+                return array_values(array_unique(array_filter(array_map('intval', $ids))));
             case 'target':
                 return (string) $raw === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : '';
             case 'images':

@@ -63,6 +63,10 @@ abstract class items_edit_form extends edit_form {
                 $options = ['subdirs' => 0, 'maxfiles' => $maxfiles, 'accepted_types' => ['web_image']];
                 $mform->addElement('filemanager', $element, $label, null, $options);
                 break;
+            case 'courses':
+                $mform->addElement('course', $element, $label, ['multiple' => true, 'includefrontpage' => false]);
+                $mform->setType($element, PARAM_INT);
+                break;
             case 'target':
                 $targets = [
                     '_self' => get_string('field_targetself', 'local_educacore'),

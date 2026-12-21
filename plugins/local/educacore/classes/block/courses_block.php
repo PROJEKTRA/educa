@@ -1,0 +1,171 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace local_educacore\block;
+
+use local_educacore\safe;
+
+/**
+ * A block that shows course cards. The courses come from the settings or from the page.
+ *
+ * @package    local_educacore
+ * @copyright  2026 PROJEKTRA; based on the Edumy 4.0.4 block helpers by Cocoon
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+abstract class courses_block extends items_block {
+    /** @var int Highest number of cards. */
+    protected const MAXCARDS = 24;
+
+    /**
+     * Fields shared by all blocks with course cards.
+     *
+     * @return array
+     */
+    protected function course_fields(): array {
+        return [
+            'hover_text' => ['type' => 'text'],
+            'hover_accent' => ['type' => 'text'],
+            'course_image' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
+            'description' => ['type' => 'select', 'options' => $this->description_options()],
+            'price' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
+            'enrol_btn' => ['type' => 'select', 'options' => $this->yesno_options()],
+            'enrol_btn_text' => ['type' => 'text'],
+        ];
+    }
+
+    /**
+     * Length of the course summary: hidden, shown in full, or cut to a number of characters.
+     *
+     * @return array
+     */
+    protected function description_options(): array {
+        $options = ['0' => get_string('field_hidden', 'local_educacore'), '1' => get_string('field_visible', 'local_educacore')];
+        foreach ([2 => 50, 3 => 100, 4 => 150, 5 => 200, 6 => 350, 7 => 500] as $key => $length) {
+            $options[(string) $key] = get_string('field_visiblemax', 'local_educacore', $length);
+        }
+        return $options;
+    }
+
+    /**
+     * Number of characters of the summary for a description setting, null for the whole text.
+     *
+     * @param string $setting Stored setting.
+     * @return int|null
+     */
+    protected static function summary_length(string $setting): ?int {
+        $lengths = ['2' => 50, '3' => 100, '4' => 150, '5' => 200, '6' => 350, '7' => 500];
+        return $lengths[$setting] ?? null;
+    }
+
+    /**
+     * Ids of the courses to show.
+     *
+     * @return array
+     */
+    protected function course_ids(): array {
+        $ids = $this->config->courses ?? [];
+        return is_array($ids) ? array_values(array_unique(array_filter(array_map('intval', $ids)))) : [];
+    }
+
+    /**
+     * Price of a course as text, from its enrolment methods, or an empty string when none has a price.
+     *
+     * @param \stdClass $course Course record.
+     * @return string
+     */
+    protected function course_price(\stdClass $course): string {
+        global $DB;
+
+        $instances = $DB->get_records('enrol', ['courseid' => $course->id, 'status' => ENROL_INSTANCE_ENABLED]);
+        foreach ($instances as $instance) {
+            $cost = $instance->cost ?? null;
+            if (is_numeric($cost) && (float) $cost > 0 && !empty($instance->currency)) {
+                return \core_payment\helper::get_cost_as_string((float) $cost, $instance->currency);
+            }
+        }
+        return get_string('free', 'local_educacore');
+    }
+
+    /**
+     * Cards for the courses the current user may see.
+     *
+     * @param array $ids Course ids.
+     * @return array
+     */
+    protected function course_cards(array $ids): array {
+        global $DB;
+
+        $showimage = ($this->config->course_image ?? '1') === '1';
+        $showprice = ($this->config->price ?? '1') === '1';
+        $summary = (string) ($this->config->description ?? '0');
+        $enrol = ($this->config->enrol_btn ?? '0') === '1';
+        $cards = [];
+        foreach (array_slice($ids, 0, self::MAXCARDS) as $id) {
+            $course = $DB->get_record('course', ['id' => $id]);
+            if (!$course || $course->id == SITEID || !\core_course_category::can_view_course_info($course)) {
+                continue;
+            }
+            $context = \context_course::instance($course->id);
+            $card = [
+                'name' => format_string($course->fullname, true, ['context' => $context]),
+                'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+                'image' => '',
+                'description' => '',
+                'price' => $showprice ? $this->course_price($course) : '',
+                'enroltext' => '',
+            ];
+            if ($showimage) {
+                $listed = new \core_course_list_element($course);
+                foreach ($listed->get_course_overviewfiles() as $file) {
+                    if ($file->is_valid_image()) {
+                        $url = \moodle_url::make_pluginfile_url(
+                            $file->get_contextid(),
+                            'course',
+                            'overviewfiles',
+                            null,
+                            $file->get_filepath(),
+                            $file->get_filename()
+                        );
+                        $card['image'] = $url->out(false);
+                        break;
+                    }
+                }
+            }
+            if ($summary !== '0') {
+                $text = format_text($course->summary, $course->summaryformat, ['context' => $context]);
+                $length = self::summary_length($summary);
+                $card['description'] = $length === null ? $text : shorten_text($text, $length);
+            }
+            if ($enrol) {
+                $card['enroltext'] = format_string($this->config->enrol_btn_text ?? '', true, ['context' => $this->context]);
+            }
+            $cards[] = $card;
+        }
+        return $cards;
+    }
+
+    /**
+     * Data for the template, with the course cards added.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $data['cards'] = $this->course_cards($this->course_ids());
+        $data['hascards'] = !empty($data['cards']);
+        return $data;
+    }
+}
