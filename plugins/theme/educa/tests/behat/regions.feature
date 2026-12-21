@@ -23,7 +23,6 @@ Feature: Educa block regions
     And I should see "Our values" in the ".educa-region--below-content" "css_element"
     And I should see "Our values" in the ".educa-region--fullwidth-bottom" "css_element"
 
-
   @javascript
   Scenario: A block in the full width region can be configured
     Given I log in as "admin"

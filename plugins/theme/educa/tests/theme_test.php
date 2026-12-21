@@ -43,6 +43,12 @@ final class theme_test extends \advanced_testcase {
         $css = \theme_config::load('educa')->get_css_content();
         $this->assertStringContainsString('.educa-region', $css);
         $this->assertStringContainsString('.btn-primary', $css);
+
+        // A raw SCSS setting must end up in the stylesheet exactly once.
+        set_config('scss', '.educa-marker { width: 1px; }', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+        $this->assertSame(1, substr_count($css, '.educa-marker'));
     }
 
     /**
@@ -57,5 +63,6 @@ final class theme_test extends \advanced_testcase {
             theme_educa_insert_regions($html, 'T', 'B'));
         $this->assertSame($html, theme_educa_insert_regions($html, '', ''));
         $this->assertSame('<body>T</body>', theme_educa_insert_regions('<body></body>', 'T', ''));
+        $this->assertDebuggingCalled();
     }
 }

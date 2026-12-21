@@ -31,11 +31,10 @@ $THEME->parents = ['boost'];
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
 $THEME->usefallback = true;
+// The Boost callbacks for brand colour and raw SCSS are inherited; naming them here would run them twice.
 $THEME->scss = function($theme) {
     return theme_educa_get_main_scss_content($theme);
 };
-$THEME->prescsscallback = 'theme_boost_get_pre_scss';
-$THEME->extrascsscallback = 'theme_boost_get_extra_scss';
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->enable_dock = false;
 $THEME->yuicssmodules = [];
