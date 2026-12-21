@@ -55,5 +55,4 @@ class block_educa_featuredcourses extends \local_educacore\block\courses_block {
             ]),
         ];
     }
-
 }
