@@ -1,0 +1,48 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_educacore/course_card
+
+    A course card used by the course blocks of Educa.
+
+    Example context (json):
+    {
+        "name": "Course name",
+        "url": "https://example.org/course/view.php?id=2",
+        "image": "",
+        "description": "<p>Summary.</p>",
+        "price": "Free",
+        "enroltext": "Enrol",
+        "hover_text": "Preview course",
+        "hover_accent": "Top seller"
+    }
+}}
+<article class="educa-course" data-educa-item>
+    {{#image}}
+        <a class="educa-course__media" href="{{url}}">
+            <img src="{{image}}" alt="" loading="lazy">
+            {{#hover_accent}}<span class="educa-course__accent">{{{hover_accent}}}</span>{{/hover_accent}}
+            {{#hover_text}}<span class="educa-course__hover">{{{hover_text}}}</span>{{/hover_text}}
+        </a>
+    {{/image}}
+    <div class="educa-course__body">
+        <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3>
+        {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}}
+        {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}}
+        {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}">{{{enroltext}}}</a>{{/enroltext}}
+    </div>
+</article>
