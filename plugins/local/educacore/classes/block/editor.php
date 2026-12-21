@@ -35,8 +35,15 @@ final class editor {
      * @param string $area File area.
      * @param int $itemid Item id of the files.
      */
-    public static function prepare(\stdClass $defaults, ?\stdClass $config, string $field, \context $context,
-            string $component, string $area, int $itemid = 0): void {
+    public static function prepare(
+        \stdClass $defaults,
+        ?\stdClass $config,
+        string $field,
+        \context $context,
+        string $component,
+        string $area,
+        int $itemid = 0
+    ): void {
         $stored = $config->$field ?? null;
         if (!is_array($stored) || !isset($stored['text'])) {
             return;
@@ -58,8 +65,14 @@ final class editor {
      * @param string $area File area.
      * @param int $itemid Item id of the files.
      */
-    public static function save(\stdClass $config, string $field, \context $context, string $component,
-            string $area, int $itemid = 0): void {
+    public static function save(
+        \stdClass $config,
+        string $field,
+        \context $context,
+        string $component,
+        string $area,
+        int $itemid = 0
+    ): void {
         $submitted = $config->$field ?? null;
         if (!is_array($submitted) || !isset($submitted['itemid'])) {
             return;

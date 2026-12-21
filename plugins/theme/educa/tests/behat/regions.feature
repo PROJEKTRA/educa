@@ -8,6 +8,7 @@ Feature: Educa block regions
     Given the following config values are set as admin:
       | theme           | educa |
       | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
     And the following "blocks" exist:
       | blockname     | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion    |
       | educa_about_1 | System       |           | site-index      | 1                 | fullwidth-top    |

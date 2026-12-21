@@ -42,8 +42,8 @@ abstract class edit_form extends \block_edit_form {
         $config = $this->block->config;
         $stored = [];
         foreach ($this->block->editors() as $field => $info) {
-            editor::prepare($defaults, $config, $field, $this->block->context, $this->block->component(),
-                $info['area'], $info['itemid']);
+            $component = $this->block->component();
+            editor::prepare($defaults, $config, $field, $this->block->context, $component, $info['area'], $info['itemid']);
             if (is_object($config) && isset($config->$field)) {
                 $stored[$field] = $config->$field;
                 // The parent would otherwise overwrite the prepared editor value.
