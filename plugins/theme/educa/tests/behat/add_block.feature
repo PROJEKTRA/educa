@@ -15,3 +15,23 @@ Feature: Adding an Educa block
     And I turn editing mode on
     When I add the "[Educa] About (text with image)" block
     Then I should see "Our values" in the ".educa-region--fullwidth-top" "css_element"
+
+  @javascript
+  Scenario: Configure a block that has a list of items
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+    And I log in as "admin"
+    And I am on site homepage
+    And I keep block drawer closed
+    And I turn editing mode on
+    And I add the "[Educa] Features" block
+    And I configure the "[Educa] Features" block
+    And I set the following fields to these values:
+      | config_title  | Why Educa |
+      | config_title1 | Quick     |
+      | config_icon1  | book      |
+    When I press "Save changes"
+    Then I should see "Why Educa" in the ".educa-region--fullwidth-top" "css_element"
+    And I should see "Quick" in the ".educa-region--fullwidth-top" "css_element"
