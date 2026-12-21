@@ -6,7 +6,9 @@ Every feature of the theme you liked, a new design and support for new Moodle ve
 
 It started with one client.
 
-Their Moodle site ran the Edumy theme by Cocoon. They liked it, and its features were part of their daily work. The problem appeared when they wanted to move to a new version of Moodle: the theme version they had was not compatible with it. They contacted support, but unfortunately did not get the solution they needed.
+Their Moodle site ran the Edumy theme by Cocoon, which was available on ThemeForest. They liked it, and its features were part of their daily work. The problem appeared when they wanted to move to a new version of Moodle: the theme version they had was not compatible with it.
+
+In the meantime the theme was no longer offered on ThemeForest, so they could not get the support they had before. They also tried Cocoon directly, but did not reach a solution that satisfied them.
 
 So they asked us to upgrade the theme, because they did not want to lose what they were used to.
 
@@ -14,9 +16,9 @@ We agreed. We built a new version: a fork of Edumy, which we consider one of the
 
 Along the way we realised that others probably face the same problem. Rather than keep the solution with one client, we decided to offer it to all Moodle users under our own name: **Educa**.
 
-## Our promise
+## Our commitment
 
-We guarantee that we will keep developing Educa and keeping it compatible with new Moodle versions.
+We continue to develop Educa and keep it up to date with new Moodle versions. We want you to be able to rely on it as Moodle moves on.
 
 We do more than keep the existing features. We build on them.
 
@@ -41,7 +43,7 @@ Along with the blocks:
 - **4 login page layouts**
 - **6 blog styles** and **3 course page styles**
 - **visual block editing** directly on the page
-- **a form builder**, no programming needed
+- **Projektra Form Builder** for creating forms without programming
 
 ## Design
 

@@ -12,7 +12,7 @@ Tekstovi `educa.bs.md` (glavni) i `educa.en.md` pisani su za trenutak lansiranja
 
 ## Odluke naručioca
 
-- [ ] "Garantujemo" je obaveza s pravnom težinom. Odrediti na koje verzije Moodlea, koliko dugo i u kojem roku nakon izlaska nove verzije.
 - [ ] Klijent iz priče nije imenovan. Ako bi ga neko mogao prepoznati, tražiti njegovu saglasnost.
-- [ ] Rečenicu o podršci originalne teme držati činjeničnom i moći je dokazati prepiskom.
+- [ ] Sačuvati prepisku s Cocoonom koja potvrđuje da klijent nije dobio rješenje.
+- [ ] Sačuvati dokaz da se Edumy Moodle tema više ne nudi na ThemeForestu i provjeriti ponovo na dan objave. Provjera 21.12.2026: pretraga "edumy moodle" na ThemeForestu nema rezultata, a [WisdmLabs](https://wisdmlabs.com/blog/top-premium-moodle-themes-compared-best-picks/) navodi da artikal više nije u prodaji. Službenu stranicu artikla nismo otvorili.
 - [ ] Pravnik: pominjanje naziva "Edumy" i "Cocoon" i licenca (`docs/analysis/PROVENANCE.md`).
