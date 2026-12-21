@@ -1,0 +1,63 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace theme_educa\output;
+
+/**
+ * Adds the regions above and below the main content.
+ *
+ * @package    theme_educa
+ * @copyright  2026 PROJEKTRA
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class core_renderer extends \theme_boost\output\core_renderer {
+    /** @var array Regions already written to the page. */
+    private $educaregions = [];
+
+    /**
+     * Course content header preceded by the "above content" region.
+     *
+     * @param bool $onlyifnotcalledbefore Output only on the first call.
+     * @return string
+     */
+    public function course_content_header($onlyifnotcalledbefore = false) {
+        return $this->educa_region_once('above-content') . parent::course_content_header($onlyifnotcalledbefore);
+    }
+
+    /**
+     * Course content footer followed by the "below content" region.
+     *
+     * @param bool $onlyifnotcalledbefore Output only on the first call.
+     * @return string
+     */
+    public function course_content_footer($onlyifnotcalledbefore = false) {
+        return parent::course_content_footer($onlyifnotcalledbefore) . $this->educa_region_once('below-content');
+    }
+
+    /**
+     * A region the first time it is asked for.
+     *
+     * @param string $region Region name.
+     * @return string
+     */
+    private function educa_region_once(string $region): string {
+        if (isset($this->educaregions[$region])) {
+            return '';
+        }
+        $this->educaregions[$region] = true;
+        return theme_educa_region_html($this, $this->page, $region);
+    }
+}

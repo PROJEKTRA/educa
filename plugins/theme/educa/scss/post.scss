@@ -1,0 +1,22 @@
+// Structure of the Educa block regions. The visual design comes in a later step.
+.educa-region {
+    .block {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .block > .card-body {
+        padding: 0;
+    }
+}
+
+.educa-region--fullwidth-top,
+.educa-region--fullwidth-bottom {
+    padding: 2rem 1rem;
+}
+
+.educa-region--above-content,
+.educa-region--below-content {
+    padding: 1rem 0;
+}
