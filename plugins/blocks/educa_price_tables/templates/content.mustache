@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_price_tables/content
+
+    Price tables block. Based on the Edumy 4.0.4 block by Cocoon.
+
+    Context variables: see local_educacore\block\items_block::template_data().
+
+    Example context (json):
+    {
+        "title": "Title",
+        "items": [],
+        "hasitems": false,
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+{{#hasitems}}
+<section class="educa-section educa-price_tables {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}}
+    <div class="educa-grid">
+        {{#items}}
+            <div class="educa-price_tables__item" data-educa-item>
+                {{#featured_text}}<span class="badge bg-primary">{{{featured_text}}}</span>{{/featured_text}}
+                <h3 class="h5">{{{title}}}</h3>
+                <p>{{{subtitle}}}</p>
+                <div class="educa-price_tables__price">{{{price}}}</div>
+                <div class="educa-price_tables__features">{{{features}}}</div>
+                {{#button_link}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_link}}
+            </div>
+        {{/items}}
+    </div>
+</section>
+{{/hasitems}}

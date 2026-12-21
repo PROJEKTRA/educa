@@ -1,0 +1,16 @@
+.educa-features__item {
+    text-align: center;
+}
+
+.educa-features__icon {
+    font-size: 2rem;
+    color: var(--educa-color-item-icon, currentColor);
+}
+
+.educa-features__item:hover .educa-features__icon {
+    color: var(--educa-color-item-icon-hover, var(--educa-color-item-icon, currentColor));
+}
+
+.educa-features__item-title {
+    color: var(--educa-color-item-title, inherit);
+}
