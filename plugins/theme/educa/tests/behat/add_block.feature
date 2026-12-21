@@ -22,11 +22,13 @@ Feature: Adding an Educa block
       | theme           | educa |
       | defaulthomepage | 0     |
       | enablemyhome    | 1     |
+    And the following "blocks" exist:
+      | blockname      | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion |
+      | educa_features | System       |           | site-index      | 1                 | fullwidth-top |
     And I log in as "admin"
     And I am on site homepage
-    And I turn editing mode on
-    And I add the "[Educa] Features" block
     And I keep block drawer closed
+    And I turn editing mode on
     And I configure the "[Educa] Features" block
     And I set the following fields to these values:
       | config_title  | Why Educa |
