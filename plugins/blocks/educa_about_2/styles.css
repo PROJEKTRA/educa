@@ -1,0 +1,10 @@
+.educa-about_2__columns {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .educa-about_2__columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}

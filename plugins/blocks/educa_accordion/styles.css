@@ -1,0 +1,16 @@
+.educa-accordion__item {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    background: #fff;
+}
+
+.educa-accordion__heading {
+    cursor: pointer;
+    padding: 0.875rem 1rem;
+    font-weight: 600;
+}
+
+.educa-accordion__body {
+    padding: 0 1rem 1rem;
+}

@@ -1,0 +1,9 @@
+.educa-tabs__panel {
+    margin-bottom: 0.5rem;
+}
+
+.educa-tabs__tab {
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+}

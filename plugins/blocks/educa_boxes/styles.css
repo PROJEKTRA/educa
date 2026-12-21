@@ -1,0 +1,31 @@
+.educa-boxes__item {
+    display: block;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--educa-color, #fff);
+    color: var(--educa-color-body, inherit);
+    text-decoration: none;
+}
+
+.educa-boxes__item:hover,
+.educa-boxes__item:focus {
+    background: var(--educa-color-hover, var(--educa-color, #fff));
+    color: var(--educa-color-body-hover, var(--educa-color-body, inherit));
+}
+
+.educa-boxes__icon {
+    font-size: 2rem;
+    color: var(--educa-color-icon, currentColor);
+}
+
+.educa-boxes__item:hover .educa-boxes__icon {
+    color: var(--educa-color-icon-hover, var(--educa-color-icon, currentColor));
+}
+
+.educa-boxes__title {
+    color: var(--educa-color-title, inherit);
+}
+
+.educa-boxes__item:hover .educa-boxes__title {
+    color: var(--educa-color-title-hover, var(--educa-color-title, inherit));
+}

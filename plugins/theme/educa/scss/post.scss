@@ -20,3 +20,23 @@
 .educa-region--below-content {
     padding: 1rem 0;
 }
+
+// Shared structure of the Educa content blocks (block_educa_*).
+.educa-section {
+    padding: 2rem 0;
+    background: var(--educa-color-bg, transparent);
+}
+
+.educa-section__title {
+    color: var(--educa-color-title, inherit);
+}
+
+.educa-section__subtitle {
+    color: var(--educa-color-subtitle, inherit);
+}
+
+.educa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+}
