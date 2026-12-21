@@ -25,18 +25,19 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
+    $s = function (string $key): string {
+        return get_string($key, 'theme_educa');
+    };
+
     $fields = [
-        new admin_setting_configcolourpicker('theme_educa/brandcolor', get_string('brandcolor', 'theme_educa'),
-            get_string('brandcolor_desc', 'theme_educa'), ''),
-        new admin_setting_scsscode('theme_educa/scsspre', get_string('rawscsspre', 'theme_educa'),
-            get_string('rawscsspre_desc', 'theme_educa'), '', PARAM_RAW),
-        new admin_setting_scsscode('theme_educa/scss', get_string('rawscss', 'theme_educa'),
-            get_string('rawscss_desc', 'theme_educa'), '', PARAM_RAW),
+        new admin_setting_configcolourpicker('theme_educa/brandcolor', $s('brandcolor'), $s('brandcolor_desc'), ''),
+        new admin_setting_scsscode('theme_educa/scsspre', $s('rawscsspre'), $s('rawscsspre_desc'), '', PARAM_RAW),
+        new admin_setting_scsscode('theme_educa/scss', $s('rawscss'), $s('rawscss_desc'), '', PARAM_RAW),
     ];
     foreach ($fields as $field) {
         $field->set_updatedcallback('theme_reset_all_caches');
         $settings->add($field);
     }
-    $settings->add(new admin_setting_configcheckbox('theme_educa/exposeblocks', get_string('exposeblocks', 'theme_educa'),
-        get_string('exposeblocks_desc', 'theme_educa'), 0));
+
+    $settings->add(new admin_setting_configcheckbox('theme_educa/exposeblocks', $s('exposeblocks'), $s('exposeblocks_desc'), 0));
 }

@@ -67,7 +67,9 @@ jobs:
       - name: Static checks
         run: |
           rc=0
-          for plugin in repo/plugins/theme/educa extra/*; do
+          # Checked where they are installed: the mustache check needs a path inside Moodle.
+          moodle=moodle; [ -d moodle/public ] && moodle=moodle/public
+          for plugin in $moodle/theme/educa $moodle/local/educa* $moodle/blocks/educa_*; do
             echo "::group::$plugin"
             moodle-plugin-ci phplint "$plugin" || rc=1
             moodle-plugin-ci phpcs --max-warnings 0 "$plugin" || rc=1

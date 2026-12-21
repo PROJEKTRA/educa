@@ -22,8 +22,6 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-defined('MOODLE_INTERNAL') || die();
-
 use local_educacore\spacing;
 
 /**
@@ -34,11 +32,14 @@ use local_educacore\spacing;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_educa_about_1 extends \local_educacore\block\base {
+    /** @var string Component that owns the files of the block. */
+    private const COMPONENT = 'block_educa_about_1';
+
     /**
      * Sets the block title.
      */
     public function init() {
-        $this->title = get_string('pluginname', 'block_educa_about_1');
+        $this->title = get_string('pluginname', self::COMPONENT);
     }
 
     /**
@@ -55,32 +56,36 @@ class block_educa_about_1 extends \local_educacore\block\base {
         require_once($CFG->libdir . '/filelib.php');
 
         $config = $this->config;
-        $title = $config->title ?? get_string('defaulttitle', 'block_educa_about_1');
-        $body = $config->body['text'] ?? get_string('defaultbody', 'block_educa_about_1');
-        $body = file_rewrite_pluginfile_urls($body, 'pluginfile.php', $this->context->id,
-            'block_educa_about_1', 'body', null);
+        $contextid = $this->context->id;
+        $title = $config->title ?? get_string('defaulttitle', self::COMPONENT);
+        $body = $config->body['text'] ?? get_string('defaultbody', self::COMPONENT);
+        $body = file_rewrite_pluginfile_urls($body, 'pluginfile.php', $contextid, self::COMPONENT, 'body', null);
+        $format = $config->body['format'] ?? FORMAT_HTML;
+        $options = ['context' => $this->context, 'noclean' => $this->content_is_trusted()];
 
         $imageurl = '';
-        $files = get_file_storage()->get_area_files($this->context->id, 'block_educa_about_1', 'content', 0,
-            'itemid', false);
+        $files = get_file_storage()->get_area_files($contextid, self::COMPONENT, 'content', 0, 'itemid', false);
         if ($file = reset($files)) {
-            $imageurl = \moodle_url::make_pluginfile_url($this->context->id, 'block_educa_about_1', 'content',
-                null, $file->get_filepath(), $file->get_filename())->out(false);
+            $path = $file->get_filepath();
+            $name = $file->get_filename();
+            $imageurl = \moodle_url::make_pluginfile_url($contextid, self::COMPONENT, 'content', null, $path, $name);
+            $imageurl = $imageurl->out(false);
         }
 
-        $this->content = new \stdClass();
-        $this->content->footer = '';
-        $this->content->text = $OUTPUT->render_from_template('block_educa_about_1/content', [
+        $data = [
             'title' => format_string($title, true, ['context' => $this->context]),
-            'body' => format_text($body, $config->body['format'] ?? FORMAT_HTML,
-                ['context' => $this->context, 'noclean' => $this->content_is_trusted()]),
+            'body' => format_text($body, $format, $options),
             'imageurl' => $imageurl,
             'imagealt' => (string) ($config->imagealt ?? ''),
             // As in the original block, the image is on the left unless "image right" is chosen.
             'imageleft' => empty($config->style),
             'cssclass' => spacing::css_class($config),
             'style' => spacing::margin_style($config),
-        ]);
+        ];
+
+        $this->content = new \stdClass();
+        $this->content->footer = '';
+        $this->content->text = $OUTPUT->render_from_template('block_educa_about_1/content', $data);
         return $this->content;
     }
 
@@ -92,18 +97,18 @@ class block_educa_about_1 extends \local_educacore\block\base {
      */
     public function instance_config_save($data, $nolongerused = false) {
         $config = clone $data;
+        $contextid = $this->context->id;
 
         if (isset($config->image)) {
-            file_save_draft_area_files($config->image, $this->context->id, 'block_educa_about_1', 'content', 0,
-                ['subdirs' => 0, 'maxfiles' => 1]);
+            $options = ['subdirs' => 0, 'maxfiles' => 1];
+            file_save_draft_area_files($config->image, $contextid, self::COMPONENT, 'content', 0, $options);
             unset($config->image);
         }
         if (isset($config->body['itemid'])) {
-            $config->body = [
-                'text' => file_save_draft_area_files($config->body['itemid'], $this->context->id,
-                    'block_educa_about_1', 'body', 0, ['subdirs' => true], $config->body['text']),
-                'format' => $config->body['format'],
-            ];
+            $options = ['subdirs' => true];
+            $itemid = $config->body['itemid'];
+            $text = file_save_draft_area_files($itemid, $contextid, self::COMPONENT, 'body', 0, $options, $config->body['text']);
+            $config->body = ['text' => $text, 'format' => $config->body['format']];
         }
         parent::instance_config_save($config, $nolongerused);
     }
@@ -114,7 +119,7 @@ class block_educa_about_1 extends \local_educacore\block\base {
      * @return bool
      */
     public function instance_delete() {
-        get_file_storage()->delete_area_files($this->context->id, 'block_educa_about_1');
+        get_file_storage()->delete_area_files($this->context->id, self::COMPONENT);
         return true;
     }
 
@@ -125,10 +130,11 @@ class block_educa_about_1 extends \local_educacore\block\base {
      * @return bool
      */
     public function instance_copy($fromid) {
-        $fromcontext = \context_block::instance($fromid);
+        $fromcontextid = \context_block::instance($fromid)->id;
         $storage = get_file_storage();
         foreach (['content', 'body'] as $area) {
-            foreach ($storage->get_area_files($fromcontext->id, 'block_educa_about_1', $area, 0, 'itemid', false) as $file) {
+            $files = $storage->get_area_files($fromcontextid, self::COMPONENT, $area, 0, 'itemid', false);
+            foreach ($files as $file) {
                 $storage->create_file_from_storedfile(['contextid' => $this->context->id], $file);
             }
         }

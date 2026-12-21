@@ -7,7 +7,8 @@ Feature: Adding an Educa block
   @javascript
   Scenario: Add the About block to the front page
     Given the following config values are set as admin:
-      | theme | educa |
+      | theme           | educa |
+      | defaulthomepage | 0     |
     And I log in as "admin"
     And I am on site homepage
     And I turn editing mode on
