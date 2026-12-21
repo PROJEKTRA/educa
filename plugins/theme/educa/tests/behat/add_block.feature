@@ -9,6 +9,7 @@ Feature: Adding an Educa block
     Given the following config values are set as admin:
       | theme           | educa |
       | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
     And I log in as "admin"
     And I am on site homepage
     And I turn editing mode on

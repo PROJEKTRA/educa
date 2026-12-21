@@ -143,8 +143,8 @@ abstract class base extends \block_base {
     public function instance_create() {
         global $DB, $PAGE;
 
-        if ($this->preferredregion !== '' && $PAGE->blocks->is_known_region($this->preferredregion)
-                && $this->instance->defaultregion === $PAGE->blocks->get_default_region()) {
+        $known = $this->preferredregion !== '' && $PAGE->blocks->is_known_region($this->preferredregion);
+        if ($known && $this->instance->defaultregion === $PAGE->blocks->get_default_region()) {
             $this->instance->defaultregion = $this->preferredregion;
             $DB->set_field('block_instances', 'defaultregion', $this->preferredregion, ['id' => $this->instance->id]);
         }

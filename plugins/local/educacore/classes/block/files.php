@@ -37,8 +37,17 @@ final class files {
      * @param bool $forcedownload Whether to force the download.
      * @param array $options Send options.
      */
-    public static function serve(string $component, array $areas, $course, $birecord, $context, $filearea,
-            $args, $forcedownload, array $options = []): void {
+    public static function serve(
+        string $component,
+        array $areas,
+        $course,
+        $birecord,
+        $context,
+        $filearea,
+        $args,
+        $forcedownload,
+        array $options = []
+    ): void {
         global $CFG, $USER;
 
         if ($context->contextlevel != CONTEXT_BLOCK) {
@@ -50,8 +59,9 @@ final class files {
             require_login();
         } else {
             $parent = $context->get_parent_context();
-            if ($parent->contextlevel == CONTEXT_COURSECAT
-                    && !\core_course_category::get($parent->instanceid, IGNORE_MISSING)) {
+            $missingcategory = $parent->contextlevel == CONTEXT_COURSECAT
+                && !\core_course_category::get($parent->instanceid, IGNORE_MISSING);
+            if ($missingcategory) {
                 send_file_not_found();
             } else if ($parent->contextlevel == CONTEXT_USER && $parent->instanceid != $USER->id) {
                 send_file_not_found();
