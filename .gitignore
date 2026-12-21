@@ -1,0 +1,14 @@
+# Originalni kupljeni paket: nikada ne ide u git (CSS, slike i dizajn nisu pod GPL licencom).
+/cocoon-edumy-moodle-v4.0.4/
+/cocoon-*/
+
+# Arhive, dumpovi i tajne
+*.zip
+*.sql
+.env
+.env.*
+
+# Lokalno
+node_modules/
+vendor/
+.impeccable/config.local.json
