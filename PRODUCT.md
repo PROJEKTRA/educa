@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Potvrđeno: Educa je Moodle tema koju PROJEKTRA prodaje pod vlastitim brendom.
+Potvrđeno: Educa je Moodle tema koju PROJEKTRA prodaje pod vlastitim brendom. Namijenjena je korisnicima Edumy teme koji zbog nje ne mogu nadograditi Moodle, i ostalim korisnicima Moodlea. Povod je klijent PROJEKTRA-e u upravo takvoj situaciji.
 
 Pretpostavke (nisu potvrđene):
 
@@ -34,7 +34,8 @@ Otvorena odluka. Ne tvrditi prednosti dok nisu provjerene.
 - Preuzima se sve što je legalno: PHP i ugrađeni HTML pod GPL-om, uz zadržane napomene o autorstvu.
 - CSS, slike, fontovi ikona i dizajn originala se ne preuzimaju; biblioteke trećih strana uzimaju se iz njihovih izvora pod njihovim licencama.
 - Originalni paket nikada ne ulazi u git.
-- Samo nove instalacije: migracija sa Edumy sajtova nije u opsegu.
+- Za sada samo nove instalacije. Alat za migraciju i import sa Edumy sajtova (sadržaj, konfiguracija, postavke) moguća je kasnija faza ako bude zainteresovanih.
+- Web tekst (bosanski prvi, zatim engleski): `docs/web/`.
 - Tehnički nazivi: `theme_educa`, `block_educa_*`.
 - Testni Moodle server naručilac dodaje kasnije.
 
