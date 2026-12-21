@@ -36,7 +36,8 @@ Otvorena odluka. Ne tvrditi prednosti dok nisu provjerene.
 - Originalni paket nikada ne ulazi u git.
 - Za sada samo nove instalacije. Alat za migraciju i import sa Edumy sajtova (sadržaj, konfiguracija, postavke) moguća je kasnija faza ako bude zainteresovanih.
 - Web tekst (bosanski prvi, zatim engleski): `docs/web/`.
-- Tehnički nazivi: `theme_educa`, `block_educa_*`.
+- Tehnički nazivi: `theme_educa`, `block_educa_*`; Form Builder je "Projektra Form Builder" (`local_projektra_formbuilder`). Nazivi "cocoon" i "ccn" ne koriste se u nazivima komponenti; autorske napomene i atribucija ostaju.
+- Tuđi dodaci (Contact, coursestats, overviewstats) se ne preimenuju i ne forkuju bez potrebe; instaliraju se iz izvora njihovih autora.
 - Testni Moodle server naručilac dodaje kasnije.
 
 ## Brand Commitments

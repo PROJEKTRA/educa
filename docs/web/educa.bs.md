@@ -6,7 +6,9 @@ Sve funkcije teme koju ste voljeli, novi dizajn i podrška za nove verzije Moodl
 
 Sve je počelo s jednim klijentom.
 
-Na svom Moodleu koristio je temu Edumy autora Cocoon. Tema im se sviđala, a njene funkcije bile su dio svakodnevnog rada. Problem je nastao kada su poželjeli preći na novu verziju Moodlea: verzija teme koju su imali nije s njom bila kompatibilna. Obratili su se podršci, ali nažalost nisu dobili rješenje koje im je trebalo.
+Na svom Moodleu koristio je temu Edumy autora Cocoon, koja je bila dostupna na ThemeForestu. Tema im se sviđala, a njene funkcije bile su dio svakodnevnog rada. Problem je nastao kada su poželjeli preći na novu verziju Moodlea: verzija teme koju su imali nije s njom bila kompatibilna.
+
+U međuvremenu se tema na ThemeForestu više nije nudila, pa do podrške kakvu su ranije imali nisu mogli doći. Pokušali su i direktno sa Cocoonom, ali nisu dobili rješenje koje bi ih zadovoljilo.
 
 Zato su zamolili nas da temu nadogradimo, jer nisu htjeli izgubiti ono na šta su navikli.
 
@@ -14,9 +16,9 @@ Pristali smo. Razvili smo novu verziju: napravili smo fork teme Edumy, koju smat
 
 Tokom tog posla zaključili smo da isti problem vjerovatno imaju i drugi. Umjesto da rješenje ostane kod jednog klijenta, odlučili smo ga ponuditi svim korisnicima Moodlea, pod vlastitim imenom: **Educa**.
 
-## Naše obećanje
+## Naše opredjeljenje
 
-Garantujemo da ćemo Educu i dalje razvijati i održavati kompatibilnom s novim verzijama Moodlea.
+Educu nastavljamo razvijati i usklađivati s novim verzijama Moodlea. Želimo da na nju možete računati i kada Moodle krene dalje.
 
 Ne zadržavamo samo postojeće funkcije. Temu razvijamo dalje.
 
@@ -41,7 +43,7 @@ Uz blokove:
 - **4 rasporeda stranice za prijavu**
 - **6 stilova bloga** i **3 stila stranice kursa**
 - **vizuelno uređivanje blokova** direktno na stranici
-- **izrada formi** bez programiranja
+- **Projektra Form Builder** za izradu formi bez programiranja
 
 ## Dizajn
 
