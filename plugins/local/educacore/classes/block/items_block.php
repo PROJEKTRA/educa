@@ -69,6 +69,27 @@ abstract class items_block extends base {
     }
 
     /**
+     * Choice between a link and a video button.
+     *
+     * @return array
+     */
+    protected function button_options(): array {
+        return [
+            '0' => get_string('field_buttonlink', 'local_educacore'),
+            '1' => get_string('field_buttonvideo', 'local_educacore'),
+        ];
+    }
+
+    /**
+     * No or yes.
+     *
+     * @return array
+     */
+    protected function yesno_options(): array {
+        return ['0' => get_string('no'), '1' => get_string('yes')];
+    }
+
+    /**
      * Highest number of items.
      *
      * @return int
