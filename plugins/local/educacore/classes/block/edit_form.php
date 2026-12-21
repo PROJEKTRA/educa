@@ -34,6 +34,40 @@ abstract class edit_form extends \block_edit_form {
     abstract protected function content_definition($mform): void;
 
     /**
+     * Fills the editors and the file managers with the stored values.
+     *
+     * @param \stdClass $defaults Block instance data.
+     */
+    public function set_data($defaults) {
+        $config = $this->block->config;
+        $stored = [];
+        foreach ($this->block->editors() as $field => $info) {
+            editor::prepare($defaults, $config, $field, $this->block->context, $this->block->component(),
+                $info['area'], $info['itemid']);
+            if (is_object($config) && isset($config->$field)) {
+                $stored[$field] = $config->$field;
+                // The parent would otherwise overwrite the prepared editor value.
+                unset($config->$field);
+            }
+        }
+        $this->prepare_files($defaults);
+
+        parent::set_data($defaults);
+
+        foreach ($stored as $field => $value) {
+            $config->$field = $value;
+        }
+    }
+
+    /**
+     * Prepares the draft areas of file managers.
+     *
+     * @param \stdClass $defaults Block instance data.
+     */
+    protected function prepare_files($defaults): void {
+    }
+
+    /**
      * Block settings followed by the shared appearance settings.
      *
      * @param \MoodleQuickForm $mform The form.

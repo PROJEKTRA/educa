@@ -56,6 +56,84 @@ abstract class base extends \block_base {
     }
 
     /**
+     * Editor fields of the block: field name => [file area, item id].
+     *
+     * @return array
+     */
+    public function editors(): array {
+        return [];
+    }
+
+    /**
+     * File areas the block owns.
+     *
+     * @return array
+     */
+    public function file_areas(): array {
+        return array_values(array_unique(array_column($this->editors(), 'area')));
+    }
+
+    /**
+     * Component that owns the files of the block.
+     *
+     * @return string
+     */
+    public function component(): string {
+        return 'block_' . $this->name();
+    }
+
+    /**
+     * Saves the settings and the files uploaded in editors and file managers.
+     *
+     * @param \stdClass $data Form data.
+     * @param bool $nolongerused Unused.
+     */
+    public function instance_config_save($data, $nolongerused = false) {
+        $config = clone $data;
+        foreach ($this->editors() as $field => $info) {
+            editor::save($config, $field, $this->context, $this->component(), $info['area'], $info['itemid']);
+        }
+        $this->save_files($config);
+        parent::instance_config_save($config, $nolongerused);
+    }
+
+    /**
+     * Saves other uploaded files, such as images, and removes them from the configuration.
+     *
+     * @param \stdClass $config Configuration about to be stored.
+     */
+    protected function save_files(\stdClass $config): void {
+    }
+
+    /**
+     * Removes the uploaded files with the block.
+     *
+     * @return bool
+     */
+    public function instance_delete() {
+        get_file_storage()->delete_area_files($this->context->id, $this->component());
+        return true;
+    }
+
+    /**
+     * Copies the uploaded files when the block is duplicated.
+     *
+     * @param int $fromid Instance copied from.
+     * @return bool
+     */
+    public function instance_copy($fromid) {
+        $fromcontextid = \context_block::instance($fromid)->id;
+        $storage = get_file_storage();
+        foreach ($this->file_areas() as $area) {
+            $files = $storage->get_area_files($fromcontextid, $this->component(), $area, false, 'itemid', false);
+            foreach ($files as $file) {
+                $storage->create_file_from_storedfile(['contextid' => $this->context->id], $file);
+            }
+        }
+        return true;
+    }
+
+    /**
      * Moves a new block from the default (side) region to the preferred one, as the original theme did.
      *
      * A block added to any other region stays there.
@@ -65,7 +143,7 @@ abstract class base extends \block_base {
     public function instance_create() {
         global $DB, $PAGE;
 
-        if ($PAGE->blocks->is_known_region($this->preferredregion)
+        if ($this->preferredregion !== '' && $PAGE->blocks->is_known_region($this->preferredregion)
                 && $this->instance->defaultregion === $PAGE->blocks->get_default_region()) {
             $this->instance->defaultregion = $this->preferredregion;
             $DB->set_field('block_instances', 'defaultregion', $this->preferredregion, ['id' => $this->instance->id]);

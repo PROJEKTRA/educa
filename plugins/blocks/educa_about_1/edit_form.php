@@ -60,31 +60,14 @@ class block_educa_about_1_edit_form extends \local_educacore\block\edit_form {
     }
 
     /**
-     * Fills the draft file areas with the stored files.
+     * Prepares the draft area of the image.
      *
      * @param stdClass $defaults Block instance data.
      */
-    public function set_data($defaults) {
-        $component = 'block_educa_about_1';
+    protected function prepare_files($defaults): void {
         $contextid = $this->block->context->id;
-
         $draftid = file_get_submitted_draft_itemid('config_image');
-        file_prepare_draft_area($draftid, $contextid, $component, 'content', 0, ['subdirs' => 0, 'maxfiles' => 1]);
+        file_prepare_draft_area($draftid, $contextid, $this->block->component(), 'content', 0, ['subdirs' => 0, 'maxfiles' => 1]);
         $defaults->config_image = $draftid;
-
-        $body = $this->block->config->body ?? null;
-        if ($body !== null) {
-            $draftid = file_get_submitted_draft_itemid('config_body');
-            $text = file_prepare_draft_area($draftid, $contextid, $component, 'body', 0, ['subdirs' => true], $body['text']);
-            $defaults->config_body = ['text' => $text, 'format' => $body['format'], 'itemid' => $draftid];
-            // The parent would otherwise overwrite the prepared editor value.
-            unset($this->block->config->body);
-        }
-
-        parent::set_data($defaults);
-
-        if ($body !== null) {
-            $this->block->config->body = $body;
-        }
     }
 }

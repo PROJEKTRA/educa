@@ -90,54 +90,33 @@ class block_educa_about_1 extends \local_educacore\block\base {
     }
 
     /**
-     * Saves the settings and the uploaded files.
+     * The text is an editor field, so it can contain files.
      *
-     * @param stdClass $data Form data.
-     * @param bool $nolongerused Unused.
+     * @return array
      */
-    public function instance_config_save($data, $nolongerused = false) {
-        $config = clone $data;
-        $contextid = $this->context->id;
+    public function editors(): array {
+        return ['body' => ['area' => 'body', 'itemid' => 0]];
+    }
 
+    /**
+     * The image is stored in the "content" area, as in the original block.
+     *
+     * @return array
+     */
+    public function file_areas(): array {
+        return array_merge(parent::file_areas(), ['content']);
+    }
+
+    /**
+     * Saves the uploaded image.
+     *
+     * @param stdClass $config Configuration about to be stored.
+     */
+    protected function save_files(\stdClass $config): void {
         if (isset($config->image)) {
             $options = ['subdirs' => 0, 'maxfiles' => 1];
-            file_save_draft_area_files($config->image, $contextid, self::COMPONENT, 'content', 0, $options);
+            file_save_draft_area_files($config->image, $this->context->id, self::COMPONENT, 'content', 0, $options);
             unset($config->image);
         }
-        if (isset($config->body['itemid'])) {
-            $options = ['subdirs' => true];
-            $itemid = $config->body['itemid'];
-            $text = file_save_draft_area_files($itemid, $contextid, self::COMPONENT, 'body', 0, $options, $config->body['text']);
-            $config->body = ['text' => $text, 'format' => $config->body['format']];
-        }
-        parent::instance_config_save($config, $nolongerused);
-    }
-
-    /**
-     * Removes the uploaded files with the block.
-     *
-     * @return bool
-     */
-    public function instance_delete() {
-        get_file_storage()->delete_area_files($this->context->id, self::COMPONENT);
-        return true;
-    }
-
-    /**
-     * Copies the uploaded files when the block is duplicated.
-     *
-     * @param int $fromid Instance copied from.
-     * @return bool
-     */
-    public function instance_copy($fromid) {
-        $fromcontextid = \context_block::instance($fromid)->id;
-        $storage = get_file_storage();
-        foreach (['content', 'body'] as $area) {
-            $files = $storage->get_area_files($fromcontextid, self::COMPONENT, $area, 0, 'itemid', false);
-            foreach ($files as $file) {
-                $storage->create_file_from_storedfile(['contextid' => $this->context->id], $file);
-            }
-        }
-        return true;
     }
 }
