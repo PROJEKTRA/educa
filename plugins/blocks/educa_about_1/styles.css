@@ -1,0 +1,15 @@
+.educa-about {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (min-width: 992px) {
+    .educa-about--image {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .educa-about--image-left .educa-about__media {
+        order: -1;
+    }
+}
