@@ -34,7 +34,7 @@
 <section class="educa-section educa-faqs {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}}
     {{#items}}
-        <details class="educa-faqs__panel" name="{{name}}" data-educa-item>
+        <details class="educa-faqs__panel" data-educa-item>
             <summary class="educa-faqs__question">{{{faq_title}}}{{#faq_subtitle}}<span class="educa-faqs__subtitle">{{{faq_subtitle}}}</span>{{/faq_subtitle}}</summary>
             <div class="educa-faqs__answer">{{{faq_html}}}</div>
         </details>
