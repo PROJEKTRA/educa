@@ -46,6 +46,7 @@ final class block_test extends \advanced_testcase {
      */
     public function test_items_and_safety(): void {
         global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
         require_once($CFG->dirroot . '/blocks/educa_programs/block_educa_programs.php');
         $this->resetAfterTest();
         $this->setAdminUser();
@@ -72,6 +73,7 @@ final class block_test extends \advanced_testcase {
      */
     public function test_count_is_limited(): void {
         global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
         require_once($CFG->dirroot . '/blocks/educa_programs/block_educa_programs.php');
         $this->resetAfterTest();
         $this->setAdminUser();
