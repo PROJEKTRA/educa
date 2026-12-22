@@ -27,6 +27,9 @@ defined('MOODLE_INTERNAL') || die();
 if ($ADMIN->fulltree) {
     require_once($CFG->dirroot . '/theme/educa/lib.php');
 
+    // Moodle prepares a hidden page for every theme, so the theme has to create the visible one itself.
+    $settings = new admin_settingpage('themesettingeduca', get_string('configtitle', 'theme_educa'));
+
     $s = function (string $key): string {
         return get_string($key, 'theme_educa');
     };
