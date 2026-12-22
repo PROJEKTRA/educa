@@ -75,6 +75,8 @@ Feature: Educa block regions
     And I log in as "admin"
     When I visit "/my/"
     Then I should see "Tile of my courses" in the ".educa-tiles" "css_element"
+    And I visit "/message/index.php"
+    And ".educa-tiles" "css_element" should not exist
     And I am on "Web" course homepage
     And I should see "Design" in the ".educa-coursemeta" "css_element"
 

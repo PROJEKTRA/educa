@@ -269,7 +269,15 @@ function theme_educa_safe_url(string $address): string {
         return '';
     }
     $address = clean_param($address, PARAM_URL);
-    return $address === '' ? '' : (new moodle_url($address))->out(false);
+    if ($address === '') {
+        return '';
+    }
+    try {
+        return (new moodle_url($address))->out(false);
+    } catch (moodle_exception $e) {
+        // Incomplete addresses such as "https://" pass the cleaning; they must not break the page.
+        return '';
+    }
 }
 
 /**
@@ -385,7 +393,7 @@ function theme_educa_get_setting_scss($theme): string {
         // The dark layer keeps white text readable on any picture.
         $scss .= "#page-header { padding: 2rem 1rem; color: #fff; background: linear-gradient(rgba(0, 0, 0, 0.55), "
             . "rgba(0, 0, 0, 0.55)), url(\"{$image}\") center / cover; }\n";
-        $scss .= "#page-header h1, #page-header a, #page-header .breadcrumb-item { color: #fff; }\n";
+        $scss .= "#page-header h1, #page-header a:not(.dropdown-item), #page-header .breadcrumb-item { color: #fff; }\n";
     }
     if (!empty($theme->settings->breadcrumbcaps)) {
         $scss .= ".breadcrumb { text-transform: uppercase; }\n";
