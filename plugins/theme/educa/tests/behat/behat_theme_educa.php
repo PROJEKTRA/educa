@@ -89,6 +89,46 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Fails, with the markup of the main menu, when the menu does not visibly show an entry.
+     *
+     * @Then /^the Educa main menu shows "(?P<label>[^"]*)"$/
+     *
+     * @param string $label Text of the entry.
+     */
+    public function the_educa_main_menu_shows(string $label): void {
+        $script = <<<'JS'
+return (function(label) {
+    var menu = document.querySelector('.primary-navigation');
+    if (!menu) {
+        return 'There is no .primary-navigation element.';
+    }
+    var visible = Array.prototype.some.call(menu.querySelectorAll('*'), function(element) {
+        if (element.textContent.trim() !== label || !element.getClientRects().length) {
+            return false;
+        }
+        for (var node = element; node && node.nodeType === 1; node = node.parentNode) {
+            var style = window.getComputedStyle(node);
+            if (style.opacity === '0' || style.visibility === 'hidden') {
+                return false;
+            }
+        }
+        return true;
+    });
+    return visible ? '' : 'Window ' + window.innerWidth + ', menu: ' + menu.innerHTML.replace(/\s+/g, ' ').substring(0, 3000);
+})(LABEL);
+JS;
+        $script = str_replace('LABEL', json_encode($label), $script);
+        for ($try = 0; $try < 10; $try++) {
+            $problem = $this->getSession()->evaluateScript($script);
+            if (!$problem) {
+                return;
+            }
+            $this->getSession()->wait(1000);
+        }
+        throw new \Behat\Mink\Exception\ExpectationException("\"{$label}\" is not shown. {$problem}", $this->getSession());
+    }
+
+    /**
      * Makes the next page use the current theme settings.
      *
      * @Given /^the Educa theme caches are reset$/
