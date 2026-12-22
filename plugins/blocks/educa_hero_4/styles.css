@@ -1,0 +1,9 @@
+.educa-hero-4__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.educa-hero-4__cta {
+    margin-top: 1rem;
+}

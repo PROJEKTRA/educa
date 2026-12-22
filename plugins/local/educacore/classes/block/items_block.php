@@ -323,6 +323,10 @@ abstract class items_block extends base {
             $data['posts'] = $this->blog_posts((int) $schema['posts']);
             $data['hasposts'] = !empty($data['posts']);
         }
+        if (!empty($schema['events'])) {
+            $data['events'] = $this->site_events((int) $schema['events']);
+            $data['hasevents'] = !empty($data['events']);
+        }
         if (!empty($schema['news'])) {
             $data['news'] = $this->site_news((int) $schema['news']);
             $data['hasnews'] = !empty($data['news']);
@@ -341,6 +345,32 @@ abstract class items_block extends base {
         $data['cssclass'] = spacing::css_class($this->config);
         $data['inlinestyle'] = trim(spacing::margin_style($this->config) . ' ' . self::colour_style($colours));
         return $data;
+    }
+
+    /**
+     * The next visible site events of the calendar.
+     *
+     * @param int $limit Number of events, at most 12.
+     * @return array
+     */
+    protected function site_events(int $limit): array {
+        global $DB;
+
+        $select = "eventtype = :type AND visible = 1 AND timestart + timeduration >= :now";
+        $params = ['type' => 'site', 'now' => time()];
+        $rows = $DB->get_records_select('event', $select, $params, 'timestart ASC', 'id, name, timestart', 0, min(12, $limit));
+        $context = \context_system::instance();
+        $events = [];
+        foreach ($rows as $row) {
+            $events[] = [
+                'name' => format_string($row->name, true, ['context' => $context]),
+                'url' => (new \moodle_url('/calendar/view.php', ['view' => 'event', 'id' => $row->id]))->out(false),
+                'date' => userdate($row->timestart, get_string('strftimedatetime', 'langconfig')),
+                'day' => userdate($row->timestart, '%d'),
+                'month' => userdate($row->timestart, '%b'),
+            ];
+        }
+        return $events;
     }
 
     /**

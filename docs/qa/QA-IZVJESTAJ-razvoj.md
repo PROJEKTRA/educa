@@ -9,16 +9,25 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache) | prošle za sve pushane blokove | zadnji zeleni run `50929086735` (commit `f5a63c2`) |
 | Unit i integracijski testovi (PHPUnit) | prošli | provjeravaju sigurnost ispisa (XSS, `javascript:` adrese, ograničenje broja stavki) i vidljivost kurseva |
 | End-to-end (Behat) | 4 scenarija prošla na staroj CI konfiguraciji | dodavanje bloka kroz sučelje i kroz generator, konfiguracija, prikaz u regiji |
-| Sigurnosni testovi | prvi run nove pipeline (`50930029589`): tajne, Trivy i image prošli; Semgrep pao (252 nalaza, gotovo svi `{{{ }}}` u šablonima) | ispravka je lokalno pripremljena (anotacije uz obrazloženje), još nije pushana ni provjerena |
-| Grunt (SCSS, Gherkin) | pao: pogrešan poziv | ispravka pripremljena, nije provjerena |
+| Sigurnosni testovi | run `50987115430`: Semgrep, Gitleaks, Trivy i image provjera prošli | Semgrep je prošao tek nakon anotacija uz obrazloženje; anotacije treba pregledati sigurnosni recenzent |
+| Grunt (SCSS, Gherkin) | prošao u run `50987115430` | poziv bez putanje |
 | Performanse | nisu pokrenute | traže staging (`STAGING_URL`) |
 
 ## Nalazi
 
 | # | Nalaz | Težina | Popravka | Test prije/poslije | Status |
 |---|---|---|---|---|---|
-| 1 | Semgrep: neescapirani `{{{ }}}` u šablonima blokova | srednja dok se ne dokaže da su vrijednosti očišćene u PHP-u | vrijednosti prolaze `format_string`/`format_text` u `items_block`; šabloni anotirani | PHPUnit provjere XSS postoje; ponovni Semgrep run nije izveden | otvoren dok CI ne potvrdi |
-| 2 | Grunt poziv s putanjom | nizak (CI konfiguracija) | poziv bez putanje | ponovni run nije izveden | otvoren dok CI ne potvrdi |
+| 1 | Semgrep: neescapirani `{{{ }}}` u šablonima blokova | srednja | vrijednosti prolaze `format_string`/`format_text`; šabloni anotirani | PHPUnit provjere XSS; Semgrep run zelen | zatvoren (run 50987115430) |
+| 2 | Grunt: poziv s putanjom | nizak | poziv bez putanje | run zelen | zatvoren |
+| 3 | Testovi blokova bez sadržaja stavki (šablon se ne prikazuje) i test tijela kursa u povjerenom kontekstu | nizak (test) | testovi prepravljeni | PHPUnit run: preostao samo test predavača, popravljen lokalno | u provjeri |
+
+## Napomena o povjerenom sadržaju
+
+Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste se (`noclean`), kao kod Moodleovog HTML bloka: samo korisnici koji smiju uređivati blokove mogu unijeti HTML. U korisničkom kontekstu tekst se čisti. Ovo je namjerno i treba ostati dokumentirano u sigurnosnom pregledu.
+
+## Stanje poslije zadnjeg CI-ja
+
+Zadnji CI-provjereni commit je `6fed1a7` (run `50987115430`). Svi blokovi i dodatak `local_projektra_formbuilder` dodani poslije toga (događaji, istaknute objave, ocjena kursa, hero 4, slider 1 video, pretplata, kontakt, filteri, moje narudžbe, pregledi profila, nedavni kursevi, forma) postoje samo lokalno, prošli su `php -l`, provjeru dužine redova, ravnotežu Mustache sekcija i jezičnih datoteka, ali NISU prošli CI. Do tada se ne smiju smatrati provjerenima.
 
 ## Nije testirano
 

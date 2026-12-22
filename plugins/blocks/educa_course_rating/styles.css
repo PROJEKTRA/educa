@@ -1,0 +1,21 @@
+.educa-rating__average {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.educa-rating__bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.educa-rating__bars li {
+    display: grid;
+    grid-template-columns: 5rem 1fr 3rem;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.educa-rating__bars progress {
+    width: 100%;
+}

@@ -55,31 +55,31 @@ Blokovi zavise od `theme/edumy/ccn/...` (bez teme ne rade):
 
 Obrazac: broj slajdova (`slidesnumber`), ponovljive grupe polja po slajdu, slika po slajdu (filearea `slides`), kloniranje i brisanje fajlova uz instancu (`instance_config_save/copy/delete`), karusel inicijaliziran JavaScriptom.
 
-- [ ] `cocoon_slider_1` (Slider style 1): Slider preko cijele širine: naslov, podnaslov i dugme po slajdu; tekstovi i stil strelica.
+- [x] `cocoon_slider_1` (Slider style 1): Slider preko cijele širine: naslov, podnaslov i dugme po slajdu; tekstovi i stil strelica.
   - polja: `arrow_style` (select), `prev_1`, `prev_2`, `prev`, `next_1`, `next_2`, `next`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_btn_text`, `slide_btn_url`, `slide_btn_target` (select), `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; stranice: all; Live Customizer
-- [ ] `cocoon_slider_1_v` (Slider style 1: Video): Slider 1 s YouTube video pozadinom (`yt`), rezervnom slikom i 4 istaknute stavke.
+- [x] `cocoon_slider_1_v` (Slider style 1: Video): Slider 1 s YouTube video pozadinom (`yt`), rezervnom slikom i 4 istaknute stavke.
   - polja: `arrow_style` (select), `prev_1`, `prev_2`, `prev`, `next_1`, `next_2`, `next`, `image` (filemanager), `yt`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_btn_text`, `slide_btn_url`, `slide_btn_target` (select)
   - fajlovi: `content`, `slides`; JS: karusel; vanjsko: YouTube/Vimeo; stranice: all; Live Customizer
-- [ ] `cocoon_slider_2` (Slider style 2): Druga vizuelna varijanta s istim sadržajnim modelom kao slider_1.
+- [x] `cocoon_slider_2` (Slider style 2): Druga vizuelna varijanta s istim sadržajnim modelom kao slider_1.
   - polja: `slidesnumber` (select), `arrow_style` (select), `prev_1`, `prev_2`, `prev`, `next_1`, `next_2`, `next`; po stavci: `slide_title`, `slide_subtitle`, `slide_btn_text`, `slide_btn_url`, `slide_btn_target` (select), `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; stranice: all; Live Customizer
-- [ ] `cocoon_slider_3` (Slider style 3): Slider s 4 linkovane istaknute stavke.
+- [x] `cocoon_slider_3` (Slider style 3): Slider s 4 linkovane istaknute stavke.
   - polja: `slidesnumber` (select), `arrow_style` (select), `prev_1`, `prev_2`, `prev`, `next_1`, `next_2`, `next`, `feature_1_title`, `feature_1_link`, `feature_2_title`, `feature_2_link`, `feature_3_title`, `feature_3_link`, `feature_4_title`, `feature_4_link`; po stavci: `slide_title`, `slide_subtitle`, `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_slider_4` (Slider style 4): Slider s dvodijelnim naslovom i bojama po slajdu.
+- [x] `cocoon_slider_4` (Slider style 4): Slider s dvodijelnim naslovom i bojama po slajdu.
   - polja: `image` (filemanager), `slidesnumber` (select); po stavci: `slide_title`, `slide_title_2`, `slide_line_break` (select), `slide_subtitle`, `slide_btn_text`, `slide_btn_url`, `slide_btn_target` (select); boje: `color_title`[], `color_title_2`[], `color_body`[], `color_btn`[], `color_btn_hover`[]
   - fajlovi: `content`, `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_slider_5` (Slider style 5): Slider čiji slajd može biti vezan na kurs (`course`).
+- [x] `cocoon_slider_5` (Slider style 5): Slider čiji slajd može biti vezan na kurs (`course`).
   - polja: `slidesnumber` (select); po stavci: `slide_title`, `slide_title_2`, `slide_subtitle`, `slide_accent`, `course` (course), `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_slider_6` (Slider style 6): Slider sa slikom i dugmetom tipa link ili video (lightbox).
+- [x] `cocoon_slider_6` (Slider style 6): Slider sa slikom i dugmetom tipa link ili video (lightbox).
   - polja: `slidesnumber` (select); po stavci: `title`, `title_2`, `image` (filemanager), `button_type` (select), `video`, `subtitle`, `button_text`, `button_link`
   - fajlovi: `slides`; JS: karusel, lightbox; vanjsko: YouTube/Vimeo; stranice: all; Live Customizer
-- [ ] `cocoon_slider_7` (Slider style 7): Vizuelna varijanta slider_6 (isti model polja).
+- [x] `cocoon_slider_7` (Slider style 7): Vizuelna varijanta slider_6 (isti model polja).
   - polja: `slidesnumber` (select); po stavci: `title`, `title_2`, `image` (filemanager), `button_type` (select), `video`, `subtitle`, `button_text`, `button_link`
   - fajlovi: `slides`; JS: karusel; vanjsko: YouTube/Vimeo; stranice: all; Live Customizer
-- [ ] `cocoon_slider_8` (Slider style 8): Slider s 4 istaknute stavke (naslov, podnaslov, ikona).
+- [x] `cocoon_slider_8` (Slider style 8): Slider s 4 istaknute stavke (naslov, podnaslov, ikona).
   - polja: `slidesnumber` (select), `feature_1_title`, `feature_1_subtitle`, `feature_1_icon` (select), `feature_2_title`, `feature_2_subtitle`, `feature_2_icon` (select), `feature_3_title`, `feature_3_subtitle`, `feature_3_icon` (select), `feature_4_title`, `feature_4_subtitle`, `feature_4_icon` (select); po stavci: `title`, `title_2`, `subtitle`, `image` (filemanager), `button_text`, `button_link`
   - fajlovi: `slides`; JS: karusel; handleri: ikone; stranice: all; Live Customizer
 
@@ -87,25 +87,25 @@ Obrazac: broj slajdova (`slidesnumber`), ponovljive grupe polja po slajdu, slika
 
 Jedan baner (slika ili više slika, naslov, dugmad).
 
-- [ ] `cocoon_hero_1` (Hero 1): Hero s gradijentom i dugmetom; može otvoriti YouTube/Vimeo video u lightboxu.
+- [x] `cocoon_hero_1` (Hero 1): Hero s gradijentom i dugmetom; može otvoriti YouTube/Vimeo video u lightboxu.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `image` (filemanager); boje: `color_gradient_start`, `color_gradient_end`
   - fajlovi: `content`; JS: lightbox; vanjsko: YouTube/Vimeo; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_hero_2` (Hero 2): Jednostavan hero sa slikom i dugmetom.
+- [x] `cocoon_hero_2` (Hero 2): Jednostavan hero sa slikom i dugmetom.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `image` (filemanager)
   - fajlovi: `content`; stranice: all; Live Customizer
-- [ ] `cocoon_hero_3` (Hero 3 (with Search)): Hero slider s poljem pretrage i 4 istaknute stavke.
+- [x] `cocoon_hero_3` (Hero 3 (with Search)): Hero slider s poljem pretrage i 4 istaknute stavke.
   - polja: `title`, `subtitle`, `slidesnumber` (select), `feature_1_title`, `feature_1_icon` (select), `feature_2_title`, `feature_2_icon` (select), `feature_3_title`, `feature_3_icon` (select), `feature_4_title`, `feature_4_icon` (select); po stavci: `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; handleri: ikone; stranice: all; Live Customizer
-- [ ] `cocoon_hero_4` (Hero 4): Hero s formom za prijavu interesa (šalje na `local/contact`) i 4 istaknute stavke.
+- [x] `cocoon_hero_4` (Hero 4): Hero s formom za prijavu interesa (šalje na `local/contact`) i 4 istaknute stavke.
   - polja: `title`, `title_2`, `subtitle`, `image` (filemanager), `form_title`, `form_text`, `form_button_text`, `form_icon` (select), `feature_1_title`, `feature_1_icon` (select), `feature_2_title`, `feature_2_icon` (select), `feature_3_title`, `feature_3_icon` (select), `feature_4_title`, `feature_4_icon` (select); boje: `color_title`, `color_title_2`, `color_subtitle`, `color_features`, `color_form_title`, `color_form_button`
   - fajlovi: `content`; vanjsko: `local_contact`; handleri: ikone; stranice: all; Live Customizer
-- [ ] `cocoon_hero_5` (Hero 5): Hero s više slika (stavki).
+- [x] `cocoon_hero_5` (Hero 5): Hero s više slika (stavki).
   - polja: `title`, `subtitle`, `items` (select); po stavci: `image` (filemanager)
   - fajlovi: `slides`; handleri: ikone; stranice: all; Live Customizer
-- [ ] `cocoon_hero_6` (Hero 6): Hero s dva dugmeta, slikama i bojama dugmadi.
+- [x] `cocoon_hero_6` (Hero 6): Hero s dva dugmeta, slikama i bojama dugmadi.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `button_text_2`, `button_link_2`; po stavci: `image` (filemanager); boje: `color_title`, `color_subtitle`, `color_btn_1`, `color_btn_1_hover`, `color_btn_2`, `color_btn_2_hover`
   - fajlovi: `images`; JS: parallax; stranice: all; Live Customizer
-- [ ] `cocoon_hero_7` (Hero 7): Varijanta hero_6.
+- [x] `cocoon_hero_7` (Hero 7): Varijanta hero_6.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `button_text_2`, `button_link_2`; po stavci: `image` (filemanager); boje: `color_title`, `color_subtitle`, `color_btn_1`, `color_btn_1_hover`, `color_btn_2`, `color_btn_2_hover`
   - fajlovi: `images`; stranice: all; Live Customizer
 
@@ -113,31 +113,31 @@ Jedan baner (slika ili više slika, naslov, dugmad).
 
 Sekcija s pozadinskom slikom; kod pretplate i forma koja šalje na `local/contact/index.php` sa `sesskey`.
 
-- [ ] `cocoon_parallax` (Parallax): Parallax sekcija s naslovom i dugmetom.
+- [x] `cocoon_parallax` (Parallax): Parallax sekcija s naslovom i dugmetom.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `image` (filemanager)
   - fajlovi: `content`; JS: parallax; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_apps` (Parallax apps): Linkovi na App Store i Play Store sa slikama.
+- [x] `cocoon_parallax_apps` (Parallax apps): Linkovi na App Store i Play Store sa slikama.
   - polja: `title`, `subtitle`, `app_store_btn_title`, `app_store_btn_subtitle`, `app_store_btn_link`, `app_store_btn_target` (select), `play_store_btn_title`, `play_store_btn_subtitle`, `play_store_btn_link`, `play_store_btn_target` (select); po stavci: `image` (filemanager)
   - fajlovi: `images`; JS: parallax; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_counters` (Parallax Counters): 4 animirana brojača s ikonama.
+- [x] `cocoon_parallax_counters` (Parallax Counters): 4 animirana brojača s ikonama.
   - polja: `title`, `subtitle`, `image` (filemanager), `counter_1`, `counter_1_text`, `counter_1_icon` (select), `counter_2`, `counter_2_text`, `counter_2_icon` (select), `counter_3`, `counter_3_text`, `counter_3_icon` (select), `counter_4`, `counter_4_text`, `counter_4_icon` (select); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `content`; JS: parallax, counterUp; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_features` (Parallax Features): Ponovljive istaknute stavke (ikona, link).
+- [x] `cocoon_parallax_features` (Parallax Features): Ponovljive istaknute stavke (ikona, link).
   - polja: `title`, `subtitle`, `image` (filemanager), `slidesnumber` (select); po stavci: `title`, `link`, `icon` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_icon`, `color_hover`
   - fajlovi: `content`; JS: parallax; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_subscribe` (Parallax Subscribe): Pretplata na novosti s datumom za odbrojavanje.
+- [x] `cocoon_parallax_subscribe` (Parallax Subscribe): Pretplata na novosti s datumom za odbrojavanje.
   - polja: `title`, `subtitle`, `button_text`, `date` (date), `image` (filemanager), `form_title`, `form_subtitle`
   - fajlovi: `content`; JS: parallax, odbrojavanje; vanjsko: `local_contact`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_subscribe_2` (Parallax Subscribe 2): Varijanta pretplate.
+- [x] `cocoon_parallax_subscribe_2` (Parallax Subscribe 2): Varijanta pretplate.
   - polja: `title`, `subtitle`, `button_text`, `date` (date), `image` (filemanager), `form_title`, `form_subtitle`
   - fajlovi: `content`; JS: parallax, odbrojavanje; vanjsko: `local_contact`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_testimonials` (Parallax Testimonials): Testimonijali na parallax pozadini.
+- [x] `cocoon_parallax_testimonials` (Parallax Testimonials): Testimonijali na parallax pozadini.
   - polja: `title`, `subtitle`, `image` (filemanager), `slidesnumber` (select); po stavci: `slide_title`, `subtitle`, `body`, `image` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `slides`; JS: karusel, parallax; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_parallax_white` (Parallax White): Svijetla parallax sekcija s dugmetom.
+- [x] `cocoon_parallax_white` (Parallax White): Svijetla parallax sekcija s dugmetom.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `button_target` (select), `image` (filemanager)
   - fajlovi: `content`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_subscribe` (Subscribe): Traka za newsletter pretplatu.
+- [x] `cocoon_subscribe` (Subscribe): Traka za newsletter pretplatu.
   - polja: `title`, `subtitle`, `button_text`, `box_shadow` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_btn`, `color_btn_hover`
   - fajlovi: `content`; vanjsko: `local_contact`; stranice: all; više instanci; Live Customizer
 
@@ -145,22 +145,22 @@ Sekcija s pozadinskom slikom; kod pretplate i forma koja šalje na `local/contac
 
 Isti model: `style`, `autoplay`, `speed`, `loop`, broj slajdova, po slajdu ime, titula, tekst i fotografija (filearea `slides`).
 
-- [ ] `cocoon_tstmnls` (Testimonials slider): Testimonijali, stil 1.
+- [x] `cocoon_tstmnls` (Testimonials slider): Testimonijali, stil 1.
   - polja: `title`, `subtitle`, `style` (select), `autoplay` (select), `speed` (select), `loop` (select), `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_text`, `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tstmnls_2` (Testimonials slider 2): Testimonijali, stil 2 (s bojama).
+- [x] `cocoon_tstmnls_2` (Testimonials slider 2): Testimonijali, stil 2 (s bojama).
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_text`, `file_slide` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tstmnls_3` (Testimonials slider 3): Testimonijali, stil 3.
+- [x] `cocoon_tstmnls_3` (Testimonials slider 3): Testimonijali, stil 3.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_text`, `file_slide` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tstmnls_4` (Testimonials slider 4): Testimonijali, stil 4.
+- [x] `cocoon_tstmnls_4` (Testimonials slider 4): Testimonijali, stil 4.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_text`, `file_slide` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tstmnls_5` (Testimonials slider 5): Testimonijali, stil 5.
+- [x] `cocoon_tstmnls_5` (Testimonials slider 5): Testimonijali, stil 5.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_text`, `file_slide` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tstmnls_6` (Testimonials slider 6): Testimonijali, stil 6.
+- [x] `cocoon_tstmnls_6` (Testimonials slider 6): Testimonijali, stil 6.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_text`, `file_slide` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci; Live Customizer
 
@@ -168,22 +168,22 @@ Isti model: `style`, `autoplay`, `speed`, `loop`, broj slajdova, po slajdu ime, 
 
 Odabir korisnika autocomplete poljem.
 
-- [ ] `cocoon_users` (Users): Mreža odabranih korisnika.
+- [x] `cocoon_users` (Users): Mreža odabranih korisnika.
   - polja: `title`, `users` (autocomplete)
   - stranice: all; više instanci
-- [ ] `cocoon_users_slider` (Users Slider): Slider odabranih korisnika.
+- [x] `cocoon_users_slider` (Users Slider): Slider odabranih korisnika.
   - polja: `title`, `users` (autocomplete)
   - JS: karusel; handleri: user; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_users_slider_2` (Users Slider Large): Veliki slider korisnika.
+- [x] `cocoon_users_slider_2` (Users Slider Large): Veliki slider korisnika.
   - polja: `title`, `subtitle`, `users` (autocomplete); boje: `color_bg`, `color_title`, `color_subtitle`, `color_item_title`, `color_item_body`
   - JS: karusel; handleri: user; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_users_slider_2_dark` (Users Slider Large Dark): Tamna varijanta.
+- [x] `cocoon_users_slider_2_dark` (Users Slider Large Dark): Tamna varijanta.
   - polja: `title`, `subtitle`, `users` (autocomplete); boje: `color_bg`, `color_title`, `color_subtitle`, `color_item_title`, `color_item_body`
   - JS: karusel; handleri: user; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_users_slider_round` (Users Slider Round): Okrugli avatari; opcija prikaza broja pregleda profila.
+- [x] `cocoon_users_slider_round` (Users Slider Round): Okrugli avatari; opcija prikaza broja pregleda profila.
   - polja: `title`, `subtitle`, `users` (autocomplete), `profile_views` (select); boje: `color_bg`, `color_title`, `color_subtitle`
   - JS: karusel; handleri: user; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_featured_teacher` (Featured Instructor): Istaknuti nastavnik s njegovim kursevima (kartice kurseva kao u porodici F).
+- [x] `cocoon_featured_teacher` (Featured Instructor): Istaknuti nastavnik s njegovim kursevima (kartice kurseva kao u porodici F).
   - polja: `title`, `courses_title`, `body` (textarea), `user` (autocomplete), `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`; po stavci: `image` (filemanager); boje: `color_bfbg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_course_enrol_btn`
   - fajlovi: `images`; handleri: course, user; stranice: all; Live Customizer
 
@@ -191,40 +191,40 @@ Odabir korisnika autocomplete poljem.
 
 Zajednički prekidači prikaza (`course_image`, `updated`, `rating`, `description`, `enrolments`, `newsitems`, `price`, `enrol_btn`, hover tekst) i odabir kurseva poljem `courses`. Podaci preko `ccnCourseHandler::ccnGetCourseDetails` (cijena iz metoda upisa, slika iz overview fajlova, broj upisanih).
 
-- [ ] `cocoon_course_grid` (Featured courses masonry): Istaknuti kursevi, masonry s filterom (Isotope).
+- [x] `cocoon_course_grid` (Featured courses masonry): Istaknuti kursevi, masonry s filterom (Isotope).
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select)
   - JS: Isotope; handleri: course; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_course_grid_2` (Featured Courses Large): Velike kartice istaknutih kurseva.
+- [x] `cocoon_course_grid_2` (Featured Courses Large): Velike kartice istaknutih kurseva.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select), `button_bdrrd`; boje: `color_bg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_btn`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_course_grid_3` (Featured Courses Masonry 2): Masonry varijanta 2.
+- [x] `cocoon_course_grid_3` (Featured Courses Masonry 2): Masonry varijanta 2.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_course_enrol_btn`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_course_grid_4` (Featured Courses Masonry (Dark)): Masonry, tamna.
+- [x] `cocoon_course_grid_4` (Featured Courses Masonry (Dark)): Masonry, tamna.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_button`, `color_course_title`, `color_course_subtitle`, `color_course_price`, `color_course_enrol_btn`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_course_grid_5` (Featured Courses Masonry 3): Masonry varijanta 3.
+- [x] `cocoon_course_grid_5` (Featured Courses Masonry 3): Masonry varijanta 3.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_course_enrol_btn`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_course_grid_6` (Featured Courses Masonry 4): Masonry varijanta 4.
+- [x] `cocoon_course_grid_6` (Featured Courses Masonry 4): Masonry varijanta 4.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_course_enrol_btn`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_course_grid_7` (Featured Courses Masonry 5): Masonry varijanta 5.
+- [x] `cocoon_course_grid_7` (Featured Courses Masonry 5): Masonry varijanta 5.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select), `button_bdrrd`; boje: `color_bg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_course_enrol_btn`, `color_btn`, `color_btn_hover`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_course_grid_8` (Featured Courses Masonry 6): Masonry varijanta 6.
+- [x] `cocoon_course_grid_8` (Featured Courses Masonry 6): Masonry varijanta 6.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course), `group` (select), `button_bdrrd`; boje: `color_bg`, `color_title`, `color_subtitle`, `color_course_card`, `color_course_title`, `color_course_price`, `color_course_enrol_btn`, `color_btn`, `color_btn_hover`
   - JS: Isotope; handleri: course; stranice: all; Live Customizer
-- [ ] `cocoon_courses_slider` (Courses slider): Slider odabranih kurseva.
+- [x] `cocoon_courses_slider` (Courses slider): Slider odabranih kurseva.
   - polja: `title`, `subtitle`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course)
   - JS: karusel; handleri: course; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_featuredcourses` (Featured courses): Mreža istaknutih kurseva.
+- [x] `cocoon_featuredcourses` (Featured courses): Mreža istaknutih kurseva.
   - polja: `title`, `subtitle`, `button_text`, `button_link`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course)
   - handleri: course; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_more_courses` (Related courses): Povezani kursevi.
+- [x] `cocoon_more_courses` (Related courses): Povezani kursevi.
   - polja: `title`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`, `courses` (course)
   - handleri: course; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_my_courses` (My Courses): Kursevi trenutnog korisnika.
+- [x] `cocoon_my_courses` (My Courses): Kursevi trenutnog korisnika.
   - polja: `title`, `subtitle`, `hover_text`, `hover_accent`, `course_image` (select), `description` (select), `price` (select), `enrol_btn` (select), `enrol_btn_text`
   - handleri: course; stranice: all
 
@@ -232,28 +232,28 @@ Zajednički prekidači prikaza (`course_image`, `updated`, `rating`, `descriptio
 
 Kategorije preko `ccnCourseHandler`; filteri grade URL parametre liste kurseva.
 
-- [ ] `cocoon_course_categories` (Course categories): Kategorije s overlayem.
+- [x] `cocoon_course_categories` (Course categories): Kategorije s overlayem.
   - polja: `title`, `subtitle`, `button_text`, `body` (select), `button_bdrrd`; po stavci: `categories` (autocomplete); boje: `color_bg`, `color_title`, `color_subtitle`, `color_overlay`, `color_hover`, `color_btn`
   - handleri: course; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_course_categories_2` (Course categories 2): Kategorije s ikonama.
+- [x] `cocoon_course_categories_2` (Course categories 2): Kategorije s ikonama.
   - polja: `title`, `subtitle`, `button_text`, `body` (select), `items` (select); po stavci: `category` (autocomplete), `icon` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_button`
   - handleri: course, ikone; stranice: all; Live Customizer
-- [ ] `cocoon_course_categories_3` (Course categories 3): Kartice kategorija s bojom i ikonom.
+- [x] `cocoon_course_categories_3` (Course categories 3): Kartice kategorija s bojom i ikonom.
   - polja: `title`, `subtitle`, `button_text`, `body` (select), `items` (select); po stavci: `category` (autocomplete), `icon` (select); boje: `color`[]
   - handleri: course, ikone; stranice: all; Live Customizer
-- [ ] `cocoon_course_categories_4` (Course categories 4 (Dark)): Tamna varijanta.
+- [x] `cocoon_course_categories_4` (Course categories 4 (Dark)): Tamna varijanta.
   - polja: `title`, `subtitle`, `button_text`, `body` (select), `items` (select); po stavci: `category` (autocomplete), `icon` (select); boje: `color`[], `color_bg`, `color_title`, `color_subtitle`, `color_button_text`
   - handleri: course, ikone; stranice: all; Live Customizer
-- [ ] `cocoon_course_categories_5` (Course categories 5): Kartice s bojom pozadine i hover bojom.
+- [x] `cocoon_course_categories_5` (Course categories 5): Kartice s bojom pozadine i hover bojom.
   - polja: `title`, `subtitle`, `button_text`, `body` (select), `items` (select); po stavci: `category` (autocomplete), `icon` (select); boje: `color_bfbg`[], `color_bfbg_hover`[]
   - handleri: course, ikone; stranice: all; Live Customizer
-- [ ] `cocoon_course_list` (Course Categories List): Bočna lista kategorija i podkategorija.
+- [x] `cocoon_course_list` (Course Categories List): Bočna lista kategorija i podkategorija.
   - polja: `title`, `child_categories` (select)
   - JS: BS4 collapse/tabs; stranice: all
-- [ ] `cocoon_cf_paid` (Course Filter (Paid)): Filter kataloga: besplatni / plaćeni.
+- [x] `cocoon_cf_paid` (Course Filter (Paid)): Filter kataloga: besplatni / plaćeni.
   - polja: `title`, `child_categories` (select)
   - JS: BS4 collapse/tabs; handleri: course; stranice: course-index-category
-- [ ] `cocoon_cf_rating` (Course Filter (Rating)): Filter kataloga po ocjeni.
+- [x] `cocoon_cf_rating` (Course Filter (Rating)): Filter kataloga po ocjeni.
   - polja: `title`, `child_categories` (select)
   - JS: BS4 collapse/tabs; handleri: course; stranice: course-index-category
 
@@ -261,31 +261,31 @@ Kategorije preko `ccnCourseHandler`; filteri grade URL parametre liste kurseva.
 
 Namijenjeni stranici kursa i upisa.
 
-- [ ] `cocoon_course_details` (Course Enrolment): Kartica upisa: cijena i dugme iz metoda upisa, lista stavki s ikonama.
+- [x] `cocoon_course_details` (Course Enrolment): Kartica upisa: cijena i dugme iz metoda upisa, lista stavki s ikonama.
   - polja: `items` (select); po stavci: `item_title`, `item_icon` (select)
   - handleri: course, ikone; stranice: course-view
-- [ ] `cocoon_course_enrl_c` (Course Enrolment Custom): Ručno uneseni cjenovni panel (cijena, puna cijena, linkovi za korpu i kupovinu, šta je uključeno).
+- [x] `cocoon_course_enrl_c` (Course Enrolment Custom): Ručno uneseni cjenovni panel (cijena, puna cijena, linkovi za korpu i kupovinu, šta je uključeno).
   - polja: `price_title`, `price`, `full_price`, `add_to_cart_text`, `add_to_cart_link`, `buy_now_text`, `buy_now_link`, `includes_title`, `items` (select); po stavci: `item_title`, `item_icon` (select)
   - handleri: ikone; stranice: course-view
-- [ ] `cocoon_course_feat_a` (Course Features Advanced): Proizvoljna lista karakteristika (naslov, vrijednost, ikona).
+- [x] `cocoon_course_feat_a` (Course Features Advanced): Proizvoljna lista karakteristika (naslov, vrijednost, ikona).
   - polja: `title`, `slidesnumber` (select); po stavci: `item_title`, `item_subtitle`
   - stranice: course-view; više instanci
-- [ ] `cocoon_course_features` (Course Features): Fiksna lista karakteristika (predavanja, kvizovi, trajanje, nivo, jezik, provjere).
+- [x] `cocoon_course_features` (Course Features): Fiksna lista karakteristika (predavanja, kvizovi, trajanje, nivo, jezik, provjere).
   - polja: `title`, `lectures`, `quizzes`, `duration`, `skill_level`, `language`, `assessments`
   - stranice: course-view
-- [ ] `cocoon_course_info` (Course Info): Info kartica sa slikom.
+- [x] `cocoon_course_info` (Course Info): Info kartica sa slikom.
   - polja: `title`, `body`, `image` (filemanager)
   - fajlovi: `content`; stranice: course-view
-- [ ] `cocoon_course_instructor` (Course Instructor): Profil instruktora (iz korisnika, uz ručna preklapanja).
+- [x] `cocoon_course_instructor` (Course Instructor): Profil instruktora (iz korisnika, uz ručna preklapanja).
   - polja: `title`, `user` (autocomplete), `name`, `position`, `students`, `courses`, `image` (filemanager), `bio` (editor)
   - fajlovi: `content`; handleri: user; stranice: course-view; više instanci; Live Customizer
-- [ ] `cocoon_course_intro` (Course Intro): Uvod u kurs: video (YouTube/Vimeo), nastavnik, dijeljenje na Facebook.
+- [x] `cocoon_course_intro` (Course Intro): Uvod u kurs: video (YouTube/Vimeo), nastavnik, dijeljenje na Facebook.
   - polja: `user` (autocomplete), `show_teacher` (select), `video_url`, `accent`, `teacher`, `image` (filemanager)
   - fajlovi: `content`; vanjsko: YouTube/Vimeo, Facebook share; handleri: course, user, video; stranice: course-view; više instanci
-- [ ] `cocoon_course_overview` (Course Overview): Naslov i opis (editor).
+- [x] `cocoon_course_overview` (Course Overview): Naslov i opis (editor).
   - polja: `title`, `description` (editor)
   - stranice: course-view; Live Customizer
-- [ ] `cocoon_course_rating` (Course Rating): Prosjek i raspodjela ocjena 1-5 i ocjenjivanje (capability `block/cocoon_course_rating:rate`, tabela `theme_edumy_courserate`).
+- [x] `cocoon_course_rating` (Course Rating): Prosjek i raspodjela ocjena 1-5 i ocjenjivanje (capability `block/cocoon_course_rating:rate`, tabela `theme_edumy_courserate`).
   - polja: `title`
   - JS: progress bar; stranice: course-view; Live Customizer
 
@@ -293,25 +293,25 @@ Namijenjeni stranici kursa i upisa.
 
 Sastavljaju stranicu događaja. Većina je ručni unos; `event_list` i `event_list_2` biraju događaje iz Moodle kalendara.
 
-- [ ] `cocoon_event_body` (Event Body): Tijelo događaja: naslov, datum, slika, odbrojavanje.
+- [x] `cocoon_event_body` (Event Body): Tijelo događaja: naslov, datum, slika, odbrojavanje.
   - polja: `title`, `date` (date_time), `image` (filemanager)
   - fajlovi: `content`; JS: odbrojavanje; stranice: all; više instanci
-- [ ] `cocoon_event_contact` (Event Contact): Kontakt podaci i koordinate mape.
+- [x] `cocoon_event_contact` (Event Contact): Kontakt podaci i koordinate mape.
   - polja: `title`, `phone`, `email`, `website`, `map_lat`, `map_lng`
   - fajlovi: `content`; stranice: all; više instanci
-- [ ] `cocoon_event_details` (Event Details): Datum, vrijeme, lokacija.
+- [x] `cocoon_event_details` (Event Details): Datum, vrijeme, lokacija.
   - polja: `title`, `date` (date), `time`, `location`
   - fajlovi: `content`; stranice: all; više instanci
-- [ ] `cocoon_event_list` (Event list): Lista kalendarskih događaja s bojama.
+- [x] `cocoon_event_list` (Event list): Lista kalendarskih događaja s bojama.
   - polja: `title`, `subtitle`, `button_text`, `items` (select); po stavci: `event` (autocomplete); boje: `color`[], `color_hover`[], `color_bg`, `color_title`, `color_subtitle`, `color_btn`
   - handleri: event, ikone; stranice: all; Live Customizer
-- [ ] `cocoon_event_list_2` (Event list 2): Lista s vlastitom slikom po događaju.
+- [x] `cocoon_event_list_2` (Event list 2): Lista s vlastitom slikom po događaju.
   - polja: `title`, `subtitle`, `button_text`, `items` (select); po stavci: `event` (autocomplete), `image` (filemanager); boje: `color_bg`[], `color_date`[], `color_bg`, `color_title`, `color_subtitle`, `color_btn`
   - fajlovi: `images`; handleri: event, ikone; stranice: all; Live Customizer
-- [ ] `cocoon_event_slider` (Event Slider): Slider ručno unesenih događaja.
+- [x] `cocoon_event_slider` (Event Slider): Slider ručno unesenih događaja.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `slide_title`, `slide_date` (date), `slide_location`, `slide_time`, `slide_url`, `file_slide` (filemanager)
   - fajlovi: `slides`; JS: karusel; stranice: all; više instanci
-- [ ] `cocoon_featured_event` (Featured Event): Jedan istaknuti događaj (početak, kraj, dugme).
+- [x] `cocoon_featured_event` (Featured Event): Jedan istaknuti događaj (početak, kraj, dugme).
   - polja: `title`, `body` (textarea), `date` (date), `end_date` (date), `time`, `location`, `button_text`, `button_link`, `image` (filemanager)
   - fajlovi: `content`; stranice: all; više instanci
 
@@ -319,16 +319,16 @@ Sastavljaju stranicu događaja. Većina je ručni unos; `event_list` i `event_li
 
 Koriste Moodle blog (`/blog/lib.php`).
 
-- [ ] `cocoon_blog_recent` (Recent blog posts): Nedavne objave u dvije kolone.
+- [x] `cocoon_blog_recent` (Recent blog posts): Nedavne objave u dvije kolone.
   - polja: `title`, `subtitle`, `footer_text`, `button_text`, `button_link`
   - JS: karusel; handleri: blog; stranice: all; više instanci
-- [ ] `cocoon_blog_recent_list` (Recent blog posts list): Bočna lista objava.
+- [x] `cocoon_blog_recent_list` (Recent blog posts list): Bočna lista objava.
   - polja: `title`
   - stranice: all
-- [ ] `cocoon_blog_recent_slider` (Recent blog posts slider): Slider nedavnih objava.
+- [x] `cocoon_blog_recent_slider` (Recent blog posts slider): Slider nedavnih objava.
   - polja: `title`, `subtitle`; boje: `color_bg`, `color_title`, `color_subtitle`
   - JS: karusel; stranice: all; Live Customizer
-- [ ] `cocoon_featured_posts` (Featured Blog Posts Slider): Slider odabranih ili ručno unesenih objava.
+- [x] `cocoon_featured_posts` (Featured Blog Posts Slider): Slider odabranih ili ručno unesenih objava.
   - polja: `title`; po stavci: `posts` (autocomplete)
   - fajlovi: `slides`; JS: karusel; handleri: blog; stranice: all; više instanci; Live Customizer
 
@@ -336,82 +336,82 @@ Koriste Moodle blog (`/blog/lib.php`).
 
 Statički sadržaj: naslov i podnaslov, ponovljive stavke ili fiksni paneli, ikone, boje, slike.
 
-- [ ] `cocoon_about_1` (About (Text with Image)): Tekst sa slikom.
+- [x] `cocoon_about_1` (About (Text with Image)): Tekst sa slikom.
   - polja: `title`, `body` (editor), `image` (filemanager)
   - fajlovi: `content`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_about_2` (About (Text 2 Columns)): Tekst u dvije kolone.
+- [x] `cocoon_about_2` (About (Text 2 Columns)): Tekst u dvije kolone.
   - polja: `col_1_title`, `col_1_body` (editor), `col_2_title`, `col_2_body` (editor)
   - fajlovi: `content`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_accordion` (Accordion): Harmonika.
+- [x] `cocoon_accordion` (Accordion): Harmonika.
   - polja: `title`, `slidesnumber` (select); po stavci: `title`, `text` (editor)
   - fajlovi: `content`; JS: BS4 collapse/tabs; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_action_panels` (Action Panels): Dva poziva na akciju s bojama.
+- [x] `cocoon_action_panels` (Action Panels): Dva poziva na akciju s bojama.
   - polja: `panel_1_title`, `panel_1_text`, `panel_1_button_text`, `panel_1_button_url`, `panel_1_button_target` (select), `panel_2_title`, `panel_2_text`, `panel_2_button_text`, `panel_2_button_url`, `panel_2_button_target` (select); boje: `panel_1_color_bg`, `panel_1_color_title`, `panel_1_color_body`, `panel_1_color_btn`, `panel_1_color_btn_hover`, `panel_2_color_bg`, `panel_2_color_title`, `panel_2_color_body`, `panel_2_color_btn`, `panel_2_color_btn_hover`
   - fajlovi: `content`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_boxes` (Boxes): Kutije s ikonom, linkom i bojama po stavci.
+- [x] `cocoon_boxes` (Boxes): Kutije s ikonom, linkom i bojama po stavci.
   - polja: `title`, `subtitle`, `items` (select); po stavci: `title`, `body`, `link`, `link_target` (select), `icon` (select); boje: `color`[], `color_hover`[], `color_icon`[], `color_icon_hover`[], `color_title`[], `color_title_hover`[], `color_body`[], `color_body_hover`[], `color_bg`, `color_title`, `color_subtitle`
   - handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_faqs` (FAQs): Česta pitanja; tijelo kao tekst ili HTML po stavci.
+- [x] `cocoon_faqs` (FAQs): Česta pitanja; tijelo kao tekst ili HTML po stavci.
   - polja: `title`, `slidesnumber` (select); po stavci: `faq_title`, `faq_subtitle`, `body_type` (select), `faq_body` (textarea), `faq_html` (editor); boje: `color_bg`, `color_title`, `color_panel_bg`, `color_panel_title`, `color_panel_subtitle`, `color_panel_body`
   - fajlovi: `slides`, `content`; JS: BS4 collapse/tabs; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_features` (Features): Karakteristike s ikonama.
+- [x] `cocoon_features` (Features): Karakteristike s ikonama.
   - polja: `title`, `subtitle`, `style` (select), `items` (select); po stavci: `title`, `icon` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_item_title`, `color_item_icon`, `color_item_icon_hover`
   - fajlovi: `content`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_pills` (Pills): Kolone sa slikom i dugmetom.
+- [x] `cocoon_pills` (Pills): Kolone sa slikom i dugmetom.
   - polja: `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `slide_btn_text`, `slide_btn_link`, `button_target` (select), `file_slide` (filemanager)
   - fajlovi: `slides`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_programs` (Programs): Programi sa slikama.
+- [x] `cocoon_programs` (Programs): Programi sa slikama.
   - polja: `title`, `subtitle`, `image` (filemanager), `slidesnumber` (select); po stavci: `slide_title`, `slide_subtitle`, `file_slide` (filemanager)
   - fajlovi: `slides`; stranice: all; više instanci
-- [ ] `cocoon_services` (Services): Usluge s ikonama.
+- [x] `cocoon_services` (Services): Usluge s ikonama.
   - polja: `title`, `subtitle`, `style` (select), `slidesnumber` (select); po stavci: `title`, `body` (textarea), `link`, `icon` (select)
   - fajlovi: `content`, `slides`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_services_dark` (Services Dark): Usluge, tamna varijanta.
+- [x] `cocoon_services_dark` (Services Dark): Usluge, tamna varijanta.
   - polja: `title`, `subtitle`, `style` (select), `slidesnumber` (select); po stavci: `title`, `body` (textarea), `link`, `icon` (select); boje: `color_bg`, `color_title`, `color_subtitle`, `color_item_title`, `color_item_body`, `c_ccn_ic`, `c_ccn_i`
   - fajlovi: `content`, `slides`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_steps` (Steps): Koraci procesa sa slikama.
+- [x] `cocoon_steps` (Steps): Koraci procesa sa slikama.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `title`, `body` (textarea), `link`, `image` (filemanager)
   - fajlovi: `items`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_steps_dark` (Steps Dark): Koraci, tamna varijanta.
+- [x] `cocoon_steps_dark` (Steps Dark): Koraci, tamna varijanta.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `title`, `body` (textarea), `link`, `image` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`, `color_item_title`, `color_item_body`, `c_ccn_i_c`
   - fajlovi: `items`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tablets` (Tablets): 4 pločice s ikonama, linkovima i 8 boja po pločici.
+- [x] `cocoon_tablets` (Tablets): 4 pločice s ikonama, linkovima i 8 boja po pločici.
   - polja: `title`, `subtitle`, `body` (editor), `button_text`, `button_link`, `image` (filemanager), `feature_1_title`, `feature_1_subtitle`, `feature_1_icon` (select), `feature_1_link`, `feature_2_title`, `feature_2_subtitle`, `feature_2_icon` (select), `feature_2_link`, `feature_3_title`, `feature_3_subtitle`, `feature_3_icon` (select), `feature_3_link`, `feature_4_title`, `feature_4_subtitle`, `feature_4_icon` (select), `feature_4_link`; boje: `color_1`, `color_hover_1`, `color_icon_1`, `color_icon_hover_1`, `color_title_1`, `color_title_hover_1`, `color_body_1`, `color_body_hover_1`, `color_2`, `color_hover_2`, `color_icon_2`, `color_icon_hover_2`, `color_title_2`, `color_title_hover_2`, `color_body_2`, `color_body_hover_2`, `color_3`, `color_hover_3`, `color_icon_3`, `color_icon_hover_3`, `color_title_3`, `color_title_hover_3`, `color_body_3`, `color_body_hover_3`, `color_4`, `color_hover_4`, `color_icon_4`, `color_icon_hover_4`, `color_title_4`, `color_title_hover_4`, `color_body_4`, `color_body_hover_4`
   - fajlovi: `content`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_tabs` (Tabs): Tabovi s editor sadržajem.
+- [x] `cocoon_tabs` (Tabs): Tabovi s editor sadržajem.
   - polja: `title`, `slidesnumber` (select); po stavci: `title`, `text` (editor)
   - fajlovi: `content`; JS: BS4 collapse/tabs; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_price_tables` (Price Tables): Cjenovne tabele.
+- [x] `cocoon_price_tables` (Price Tables): Cjenovne tabele.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `title`, `subtitle`, `featured_text`, `price`, `button_text`, `button_link`, `features` (textarea)
   - fajlovi: `slides`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_price_tables_dark` (Price Tables Dark): Cjenovne tabele, tamne.
+- [x] `cocoon_price_tables_dark` (Price Tables Dark): Cjenovne tabele, tamne.
   - polja: `title`, `subtitle`, `slidesnumber` (select); po stavci: `title`, `subtitle`, `featured_text`, `price`, `button_text`, `button_link`, `features` (textarea); boje: `color_bg`, `color_title`, `color_subtitle`, `c_ccn_ic`, `c_ccn_it`, `c_ccn_ibt`
   - fajlovi: `slides`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_simple_counters` (Simple Counters): 4 brojača s ikonama.
+- [x] `cocoon_simple_counters` (Simple Counters): 4 brojača s ikonama.
   - polja: `title`, `counter_1`, `counter_1_after`, `counter_1_text`, `counter_1_icon` (select), `counter_2`, `counter_2_after`, `counter_2_text`, `counter_2_icon` (select), `counter_3`, `counter_3_after`, `counter_3_text`, `counter_3_icon` (select), `counter_4`, `counter_4_after`, `counter_4_text`, `counter_4_icon` (select)
   - fajlovi: `content`; JS: counterUp; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_partners` (Partners): Logotipi partnera.
+- [x] `cocoon_partners` (Partners): Logotipi partnera.
   - polja: `title`, `subtitle`, `image` (filemanager); boje: `color_bg`, `color_title`, `color_subtitle`
   - fajlovi: `content`; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_gallery` (Gallery): Galerija slika.
+- [x] `cocoon_gallery` (Gallery): Galerija slika.
   - polja: `title`, `subtitle`, `image` (filemanager)
   - fajlovi: `content`; JS: lightbox; stranice: all; više instanci
-- [ ] `cocoon_gallery_slider` (Gallery Slider): Galerija kao slider.
+- [x] `cocoon_gallery_slider` (Gallery Slider): Galerija kao slider.
   - polja: `title`, `subtitle`, `image` (filemanager)
   - fajlovi: `content`; JS: karusel; stranice: all; više instanci
-- [ ] `cocoon_featured_video` (Featured Video): Video (lightbox) s istaknutim stavkama i lazy slikom.
+- [x] `cocoon_featured_video` (Featured Video): Video (lightbox) s istaknutim stavkama i lazy slikom.
   - polja: `video_url`, `image` (filemanager), `slidesnumber` (select); po stavci: `title`, `subtitle`, `subtitle_2`; boje: `color_bfbg`, `color_title`, `color_subtitle`, `color_overlay`
   - fajlovi: `content`; JS: lightbox, counterUp, lazy; vanjsko: YouTube/Vimeo; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_custom_html` (Custom HTML): Slobodan HTML.
+- [x] `cocoon_custom_html` (Custom HTML): Slobodan HTML.
   - polja: `title`, `body` (editor)
   - stranice: trulyAll; više instanci
 
 ### L. Forme (2)
 
-- [ ] `cocoon_contact_form` (Contact Form): Kontakt forma (stil, info stavke, Google mapa, reCAPTCHA); šalje na `local/contact` ili prikazuje formu iz Form Buildera.
+- [x] `cocoon_contact_form` (Contact Form): Kontakt forma (stil, info stavke, Google mapa, reCAPTCHA); šalje na `local/contact` ili prikazuje formu iz Form Buildera.
   - polja: `style` (select), `items` (select), `title`, `subtitle`, `recaptcha` (select), `map_lat`, `map_lng`, `map_address`, `zoom` (select); po stavci: `title`, `subtitle` (textarea), `icon` (select), `image` (filemanager)
   - fajlovi: `images`; vanjsko: Google Maps, reCAPTCHA, `local_contact`; handleri: ikone; stranice: all; više instanci; Live Customizer
-- [ ] `cocoon_form` (Form): Prikaz forme iz `local_cocoon_form_builder`: AJAX ili POST, prilozi, e-mail primaocima i automatski odgovor (PHPMailer u bloku).
+- [x] `cocoon_form` (Form): Prikaz forme iz `local_cocoon_form_builder`: AJAX ili POST, prilozi, e-mail primaocima i automatski odgovor (PHPMailer u bloku).
   - polja: `form` (select)
   - fajlovi: `images`; vanjsko: jQuery UI s CDN-a; handleri: ikone; stranice: all; više instanci
 
@@ -419,13 +419,13 @@ Statički sadržaj: naslov i podnaslov, ponovljive stavke ili fiksni paneli, iko
 
 Bez konfiguracije ili samo naslov.
 
-- [ ] `cocoon_mynews` (My News): Novosti sajta (forum novosti).
+- [x] `cocoon_mynews` (My News): Novosti sajta (forum novosti).
   - bez konfiguracijskih polja
   - stranice: my
-- [ ] `cocoon_myorders` (My Orders): Pregled upisa s plaćanjem i računom za štampu (metode upisa i `order_receipt_*` postavke).
+- [x] `cocoon_myorders` (My Orders): Pregled upisa s plaćanjem i računom za štampu (metode upisa i `order_receipt_*` postavke).
   - polja: `title`
   - vanjsko: Google Fonts; handleri: course; stranice: my
-- [ ] `cocoon_myviews` (My Profile Views): Grafikon pregleda vlastitog profila (tabela `theme_edumy_counter`).
+- [x] `cocoon_myviews` (My Profile Views): Grafikon pregleda vlastitog profila (tabela `theme_edumy_counter`).
   - bez konfiguracijskih polja
   - JS: grafikon (inline skripta); stranice: my
 
@@ -433,10 +433,10 @@ Bez konfiguracije ili samo naslov.
 
 Zahtijevaju uključenu Moodle globalnu pretragu.
 
-- [ ] `cocoon_globalsearch_n` (Global search (navbar)): Pretraga za navigacijsku traku.
+- [x] `cocoon_globalsearch_n` (Global search (navbar)): Pretraga za navigacijsku traku.
   - bez konfiguracijskih polja
   - stranice: all
-- [ ] `cocoon_globalsearch_sb` (Global search (sidebar)): Pretraga za bočnu kolonu.
+- [x] `cocoon_globalsearch_sb` (Global search (sidebar)): Pretraga za bočnu kolonu.
   - bez konfiguracijskih polja
   - stranice: all
 

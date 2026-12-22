@@ -49,7 +49,10 @@ final class block_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $visible = $generator->create_course(['fullname' => 'Open<script>x</script> course', 'shortname' => 'OPEN']);
         $hidden = $generator->create_course(['fullname' => 'Secret course', 'shortname' => 'SECRET', 'visible' => 0]);
-        $config = ['courses' => [$visible->id, $hidden->id], 'price' => '1'];
+        $teacher = $generator->create_user();
+        $generator->enrol_user($teacher->id, $visible->id, 'editingteacher');
+        $generator->enrol_user($teacher->id, $hidden->id, 'editingteacher');
+        $config = ['user' => $teacher->id, 'price' => '1'];
 
         $student = $generator->create_user();
         $this->setUser($student);
