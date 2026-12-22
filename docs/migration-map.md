@@ -78,5 +78,8 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | Header: `header_main_menu`, `disable_primary_nav` | `primarymenu`: svi / samo prijavljeni / sakriven |
 | Header (14 varijanti), Preloader | nisu preneseni: standardno Boost zaglavlje; preloader namjerno izostavljen (usporava prikaz) |
 | Course: datum početka i kategorija | `showcoursestart`, `showcoursecategory` |
+| Header: `library_list` | `categorymenu`: kategorije u glavnom meniju |
+| Navigacija aktivnosti | `activitynavigation` |
+| Korisnički profil: kursevi koje predaje, brojač pregleda | `profilecourses`, `profileviews` (brojač kreće od nule, IP adrese se ne čuvaju) |
 | Dashboard: 4 pločice | `tiletitle1-4`, `tiletext1-4`, `tileurl1-4` |
 | Ostale postavke za Course, Dashboard, User (stilovi prijave, ikone), Layout, Optimization | nisu prenesene: koristi se ponašanje Moodlea; računi i ikone navigacije nemaju zamjenu |

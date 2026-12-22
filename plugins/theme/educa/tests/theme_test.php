@@ -327,10 +327,11 @@ final class theme_test extends \advanced_testcase {
         theme_educa_myprofile_navigation($tree, $teacher, false, null);
         $this->assertCount(2, $tree->nodes);
         $this->assertSame(1, theme_educa_count_profile_view($teacher->id));
-        $this->setUser($generator->create_user());
         $this->assertSame(1, theme_educa_count_profile_view($teacher->id), 'The same session counts once');
+        $this->setUser($generator->create_user());
+        $this->assertSame(2, theme_educa_count_profile_view($teacher->id), 'Another viewer counts');
         $this->setUser($teacher);
-        $this->assertSame(1, theme_educa_count_profile_view($teacher->id), 'The owner does not count');
+        $this->assertSame(2, theme_educa_count_profile_view($teacher->id), 'The owner does not count');
     }
 
     /**
@@ -354,7 +355,7 @@ final class theme_test extends \advanced_testcase {
             $PAGE->set_url('/mod/page/view.php', ['id' => $cm->id]);
             $PAGE->set_cm($cm, $course);
             $PAGE->set_pagelayout('incourse');
-            $html = $PAGE->get_renderer('core')->activity_navigation();
+            $html = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL)->activity_navigation();
             $this->assertSame($expected, $html !== '', "Setting {$setting}");
         }
     }
