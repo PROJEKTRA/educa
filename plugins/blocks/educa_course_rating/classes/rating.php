@@ -48,6 +48,20 @@ class rating {
             $DB->update_record(self::TABLE, $existing);
             return;
         }
+        self::insert($courseid, $userid, $value, $now);
+    }
+
+    /**
+     * Stores a first rating. When a parallel request of the same user stored one in the meantime, the latest value wins.
+     *
+     * @param int $courseid Course id.
+     * @param int $userid User id.
+     * @param int $value Rating from 1 to 5.
+     * @param int $now Time of the rating.
+     */
+    private static function insert(int $courseid, int $userid, int $value, int $now): void {
+        global $DB;
+
         try {
             $DB->insert_record(self::TABLE, (object) [
                 'courseid' => $courseid,
@@ -57,7 +71,6 @@ class rating {
                 'timemodified' => $now,
             ]);
         } catch (\dml_write_exception $exception) {
-            // A parallel request of the same user stored a rating first; the latest value wins.
             $DB->set_field(self::TABLE, 'rating', $value, ['courseid' => $courseid, 'userid' => $userid]);
             $DB->set_field(self::TABLE, 'timemodified', $now, ['courseid' => $courseid, 'userid' => $userid]);
         }

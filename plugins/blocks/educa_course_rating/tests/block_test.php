@@ -122,4 +122,21 @@ final class block_test extends \advanced_testcase {
         $this->assertFalse($DB->record_exists('block_educa_course_rating', ['userid' => $user->id]));
         $this->assertTrue($DB->record_exists('block_educa_course_rating', ['userid' => $other->id]));
     }
+    /**
+     * A double click: the second request did not see the first rating yet and must not fail or add a second row.
+     */
+    public function test_parallel_rating_of_the_same_user(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        $user = $this->getDataGenerator()->create_user();
+        rating::save($course->id, $user->id, 2);
+
+        $insert = new \ReflectionMethod(rating::class, 'insert');
+        $insert->setAccessible(true);
+        $insert->invoke(null, (int) $course->id, (int) $user->id, 4, time());
+
+        $this->assertSame(4, rating::user_rating($course->id, $user->id));
+        $this->assertSame(1, $DB->count_records(rating::TABLE, ['courseid' => $course->id]));
+    }
 }
