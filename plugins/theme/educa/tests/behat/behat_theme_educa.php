@@ -1,0 +1,293 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * Steps for looking at the Educa theme: blocks filled with sample content, and screenshots.
+ *
+ * @package    theme_educa
+ * @category   test
+ * @copyright  2026 PROJEKTRA
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+// NOTE: no MOODLE_INTERNAL test here, this file may be required by behat before including /config.php.
+
+require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
+
+/**
+ * Steps for looking at the Educa theme.
+ *
+ * @package    theme_educa
+ * @category   test
+ * @copyright  2026 PROJEKTRA
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+class behat_theme_educa extends behat_base {
+    /**
+     * Fills the front page with a group of Educa blocks, in alphabetical order, each with sample content.
+     *
+     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with sample content$/
+     *
+     * @param string $from First block, counted from 1.
+     * @param string $to Last block.
+     */
+    public function the_front_page_shows_educa_blocks(string $from, string $to): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+
+        $names = array_values(array_filter(
+            array_keys(\core_component::get_plugin_list('block')),
+            fn(string $name): bool => strpos($name, 'educa_') === 0
+        ));
+        sort($names);
+        $sample = $this->sample_site();
+        $context = \context_system::instance();
+        $weight = 0;
+        foreach (array_slice($names, (int) $from - 1, (int) $to - (int) $from + 1) as $name) {
+            $record = testing_util::get_data_generator()->create_block($name, [
+                'parentcontextid' => $context->id,
+                'pagetypepattern' => 'site-index',
+                'defaultregion' => 'fullwidth-top',
+                'defaultweight' => $weight++,
+            ]);
+            $this->configure_block($name, $record, $sample);
+        }
+    }
+
+    /**
+     * Saves a picture of the window, when the environment names a folder for the pictures.
+     *
+     * @Then /^I save an Educa screenshot "(?P<name>[a-z0-9_]+)" of "(?P<width>\d+)" by "(?P<height>\d+)" pixels$/
+     *
+     * @param string $name File name without extension.
+     * @param string $width Window width.
+     * @param string $height Window height.
+     */
+    public function i_save_an_educa_screenshot(string $name, string $width, string $height): void {
+        $folder = getenv('EDUCA_SCREENSHOTS');
+        if (!$folder) {
+            return;
+        }
+        check_dir_exists($folder);
+        $this->getSession()->getDriver()->resizeWindow((int) $width, (int) $height);
+        // Give the page a moment to lay itself out at the new size.
+        $this->getSession()->wait(1000);
+        file_put_contents($folder . '/' . $name . '.png', $this->getSession()->getDriver()->getScreenshot());
+    }
+
+    /**
+     * Courses with pictures and prices, a teacher, news, an event and a blog entry for the blocks to show.
+     *
+     * @return array Ids: category, courses, users.
+     */
+    private function sample_site(): array {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/mod/forum/lib.php');
+        require_once($CFG->dirroot . '/calendar/lib.php');
+
+        $generator = testing_util::get_data_generator();
+        $admin = (int) get_admin()->id;
+        $category = $generator->create_category(['name' => 'Design and technology']);
+        $teacher = $generator->create_user(['firstname' => 'Amina', 'lastname' => 'Hodzic']);
+        $second = $generator->create_user(['firstname' => 'Marko', 'lastname' => 'Peric']);
+        $courses = [];
+        $names = ['Web design basics', 'Data analysis', 'Project management', 'Digital marketing'];
+        foreach ($names as $index => $name) {
+            $course = $generator->create_course([
+                'fullname' => $name,
+                'shortname' => 'S' . $index,
+                'category' => $category->id,
+                'summary' => 'A practical course with short lessons, exercises and a final project.',
+            ]);
+            $courses[] = (int) $course->id;
+            get_file_storage()->create_file_from_string([
+                'contextid' => \context_course::instance($course->id)->id,
+                'component' => 'course',
+                'filearea' => 'overviewfiles',
+                'itemid' => 0,
+                'filepath' => '/',
+                'filename' => 'cover.png',
+            ], $this->picture($index));
+            $generator->enrol_user($teacher->id, $course->id, 'editingteacher');
+            $generator->enrol_user($admin, $course->id);
+            $manual = ['courseid' => $course->id, 'enrol' => 'manual'];
+            $DB->set_field('enrol', 'cost', (string) (20 + 10 * $index), $manual);
+            $DB->set_field('enrol', 'currency', 'EUR', $manual);
+        }
+
+        set_config('enableglobalsearch', 1);
+        set_config('enableblogs', 1);
+        $DB->insert_record('post', (object) [
+            'module' => 'blog',
+            'userid' => $admin,
+            'subject' => 'How to study online',
+            'summary' => '<p>Short sessions every day work better than one long evening.</p>',
+            'summaryformat' => FORMAT_HTML,
+            'publishstate' => 'site',
+            'created' => time(),
+            'lastmodified' => time(),
+        ]);
+        \calendar_event::create((object) [
+            'name' => 'Open day',
+            'eventtype' => 'site',
+            'courseid' => SITEID,
+            'userid' => $admin,
+            'timestart' => time() + DAYSECS,
+        ], false);
+        $forum = forum_get_course_forum(SITEID, 'news');
+        $generator->get_plugin_generator('mod_forum')->create_discussion([
+            'course' => SITEID,
+            'forum' => $forum->id,
+            'userid' => $admin,
+            'name' => 'New courses are open',
+        ]);
+        return [
+            'category' => (int) $category->id,
+            'courses' => $courses,
+            'users' => [(int) $teacher->id, (int) $second->id],
+        ];
+    }
+
+    /**
+     * Saves sample settings and pictures for a block.
+     *
+     * @param string $name Block name without prefix.
+     * @param \stdClass $record Block instance record.
+     * @param array $sample Ids of the sample site.
+     */
+    private function configure_block(string $name, \stdClass $record, array $sample): void {
+        global $DB;
+
+        $block = block_instance($name, $record);
+        $schema = $block instanceof \local_educacore\block\items_block ? $block->schema() : [];
+        $editor = ['text' => '<p>Learn at your own pace with experienced teachers.</p>', 'format' => FORMAT_HTML];
+        $config = [];
+        foreach ($schema['block'] ?? [] as $field => $def) {
+            $config[$field] = $this->value($field, $def, 0, $sample);
+        }
+        $items = min(3, (int) ($schema['max'] ?? 0));
+        foreach ($schema['item'] ?? [] as $field => $def) {
+            for ($i = 1; $i <= $items; $i++) {
+                $config[$field . $i] = $this->value($field, $def, $i, $sample);
+            }
+        }
+        if (!empty($schema['count'])) {
+            $config[$schema['count']] = $items;
+        }
+        if ($name === 'educa_accordion') {
+            $config['slidesnumber'] = 3;
+            for ($i = 1; $i <= 3; $i++) {
+                $config['title' . $i] = 'Question number ' . $i;
+                $config['text' . $i] = $editor;
+            }
+        }
+        if (in_array($name, ['educa_about_1', 'educa_custom_html'])) {
+            $config['body'] = $editor;
+        }
+
+        $context = \context_block::instance($record->id);
+        $areas = [];
+        if ($block instanceof \local_educacore\block\items_block) {
+            foreach ($block->image_fields() as [$area, , $itemid, $def]) {
+                if ($itemid <= 3) {
+                    $areas[] = [$area, $itemid, $def['type'] === 'images' ? 4 : 1];
+                }
+            }
+        }
+        if ($name === 'educa_about_1') {
+            $areas[] = ['content', 0, 1];
+        }
+        foreach ($areas as [$area, $itemid, $count]) {
+            for ($i = 0; $i < $count; $i++) {
+                get_file_storage()->create_file_from_string([
+                    'contextid' => $context->id,
+                    'component' => 'block_' . $name,
+                    'filearea' => $area,
+                    'itemid' => $itemid,
+                    'filepath' => '/',
+                    'filename' => "sample{$i}.png",
+                ], $this->picture($itemid + $i));
+            }
+        }
+        $DB->set_field('block_instances', 'configdata', base64_encode(serialize((object) $config)), ['id' => $record->id]);
+    }
+
+    /**
+     * A sample value for a field.
+     *
+     * @param string $field Field name.
+     * @param array $def Field definition.
+     * @param int $item Item number, 0 for the block.
+     * @param array $sample Ids of the sample site.
+     * @return mixed
+     */
+    private function value(string $field, array $def, int $item, array $sample) {
+        $titles = ['Learning without limits', 'Expert teachers', 'Flexible schedule', 'Recognised certificates'];
+        switch ($def['type']) {
+            case 'text':
+                if (strpos($field, 'button') !== false || strpos($field, 'btn') !== false) {
+                    return 'Find out more';
+                }
+                return strpos($field, 'sub') !== false ? 'Courses for every level' : $titles[$item % 4];
+            case 'textarea':
+                return 'Short lessons, practical exercises and support whenever you need it.';
+            case 'editor':
+                return ['text' => '<p>Short lessons and practical exercises.</p>', 'format' => FORMAT_HTML];
+            case 'url':
+                return 'https://example.com/';
+            case 'select':
+                return (string) ($def['default'] ?? array_key_first($def['options'] ?? []));
+            case 'icon':
+                return ['graduation-cap', 'book', 'users', 'trophy'][$item % 4];
+            case 'date':
+            case 'datetime':
+                return time() + 10 * DAYSECS;
+            case 'decimal':
+                return '4.5';
+            case 'category':
+                return $sample['category'];
+            case 'categories':
+                return [$sample['category']];
+            case 'course':
+                return $sample['courses'][0];
+            case 'courses':
+                return $sample['courses'];
+            case 'user':
+                return $sample['users'][0];
+            case 'users':
+                return $sample['users'];
+        }
+        return '';
+    }
+
+    /**
+     * A simple picture, so that pictures are visible in the screenshots.
+     *
+     * @param int $index Chooses the colour.
+     * @return string PNG data.
+     */
+    private function picture(int $index): string {
+        $colours = [[63, 94, 251], [252, 70, 107], [17, 153, 142], [247, 151, 30]];
+        [$red, $green, $blue] = $colours[$index % 4];
+        $image = imagecreatetruecolor(800, 500);
+        imagefill($image, 0, 0, imagecolorallocate($image, $red, $green, $blue));
+        imagefilledellipse($image, 600, 130, 260, 260, imagecolorallocatealpha($image, 255, 255, 255, 90));
+        imagefilledrectangle($image, 60, 340, 460, 440, imagecolorallocatealpha($image, 0, 0, 0, 100));
+        ob_start();
+        imagepng($image);
+        return ob_get_clean();
+    }
+}
