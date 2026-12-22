@@ -90,6 +90,16 @@ abstract class courses_block extends items_block {
         global $DB;
 
         $instances = $DB->get_records('enrol', ['courseid' => $course->id, 'status' => ENROL_INSTANCE_ENABLED]);
+        return self::price_of($instances);
+    }
+
+    /**
+     * Price text of the first enrolment method that has a price.
+     *
+     * @param array $instances Enabled enrolment instances of one course.
+     * @return string
+     */
+    private static function price_of(array $instances): string {
         foreach ($instances as $instance) {
             $cost = $instance->cost ?? null;
             if (is_numeric($cost) && (float) $cost > 0 && !empty($instance->currency)) {
@@ -113,8 +123,19 @@ abstract class courses_block extends items_block {
         $summary = (string) ($this->config->description ?? '0');
         $enrol = ($this->config->enrol_btn ?? '0') === '1';
         $cards = [];
-        foreach (array_slice($ids, 0, self::MAXCARDS) as $id) {
-            $course = $DB->get_record('course', ['id' => $id]);
+        // Courses and their enrolment methods are read once for all cards, not once per card.
+        $ids = array_slice($ids, 0, self::MAXCARDS);
+        $courses = $DB->get_records_list('course', 'id', $ids);
+        $instances = [];
+        if ($showprice && $courses) {
+            foreach ($DB->get_records_list('enrol', 'courseid', array_keys($courses), 'id') as $instance) {
+                if ((int) $instance->status === ENROL_INSTANCE_ENABLED) {
+                    $instances[$instance->courseid][$instance->id] = $instance;
+                }
+            }
+        }
+        foreach ($ids as $id) {
+            $course = $courses[$id] ?? null;
             if (!$course || $course->id == SITEID || !\core_course_category::can_view_course_info($course)) {
                 continue;
             }
@@ -124,7 +145,7 @@ abstract class courses_block extends items_block {
                 'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
                 'image' => '',
                 'description' => '',
-                'price' => $showprice ? $this->course_price($course) : '',
+                'price' => $showprice ? self::price_of($instances[$course->id] ?? []) : '',
                 'enroltext' => '',
             ];
             if ($showimage) {

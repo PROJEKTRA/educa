@@ -26,6 +26,32 @@ namespace block_educa_course_grid;
  */
 final class performance_test extends \advanced_testcase {
     /**
+     * Creates a course grid block for the given courses.
+     *
+     * @param array $courseids Courses to show.
+     * @return \block_base
+     */
+    private function course_grid(array $courseids): \block_base {
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $record = $this->getDataGenerator()->create_block('educa_course_grid', [
+            'parentcontextid' => \context_system::instance()->id,
+            'configdata' => base64_encode(serialize((object) ['courses' => $courseids])),
+        ]);
+        return block_instance('educa_course_grid', $record, $page);
+    }
+
+    /**
+     * HTML of the block for the given courses.
+     *
+     * @param array $courseids Courses to show.
+     * @return string
+     */
+    private function render_cards(array $courseids): string {
+        return $this->course_grid($courseids)->get_content()->text;
+    }
+
+    /**
      * Renders the block and counts the database queries it needs.
      *
      * @param array $courseids Courses to show.
@@ -34,13 +60,7 @@ final class performance_test extends \advanced_testcase {
     private function count_queries(array $courseids): int {
         global $DB;
 
-        $page = new \moodle_page();
-        $page->set_url('/');
-        $record = $this->getDataGenerator()->create_block('educa_course_grid', [
-            'parentcontextid' => \context_system::instance()->id,
-            'configdata' => base64_encode(serialize((object) ['courses' => $courseids])),
-        ]);
-        $block = block_instance('educa_course_grid', $record, $page);
+        $block = $this->course_grid($courseids);
         $before = $DB->perf_get_queries();
         $html = $block->get_content()->text;
         $queries = $DB->perf_get_queries() - $before;
@@ -65,5 +85,30 @@ final class performance_test extends \advanced_testcase {
         $many = $this->count_queries($ids);
 
         $this->assertLessThanOrEqual(30, $many - $few, "Queries for 4 cards: {$few}, for 24 cards: {$many}.");
+    }
+    /**
+     * Prices read together still belong to their own course, and a disabled enrolment method counts for nothing.
+     */
+    public function test_prices_belong_to_their_course(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $paid = $this->getDataGenerator()->create_course([fullname => 'Course number 2']);
+        $free = $this->getDataGenerator()->create_course(['fullname' => 'Course number 1']);
+        $manual = ['courseid' => $paid->id, 'enrol' => 'manual'];
+        $DB->set_field('enrol', 'cost', '25', $manual);
+        $DB->set_field('enrol', 'currency', 'EUR', $manual);
+        $DB->insert_record('enrol', (object) [
+            'enrol' => 'fee',
+            'courseid' => $free->id,
+            'status' => ENROL_INSTANCE_DISABLED,
+            'cost' => '99',
+            'currency' => 'EUR',
+        ]);
+        $this->setUser($this->getDataGenerator()->create_user());
+
+        $html = $this->render_cards([(int) $free->id, (int) $paid->id]);
+        $this->assertStringContainsString('25.00', $html);
+        $this->assertStringNotContainsString('99.00', $html);
+        $this->assertStringContainsString(get_string('free', 'local_educacore'), $html);
     }
 }
