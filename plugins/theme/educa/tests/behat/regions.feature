@@ -100,6 +100,8 @@ Feature: Educa block regions
       | Languages | LANG     |
     And I log in as "admin"
     When I am on site homepage
-    Then I should see "Categories" in the ".primary-navigation" "css_element"
+    And I change viewport size to "large"
+    Then "#theme_boost-drawers-primary a[href*='categoryid=']" "css_element" should exist
+    And I should see "Categories" in the ".primary-navigation" "css_element"
     And I follow "Profile" in the user menu
     And I should see "Profile views"
