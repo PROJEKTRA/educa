@@ -91,10 +91,10 @@ final class theme_test extends \advanced_testcase {
         $css = \theme_config::load('educa')->get_css_content();
         $this->assertStringContainsString('#12ab34', $css);
 
-        set_config('secondarycolor', 'red; } body { display: none', 'theme_educa');
+        set_config('secondarycolor', 'red; } .educa-injected { width: 7px', 'theme_educa');
         theme_reset_all_caches();
         $css = \theme_config::load('educa')->get_css_content();
-        $this->assertStringNotContainsString('display:none', str_replace(' ', '', $css));
+        $this->assertStringNotContainsString('educa-injected', $css);
         $this->assertStringNotContainsString('#12ab34', $css);
     }
 
