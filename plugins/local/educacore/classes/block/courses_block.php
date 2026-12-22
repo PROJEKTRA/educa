@@ -123,9 +123,9 @@ abstract class courses_block extends items_block {
         $summary = (string) ($this->config->description ?? '0');
         $enrol = ($this->config->enrol_btn ?? '0') === '1';
         $cards = [];
-        // Courses and their enrolment methods are read once for all cards, not once per card.
+        // Courses, their contexts and their enrolment methods are read once for all cards, not once per card.
         $ids = array_slice($ids, 0, self::MAXCARDS);
-        $courses = $DB->get_records_list('course', 'id', $ids);
+        $courses = self::load_courses($ids);
         $instances = [];
         if ($showprice && $courses) {
             foreach ($DB->get_records_list('enrol', 'courseid', array_keys($courses), 'id') as $instance) {

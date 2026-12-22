@@ -59,12 +59,21 @@ class block_educa_myorders extends \local_educacore\block\items_block {
             return $data;
         }
         $payments = $DB->get_records('payments', ['userid' => $USER->id], 'timecreated DESC', '*', 0, 12);
+        // The paid courses are read for all payments together.
+        $enrolids = [];
+        foreach ($payments as $payment) {
+            if ($payment->component === 'enrol_fee') {
+                $enrolids[] = $payment->itemid;
+            }
+        }
+        $enrolments = $enrolids ? $DB->get_records_list('enrol', 'id', $enrolids, '', 'id, courseid') : [];
+        $courses = self::load_courses(array_column($enrolments, 'courseid'));
         foreach ($payments as $payment) {
             $name = get_string('pluginname', $payment->component);
             $url = '';
             if ($payment->component === 'enrol_fee') {
-                $courseid = $DB->get_field('enrol', 'courseid', ['id' => $payment->itemid]);
-                $course = $courseid ? get_course($courseid) : null;
+                $courseid = $enrolments[$payment->itemid]->courseid ?? 0;
+                $course = $courses[$courseid] ?? null;
                 if ($course && \core_course_category::can_view_course_info($course)) {
                     $name = format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]);
                     $url = (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false);

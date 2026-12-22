@@ -69,6 +69,8 @@ class block_educa_featured_teacher extends \local_educacore\block\courses_block 
         }
         $ids = [];
         foreach (enrol_get_all_users_courses($userid, true, 'id', 'visible DESC, sortorder ASC') as $course) {
+            // The query above returns the context of each course; loading it here saves one query per course.
+            \context_helper::preload_from_record($course);
             if (has_capability('moodle/course:update', \context_course::instance($course->id), $userid)) {
                 $ids[] = (int) $course->id;
             }

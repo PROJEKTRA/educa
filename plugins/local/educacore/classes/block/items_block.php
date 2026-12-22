@@ -31,6 +31,12 @@ use local_educacore\spacing;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class items_block extends base {
+    /** @var array Uploaded pictures of the block by file area and item number, read once per rendering. */
+    private $pictures = [];
+
+    /** @var array Courses chosen in course fields by id, read once per rendering. */
+    private $chosencourses = [];
+
     /**
      * Describes the block.
      *
@@ -243,7 +249,7 @@ abstract class items_block extends base {
                 return $cards;
             case 'course':
                 $courseid = is_array($raw) ? 0 : (int) $raw;
-                $course = $courseid > 1 ? get_course($courseid, false) : null;
+                $course = $courseid > 1 ? ($this->chosencourses[$courseid] ?? null) : null;
                 if (!$course || !\core_course_category::can_view_course_info($course)) {
                     return [];
                 }
@@ -265,17 +271,15 @@ abstract class items_block extends base {
             case 'images':
                 $contextid = $this->context->id;
                 $component = $this->component();
-                $files = get_file_storage()->get_area_files($contextid, $component, $name, $itemid, 'sortorder, filename', false);
                 $images = [];
-                foreach ($files as $file) {
+                foreach ($this->pictures[$name][$itemid] ?? [] as $file) {
                     $url = \moodle_url::make_pluginfile_url($contextid, $component, $name, $itemid, '/', $file->get_filename());
                     $images[] = ['url' => $url->out(false), 'name' => s($file->get_filename())];
                 }
                 return $images;
             case 'image':
                 $contextid = $this->context->id;
-                $files = get_file_storage()->get_area_files($contextid, $this->component(), $name, $itemid, 'itemid', false);
-                $file = reset($files);
+                $file = $this->pictures[$name][$itemid][0] ?? null;
                 if (!$file) {
                     return '';
                 }
@@ -286,12 +290,105 @@ abstract class items_block extends base {
     }
 
     /**
+     * Reads pictures, courses and categories of all fields and items together, not with queries for each of them.
+     *
+     * @param array $schema Description of the block.
+     */
+    private function preload(array $schema): void {
+        $areas = [];
+        $courseids = [];
+        $categoryids = [];
+        foreach (['block', 'item'] as $level) {
+            foreach ($schema[$level] ?? [] as $name => $def) {
+                if (in_array($def['type'], ['image', 'images'])) {
+                    $areas[$name] = $name;
+                }
+                if (!in_array($def['type'], ['course', 'category', 'categories'])) {
+                    continue;
+                }
+                $keys = [$name];
+                if ($level === 'item') {
+                    $keys = [];
+                    for ($i = 1; $i <= $this->item_count(); $i++) {
+                        $keys[] = $name . $i;
+                    }
+                }
+                foreach ($keys as $key) {
+                    $chosen = (array) ($this->config->$key ?? []);
+                    if ($def['type'] === 'course') {
+                        $courseids = array_merge($courseids, $chosen);
+                    } else {
+                        $categoryids = array_merge($categoryids, $chosen);
+                    }
+                }
+            }
+        }
+
+        $this->pictures = [];
+        if ($areas) {
+            $contextid = $this->context->id;
+            $component = $this->component();
+            $sort = 'sortorder, filename';
+            $files = get_file_storage()->get_area_files($contextid, $component, array_values($areas), false, $sort, false);
+            foreach ($files as $file) {
+                $this->pictures[$file->get_filearea()][$file->get_itemid()][] = $file;
+            }
+        }
+        $this->chosencourses = self::load_courses($courseids);
+        $categoryids = array_values(array_unique(array_filter(array_map('intval', $categoryids))));
+        if ($categoryids) {
+            // Fills the category cache of the request, which category_data() reads.
+            \core_course_category::get_many($categoryids);
+        }
+    }
+
+    /**
+     * Course records, with the contexts of the courses and of their categories loaded in one query each.
+     *
+     * @param array $ids Course ids.
+     * @return array Course records by id.
+     */
+    protected static function load_courses(array $ids): array {
+        global $DB;
+
+        $ids = array_unique(array_filter(array_map('intval', $ids)));
+        if (!$ids) {
+            return [];
+        }
+        $contextfields = \context_helper::get_preload_record_columns_sql('ctx');
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $sql = "SELECT c.*, $contextfields
+                  FROM {course} c
+             LEFT JOIN {context} ctx ON ctx.instanceid = c.id AND ctx.contextlevel = :level
+                 WHERE c.id $insql";
+        $courses = $DB->get_records_sql($sql, $params + ['level' => CONTEXT_COURSE]);
+        $categoryids = [];
+        foreach ($courses as $course) {
+            \context_helper::preload_from_record($course);
+            if ($course->category) {
+                $categoryids[$course->category] = $course->category;
+            }
+        }
+        if ($categoryids) {
+            [$insql, $params] = $DB->get_in_or_equal($categoryids, SQL_PARAMS_NAMED);
+            $sql = "SELECT $contextfields
+                      FROM {context} ctx
+                     WHERE ctx.contextlevel = :level AND ctx.instanceid $insql";
+            foreach ($DB->get_records_sql($sql, $params + ['level' => CONTEXT_COURSECAT]) as $record) {
+                \context_helper::preload_from_record($record);
+            }
+        }
+        return $courses;
+    }
+
+    /**
      * Data for the template.
      *
      * @return array
      */
     protected function template_data(): array {
         $schema = $this->schema();
+        $this->preload($schema);
         $data = [];
         $colours = [];
         foreach ($schema['block'] ?? [] as $name => $def) {
@@ -478,13 +575,20 @@ abstract class items_block extends base {
             return [];
         }
         [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
-        $users = $DB->get_records_select('user', "id $insql AND deleted = 0 AND suspended = 0", $params);
+        // The user contexts are read along, for the pictures and the profile checks.
+        $contextfields = \context_helper::get_preload_record_columns_sql('ctx');
+        $sql = "SELECT u.*, $contextfields
+                  FROM {user} u
+             LEFT JOIN {context} ctx ON ctx.instanceid = u.id AND ctx.contextlevel = :level
+                 WHERE u.id $insql AND u.deleted = 0 AND u.suspended = 0";
+        $users = $DB->get_records_sql($sql, $params + ['level' => CONTEXT_USER]);
         $cards = [];
         foreach ($ids as $id) {
             if (empty($users[$id])) {
                 continue;
             }
             $user = $users[$id];
+            \context_helper::preload_from_record($user);
             $card = [
                 'name' => fullname($user),
                 'picture' => (new \user_picture($user))->get_url($this->page)->out(false),
