@@ -21,7 +21,7 @@ Instalacija na test Moodle 4.5 ili noviji: folderi iz `plugins/theme`, `plugins/
 ## Dokumentacija
 
 - [PRODUCT.md](PRODUCT.md): šta pravimo i pod kojim ograničenjima.
-- [docs/analysis/](docs/analysis/): popis funkcija, porijeklo i licence, kompatibilnost, sigurnosni pregled originala.
+- [docs/analysis/](docs/analysis/): popis funkcija, porijeklo i licence, kompatibilnost.
 
 ## Licenca
 

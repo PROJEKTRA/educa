@@ -547,21 +547,9 @@ Tri tuđa plugina ne treba forkati pod vlastitim brendom: preporuka je instalira
 
 Ugrađene biblioteke trećih strana: PHPMailer (kopija u `blocks/cocoon_form/phpmailer/`, iako ga Moodle već ima), jQuery pluginovi, Bootstrap, Swiper, Chart.js, ikonski fontovi i dr. Svaka ima vlastitu licencu; popisati u `thirdpartylibs.xml`.
 
-## 9. Sigurnosni nalazi u originalu (funkciju prenijeti, kod NE)
+## 9. Sigurnost originala
 
-Utvrđeno čitanjem koda; nije testirano na živoj instalaciji. Ako originalni paket negdje radi u produkciji, kritične stavke treba odmah provjeriti.
-
-| Težina | Mjesto | Problem |
-|---|---|---|
-| Kritično | `local/cocoon_form_builder/getformdetail.php` | Bez prijave i provjere prava; `$_GET['id']` spojen direktno u SQL (SQL injection); CORS `*`. |
-| Kritično | `local/cocoon_form_builder/updateinsert.php` | Bez prijave: bilo ko može kreirati ili mijenjati forme i primaoce (zloupotreba za slanje pošte); piše priloge u `dataroot`. |
-| Kritično | `local/cocoon_form_builder/delete.php`, `getformlist.php` | Bez prijave: brisanje i listanje formi. |
-| Kritično | `theme/edumy/ccn/visualize/ccn_lcvb_upd.php` | Svako ko je igdje coursecreator ili manager može mijenjati konfiguraciju bilo kojeg bloka; nema provjere capability/konteksta ni `sesskey`. |
-| Visoko | `theme/edumy/ccn/visualize/ccn_lcvb_updresp.php` | Ista provjera uloga; renderuje sadržaj bilo kojeg bloka po ID-u. |
-| Visoko | `local/cocoon_form_builder/submit.php`, `blocks/cocoon_form` | Slanje bez `sesskey` i zaštite od spama; auto-odgovor na adresu koju unese posjetilac; prilozi; u bloku je ID forme iz konfiguracije spojen u SQL; `submit.php` koristi tvrdo kodiran prefiks `mdl_`. |
-| Srednje | `theme/edumy/ccn/form_handler/ccn_rate_course.php` | Nema `require_sesskey` (CSRF). |
-| Srednje | `theme_edumy_counter` | Čuva IP adrese bez Privacy API-ja (GDPR). |
-| Nisko | `theme/edumy/ccn/visualize/ccn_lcvb_construct.php` | Sličice se povlače preko HTTP-a s vanjskog razvojnog hosta (`*.sg-host.com`); kod trenutno nije uključen. |
+Nalazi o sigurnosti originalnog paketa namjerno nisu u ovom javnom repozitoriju: opisuju nepopravljene propuste tuđeg softvera. PROJEKTRA ih čuva lokalno.
 
 ## 10. Kompatibilnost s Moodle 4.5 / 5.x (uočeni rizici, lista nije potpuna)
 

@@ -208,18 +208,9 @@ Pretrage su rađene samo u folderu `Existing Installations\Moodle 3.8 ... 4.1`. 
 | Vanjski resursi iz preglednika | da: `demo.createdbycocoon.com` (CKEditor skripta), `raphaelv3.sg-host.com` (razvojni server, sličice i adresa u `dist/index.html`). Nije provjera licence, ali otkriva IP korisnika i omogućava da tuđi server ubaci kod |
 | Znakovi "nulled" paketa | nisu nađeni (nema warez fajlova ni ubačenog koda). To **ne dokazuje** legalnu kupovinu: treba License Certificate i purchase code |
 
-### Sigurnosni nalazi (uzgredni, statička analiza)
+### Sigurnost
 
-| Težina | Nalaz |
-|---|---|
-| Kritično | `local/cocoon_form_builder/delete.php` i `updateinsert.php`: brisanje i upis formi bez prijave, ovlaštenja i `sesskey`, uz `Access-Control-Allow-Origin: *` |
-| Kritično (po verziji) | PHPMailer 5.1 ima poznate kritične ranjivosti (npr. CVE-2016-10033); da li su ovdje iskoristive nije provjereno |
-| Visoko | `ccn/visualize/ccn_lcvb_upd.php`: kreator kursa ili menadžer bilo gdje može mijenjati konfiguraciju bilo kojeg bloka; nema `sesskey` |
-| Visoko | učitavanje skripte s proizvođačevog servera |
-| Visoko | `local/cocoon_form_builder/submit.php`: javni endpoint s uploadom, bez `sesskey` |
-| Srednje | `report/coursestats/csvgen.php`: izvoz bez prijave |
-
-Ako se Edumy negdje koristi u produkciji, ove nalaze provjeriti odmah. Ovo nije potpuna sigurnosna revizija.
+Nalazi o sigurnosti originalnog paketa namjerno nisu u ovom javnom repozitoriju: opisuju nepopravljene propuste tuđeg softvera. PROJEKTRA ih čuva lokalno.
 
 ## 11. Ime "Educa"
 
