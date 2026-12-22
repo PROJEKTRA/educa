@@ -170,6 +170,37 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The link to the top and the hidden breadcrumb appear only when they are switched on.
+     */
+    public function test_back_to_top_and_breadcrumb(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $hidden = '/#page-navbar\s*\{\s*display:\s*none\s*!important/';
+        theme_reset_all_caches();
+        $this->assertDoesNotMatchRegularExpression($hidden, \theme_config::load('educa')->get_css_content());
+
+        set_config('backtotop', 1, 'theme_educa');
+        set_config('hidebreadcrumb', 1, 'theme_educa');
+        theme_reset_all_caches();
+        $theme = \theme_config::load('educa');
+        $this->assertStringContainsString('href="#topofscroll"', theme_educa_footer_html($theme));
+        $this->assertMatchesRegularExpression($hidden, $theme->get_css_content());
+    }
+
+    /**
+     * Administration and report pages use the layout of the theme, which adds the footer.
+     */
+    public function test_administration_pages_use_the_theme_layout(): void {
+        $this->resetAfterTest();
+        $theme = \theme_config::load('educa');
+        foreach (['base', 'admin', 'report'] as $layout) {
+            $this->assertSame('drawers.php', $theme->layouts[$layout]['file']);
+            $this->assertSame('educa', $theme->layouts[$layout]['theme']);
+        }
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

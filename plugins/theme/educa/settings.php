@@ -61,6 +61,12 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
+    foreach (['backtotop', 'hidebreadcrumb'] as $name) {
+        $field = new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s($name . '_desc'), 0);
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
+    }
+
     for ($i = 1; $i <= 4; $i++) {
         $title = get_string('footertitle', 'theme_educa', $i);
         $settings->add(new admin_setting_configtext('theme_educa/footertitle' . $i, $title, '', '', PARAM_TEXT));

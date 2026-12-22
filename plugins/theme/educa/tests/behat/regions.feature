@@ -52,3 +52,11 @@ Feature: Educa block regions
     And I press "Save changes"
     When I am on site homepage
     Then I should see "Set on the settings page" in the ".educa-footer" "css_element"
+
+  @javascript
+  Scenario: The footer text is also visible on an administration page
+    Given the following config values are set as admin:
+      | footertext | Educa footer line | theme_educa |
+    And I log in as "admin"
+    When I visit "/admin/search.php"
+    Then I should see "Educa footer line" in the ".educa-footer" "css_element"

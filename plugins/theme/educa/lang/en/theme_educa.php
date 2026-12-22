@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['backtotop'] = 'Back to top';
+$string['backtotop_desc'] = 'Adds a link to the top of the page to the footer.';
 $string['brandcolor'] = 'Brand colour';
 $string['brandcolor_desc'] = 'The accent colour of the site.';
 $string['choosereadme'] = 'Educa by PROJEKTRA. A fork of the Edumy theme by Cocoon, built on Boost.';
@@ -38,6 +40,8 @@ $string['footerbody'] = 'Footer column {$a}: text';
 $string['footertext'] = 'Footer text';
 $string['footertext_desc'] = 'Plain text shown under the standard footer, for example a copyright line.';
 $string['footertitle'] = 'Footer column {$a}: title';
+$string['hidebreadcrumb'] = 'Hide the breadcrumb';
+$string['hidebreadcrumb_desc'] = 'Hides the path shown above the page title.';
 $string['pluginname'] = 'Educa';
 $string['privacy:metadata'] = 'The Educa theme does not store any personal data.';
 $string['rawscss'] = 'Raw SCSS';

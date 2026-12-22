@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['backtotop'] = 'Nazad na vrh';
+$string['backtotop_desc'] = 'U podnožje dodaje vezu na vrh stranice.';
 $string['brandcolor'] = 'Boja brenda';
 $string['brandcolor_desc'] = 'Naglašena boja sajta.';
 $string['choosereadme'] = 'Educa, PROJEKTRA. Fork teme Edumy autora Cocoon, zasnovan na Boostu.';
@@ -38,6 +40,8 @@ $string['footerbody'] = 'Stupac podnožja {$a}: tekst';
 $string['footertext'] = 'Tekst podnožja';
 $string['footertext_desc'] = 'Običan tekst ispod standardnog podnožja, na primjer red s autorskim pravima.';
 $string['footertitle'] = 'Stupac podnožja {$a}: naslov';
+$string['hidebreadcrumb'] = 'Sakrij putanju stranice';
+$string['hidebreadcrumb_desc'] = 'Sakriva putanju iznad naslova stranice.';
 $string['pluginname'] = 'Educa';
 $string['privacy:metadata'] = 'Tema Educa ne pohranjuje lične podatke.';
 $string['rawscss'] = 'SCSS';
