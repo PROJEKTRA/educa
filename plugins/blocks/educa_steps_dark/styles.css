@@ -1,4 +1,4 @@
-.educa-dark {
+.educa-section.educa-dark {
     background: var(--educa-color-bg, #0b1b2b);
     color: #fff;
     padding: 3rem 1rem;
@@ -30,4 +30,9 @@
 
 .educa-dark__item:hover .educa-dark__icon {
     color: var(--educa-color-item-icon-hover, var(--educa-color-item-icon, currentColor));
+}
+
+.educa-dark__item a:not(.btn) {
+    color: inherit;
+    text-decoration: underline;
 }

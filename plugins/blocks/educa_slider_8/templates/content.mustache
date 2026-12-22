@@ -35,9 +35,10 @@
     <div class="educa-slider__track" tabindex="0">
         {{#items}}
             <div class="educa-slider__slide" {{#image}}style="background-image: url('{{image}}');"{{/image}} data-educa-item>
-                <h2>{{{title}}} {{{title_2}}}</h2> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h2>{{{title}}} {{{title_2}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{^title}}{{#title_2}}<h2>{{{title_2}}}</h2>{{/title_2}}{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <p class="lead">{{{subtitle}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#button_link}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

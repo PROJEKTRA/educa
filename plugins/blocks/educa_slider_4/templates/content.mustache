@@ -35,9 +35,10 @@
     <div class="educa-slider__track" tabindex="0">
         {{#items}}
             <div class="educa-slider__slide" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>
-                <h2>{{{slide_title}}}{{#slide_line_break}}<br>{{/slide_line_break}} <span class="educa-slider__title-2">{{{slide_title_2}}}</span></h2> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#slide_title}}<h2>{{{slide_title}}}{{#slide_line_break}}<br>{{/slide_line_break}} <span class="educa-slider__title-2">{{{slide_title_2}}}</span></h2>{{/slide_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{^slide_title}}{{#slide_title_2}}<h2><span class="educa-slider__title-2">{{{slide_title_2}}}</span></h2>{{/slide_title_2}}{{/slide_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <p class="lead" style="color: {{color_body}};">{{{slide_subtitle}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#slide_btn_url}}<a class="btn" style="background: {{color_btn}};" href="{{slide_btn_url}}" {{{slide_btn_target}}}>{{{slide_btn_text}}}</a>{{/slide_btn_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#slide_btn_url}}{{#slide_btn_text}}<a class="btn" style="background: {{color_btn}};" href="{{slide_btn_url}}" {{{slide_btn_target}}}>{{{slide_btn_text}}}</a>{{/slide_btn_text}}{{/slide_btn_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

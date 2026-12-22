@@ -108,9 +108,42 @@ final class all_blocks_test extends \advanced_testcase {
             $problems[] = "two instances share the id '{$id}'";
         }
 
+        // Addresses without any text must not leave links, summaries or headings without a name.
+        for ($variant = 0; $variant < $variants; $variant++) {
+            $config = $this->without_texts($this->config($first, $schema, $variant, false), $schema);
+            $problems = array_merge($problems, $this->inspect($this->render($first, $config)));
+        }
+
         $this->setUser(0);
         $problems = array_merge($problems, $this->inspect($this->render($first, $good)));
         return $problems;
+    }
+
+    /**
+     * The settings with every text left empty.
+     *
+     * @param \stdClass $config Filled settings.
+     * @param array $schema Schema of the block, empty when it has none.
+     * @return \stdClass
+     */
+    private function without_texts(\stdClass $config, array $schema): \stdClass {
+        // Blocks without a schema keep their texts in these settings.
+        $keys = $schema ? ['title'] : ['title', 'title1', 'title2', 'title3', 'imagealt'];
+        $texts = ['text', 'textarea'];
+        foreach ($schema['block'] ?? [] as $field => $def) {
+            if (in_array($def['type'], $texts)) {
+                $keys[] = $field;
+            }
+        }
+        foreach ($schema['item'] ?? [] as $field => $def) {
+            for ($i = 1; in_array($def['type'], $texts) && $i <= $schema['max']; $i++) {
+                $keys[] = $field . $i;
+            }
+        }
+        foreach ($keys as $key) {
+            $config->$key = '';
+        }
+        return $config;
     }
 
     /**
@@ -429,6 +462,10 @@ final class all_blocks_test extends \advanced_testcase {
             if (!$labelled) {
                 $problems[] = "{$node->nodeName} without a label, name '{$node->getAttribute('name')}'";
             }
+        }
+        $headings = '//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6][not(normalize-space())]';
+        foreach ($xpath->query($headings) as $node) {
+            $problems[] = "empty {$node->nodeName}";
         }
         $ids = $this->ids($html);
         foreach (array_unique(array_diff_assoc($ids, array_unique($ids))) as $id) {

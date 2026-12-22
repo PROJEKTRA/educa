@@ -35,10 +35,11 @@
     <div class="educa-slider__track" tabindex="0">
         {{#items}}
             <div class="educa-slider__slide" {{#image}}style="background-image: url('{{image}}');"{{/image}} data-educa-item>
-                <h2>{{{title}}} {{{title_2}}}</h2> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h2>{{{title}}} {{{title_2}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{^title}}{{#title_2}}<h2>{{{title_2}}}</h2>{{/title_2}}{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <p class="lead">{{{subtitle}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#button_type}}{{#video}}<a class="btn btn-primary" href="{{video}}" target="_blank" rel="noopener noreferrer">{{{button_text}}}</a>{{/video}}{{/button_type}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{^button_type}}{{#button_link}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_link}}{{/button_type}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#button_type}}{{#video}}{{#button_text}}<a class="btn btn-primary" href="{{video}}" target="_blank" rel="noopener noreferrer">{{{button_text}}}</a>{{/button_text}}{{/video}}{{/button_type}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{^button_type}}{{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}}{{/button_type}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

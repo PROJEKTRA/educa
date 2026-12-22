@@ -21,20 +21,25 @@
     max-width: 100%;
     height: auto;
 }
-.educa-hero__btn-1 {
+.educa-hero .educa-hero__btn-1 {
     background: var(--educa-color-btn-1, var(--bs-primary, #0f6cbf));
     color: #fff;
 }
 
-.educa-hero__btn-1:hover {
+.educa-hero .educa-hero__btn-1:hover,
+.educa-hero .educa-hero__btn-1:focus {
+    color: #fff;
     background: var(--educa-color-btn-1-hover, var(--educa-color-btn-1, var(--bs-primary, #0f6cbf)));
 }
 
-.educa-hero__btn-2 {
+.educa-hero .educa-hero__btn-2 {
+    color: inherit;
     background: var(--educa-color-btn-2, transparent);
     border: 1px solid currentColor;
 }
 
-.educa-hero__btn-2:hover {
+.educa-hero .educa-hero__btn-2:hover,
+.educa-hero .educa-hero__btn-2:focus {
+    color: inherit;
     background: var(--educa-color-btn-2-hover, var(--educa-color-btn-2, transparent));
 }

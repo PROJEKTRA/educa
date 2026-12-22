@@ -36,7 +36,7 @@
     <p>{{#str}}viewslast7, block_educa_myviews, {{total}}{{/str}}</p>
     <ul class="educa-views">
         {{#days}}
-        <li data-educa-item><span>{{label}}</span><progress max="100" value="{{percent}}"></progress><span>{{count}}</span></li>
+        <li data-educa-item><span>{{label}}</span><progress max="100" value="{{percent}}" aria-hidden="true"></progress><span>{{count}}</span></li>
         {{/days}}
     </ul>
 </section>
