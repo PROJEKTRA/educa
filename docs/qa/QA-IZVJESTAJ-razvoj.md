@@ -36,7 +36,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51154829307` na commitu `23825bd` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na svih deset poslova te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `23825bd` mijenjaju dokumentaciju, skriptu za pakovanje i jedan korak CI-ja; kod dodataka je isti.
+`full` run `51175694366` na commitu `2f5d12e` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na svih deset poslova te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `2f5d12e` mijenjaju samo dokumentaciju; kod je isti.
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Slučaj dvostrukog klika na ocjenu sada ima test.
 
