@@ -127,3 +127,27 @@
 .educa-footer__columns {
     margin-bottom: 1rem;
 }
+
+.educa-footer__menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.educa-footer__social {
+    flex-wrap: wrap;
+}
+
+.educa-tiles {
+    padding-top: 1rem;
+    row-gap: 1rem;
+}
+
+.educa-tile {
+    display: block;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+}

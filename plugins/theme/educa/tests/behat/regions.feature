@@ -60,3 +60,30 @@ Feature: Educa block regions
     And I log in as "admin"
     When I visit "/admin/search.php"
     Then I should see "Educa footer line" in the ".educa-footer" "css_element"
+
+  @javascript
+  Scenario: Dashboard tiles and the course details of the settings are visible
+    Given the following config values are set as admin:
+      | tiletitle1         | Tile of my courses | theme_educa |
+      | showcoursecategory | 1                  | theme_educa |
+    And the following "categories" exist:
+      | name    | idnumber |
+      | Design  | DES      |
+    And the following "courses" exist:
+      | fullname | shortname | category |
+      | Web      | WEB       | DES      |
+    And I log in as "admin"
+    When I visit "/my/"
+    Then I should see "Tile of my courses" in the ".educa-tiles" "css_element"
+    And I am on "Web" course homepage
+    And I should see "Design" in the ".educa-coursemeta" "css_element"
+
+  @javascript
+  Scenario: The main menu can be hidden from visitors on wide and narrow screens
+    Given the following config values are set as admin:
+      | primarymenu | loggedin | theme_educa |
+    And the Educa theme caches are reset
+    When I am on site homepage
+    Then ".primary-navigation" "css_element" should not be visible
+    And I change viewport size to "420x800"
+    And "[data-target='theme_boost-drawers-primary']" "css_element" should not be visible

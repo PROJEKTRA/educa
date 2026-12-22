@@ -69,7 +69,8 @@ function theme_educa_font_families(): array {
  * @return string
  */
 function theme_educa_get_extra_scss($theme): string {
-    $scss = empty($theme->settings->hidebreadcrumb) ? '' : "#page-navbar { display: none !important; }\n";
+    $scss = theme_educa_get_setting_scss($theme);
+    $scss .= empty($theme->settings->hidebreadcrumb) ? '' : "#page-navbar { display: none !important; }\n";
     foreach (theme_educa_font_families() as $setting => $family) {
         $url = $theme->setting_file_url($setting, $setting);
         if (!empty($url)) {
@@ -93,7 +94,8 @@ function theme_educa_get_extra_scss($theme): string {
  * @return bool
  */
 function theme_educa_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    $areas = array_merge(['backgroundimage', 'loginbackgroundimage'], array_keys(theme_educa_font_families()));
+    $images = ['backgroundimage', 'loginbackgroundimage', 'headingimage'];
+    $areas = array_merge($images, array_keys(theme_educa_font_families()));
     if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, $areas, true)) {
         send_file_not_found();
     }
@@ -165,6 +167,35 @@ function theme_educa_social_networks(): array {
         'github' => ['fa-brands fa-github', 'GitHub'],
         'telegram' => ['fa-brands fa-telegram', 'Telegram'],
         'whatsapp' => ['fa-brands fa-whatsapp', 'WhatsApp'],
+        'pinterest' => ['fa-brands fa-pinterest', 'Pinterest'],
+        'dribbble' => ['fa-brands fa-dribbble', 'Dribbble'],
+        'google' => ['fa-brands fa-google', 'Google'],
+        'vk' => ['fa-brands fa-vk', 'VK'],
+        '500px' => ['fa-brands fa-500px', '500px'],
+        'behance' => ['fa-brands fa-behance', 'Behance'],
+        'digg' => ['fa-brands fa-digg', 'Digg'],
+        'flickr' => ['fa-brands fa-flickr', 'Flickr'],
+        'foursquare' => ['fa-brands fa-foursquare', 'Foursquare'],
+        'medium' => ['fa-brands fa-medium', 'Medium'],
+        'meetup' => ['fa-brands fa-meetup', 'Meetup'],
+        'snapchat' => ['fa-brands fa-snapchat', 'Snapchat'],
+        'tumblr' => ['fa-brands fa-tumblr', 'Tumblr'],
+        'vimeo' => ['fa-brands fa-vimeo-v', 'Vimeo'],
+        'wechat' => ['fa-brands fa-weixin', 'WeChat'],
+        'wordpress' => ['fa-brands fa-wordpress', 'WordPress'],
+        'weibo' => ['fa-brands fa-weibo', 'Weibo'],
+        'moodle' => ['fa-solid fa-graduation-cap', 'Moodle'],
+        'amazon' => ['fa-brands fa-amazon', 'Amazon'],
+        'slideshare' => ['fa-brands fa-slideshare', 'SlideShare'],
+        'soundcloud' => ['fa-brands fa-soundcloud', 'SoundCloud'],
+        'leanpub' => ['fa-brands fa-leanpub', 'Leanpub'],
+        'xing' => ['fa-brands fa-xing', 'XING'],
+        'bitcoin' => ['fa-brands fa-btc', 'Bitcoin'],
+        'twitch' => ['fa-brands fa-twitch', 'Twitch'],
+        'gitlab' => ['fa-brands fa-gitlab', 'GitLab'],
+        'forumbee' => ['fa-solid fa-comments', 'Forumbee'],
+        'trello' => ['fa-brands fa-trello', 'Trello'],
+        'slack' => ['fa-brands fa-slack', 'Slack'],
     ];
 }
 
@@ -190,11 +221,12 @@ function theme_educa_footer_html($theme): string {
         ]));
     }
     $columns = theme_educa_footer_columns($theme);
+    $menu = theme_educa_footer_menu($theme);
     $backtotop = !empty($theme->settings->backtotop);
-    if ($text === '' && $links === '' && $columns === '' && !$backtotop) {
+    if ($text === '' && $links === '' && $columns === '' && $menu === '' && !$backtotop) {
         return '';
     }
-    $html = $columns;
+    $html = $columns . $menu;
     $html .= $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
     $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
     if ($backtotop) {
@@ -223,4 +255,148 @@ function theme_educa_footer_columns($theme): string {
         $columns .= html_writer::div($column, 'col-sm-6 col-lg');
     }
     return $columns === '' ? '' : html_writer::div($columns, 'row educa-footer__columns text-start');
+}
+
+/**
+ * An address an administrator may link to: https or a path on this site.
+ *
+ * @param string $address Stored address.
+ * @return string Empty when the address is not acceptable.
+ */
+function theme_educa_safe_url(string $address): string {
+    $address = trim($address);
+    if (strpos($address, 'https://') !== 0 && !preg_match('~^/(?!/)~', $address)) {
+        return '';
+    }
+    $address = clean_param($address, PARAM_URL);
+    return $address === '' ? '' : (new moodle_url($address))->out(false);
+}
+
+/**
+ * The links of the footer menu, one "Name|address" per line.
+ *
+ * @param theme_config $theme The theme.
+ * @return string HTML, empty when there is no usable line.
+ */
+function theme_educa_footer_menu($theme): string {
+    $links = '';
+    foreach (preg_split('/\R/', (string) ($theme->settings->footermenu ?? '')) as $line) {
+        [$name, $address] = array_map('trim', explode('|', $line, 2) + ['', '']);
+        $url = theme_educa_safe_url($address);
+        if ($name === '' || $url === '') {
+            continue;
+        }
+        $links .= html_writer::tag('li', html_writer::link($url, format_string($name)));
+    }
+    if ($links === '') {
+        return '';
+    }
+    $list = html_writer::tag('ul', $links, ['class' => 'educa-footer__menu list-unstyled']);
+    return html_writer::tag('nav', $list, ['aria-label' => get_string('footermenu', 'theme_educa')]);
+}
+
+/**
+ * The four tiles of the Dashboard.
+ *
+ * @param theme_config $theme The theme.
+ * @return string HTML, empty when no tile has a title.
+ */
+function theme_educa_dashboard_tiles($theme): string {
+    $tiles = '';
+    for ($i = 1; $i <= 4; $i++) {
+        $title = trim((string) ($theme->settings->{'tiletitle' . $i} ?? ''));
+        if ($title === '') {
+            continue;
+        }
+        $text = trim((string) ($theme->settings->{'tiletext' . $i} ?? ''));
+        $url = theme_educa_safe_url((string) ($theme->settings->{'tileurl' . $i} ?? ''));
+        $body = html_writer::tag('span', format_string($title), ['class' => 'h5 d-block']);
+        $body .= $text === '' ? '' : html_writer::tag('span', format_string($text), ['class' => 'd-block']);
+        $attributes = ['class' => 'educa-tile educa-tile--' . $i];
+        $tile = $url === '' ? html_writer::div($body, $attributes['class']) : html_writer::link($url, $body, $attributes);
+        $tiles .= html_writer::div($tile, 'col-sm-6 col-xl');
+    }
+    return $tiles === '' ? '' : html_writer::div($tiles, 'row educa-tiles container-fluid');
+}
+
+/**
+ * Category and start date of the course, for the course page.
+ *
+ * @param moodle_page $page The page.
+ * @return string HTML, empty when both are switched off or the page is not a course.
+ */
+function theme_educa_course_meta($page): string {
+    $course = $page->course;
+    if ($page->pagelayout !== 'course' || $course->id == SITEID) {
+        return '';
+    }
+    $items = '';
+    if (!empty($page->theme->settings->showcoursecategory)) {
+        $category = core_course_category::get($course->category, IGNORE_MISSING);
+        if ($category) {
+            $label = get_string('category') . ': ' . $category->get_formatted_name();
+            $items .= html_writer::tag('li', $label, ['class' => 'list-inline-item']);
+        }
+    }
+    if (!empty($page->theme->settings->showcoursestart) && !empty($course->startdate)) {
+        $date = userdate($course->startdate, get_string('strftimedate', 'langconfig'));
+        $items .= html_writer::tag('li', get_string('startdate') . ': ' . $date, ['class' => 'list-inline-item']);
+    }
+    return $items === '' ? '' : html_writer::tag('ul', $items, ['class' => 'educa-coursemeta list-inline']);
+}
+
+/**
+ * Black or white, whichever reads better on a background colour.
+ *
+ * @param string $colour Hex colour with three or six digits.
+ * @return string
+ */
+function theme_educa_text_colour(string $colour): string {
+    $hex = ltrim($colour, '#');
+    if (strlen($hex) === 3) {
+        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    }
+    $channels = [];
+    foreach (str_split($hex, 2) as $part) {
+        $value = hexdec($part) / 255;
+        $channels[] = $value <= 0.04045 ? $value / 12.92 : pow(($value + 0.055) / 1.055, 2.4);
+    }
+    $luminance = 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+    // The contrast with black is higher than with white above this luminance.
+    return $luminance > 0.179 ? '#000000' : '#ffffff';
+}
+
+/**
+ * Styles of the settings that change colours, the page header, the breadcrumb and the main menu.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_get_setting_scss($theme): string {
+    $scss = '';
+    $footer = trim((string) ($theme->settings->footercolour ?? ''));
+    if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $footer)) {
+        $text = theme_educa_text_colour($footer);
+        $scss .= ".educa-footer { background-color: {$footer}; color: {$text}; }\n";
+        $scss .= ".educa-footer a, .educa-footer a:hover { color: {$text}; text-decoration: underline; }\n";
+    }
+    $image = $theme->setting_file_url('headingimage', 'headingimage');
+    if (!empty($image)) {
+        // The dark layer keeps white text readable on any picture.
+        $scss .= "#page-header { padding: 2rem 1rem; color: #fff; background: linear-gradient(rgba(0, 0, 0, 0.55), "
+            . "rgba(0, 0, 0, 0.55)), url(\"{$image}\") center / cover; }\n";
+        $scss .= "#page-header h1, #page-header a, #page-header .breadcrumb-item { color: #fff; }\n";
+    }
+    if (!empty($theme->settings->breadcrumbcaps)) {
+        $scss .= ".breadcrumb { text-transform: uppercase; }\n";
+    }
+    // The menu of the top bar, and on small screens the button that opens it in a drawer.
+    $menu = (string) ($theme->settings->primarymenu ?? '');
+    $toggler = '.navbar-toggler[data-target="theme_boost-drawers-primary"]';
+    if ($menu === 'none') {
+        $scss .= ".primary-navigation, {$toggler} { display: none !important; }\n";
+    } else if ($menu === 'loggedin') {
+        $scss .= "body.notloggedin .primary-navigation, body.notloggedin {$toggler} { display: none !important; }\n";
+    }
+    return $scss;
 }

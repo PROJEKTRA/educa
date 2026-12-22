@@ -200,6 +200,88 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The footer menu and the tiles link only https addresses and paths of this site.
+     */
+    public function test_footer_menu_and_tiles(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $menu = "About|/about\nSafe|https://example.com/x\nBad|javascript:alert(1)\nProtocol|//evil.example\nNo address";
+        set_config('footermenu', $menu, 'theme_educa');
+        set_config('tiletitle1', 'My <script>x</script> courses', 'theme_educa');
+        set_config('tileurl1', '/my/courses.php', 'theme_educa');
+        set_config('tiletitle2', 'Help', 'theme_educa');
+        set_config('tileurl2', 'javascript:alert(2)', 'theme_educa');
+        $theme = \theme_config::load('educa');
+
+        $html = theme_educa_footer_html($theme);
+        $this->assertStringContainsString($CFG->wwwroot . '/about', $html);
+        $this->assertStringContainsString('https://example.com/x', $html);
+        foreach (['javascript:', 'evil.example', 'No address'] as $bad) {
+            $this->assertStringNotContainsString($bad, $html);
+        }
+
+        $tiles = theme_educa_dashboard_tiles($theme);
+        $this->assertStringContainsString($CFG->wwwroot . '/my/courses.php', $tiles);
+        $this->assertStringContainsString('Help', $tiles);
+        $this->assertStringNotContainsString('<script', $tiles);
+        $this->assertStringNotContainsString('javascript:', $tiles);
+    }
+
+    /**
+     * Colour and menu settings reach the stylesheet, with a readable text colour.
+     */
+    public function test_setting_styles(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertSame('#ffffff', theme_educa_text_colour('#123'));
+        $this->assertSame('#000000', theme_educa_text_colour('#fafafa'));
+
+        set_config('footercolour', '#102030', 'theme_educa');
+        set_config('primarymenu', 'loggedin', 'theme_educa');
+        set_config('breadcrumbcaps', 1, 'theme_educa');
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringContainsString('background-color: #102030; color: #ffffff', $scss);
+        $this->assertStringContainsString('body.notloggedin .primary-navigation', $scss);
+        $this->assertStringContainsString('body.notloggedin .navbar-toggler', $scss);
+        $this->assertStringContainsString('text-transform: uppercase', $scss);
+
+        set_config('footercolour', 'red; } body {', 'theme_educa');
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringNotContainsString('red', $scss);
+    }
+
+    /**
+     * The course page shows the category and the start date only when they are switched on.
+     */
+    public function test_course_meta(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $category = $this->getDataGenerator()->create_category(['name' => 'Sample category']);
+        $course = $this->getDataGenerator()->create_course(['category' => $category->id, 'startdate' => 1790000000]);
+        $page = new \moodle_page();
+        $page->set_url('/course/view.php', ['id' => $course->id]);
+        $page->set_course($course);
+        $page->set_pagelayout('course');
+        $this->assertSame('', theme_educa_course_meta($page));
+
+        set_config('showcoursecategory', 1, 'theme_educa');
+        set_config('showcoursestart', 1, 'theme_educa');
+        theme_reset_all_caches();
+        $page = new \moodle_page();
+        $page->set_url('/course/view.php', ['id' => $course->id]);
+        $page->set_course($course);
+        $page->set_pagelayout('course');
+        $html = theme_educa_course_meta($page);
+        $this->assertStringContainsString('Sample category', $html);
+        $this->assertStringContainsString(userdate(1790000000, get_string('strftimedate', 'langconfig')), $html);
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

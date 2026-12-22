@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript
+@theme @theme_educa @javascript @accessibility
 Feature: Looking at the Educa blocks
   In order to check the design
   As the developer
@@ -12,6 +12,7 @@ Feature: Looking at the Educa blocks
     And the front page shows Educa blocks "<from>" to "<to>" with sample content
     When I am on site homepage
     Then I save an Educa screenshot "blocks_<from>" of "1400" by "<height>" pixels
+    And the Educa page has no layout or accessibility defects
 
     Examples:
       | from | to  | height |
@@ -44,3 +45,4 @@ Feature: Looking at the Educa blocks
     And the front page shows Educa blocks "20" to "27" with sample content
     When I am on site homepage
     Then I save an Educa screenshot "mobile" of "420" by "3600" pixels
+    And the Educa page has no layout or accessibility defects

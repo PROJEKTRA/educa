@@ -34,7 +34,9 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function course_content_header($onlyifnotcalledbefore = false) {
-        return $this->educa_region_once('above-content') . parent::course_content_header($onlyifnotcalledbefore);
+        // Written once, together with the region.
+        $meta = isset($this->educaregions['above-content']) ? '' : theme_educa_course_meta($this->page);
+        return $meta . $this->educa_region_once('above-content') . parent::course_content_header($onlyifnotcalledbefore);
     }
 
     /**
