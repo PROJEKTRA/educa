@@ -45,6 +45,8 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
+      - name: Installationspakete prüfen
+        run: bash scripts/test-package.sh
       - id: tier
         env:
           EVENT: ${{ github.event_name }}
