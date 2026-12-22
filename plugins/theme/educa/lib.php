@@ -33,18 +33,74 @@ function theme_educa_get_main_scss_content($theme) {
 }
 
 /**
- * Initial SCSS: the Boost variables followed by the secondary colour of the Educa settings.
+ * Initial SCSS of the Educa settings: secondary colour and own fonts. Boost adds its variables before this.
  *
  * @param theme_config $theme The theme.
  * @return string
  */
 function theme_educa_get_pre_scss($theme): string {
-    $scss = theme_boost_get_pre_scss($theme);
+    $scss = '';
     $colour = trim((string) ($theme->settings->secondarycolor ?? ''));
     if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
         $scss .= '$secondary: ' . $colour . ";\n";
     }
+    $fallback = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    foreach (['fontbody' => '$font-family-sans-serif', 'fontheading' => '$headings-font-family'] as $setting => $variable) {
+        if (!empty($theme->settings->$setting)) {
+            $scss .= $variable . ': "' . theme_educa_font_families()[$setting] . '", ' . $fallback . ";\n";
+        }
+    }
     return $scss;
+}
+
+/**
+ * CSS names of the fonts an administrator may upload: setting name => font family.
+ *
+ * @return array
+ */
+function theme_educa_font_families(): array {
+    return ['fontbody' => 'Educa Text', 'fontheading' => 'Educa Heading'];
+}
+
+/**
+ * Loads the uploaded fonts. They are served by this site, so visitors' data is not sent to a font provider.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_get_extra_scss($theme): string {
+    $scss = '';
+    foreach (theme_educa_font_families() as $setting => $family) {
+        $url = $theme->setting_file_url($setting, $setting);
+        if (!empty($url)) {
+            $scss .= '@font-face { font-family: "' . $family . '"; src: url("' . $url . '") format("woff2"); '
+                . "font-display: swap; }\n";
+        }
+    }
+    return $scss;
+}
+
+/**
+ * Serves the files uploaded in the theme settings.
+ *
+ * @param stdClass $course
+ * @param stdClass $cm
+ * @param context $context
+ * @param string $filearea
+ * @param array $args
+ * @param bool $forcedownload
+ * @param array $options
+ * @return bool
+ */
+function theme_educa_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    $areas = array_merge(['backgroundimage', 'loginbackgroundimage'], array_keys(theme_educa_font_families()));
+    if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, $areas, true)) {
+        send_file_not_found();
+    }
+    if (!array_key_exists('cacheability', $options)) {
+        $options['cacheability'] = 'public';
+    }
+    return theme_config::load('educa')->setting_file_serve($filearea, $args, $forcedownload, $options);
 }
 
 /**
@@ -113,7 +169,7 @@ function theme_educa_social_networks(): array {
 }
 
 /**
- * Extra footer: the text and the social links set in the theme settings. Only https addresses become links.
+ * Visible footer: the columns, text and social links of the theme settings. Only https addresses become links.
  *
  * @param theme_config $theme The theme.
  * @return string HTML, empty when nothing is set.
@@ -133,10 +189,33 @@ function theme_educa_footer_html($theme): string {
             'target' => '_blank',
         ]));
     }
-    if ($text === '' && $links === '') {
+    $columns = theme_educa_footer_columns($theme);
+    if ($text === '' && $links === '' && $columns === '') {
         return '';
     }
-    $html = $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
+    $html = $columns;
+    $html .= $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
     $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
     return html_writer::div($html, 'educa-footer container-fluid');
+}
+
+/**
+ * The footer columns that have a title or a text.
+ *
+ * @param theme_config $theme The theme.
+ * @return string HTML, empty when no column is filled.
+ */
+function theme_educa_footer_columns($theme): string {
+    $columns = '';
+    for ($i = 1; $i <= 4; $i++) {
+        $title = trim((string) ($theme->settings->{'footertitle' . $i} ?? ''));
+        $body = trim((string) ($theme->settings->{'footerbody' . $i} ?? ''));
+        if ($title === '' && $body === '') {
+            continue;
+        }
+        $column = $title === '' ? '' : html_writer::tag('h2', format_string($title), ['class' => 'h5']);
+        $column .= $body === '' ? '' : format_text($body, FORMAT_HTML, ['context' => context_system::instance()]);
+        $columns .= html_writer::div($column, 'col-sm-6 col-lg');
+    }
+    return $columns === '' ? '' : html_writer::div($columns, 'row educa-footer__columns text-start');
 }

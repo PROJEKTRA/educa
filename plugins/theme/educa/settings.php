@@ -42,6 +42,29 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
+    // Files: page background, login background and own fonts. The titles of the pictures are those of Boost.
+    $files = [];
+    foreach (['backgroundimage', 'loginbackgroundimage'] as $name) {
+        $title = get_string($name, 'theme_boost');
+        $description = get_string($name . '_desc', 'theme_boost');
+        $files[] = new admin_setting_configstoredfile('theme_educa/' . $name, $title, $description, $name);
+    }
+    foreach (array_keys(theme_educa_font_families()) as $name) {
+        $types = ['maxfiles' => 1, 'accepted_types' => ['.woff2']];
+        $files[] = new admin_setting_configstoredfile('theme_educa/' . $name, $s($name), $s($name . '_desc'), $name, 0, $types);
+    }
+    foreach ($files as $field) {
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
+    }
+
+    for ($i = 1; $i <= 4; $i++) {
+        $title = get_string('footertitle', 'theme_educa', $i);
+        $settings->add(new admin_setting_configtext('theme_educa/footertitle' . $i, $title, '', '', PARAM_TEXT));
+        $title = get_string('footerbody', 'theme_educa', $i);
+        $settings->add(new admin_setting_confightmleditor('theme_educa/footerbody' . $i, $title, '', ''));
+    }
+
     $settings->add(new admin_setting_configcheckbox('theme_educa/exposeblocks', $s('exposeblocks'), $s('exposeblocks_desc'), 0));
     $settings->add(new admin_setting_configtextarea('theme_educa/footertext', $s('footertext'), $s('footertext_desc'), ''));
     foreach (theme_educa_social_networks() as $key => [$icon, $name]) {

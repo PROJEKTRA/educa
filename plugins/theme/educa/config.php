@@ -31,11 +31,12 @@ $THEME->parents = ['boost'];
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
 $THEME->usefallback = true;
-// The Boost callback for the raw SCSS is wrapped by theme_educa_get_pre_scss(); naming both would run it twice.
+// The SCSS callbacks of Boost run through the parent chain; the ones named here only add to them.
 $THEME->scss = function ($theme) {
     return theme_educa_get_main_scss_content($theme);
 };
 $THEME->prescsscallback = 'theme_educa_get_pre_scss';
+$THEME->extrascsscallback = 'theme_educa_get_extra_scss';
 $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->enable_dock = false;
 $THEME->yuicssmodules = [];
