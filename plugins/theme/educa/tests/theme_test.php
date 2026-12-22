@@ -206,7 +206,8 @@ final class theme_test extends \advanced_testcase {
         global $CFG;
         require_once($CFG->dirroot . '/theme/educa/lib.php');
         $this->resetAfterTest();
-        $menu = "About|/about\nSafe|https://example.com/x\nBad|javascript:alert(1)\nProtocol|//evil.example\nNo address";
+        $menu = "About|/about\nSafe|https://example.com/x\nBad|javascript:alert(1)\nProtocol|//evil.example\nNo address\n"
+            . "Incomplete|https://";
         set_config('footermenu', $menu, 'theme_educa');
         set_config('tiletitle1', 'My <script>x</script> courses', 'theme_educa');
         set_config('tileurl1', '/my/courses.php', 'theme_educa');
@@ -217,7 +218,7 @@ final class theme_test extends \advanced_testcase {
         $html = theme_educa_footer_html($theme);
         $this->assertStringContainsString($CFG->wwwroot . '/about', $html);
         $this->assertStringContainsString('https://example.com/x', $html);
-        foreach (['javascript:', 'evil.example', 'No address'] as $bad) {
+        foreach (['javascript:', 'evil.example', 'No address', 'Incomplete'] as $bad) {
             $this->assertStringNotContainsString($bad, $html);
         }
 
@@ -246,6 +247,11 @@ final class theme_test extends \advanced_testcase {
         $this->assertStringContainsString('body.notloggedin .primary-navigation', $scss);
         $this->assertStringContainsString('body.notloggedin .navbar-toggler', $scss);
         $this->assertStringContainsString('text-transform: uppercase', $scss);
+
+        set_config('headingimage', '/picture.png', 'theme_educa');
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        // The entries of the menus in the header keep their colour on the white background of the menu.
+        $this->assertStringContainsString('#page-header a:not(.dropdown-item)', $scss);
 
         set_config('footercolour', 'red; } body {', 'theme_educa');
         $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
