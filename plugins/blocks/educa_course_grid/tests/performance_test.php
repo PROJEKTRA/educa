@@ -87,12 +87,13 @@ final class performance_test extends \advanced_testcase {
         $this->assertLessThanOrEqual(30, $many - $few, "Queries for 4 cards: {$few}, for 24 cards: {$many}.");
     }
     /**
+
      * Prices read together still belong to their own course, and a disabled enrolment method counts for nothing.
      */
     public function test_prices_belong_to_their_course(): void {
         global $DB;
         $this->resetAfterTest();
-        $paid = $this->getDataGenerator()->create_course([fullname => 'Course number 2']);
+        $paid = $this->getDataGenerator()->create_course(['fullname' => 'Course number 2']);
         $free = $this->getDataGenerator()->create_course(['fullname' => 'Course number 1']);
         $manual = ['courseid' => $paid->id, 'enrol' => 'manual'];
         $DB->set_field('enrol', 'cost', '25', $manual);
