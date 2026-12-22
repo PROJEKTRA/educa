@@ -66,11 +66,13 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
     protected function course_ids(): array {
         global $DB;
 
-        $paid = $DB->get_fieldset_sql(
-            "SELECT DISTINCT courseid FROM {enrol} WHERE status = :status AND cost > 0 AND currency <> ''",
-            ['status' => ENROL_INSTANCE_ENABLED]
-        );
-        $paid = array_map('intval', $paid);
+        $sql = "SELECT id, courseid, cost FROM {enrol} WHERE status = :status AND currency <> '' AND cost IS NOT NULL";
+        $paid = [];
+        foreach ($DB->get_records_sql($sql, ['status' => ENROL_INSTANCE_ENABLED]) as $instance) {
+            if (is_numeric($instance->cost) && (float) $instance->cost > 0) {
+                $paid[] = (int) $instance->courseid;
+            }
+        }
         $wantpaid = ($this->config->show ?? 'paid') !== 'free';
         $ids = [];
         $records = $DB->get_records_select('course', 'id <> :site AND visible = 1', ['site' => SITEID], 'timecreated DESC', 'id');
