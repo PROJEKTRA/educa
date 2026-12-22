@@ -54,10 +54,12 @@ class block_educa_course_list extends \local_educacore\block\items_block {
         $data = parent::template_data();
         $withchildren = ($this->config->child_categories ?? '1') === '1';
         $data['categories'] = [];
-        foreach (\core_course_category::top()->get_children() as $category) {
+        $categories = \core_course_category::top()->get_children();
+        $subcategories = $withchildren ? $this->visible_children(array_keys($categories)) : [];
+        foreach ($categories as $id => $category) {
             $item = $this->category_item($category);
             if ($withchildren) {
-                $children = array_map([$this, 'category_item'], array_values($category->get_children()));
+                $children = array_map([$this, 'category_item'], $subcategories[$id] ?? []);
                 $item['children'] = $children;
                 $item['haschildren'] = !empty($children);
             }
@@ -65,6 +67,31 @@ class block_educa_course_list extends \local_educacore\block\items_block {
         }
         $data['hascategories'] = !empty($data['categories']);
         return $data;
+    }
+
+    /**
+     * The sub-categories the viewer may see, of all the given categories at once.
+     *
+     * get_children() of each category would cost a query per category on every page view.
+     *
+     * @param array $parentids Ids of the parent categories.
+     * @return array Parent id => categories in their sort order.
+     */
+    private function visible_children(array $parentids): array {
+        global $DB;
+
+        if (!$parentids) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($parentids, SQL_PARAMS_NAMED);
+        $ids = array_keys($DB->get_records_select('course_categories', "parent $insql", $params, 'sortorder ASC', 'id'));
+        $children = [];
+        foreach ($ids ? \core_course_category::get_many($ids) : [] as $category) {
+            if ($category && $category->is_uservisible()) {
+                $children[$category->parent][] = $category;
+            }
+        }
+        return $children;
     }
 
     /**
