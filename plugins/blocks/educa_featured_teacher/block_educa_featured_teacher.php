@@ -58,7 +58,7 @@ class block_educa_featured_teacher extends \local_educacore\block\courses_block 
     }
 
     /**
-     * Courses in which the chosen user may edit the course, the ones the viewer may see are kept later.
+     * Courses in which the chosen user is enrolled and may edit the course; the viewer sees only the ones allowed.
      *
      * @return array
      */
@@ -67,7 +67,15 @@ class block_educa_featured_teacher extends \local_educacore\block\courses_block 
         if ($userid <= 0) {
             return [];
         }
-        $courses = get_user_capability_course('moodle/course:update', $userid, false, 'c.id', 'c.sortorder ASC', 12);
-        return $courses ? array_map('intval', array_column($courses, 'id')) : [];
+        $ids = [];
+        foreach (enrol_get_all_users_courses($userid, true, 'id', 'visible DESC, sortorder ASC') as $course) {
+            if (has_capability('moodle/course:update', \context_course::instance($course->id), $userid)) {
+                $ids[] = (int) $course->id;
+            }
+            if (count($ids) >= 12) {
+                break;
+            }
+        }
+        return $ids;
     }
 }
