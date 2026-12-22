@@ -47,7 +47,7 @@ Feature: Educa block regions
   @javascript
   Scenario: An administrator sets the footer text on the settings page of the theme
     Given I log in as "admin"
-    And I navigate to "Appearance > Custom theme settings > Educa" in site administration
+    And I visit "/admin/settings.php?section=themesettingeduca"
     And I set the field "Footer text" to "Set on the settings page"
     And I press "Save changes"
     When I am on site homepage
