@@ -35,7 +35,8 @@ $string['error_toomany'] = 'Too many messages were sent. Please try again later.
 $string['formname'] = 'Name of the form';
 $string['pluginname'] = 'PROJEKTRA form builder';
 $string['privacy:metadata'] = 'The form builder stores the submissions of forms.';
-$string['privacy:metadata:data'] = 'The values that were submitted.';
+$string['privacy:metadata:data'] = 'The values that were submitted. Submissions of guests are stored with user 0, ' .
+    'cannot be linked to a person and are not exported or erased by user.';
 $string['privacy:metadata:formid'] = 'The form that was submitted.';
 $string['privacy:metadata:timecreated'] = 'When the form was submitted.';
 $string['privacy:metadata:userid'] = 'The logged-in user who submitted the form, or 0 for a guest.';

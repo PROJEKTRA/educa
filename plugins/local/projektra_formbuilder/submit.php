@@ -28,6 +28,9 @@ $formid = required_param('formid', PARAM_INT);
 $returnurl = optional_param('returnurl', '/', PARAM_LOCALURL);
 $honeypot = optional_param('website', '', PARAM_RAW);
 
+if (!empty($CFG->forcelogin)) {
+    require_login();
+}
 require_sesskey();
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url('/local/projektra_formbuilder/submit.php');

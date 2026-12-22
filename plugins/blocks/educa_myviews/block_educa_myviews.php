@@ -60,8 +60,9 @@ class block_educa_myviews extends \local_educacore\block\items_block {
             return $data;
         }
         $start = usergetmidnight(time() - 6 * DAYSECS);
-        $select = 'eventname = :event AND relateduserid = :userid AND timecreated >= :start';
-        $params = ['event' => '\\core\\event\\user_profile_viewed', 'userid' => $USER->id, 'start' => $start];
+        $select = 'eventname = :event AND relateduserid = :userid AND userid <> :viewer AND timecreated >= :start';
+        $params = ['event' => '\\core\\event\\user_profile_viewed', 'userid' => $USER->id,
+            'viewer' => $USER->id, 'start' => $start];
         $counts = [];
         $table = new \xmldb_table('logstore_standard_log');
         if ($DB->get_manager()->table_exists($table)) {

@@ -48,13 +48,19 @@ class rating {
             $DB->update_record(self::TABLE, $existing);
             return;
         }
-        $DB->insert_record(self::TABLE, (object) [
-            'courseid' => $courseid,
-            'userid' => $userid,
-            'rating' => $value,
-            'timecreated' => $now,
-            'timemodified' => $now,
-        ]);
+        try {
+            $DB->insert_record(self::TABLE, (object) [
+                'courseid' => $courseid,
+                'userid' => $userid,
+                'rating' => $value,
+                'timecreated' => $now,
+                'timemodified' => $now,
+            ]);
+        } catch (\dml_write_exception $exception) {
+            // A parallel request of the same user stored a rating first; the latest value wins.
+            $DB->set_field(self::TABLE, 'rating', $value, ['courseid' => $courseid, 'userid' => $userid]);
+            $DB->set_field(self::TABLE, 'timemodified', $now, ['courseid' => $courseid, 'userid' => $userid]);
+        }
     }
 
     /**

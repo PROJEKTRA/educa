@@ -69,8 +69,14 @@ final class block_test extends \advanced_testcase {
             'origin' => 'web',
             'ip' => '127.0.0.1',
         ];
-        foreach ([[$me->id, time()], [$me->id, time() - 30 * DAYSECS], [$other->id, time()]] as [$related, $when]) {
-            $row = ['relateduserid' => $related, 'timecreated' => $when];
+        $views = [
+            [$me->id, time(), $other->id],
+            [$me->id, time(), $me->id],
+            [$me->id, time() - 30 * DAYSECS, $other->id],
+            [$other->id, time(), $me->id],
+        ];
+        foreach ($views as [$related, $when, $viewer]) {
+            $row = ['relateduserid' => $related, 'timecreated' => $when, 'userid' => $viewer];
             $DB->insert_record('logstore_standard_log', (object) ($row + $base), false);
         }
 
