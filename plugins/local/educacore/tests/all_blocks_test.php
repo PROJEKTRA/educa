@@ -93,6 +93,10 @@ final class all_blocks_test extends \advanced_testcase {
         }
 
         $good = $this->config($first, $schema, 0, false);
+        if (trim($this->render($first, $good)) === '') {
+            // A block that shows nothing has not been checked at all.
+            $problems[] = 'renders nothing';
+        }
         $ids = $this->ids($this->render($first, $good));
         $shared = array_intersect($ids, $this->ids($this->render($second, $this->config($second, $schema, 0, false))));
         foreach (array_unique($shared) as $id) {
