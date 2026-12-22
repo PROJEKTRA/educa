@@ -56,3 +56,11 @@ Isto kao kod about_1 (margine, css klasa, zadane slike). Ime ključa iz original
 | Forma (`form`, `local_cocoon_formbuilder`) | novi dodatak `local_projektra_formbuilder` (tablice `local_projektra_forms`, `local_projektra_formsubs`): vlastiti zapis forme (tip\|naziv\|oznaka\|obavezno\|opcije), provjera na serveru, `sesskey`, skriveno polje protiv botova, ograničenje od 200 poslanih po satu i formi, privacy provider; podaci iz starog dodatka se ne prenose, a poruke se ne šalju e-poštom nego se čitaju u administraciji |
 
 Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
+
+## Postavke teme (dodano 22.12.2026.)
+
+| Original (`theme_edumy`) | Educa (`theme_educa`) |
+|---|---|
+| `cocoon_copyright`, `footer_col_*` | `footertext`: običan tekst ispod standardnog podnožja (bez 9 stilova podnožja i stupaca) |
+| `social_target`, `cocoon_<mreža>_url` (38 mreža) | `social_facebook`, `social_instagram`, `social_linkedin`, `social_youtube`, `social_x`, `social_github`, `social_telegram`, `social_whatsapp`; samo `https://` adrese, veze se otvaraju u novoj kartici s `rel="noopener noreferrer"` |
+| Ostale postavke (header 1-14, preloader, breadcrumb, fontovi, login, dashboard, boje po dijelovima, Advanced) | još nisu preneseni; osnovne boje i vlastiti SCSS rade preko Boost postavki i polja `Raw SCSS` |
