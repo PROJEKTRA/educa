@@ -63,13 +63,13 @@ function theme_educa_font_families(): array {
 }
 
 /**
- * Loads the uploaded fonts. They are served by this site, so visitors' data is not sent to a font provider.
+ * Hides the breadcrumb when set, and loads the uploaded fonts from this site, so no data goes to a font provider.
  *
  * @param theme_config $theme The theme.
  * @return string
  */
 function theme_educa_get_extra_scss($theme): string {
-    $scss = '';
+    $scss = empty($theme->settings->hidebreadcrumb) ? '' : "#page-navbar { display: none !important; }\n";
     foreach (theme_educa_font_families() as $setting => $family) {
         $url = $theme->setting_file_url($setting, $setting);
         if (!empty($url)) {
@@ -190,12 +190,17 @@ function theme_educa_footer_html($theme): string {
         ]));
     }
     $columns = theme_educa_footer_columns($theme);
-    if ($text === '' && $links === '' && $columns === '') {
+    $backtotop = !empty($theme->settings->backtotop);
+    if ($text === '' && $links === '' && $columns === '' && !$backtotop) {
         return '';
     }
     $html = $columns;
     $html .= $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
     $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
+    if ($backtotop) {
+        // The anchor is the element of Boost that marks the top of the scrolling area.
+        $html .= html_writer::link('#topofscroll', get_string('backtotop', 'theme_educa'), ['class' => 'educa-footer__top']);
+    }
     return html_writer::div($html, 'educa-footer container-fluid');
 }
 

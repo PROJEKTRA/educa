@@ -67,3 +67,11 @@ foreach ($layouts as $name => $options) {
         'options' => $options,
     ];
 }
+
+// Administration, report and plain pages keep the regions of Boost; the theme layout adds the footer of the settings.
+foreach (['base' => [], 'admin' => ['side-pre'], 'report' => ['side-pre']] as $name => $boostregions) {
+    $THEME->layouts[$name] = ['file' => 'drawers.php', 'regions' => $boostregions];
+    if ($boostregions) {
+        $THEME->layouts[$name]['defaultregion'] = 'side-pre';
+    }
+}
