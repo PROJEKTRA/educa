@@ -110,6 +110,66 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * Filled footer columns are shown with a safe title and cleaned text.
+     */
+    public function test_footer_columns(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        set_config('footertitle1', 'About us<script>x</script>', 'theme_educa');
+        set_config('footerbody2', '<p>Column text</p><script>alert(1)</script>', 'theme_educa');
+        $html = theme_educa_footer_html(\theme_config::load('educa'));
+
+        $this->assertStringContainsString('About us', $html);
+        $this->assertStringContainsString('<p>Column text</p>', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertSame(2, substr_count($html, 'col-sm-6'));
+    }
+
+    /**
+     * An uploaded font is loaded from this site and used for the text.
+     */
+    public function test_own_font(): void {
+        $this->resetAfterTest();
+        $file = [
+            'contextid' => \context_system::instance()->id,
+            'component' => 'theme_educa',
+            'filearea' => 'fontbody',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'sample.woff2',
+        ];
+        get_file_storage()->create_file_from_string($file, 'font');
+        set_config('fontbody', '/sample.woff2', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+
+        $this->assertStringContainsString('@font-face', $css);
+        $this->assertStringContainsString('Educa Text', $css);
+        $this->assertStringContainsString('sample.woff2', $css);
+        $this->assertStringNotContainsString('fonts.googleapis', $css);
+    }
+
+    /**
+     * The settings page loads with all its strings and offers the fields of the footer and the files.
+     */
+    public function test_settings_page_loads(): void {
+        global $CFG;
+        require_once($CFG->libdir . '/adminlib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $page = admin_get_root(true, true)->locate('themesettingeduca');
+
+        $names = [];
+        foreach ($page->settings as $setting) {
+            $names[] = $setting->name;
+        }
+        foreach (['brandcolor', 'fontbody', 'loginbackgroundimage', 'footerbody4', 'social_github'] as $name) {
+            $this->assertContains($name, $names);
+        }
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

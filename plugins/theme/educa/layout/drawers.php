@@ -25,7 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $fullwidthtop = theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-top');
-$fullwidthbottom = theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom');
+// The footer of the settings follows the blocks. Boost's own footer is a popover behind the help button.
+$fullwidthbottom = theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom') . theme_educa_footer_html($PAGE->theme);
 
 ob_start();
 require($CFG->dirroot . '/theme/boost/layout/drawers.php');

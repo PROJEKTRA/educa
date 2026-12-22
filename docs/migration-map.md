@@ -57,10 +57,21 @@ Isto kao kod about_1 (margine, css klasa, zadane slike). Ime ključa iz original
 
 Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 
-## Postavke teme (dodano 22.12.2026.)
+## Postavke teme
 
-| Original (`theme_edumy`) | Educa (`theme_educa`) |
+| Grupa originala | U Educa |
 |---|---|
-| `cocoon_copyright`, `footer_col_*` | `footertext`: običan tekst ispod standardnog podnožja (bez 9 stilova podnožja i stupaca) |
-| `social_target`, `cocoon_<mreža>_url` (38 mreža) | `social_facebook`, `social_instagram`, `social_linkedin`, `social_youtube`, `social_x`, `social_github`, `social_telegram`, `social_whatsapp`; samo `https://` adrese, veze se otvaraju u novoj kartici s `rel="noopener noreferrer"` |
-| Ostale postavke (header 1-14, preloader, breadcrumb, fontovi, login, dashboard, boje po dijelovima, Advanced) | još nisu preneseni; osnovne boje i vlastiti SCSS rade preko Boost postavki i polja `Raw SCSS` |
+| General: `favicon` | Moodle: Izgled > Logotipi > Favicon |
+| General: `language_menu` | Moodle: jezički meni u korisničkom meniju i na stranicama s `langmenu` |
+| General: `blogstyle`, `back_to_top` | nisu preneseni |
+| Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); zasebni logotipi po zaglavlju i podnožju nisu preneseni |
+| Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`; ostale boje (po zaglavljima i podnožjima, gradijenti) preko `Raw SCSS` |
+| Pozadine | `backgroundimage`, `loginbackgroundimage` |
+| Fonts | `fontbody`, `fontheading`: vlastite WOFF2 datoteke s ovog sajta. Lista Google fontova nije prenesena (slala bi podatke posjetilaca trećoj strani) |
+| Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici na layoutima teme; 9 stilova i `footer_menu` nisu preneseni |
+| Social (38 mreža) | 8 mreža (`social_*`); samo `https://` adrese |
+| Advanced: `custom_css` | `Raw SCSS` |
+| Advanced: `custom_js`, `meta_*` | Moodle: Izgled > Dodatni HTML |
+| Advanced: `dev_expose_blocks` | `exposeblocks` |
+| Header (14 varijanti), Breadcrumb, Preloader | nisu preneseni: standardno Boost zaglavlje i breadcrumb; preloader namjerno izostavljen (usporava prikaz) |
+| Course, Dashboard, User (stilovi prijave, ikone), Layout, Optimization | nisu preneseni: koristi se ponašanje Moodlea; računi i ikone navigacije nemaju zamjenu |

@@ -35,3 +35,11 @@ Feature: Educa block regions
     And I set the field "Title" to "Welcome to Educa"
     And I press "Save changes"
     Then I should see "Welcome to Educa" in the ".educa-region--fullwidth-top" "css_element"
+
+  @javascript
+  Scenario: The footer text of the settings is visible on the page
+    Given the following config values are set as admin:
+      | footertext | Educa footer line | theme_educa |
+    And I log in as "admin"
+    When I am on site homepage
+    Then I should see "Educa footer line" in the ".educa-footer" "css_element"
