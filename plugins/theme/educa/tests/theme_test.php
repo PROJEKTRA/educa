@@ -52,6 +52,36 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The footer shows the text safely and links only https addresses.
+     */
+    public function test_footer_text_and_social_links(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        set_config('footertext', "(c) PROJEKTRA <script>x</script>\nSecond line", 'theme_educa');
+        set_config('social_facebook', 'https://facebook.com/projektra', 'theme_educa');
+        set_config('social_github', 'javascript:alert(1)', 'theme_educa');
+        set_config('social_youtube', 'http://example.com/not-secure', 'theme_educa');
+        $html = theme_educa_footer_html(\theme_config::load('educa'));
+
+        $this->assertStringContainsString('PROJEKTRA', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringContainsString('https://facebook.com/projektra', $html);
+        $this->assertStringNotContainsString('javascript:', $html);
+        $this->assertStringNotContainsString('not-secure', $html);
+    }
+
+    /**
+     * Nothing is added to the footer while no text and no link is set.
+     */
+    public function test_empty_footer(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertSame('', theme_educa_footer_html(\theme_config::load('educa')));
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

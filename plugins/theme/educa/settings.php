@@ -25,6 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($ADMIN->fulltree) {
+    require_once($CFG->dirroot . '/theme/educa/lib.php');
+
     $s = function (string $key): string {
         return get_string($key, 'theme_educa');
     };
@@ -40,4 +42,14 @@ if ($ADMIN->fulltree) {
     }
 
     $settings->add(new admin_setting_configcheckbox('theme_educa/exposeblocks', $s('exposeblocks'), $s('exposeblocks_desc'), 0));
+    $settings->add(new admin_setting_configtextarea('theme_educa/footertext', $s('footertext'), $s('footertext_desc'), ''));
+    foreach (theme_educa_social_networks() as $key => [$icon, $name]) {
+        $settings->add(new admin_setting_configtext(
+            'theme_educa/social_' . $key,
+            $name,
+            $s('social_desc'),
+            '',
+            PARAM_URL
+        ));
+    }
 }
