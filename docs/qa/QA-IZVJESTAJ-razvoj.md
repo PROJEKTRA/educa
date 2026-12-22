@@ -7,7 +7,7 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | svaki dodatak; uz to test koji renderuje svaki Educa blok s popunjenim postavkama (ubacivanje HTML-a i skripti, prazne veze, imena elemenata, labele, dupli `id`) | prolaze |
+| Unit i integracijski testovi (PHPUnit) | svaki dodatak; uz to test koji renderuje svih 108 Educa blokova s popunjenim postavkama i sadržajem, traži da svaki nešto ispiše, i provjerava ubacivanje HTML-a i skripti, prazne veze, imena elemenata, labele, dupli `id`) | prolaze |
 | End-to-end (Behat) | dodavanje i podešavanje blokova, regije, postavke teme u administraciji, podnožje | prolaze (Chrome na PostgreSQL, Firefox na MariaDB u stupnju `full`) |
 | Pristupačnost (axe, u Behatu) | jedan konfigurisan blok na naslovnici | prošlo; ostali blokovi nisu provjereni axeom |
 | Performanse | broj upita nad bazom za kartice kurseva (4 i 24 kursa) | prošlo; opterećenje i vrijeme odziva nisu mjereni |
@@ -28,6 +28,7 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 8 | `slider_3`: veza s praznom adresom | niska | bez adrese se ispisuje samo tekst | test svih blokova (pao prije) | zatvoren |
 | 9 | Kartice kurseva: 3 upita po kursu (72 upita za 24 kursa) | srednja | kursevi i metode upisa čitaju se jednom za sve kartice | `performance_test` (pao prije, run `51127306829`) i test cijena | zatvoren |
 | 10 | Skripta za pakovanje je pod Git Bashom pravila tar arhive s nastavkom `.zip`; raniji paketi nisu se mogli instalirati | srednja | skripta koristi `zip` ili `bsdtar` i staje ako ih nema | `scripts/test-package.sh` (pao prije, prošao poslije; dodan u CI) | zatvoren |
+| 11 | Test svih blokova je za 18 blokova prolazio a da blok ništa nije ispisao | srednja (test) | testu dodan sadržaj i stranica kursa; prazan ispis je sada nalaz | isti test (pao prije, run `51166478745`) | zatvoren |
 
 ## Napomena o povjerenom sadržaju
 

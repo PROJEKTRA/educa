@@ -63,15 +63,17 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 |---|---|
 | General: `favicon` | Moodle: Izgled > Logotipi > Favicon |
 | General: `language_menu` | Moodle: jezički meni u korisničkom meniju i na stranicama s `langmenu` |
-| General: `blogstyle`, `back_to_top` | nisu preneseni |
+| General: `back_to_top` | `backtotop`: veza na vrh u podnožju |
+| General: `blogstyle` | nije preneseno |
 | Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); zasebni logotipi po zaglavlju i podnožju nisu preneseni |
 | Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`; ostale boje (po zaglavljima i podnožjima, gradijenti) preko `Raw SCSS` |
 | Pozadine | `backgroundimage`, `loginbackgroundimage` |
 | Fonts | `fontbody`, `fontheading`: vlastite WOFF2 datoteke s ovog sajta. Lista Google fontova nije prenesena (slala bi podatke posjetilaca trećoj strani) |
-| Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici na layoutima teme; 9 stilova i `footer_menu` nisu preneseni |
+| Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici (i na administratorskim i izvještajnim stranicama; ne na prijavi, popup i print stranicama); 9 stilova i `footer_menu` nisu preneseni |
 | Social (38 mreža) | 8 mreža (`social_*`); samo `https://` adrese |
 | Advanced: `custom_css` | `Raw SCSS` |
 | Advanced: `custom_js`, `meta_*` | Moodle: Izgled > Dodatni HTML |
 | Advanced: `dev_expose_blocks` | `exposeblocks` |
-| Header (14 varijanti), Breadcrumb, Preloader | nisu preneseni: standardno Boost zaglavlje i breadcrumb; preloader namjerno izostavljen (usporava prikaz) |
+| Breadcrumb | `hidebreadcrumb` skriva putanju; pozadinska slika i stilovi nisu preneseni |
+| Header (14 varijanti), Preloader | nisu preneseni: standardno Boost zaglavlje; preloader namjerno izostavljen (usporava prikaz) |
 | Course, Dashboard, User (stilovi prijave, ikone), Layout, Optimization | nisu preneseni: koristi se ponašanje Moodlea; računi i ikone navigacije nemaju zamjenu |
