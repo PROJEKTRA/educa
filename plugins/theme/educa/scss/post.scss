@@ -110,3 +110,16 @@
     color: var(--educa-color-course-price, inherit);
     font-weight: 700;
 }
+
+.educa-footer {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    text-align: center;
+}
+
+.educa-footer__social {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0;
+}

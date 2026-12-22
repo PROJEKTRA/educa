@@ -48,6 +48,15 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The standard footer followed by the text and social links of the theme settings.
+     *
+     * @return string
+     */
+    public function standard_footer_html() {
+        return parent::standard_footer_html() . theme_educa_footer_html($this->page->theme);
+    }
+
+    /**
      * A region the first time it is asked for.
      *
      * @param string $region Region name.

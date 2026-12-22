@@ -78,3 +78,50 @@ function theme_educa_insert_regions(string $html, string $top, string $bottom): 
     }
     return $html;
 }
+
+/**
+ * The social networks of the footer: setting name => [Font Awesome icon, name].
+ *
+ * @return array
+ */
+function theme_educa_social_networks(): array {
+    return [
+        'facebook' => ['fa-brands fa-facebook', 'Facebook'],
+        'instagram' => ['fa-brands fa-instagram', 'Instagram'],
+        'linkedin' => ['fa-brands fa-linkedin', 'LinkedIn'],
+        'youtube' => ['fa-brands fa-youtube', 'YouTube'],
+        'x' => ['fa-brands fa-x-twitter', 'X'],
+        'github' => ['fa-brands fa-github', 'GitHub'],
+        'telegram' => ['fa-brands fa-telegram', 'Telegram'],
+        'whatsapp' => ['fa-brands fa-whatsapp', 'WhatsApp'],
+    ];
+}
+
+/**
+ * Extra footer: the text and the social links set in the theme settings. Only https addresses become links.
+ *
+ * @param theme_config $theme The theme.
+ * @return string HTML, empty when nothing is set.
+ */
+function theme_educa_footer_html($theme): string {
+    $text = trim((string) ($theme->settings->footertext ?? ''));
+    $links = '';
+    foreach (theme_educa_social_networks() as $key => [$icon, $name]) {
+        $url = clean_param(trim((string) ($theme->settings->{'social_' . $key} ?? '')), PARAM_URL);
+        if (strpos($url, 'https://') !== 0) {
+            continue;
+        }
+        $label = html_writer::span($name, 'sr-only visually-hidden');
+        $glyph = html_writer::tag('i', '', ['class' => $icon, 'aria-hidden' => 'true']);
+        $links .= html_writer::tag('li', html_writer::link($url, $glyph . $label, [
+            'rel' => 'noopener noreferrer',
+            'target' => '_blank',
+        ]));
+    }
+    if ($text === '' && $links === '') {
+        return '';
+    }
+    $html = $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
+    $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
+    return html_writer::div($html, 'educa-footer container-fluid');
+}
