@@ -82,6 +82,23 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The secondary colour reaches the stylesheet once, and an invalid value does not.
+     */
+    public function test_secondary_colour(): void {
+        $this->resetAfterTest();
+        set_config('secondarycolor', '#12ab34', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+        $this->assertStringContainsString('#12ab34', $css);
+
+        set_config('secondarycolor', 'red; } body { display: none', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+        $this->assertStringNotContainsString('display:none', str_replace(' ', '', $css));
+        $this->assertStringNotContainsString('#12ab34', $css);
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

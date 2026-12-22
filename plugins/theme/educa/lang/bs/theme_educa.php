@@ -43,4 +43,6 @@ $string['region-below-content'] = 'Ispod sadržaja';
 $string['region-fullwidth-bottom'] = 'Puna širina, dno';
 $string['region-fullwidth-top'] = 'Puna širina, vrh';
 $string['region-side-pre'] = 'Sa strane';
+$string['secondarycolor'] = 'Sekundarna boja';
+$string['secondarycolor_desc'] = 'Boja sekundarnih dugmadi i elemenata.';
 $string['social_desc'] = 'Adresa profila koja počinje s https://. Prazno sakriva vezu.';

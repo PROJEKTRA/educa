@@ -43,4 +43,6 @@ $string['region-below-content'] = 'Below content';
 $string['region-fullwidth-bottom'] = 'Full width, bottom';
 $string['region-fullwidth-top'] = 'Full width, top';
 $string['region-side-pre'] = 'Side';
+$string['secondarycolor'] = 'Secondary colour';
+$string['secondarycolor_desc'] = 'The colour of secondary buttons and elements.';
 $string['social_desc'] = 'Address of the profile, starting with https://. Empty hides the link.';
