@@ -43,3 +43,12 @@ Feature: Educa block regions
     And I log in as "admin"
     When I am on site homepage
     Then I should see "Educa footer line" in the ".educa-footer" "css_element"
+
+  @javascript
+  Scenario: An administrator sets the footer text on the settings page of the theme
+    Given I log in as "admin"
+    And I navigate to "Appearance > Themes > Educa" in site administration
+    And I set the field "Footer text" to "Set on the settings page"
+    And I press "Save changes"
+    When I am on site homepage
+    Then I should see "Set on the settings page" in the ".educa-footer" "css_element"
