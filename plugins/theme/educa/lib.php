@@ -33,6 +33,21 @@ function theme_educa_get_main_scss_content($theme) {
 }
 
 /**
+ * Initial SCSS: the Boost variables followed by the secondary colour of the Educa settings.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_get_pre_scss($theme): string {
+    $scss = theme_boost_get_pre_scss($theme);
+    $colour = trim((string) ($theme->settings->secondarycolor ?? ''));
+    if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
+        $scss .= '$secondary: ' . $colour . ";\n";
+    }
+    return $scss;
+}
+
+/**
  * HTML of one block region, or an empty string when there is nothing to show.
  *
  * @param core_renderer $output Page renderer.

@@ -33,6 +33,7 @@ if ($ADMIN->fulltree) {
 
     $fields = [
         new admin_setting_configcolourpicker('theme_educa/brandcolor', $s('brandcolor'), $s('brandcolor_desc'), ''),
+        new admin_setting_configcolourpicker('theme_educa/secondarycolor', $s('secondarycolor'), $s('secondarycolor_desc'), ''),
         new admin_setting_scsscode('theme_educa/scsspre', $s('rawscsspre'), $s('rawscsspre_desc'), '', PARAM_RAW),
         new admin_setting_scsscode('theme_educa/scss', $s('rawscss'), $s('rawscss_desc'), '', PARAM_RAW),
     ];
