@@ -27,9 +27,9 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje poslije zadnjeg CI-ja
 
-CI run `51043935483` na commitu `f118802` (stupanj `standard`: Moodle 5.3 s PostgreSQL i Behat, plus MariaDB bez Behata) je prošao u cijelosti: instalacija, statičke provjere, Grunt, PHPUnit i Behat te Semgrep, Gitleaks i Trivy. U tom runu su pronađeni i popravljeni: redoslijed interfejsa u privacy providerima, nedostajući docblock, upit cijene koji nije radio na PostgreSQL-u (`cost` je tekstualno polje) i prazan šablon bloka `recent_courses`. Svaki nalaz je pokriven PHPUnit testom koji je prije popravka padao. 
+`full` run `51053596270` na commitu `cf6c8c6` je prošao u cijelosti na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na PostgreSQL poslovima te Semgrep, Gitleaks, Trivy i SBOM. Standardni run `51050164142` na istom commitu je također zelen.
 
-`full` run `51046131467` (commit `f118802`): Moodle 5.0 (PHP 8.4 PostgreSQL, PHP 8.2 MariaDB), 5.1 (isto) i 5.2 (PHP 8.4 PostgreSQL) su prošli u cijelosti. Pali su: Moodle 5.2 s PHP 8.2 (greška u matrici: 5.2 traži PHP 8.3 ili novije, instalacija nije počela) i Moodle 4.5 na PostgreSQL i MariaDB (pet testova bloka korisnika; 4.5 javlja `debugging()` kad generator dobije ime s oznakama). Oba nalaza su popravljena (matrica: 5.2 s PHP 8.4 i 8.3; testovi upisuju nesigurno ime izravno u bazu) i čekaju novi `full` run. Dok on ne prođe, kompatibilnost se tvrdi samo za 5.0, 5.1 i 5.3 (PostgreSQL) te 5.0, 5.1 i 5.3 (MariaDB); 4.5 i 5.2 s MariaDB nisu potvrđeni.
+Nalazi koje je CI otkrio na putu i koji su popravljeni uz test: redoslijed interfejsa u privacy providerima, nedostajući docblock, upit cijene koji nije radio na PostgreSQL-u, prazan šablon `recent_courses`, PHP verzija 5.2 u matrici i pet testova bloka korisnika na 4.5. Nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi popravljeni; za slučaj dvostrukog klika na ocjenu nema posebnog testa.
 
 ## Nije testirano
 
