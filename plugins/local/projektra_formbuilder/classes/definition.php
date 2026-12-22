@@ -45,7 +45,7 @@ class definition {
         foreach (preg_split('/\R/', $text) as $line) {
             $parts = array_map('trim', explode('|', $line));
             $type = strtolower($parts[0]);
-            $name = isset($parts[1]) ? preg_replace('/[^a-z0-9_]/', '', strtolower($parts[1])) : '';
+            $name = isset($parts[1]) ? substr(preg_replace('/[^a-z0-9_]/', '', strtolower($parts[1])), 0, 30) : '';
             $label = $parts[2] ?? '';
             if (!in_array($type, self::TYPES, true) || $name === '' || $label === '' || isset($names[$name])) {
                 continue;
@@ -60,7 +60,7 @@ class definition {
             }
             $fields[] = [
                 'type' => $type,
-                'name' => substr($name, 0, 30),
+                'name' => $name,
                 'label' => clean_param($label, PARAM_TEXT),
                 'required' => !empty($parts[3]) && $parts[3] !== '0',
                 'options' => array_map(fn($option) => clean_param($option, PARAM_TEXT), $options),

@@ -35,7 +35,8 @@ $string['error_toomany'] = 'Poslano je previše poruka. Pokušajte kasnije.';
 $string['formname'] = 'Naziv forme';
 $string['pluginname'] = 'PROJEKTRA graditelj formi';
 $string['privacy:metadata'] = 'Graditelj formi sprema poslane forme.';
-$string['privacy:metadata:data'] = 'Poslane vrijednosti.';
+$string['privacy:metadata:data'] = 'Poslane vrijednosti. Poruke gostiju se spremaju s korisnikom 0, ' .
+    'ne mogu se povezati s osobom i ne izvoze se niti brišu po korisniku.';
 $string['privacy:metadata:formid'] = 'Forma koja je poslana.';
 $string['privacy:metadata:timecreated'] = 'Kada je forma poslana.';
 $string['privacy:metadata:userid'] = 'Prijavljeni korisnik koji je poslao formu, ili 0 za gosta.';

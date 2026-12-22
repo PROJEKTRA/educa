@@ -38,6 +38,16 @@ final class definition_test extends \advanced_testcase {
     }
 
     /**
+     * Names that differ only after the thirtieth character are one field, not two with the same name.
+     */
+    public function test_long_names_do_not_collide(): void {
+        $long = str_repeat('a', 30);
+        $fields = definition::parse("text|{$long}x|First|0\ntext|{$long}y|Second|0");
+        $this->assertCount(1, $fields);
+        $this->assertSame($long, $fields[0]['name']);
+    }
+
+    /**
      * Labels are made safe.
      */
     public function test_labels_are_cleaned(): void {

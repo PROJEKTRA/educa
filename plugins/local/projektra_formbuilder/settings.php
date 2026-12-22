@@ -24,11 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-if ($hassiteconfig) {
-    $ADMIN->add('localplugins', new admin_externalpage(
-        'local_projektra_formbuilder',
-        get_string('pluginname', 'local_projektra_formbuilder'),
-        new moodle_url('/local/projektra_formbuilder/manage.php'),
-        'local/projektra_formbuilder:manage'
-    ));
-}
+$ADMIN->add('localplugins', new admin_externalpage(
+    'local_projektra_formbuilder',
+    get_string('pluginname', 'local_projektra_formbuilder'),
+    new moodle_url('/local/projektra_formbuilder/manage.php'),
+    'local/projektra_formbuilder:manage'
+));
