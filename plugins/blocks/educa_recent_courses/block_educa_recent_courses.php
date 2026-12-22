@@ -65,7 +65,8 @@ class block_educa_recent_courses extends \local_educacore\block\courses_block {
         if (!isloggedin() || isguestuser()) {
             return [];
         }
-        $records = $DB->get_records('user_lastaccess', ['userid' => $USER->id], 'timeaccess DESC', 'courseid', 0, 12);
+        $sql = 'SELECT courseid FROM {user_lastaccess} WHERE userid = :userid ORDER BY timeaccess DESC';
+        $records = $DB->get_records_sql($sql, ['userid' => $USER->id], 0, 12);
         return array_map('intval', array_keys($records));
     }
 }
