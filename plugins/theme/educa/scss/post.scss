@@ -22,7 +22,8 @@
 }
 
 // Shared structure of the Educa content blocks (block_educa_*).
-.educa-section {
+// Zero specificity: the styles of a block are loaded before the theme and must still be able to replace these.
+:where(.educa-section) {
     padding: 2rem 0;
     background: var(--educa-color-bg, transparent);
 }
