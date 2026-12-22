@@ -22,7 +22,8 @@ use local_educacore\spacing;
 /**
  * A block made of a few settings and a list of items, described by a schema.
  *
- * Fields have the types text, textarea, editor, image, url, colour, select and icon.
+ * Fields have the types text, textarea, editor, image, images, url, colour, select, icon, target, date, datetime,
+ * decimal, category, categories, user, users, course and courses.
  * The options of a select are given in "options" (value => label), icons come from local_educacore\safe::icons().
  *
  * @package    local_educacore
@@ -222,6 +223,40 @@ abstract class items_block extends base {
                 return array_key_exists((string) $raw, $def['options'] ?? []) ? (string) $raw : '';
             case 'icon':
                 return safe::icons()[(string) $raw] ?? '';
+            case 'date':
+            case 'datetime':
+                $stamp = is_numeric($raw) ? (int) $raw : 0;
+                $format = $def['type'] === 'datetime' ? 'strftimedatetime' : 'strftimedaydate';
+                return $stamp > 0 ? userdate($stamp, get_string($format, 'langconfig')) : '';
+            case 'decimal':
+                return is_numeric($raw) ? (string) (float) $raw : '';
+            case 'category':
+                return self::category_data((int) (is_array($raw) ? 0 : $raw));
+            case 'categories':
+                $cards = [];
+                foreach (is_array($raw) ? $raw : [] as $id) {
+                    $card = self::category_data((int) $id);
+                    if ($card) {
+                        $cards[] = $card;
+                    }
+                }
+                return $cards;
+            case 'course':
+                $courseid = is_array($raw) ? 0 : (int) $raw;
+                $course = $courseid > 1 ? get_course($courseid, false) : null;
+                if (!$course || !\core_course_category::can_view_course_info($course)) {
+                    return [];
+                }
+                $context = \context_course::instance($course->id);
+                return [
+                    'name' => format_string($course->fullname, true, ['context' => $context]),
+                    'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
+                ];
+            case 'user':
+                $cards = $this->user_cards(is_array($raw) ? [] : [$raw]);
+                return $cards ? reset($cards) : [];
+            case 'users':
+                return $this->user_cards(is_array($raw) ? $raw : []);
             case 'courses':
                 $ids = is_array($raw) ? $raw : [];
                 return array_values(array_unique(array_filter(array_map('intval', $ids))));
@@ -283,10 +318,153 @@ abstract class items_block extends base {
         }
         $data['items'] = $items;
         $data['hasitems'] = !empty($items);
+        $data['hasusers'] = !empty($data['users']);
+        if (!empty($schema['posts'])) {
+            $data['posts'] = $this->blog_posts((int) $schema['posts']);
+            $data['hasposts'] = !empty($data['posts']);
+        }
+        if (!empty($schema['news'])) {
+            $data['news'] = $this->site_news((int) $schema['news']);
+            $data['hasnews'] = !empty($data['news']);
+        }
+        if (!empty($schema['search'])) {
+            $allowed = has_capability('moodle/search:query', \context_system::instance());
+            $data['searchenabled'] = \core_search\manager::is_global_search_enabled() && $allowed;
+        }
+        $data['uniqid'] = \html_writer::random_id('educa');
+        foreach ($schema['block'] ?? [] as $name => $def) {
+            if (in_array($def['type'], ['images', 'editor'])) {
+                $data['has' . $name] = !empty($data[$name]);
+            }
+        }
         $data['name'] = str_replace('_', '-', $this->component()) . '-' . $this->instance->id;
         $data['cssclass'] = spacing::css_class($this->config);
         $data['inlinestyle'] = trim(spacing::margin_style($this->config) . ' ' . self::colour_style($colours));
         return $data;
+    }
+
+    /**
+     * The latest discussions of the site news forum the current user may read.
+     *
+     * @param int $limit Number of discussions, at most 12.
+     * @return array
+     */
+    protected function site_news(int $limit): array {
+        global $CFG, $DB;
+
+        require_once($CFG->dirroot . '/mod/forum/lib.php');
+        $forum = forum_get_course_forum(SITEID, 'news');
+        $cm = $forum ? get_coursemodule_from_instance('forum', $forum->id, SITEID) : null;
+        if (!$cm || !get_fast_modinfo(SITEID)->get_cm($cm->id)->uservisible) {
+            return [];
+        }
+        $context = \context_module::instance($cm->id);
+        if (!has_capability('mod/forum:viewdiscussion', $context)) {
+            return [];
+        }
+        $now = time();
+        $sql = "SELECT d.id, d.name, d.timemodified, p.message, p.messageformat
+                  FROM {forum_discussions} d
+                  JOIN {forum_posts} p ON p.id = d.firstpost
+                 WHERE d.forum = :forum AND d.timestart <= :now1 AND (d.timeend = 0 OR d.timeend > :now2)
+              ORDER BY d.timemodified DESC";
+        $params = ['forum' => $forum->id, 'now1' => $now, 'now2' => $now];
+        $items = [];
+        foreach ($DB->get_records_sql($sql, $params, 0, min(12, $limit)) as $row) {
+            $message = format_text($row->message, $row->messageformat, ['context' => $context]);
+            $items[] = [
+                'subject' => format_string($row->name, true, ['context' => $context]),
+                'summary' => shorten_text(html_to_text($message, 0, false), 160),
+                'url' => (new \moodle_url('/mod/forum/discuss.php', ['d' => $row->id]))->out(false),
+                'date' => userdate($row->timemodified, get_string('strftimedaydate', 'langconfig')),
+            ];
+        }
+        return $items;
+    }
+
+    /**
+     * The latest blog entries the current user may read.
+     *
+     * Only entries published to the whole site (to logged in users) or to the world are used.
+     *
+     * @param int $limit Number of entries, at most 12.
+     * @return array
+     */
+    protected function blog_posts(int $limit): array {
+        global $CFG, $DB;
+
+        $systemcontext = \context_system::instance();
+        if (empty($CFG->enableblogs) || !has_capability('moodle/blog:view', $systemcontext)) {
+            return [];
+        }
+        $states = isloggedin() && !isguestuser() ? ['site', 'public'] : ['public'];
+        [$insql, $params] = $DB->get_in_or_equal($states, SQL_PARAMS_NAMED);
+        $fields = 'id, subject, summary, summaryformat, created';
+        $select = "module = 'blog' AND publishstate $insql";
+        $rows = $DB->get_records_select('post', $select, $params, 'created DESC', $fields, 0, min(12, $limit));
+        $posts = [];
+        foreach ($rows as $row) {
+            $summary = format_text($row->summary, $row->summaryformat, ['context' => $systemcontext]);
+            $posts[] = [
+                'subject' => format_string($row->subject, true, ['context' => $systemcontext]),
+                'summary' => shorten_text(html_to_text($summary, 0, false), 160),
+                'url' => (new \moodle_url('/blog/index.php', ['entryid' => $row->id]))->out(false),
+                'date' => userdate($row->created, get_string('strftimedaydate', 'langconfig')),
+            ];
+        }
+        return $posts;
+    }
+
+    /**
+     * Name, address and number of courses of a category the current user may see.
+     *
+     * @param int $id Category id.
+     * @return array Empty when there is no such category or the user may not see it.
+     */
+    protected static function category_data(int $id): array {
+        $category = $id > 0 ? \core_course_category::get($id, IGNORE_MISSING) : null;
+        if (!$category) {
+            return [];
+        }
+        return [
+            'name' => $category->get_formatted_name(),
+            'url' => (new \moodle_url('/course/index.php', ['categoryid' => $category->id]))->out(false),
+            'count' => $category->get_courses_count(['recursive' => true]),
+        ];
+    }
+
+    /**
+     * Name, picture and (when the viewer may open it) profile address of the chosen users.
+     *
+     * Deleted and suspended accounts are left out.
+     *
+     * @param array $ids User ids.
+     * @return array
+     */
+    protected function user_cards(array $ids): array {
+        global $DB;
+        $ids = array_slice(array_values(array_unique(array_filter(array_map('intval', $ids)))), 0, 24);
+        if (!$ids) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $users = $DB->get_records_select('user', "id $insql AND deleted = 0 AND suspended = 0", $params);
+        $cards = [];
+        foreach ($ids as $id) {
+            if (empty($users[$id])) {
+                continue;
+            }
+            $user = $users[$id];
+            $card = [
+                'name' => fullname($user),
+                'picture' => (new \user_picture($user))->get_url($this->page)->out(false),
+            ];
+            if (user_can_view_profile($user)) {
+                $card['profileurl'] = (new \moodle_url('/user/profile.php', ['id' => $user->id]))->out(false);
+            }
+            $cards[] = $card;
+        }
+        return $cards;
     }
 
     /**

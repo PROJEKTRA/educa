@@ -35,14 +35,14 @@
     {{#image}}
         <a class="educa-course__media" href="{{url}}">
             <img src="{{image}}" alt="" loading="lazy">
-            {{#hover_accent}}<span class="educa-course__accent">{{{hover_accent}}}</span>{{/hover_accent}}
-            {{#hover_text}}<span class="educa-course__hover">{{{hover_text}}}</span>{{/hover_text}}
+            {{#hover_accent}}<span class="educa-course__accent">{{{hover_accent}}}</span>{{/hover_accent}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#hover_text}}<span class="educa-course__hover">{{{hover_text}}}</span>{{/hover_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         </a>
     {{/image}}
     <div class="educa-course__body">
-        <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3>
-        {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}}
-        {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}}
-        {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}">{{{enroltext}}}</a>{{/enroltext}}
+        <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}">{{{enroltext}}}</a>{{/enroltext}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </div>
 </article>

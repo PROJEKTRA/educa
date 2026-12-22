@@ -63,6 +63,37 @@ abstract class items_edit_form extends edit_form {
                 $options = ['subdirs' => 0, 'maxfiles' => $maxfiles, 'accepted_types' => ['web_image']];
                 $mform->addElement('filemanager', $element, $label, null, $options);
                 break;
+            case 'category':
+                $mform->addElement('select', $element, $label, [0 => ''] + \core_course_category::make_categories_list());
+                break;
+            case 'categories':
+                $list = \core_course_category::make_categories_list();
+                $mform->addElement('autocomplete', $element, $label, $list, ['multiple' => true]);
+                $mform->setType($element, PARAM_INT);
+                break;
+            case 'date':
+                $mform->addElement('date_selector', $element, $label, ['optional' => true]);
+                break;
+            case 'datetime':
+                $mform->addElement('date_time_selector', $element, $label, ['optional' => true]);
+                break;
+            case 'user':
+            case 'users':
+                $options = [
+                    'multiple' => $def['type'] === 'users',
+                    'ajax' => 'core_user/form_user_selector',
+                    'valuehtmlcallback' => function ($userid) {
+                        $user = \core_user::get_user($userid);
+                        return $user ? s(fullname($user)) : '';
+                    },
+                ];
+                $mform->addElement('autocomplete', $element, $label, [], $options);
+                $mform->setType($element, PARAM_INT);
+                break;
+            case 'course':
+                $mform->addElement('course', $element, $label, ['multiple' => false, 'includefrontpage' => false]);
+                $mform->setType($element, PARAM_INT);
+                break;
             case 'courses':
                 $mform->addElement('course', $element, $label, ['multiple' => true, 'includefrontpage' => false]);
                 $mform->setType($element, PARAM_INT);

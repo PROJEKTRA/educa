@@ -1,0 +1,19 @@
+.educa-parallax-testimonials {
+    background-size: cover;
+    background-position: center;
+}
+
+.educa-parallax-testimonials__track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.educa-parallax-testimonials__track > * {
+    flex: 0 0 22rem;
+    scroll-snap-align: start;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.9);
+}

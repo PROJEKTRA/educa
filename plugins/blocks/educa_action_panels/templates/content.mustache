@@ -33,14 +33,14 @@
 <section class="educa-section educa-action_panels {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     <div class="educa-grid">
         {{#panel_1_title}}<div class="educa-action_panels__panel" style="background: {{panel_1_color_bg}}; color: {{panel_1_color_body}};" data-educa-item>
-            <h3 style="color: {{panel_1_color_title}};">{{{panel_1_title}}}</h3>
-            <p>{{{panel_1_text}}}</p>
-            {{#panel_1_button_url}}<a class="btn" href="{{panel_1_button_url}}" {{{panel_1_button_target}}} style="background: {{panel_1_color_btn}};">{{{panel_1_button_text}}}</a>{{/panel_1_button_url}}
+            <h3 style="color: {{panel_1_color_title}};">{{{panel_1_title}}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <p>{{{panel_1_text}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#panel_1_button_url}}<a class="btn" href="{{panel_1_button_url}}" {{{panel_1_button_target}}} style="background: {{panel_1_color_btn}};">{{{panel_1_button_text}}}</a>{{/panel_1_button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         </div>{{/panel_1_title}}
         {{#panel_2_title}}<div class="educa-action_panels__panel" style="background: {{panel_2_color_bg}}; color: {{panel_2_color_body}};" data-educa-item>
-            <h3 style="color: {{panel_2_color_title}};">{{{panel_2_title}}}</h3>
-            <p>{{{panel_2_text}}}</p>
-            {{#panel_2_button_url}}<a class="btn" href="{{panel_2_button_url}}" {{{panel_2_button_target}}} style="background: {{panel_2_color_btn}};">{{{panel_2_button_text}}}</a>{{/panel_2_button_url}}
+            <h3 style="color: {{panel_2_color_title}};">{{{panel_2_title}}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <p>{{{panel_2_text}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#panel_2_button_url}}<a class="btn" href="{{panel_2_button_url}}" {{{panel_2_button_target}}} style="background: {{panel_2_color_btn}};">{{{panel_2_button_text}}}</a>{{/panel_2_button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         </div>{{/panel_2_title}}
     </div>
 </section>

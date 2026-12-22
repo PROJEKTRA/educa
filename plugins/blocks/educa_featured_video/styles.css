@@ -1,0 +1,35 @@
+.educa-featured-video__media {
+    position: relative;
+    display: block;
+}
+
+.educa-featured-video__media img {
+    width: 100%;
+    display: block;
+}
+
+.educa-featured-video__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--educa-color-overlay, rgba(0, 0, 0, 0.4));
+    color: #fff;
+    font-size: 3rem;
+}
+
+.educa-featured-video__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.educa-featured-video__title {
+    color: var(--educa-color-title, inherit);
+}
+
+.educa-featured-video__subtitle {
+    color: var(--educa-color-subtitle, inherit);
+}

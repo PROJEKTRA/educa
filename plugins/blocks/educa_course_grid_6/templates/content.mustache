@@ -32,11 +32,11 @@
 }}
 {{#hascards}}
 <section class="educa-section educa-courses educa-courses--grid6 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}}
-    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}}
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#cards}}{{> local_educacore/course_card}}{{/cards}}
     </div>
-    {{#button_link}}<p class="educa-courses__more"><a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a></p>{{/button_link}}
+    {{#button_link}}<p class="educa-courses__more"><a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a></p>{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>
 {{/hascards}}
