@@ -78,7 +78,8 @@ if ($ADMIN->fulltree) {
         $field->set_updatedcallback('theme_reset_all_caches');
         $settings->add($field);
     }
-    foreach (['showcoursecategory', 'showcoursestart'] as $name) {
+    $switches = ['showcoursecategory', 'showcoursestart', 'categorymenu', 'activitynavigation', 'profilecourses', 'profileviews'];
+    foreach ($switches as $name) {
         $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), '', 0));
     }
     $settings->add(new admin_setting_configtextarea('theme_educa/footermenu', $s('footermenu'), $s('footermenu_desc'), ''));

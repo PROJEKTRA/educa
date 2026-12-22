@@ -400,3 +400,106 @@ function theme_educa_get_setting_scss($theme): string {
     }
     return $scss;
 }
+
+/**
+ * The top level course categories as one entry of the main menu, in the format of the custom menu items.
+ *
+ * @return string Empty when there is no category the user may see.
+ */
+function theme_educa_category_menu(): string {
+    $lines = '';
+    foreach (array_slice(core_course_category::get(0)->get_children(), 0, 20) as $category) {
+        // In a custom menu line "|" separates the parts and leading hyphens give the depth.
+        $name = trim(str_replace(['|', "\r", "\n"], ' ', $category->name), ' -');
+        if ($name !== '') {
+            $url = new moodle_url('/course/index.php', ['categoryid' => $category->id]);
+            $lines .= "\n-{$name}|" . $url->out(false);
+        }
+    }
+    return $lines === '' ? '' : get_string('categories') . $lines;
+}
+
+/**
+ * The courses in which a user is listed as a course contact (teacher) and which the viewer may see.
+ *
+ * @param int $userid The user.
+ * @return array Course id => formatted name.
+ */
+function theme_educa_taught_courses(int $userid): array {
+    global $CFG, $DB;
+
+    if (empty($CFG->coursecontact)) {
+        return [];
+    }
+    [$insql, $params] = $DB->get_in_or_equal(explode(',', $CFG->coursecontact), SQL_PARAMS_NAMED);
+    $sql = "SELECT DISTINCT c.id, c.fullname, c.category, c.visible, c.sortorder
+              FROM {course} c
+              JOIN {context} ctx ON ctx.instanceid = c.id AND ctx.contextlevel = :level
+              JOIN {role_assignments} ra ON ra.contextid = ctx.id
+             WHERE ra.userid = :userid AND ra.roleid $insql
+          ORDER BY c.sortorder";
+    $params += ['level' => CONTEXT_COURSE, 'userid' => $userid];
+    $courses = [];
+    foreach ($DB->get_records_sql($sql, $params, 0, 50) as $course) {
+        if (core_course_category::can_view_course_info($course)) {
+            $courses[$course->id] = format_string($course->fullname, true, ['context' => context_course::instance($course->id)]);
+        }
+    }
+    return $courses;
+}
+
+/**
+ * Counts a view of a profile, once per session of the viewer. No address of the viewer is stored.
+ *
+ * @param int $userid Owner of the profile.
+ * @return int Number of views.
+ */
+function theme_educa_count_profile_view(int $userid): int {
+    global $SESSION, $USER;
+
+    $views = (int) get_user_preferences('theme_educa_profileviews', 0, $userid);
+    if (isloggedin() && !isguestuser() && $USER->id != $userid && empty($SESSION->theme_educa_viewed[$userid])) {
+        $SESSION->theme_educa_viewed[$userid] = true;
+        set_user_preference('theme_educa_profileviews', ++$views, $userid);
+    }
+    return $views;
+}
+
+/**
+ * Adds the taught courses and the number of views to the profile, when the theme settings ask for them.
+ *
+ * @param \core_user\output\myprofile\tree $tree Profile tree.
+ * @param stdClass $user Owner of the profile.
+ * @param bool $iscurrentuser Whether the viewer looks at the own profile.
+ * @param stdClass|null $course Course of the profile page.
+ */
+function theme_educa_myprofile_navigation(\core_user\output\myprofile\tree $tree, $user, $iscurrentuser, $course): void {
+    $items = [];
+    if (get_config('theme_educa', 'profilecourses')) {
+        $links = '';
+        foreach (theme_educa_taught_courses((int) $user->id) as $id => $name) {
+            $links .= html_writer::tag('li', html_writer::link(new moodle_url('/course/view.php', ['id' => $id]), $name));
+        }
+        if ($links !== '') {
+            $items['taughtcourses'] = html_writer::tag('ul', $links, ['class' => 'list-unstyled']);
+        }
+    }
+    if (get_config('theme_educa', 'profileviews')) {
+        $items['profileviews'] = (string) theme_educa_count_profile_view((int) $user->id);
+    }
+    if (!$items) {
+        return;
+    }
+    $category = 'theme_educa';
+    $tree->add_category(new \core_user\output\myprofile\category($category, get_string('pluginname', 'theme_educa')));
+    foreach ($items as $name => $content) {
+        $tree->add_node(new \core_user\output\myprofile\node(
+            $category,
+            'theme_educa_' . $name,
+            get_string($name === 'profileviews' ? 'profileviewcount' : $name, 'theme_educa'),
+            null,
+            null,
+            $content
+        ));
+    }
+}

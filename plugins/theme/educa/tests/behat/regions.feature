@@ -87,3 +87,17 @@ Feature: Educa block regions
     Then ".primary-navigation" "css_element" should not be visible
     And I change viewport size to "420x800"
     And "[data-target='theme_boost-drawers-primary']" "css_element" should not be visible
+
+  @javascript
+  Scenario: Course categories in the main menu and the number of views of a profile
+    Given the following config values are set as admin:
+      | categorymenu | 1 | theme_educa |
+      | profileviews | 1 | theme_educa |
+    And the following "categories" exist:
+      | name      | idnumber |
+      | Languages | LANG     |
+    And I log in as "admin"
+    When I am on site homepage
+    Then I should see "Categories" in the ".primary-navigation" "css_element"
+    And I follow "Profile" in the user menu
+    And I should see "Profile views"

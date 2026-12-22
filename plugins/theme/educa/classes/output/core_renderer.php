@@ -50,6 +50,25 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Previous and next activity. Core leaves them out when the course index is available; a setting brings them back.
+     *
+     * @return string
+     */
+    public function activity_navigation() {
+        $theme = $this->page->theme;
+        if (empty($theme->settings->activitynavigation)) {
+            return parent::activity_navigation();
+        }
+        $usescourseindex = $theme->usescourseindex;
+        $theme->usescourseindex = false;
+        try {
+            return parent::activity_navigation();
+        } finally {
+            $theme->usescourseindex = $usescourseindex;
+        }
+    }
+
+    /**
      * A region the first time it is asked for.
      *
      * @param string $region Region name.

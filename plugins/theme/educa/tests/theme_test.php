@@ -282,6 +282,78 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The category menu lists only the categories the user may see.
+     */
+    public function test_category_menu(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->getDataGenerator()->create_category(['name' => '-Languages | evening']);
+        $this->getDataGenerator()->create_category(['name' => 'Hidden area', 'visible' => 0]);
+        $this->setUser($this->getDataGenerator()->create_user());
+        $menu = theme_educa_category_menu();
+        $this->assertStringContainsString("\n-Languages   evening|" . $CFG->wwwroot, $menu);
+        $this->assertStringNotContainsString('Hidden area', $menu);
+    }
+
+    /**
+     * The profile shows the taught courses and counts a viewer once per session.
+     */
+    public function test_profile_details(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $teacher = $generator->create_user();
+        $course = $generator->create_course(['fullname' => 'Taught course']);
+        $hidden = $generator->create_course(['fullname' => 'Secret course', 'visible' => 0]);
+        $generator->enrol_user($teacher->id, $course->id, 'editingteacher');
+        $generator->enrol_user($teacher->id, $hidden->id, 'editingteacher');
+        $this->setUser($generator->create_user());
+
+        $tree = new \core_user\output\myprofile\tree();
+        theme_educa_myprofile_navigation($tree, $teacher, false, null);
+        $this->assertEmpty($tree->nodes);
+
+        set_config('profilecourses', 1, 'theme_educa');
+        set_config('profileviews', 1, 'theme_educa');
+        $this->assertSame([(int) $course->id], array_keys(theme_educa_taught_courses($teacher->id)));
+        theme_educa_myprofile_navigation($tree, $teacher, false, null);
+        $this->assertCount(2, $tree->nodes);
+        $this->assertSame(1, theme_educa_count_profile_view($teacher->id));
+        $this->setUser($generator->create_user());
+        $this->assertSame(1, theme_educa_count_profile_view($teacher->id), 'The same session counts once');
+        $this->setUser($teacher);
+        $this->assertSame(1, theme_educa_count_profile_view($teacher->id), 'The owner does not count');
+    }
+
+    /**
+     * Previous and next activity appear only when the setting is on.
+     */
+    public function test_activity_navigation(): void {
+        global $PAGE;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $generator->create_module('page', ['course' => $course->id]);
+        $second = $generator->create_module('page', ['course' => $course->id]);
+        $cm = get_fast_modinfo($course->id)->get_cm($second->cmid);
+
+        foreach ([0 => false, 1 => true] as $setting => $expected) {
+            set_config('activitynavigation', $setting, 'theme_educa');
+            theme_reset_all_caches();
+            $PAGE = new \moodle_page();
+            $PAGE->set_url('/mod/page/view.php', ['id' => $cm->id]);
+            $PAGE->set_cm($cm, $course);
+            $PAGE->set_pagelayout('incourse');
+            $html = $PAGE->get_renderer('core')->activity_navigation();
+            $this->assertSame($expected, $html !== '', "Setting {$setting}");
+        }
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

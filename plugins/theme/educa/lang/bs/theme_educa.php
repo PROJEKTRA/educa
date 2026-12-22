@@ -24,11 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['activitynavigation'] = 'Veze na prethodnu i sljedeću aktivnost';
 $string['backtotop'] = 'Nazad na vrh';
 $string['backtotop_desc'] = 'U podnožje dodaje vezu na vrh stranice.';
 $string['brandcolor'] = 'Boja brenda';
 $string['brandcolor_desc'] = 'Naglašena boja sajta.';
 $string['breadcrumbcaps'] = 'Putanja stranice velikim slovima';
+$string['categorymenu'] = 'Kategorije kurseva u glavnom meniju';
 $string['choosereadme'] = 'Educa, PROJEKTRA. Fork teme Edumy autora Cocoon, zasnovan na Boostu.';
 $string['configtitle'] = 'Educa';
 $string['exposeblocks'] = 'Dozvoli sve blokove svuda';
@@ -55,7 +57,10 @@ $string['primarymenu_all'] = 'Za sve';
 $string['primarymenu_desc'] = 'Ko vidi meni u gornjoj traci.';
 $string['primarymenu_loggedin'] = 'Samo za prijavljene';
 $string['primarymenu_none'] = 'Sakriven';
-$string['privacy:metadata'] = 'Tema Educa ne pohranjuje lične podatke.';
+$string['privacy:metadata:preference:profileviews'] = 'Broj pregleda profila korisnika. O posjetiocima se ne čuva ništa.';
+$string['profilecourses'] = 'Prikaži na profilu kurseve koje korisnik predaje';
+$string['profileviewcount'] = 'Pregledi profila';
+$string['profileviews'] = 'Prikaži na profilu broj pregleda';
 $string['rawscss'] = 'SCSS';
 $string['rawscss_desc'] = 'SCSS ili CSS dodan na kraj stilova.';
 $string['rawscsspre'] = 'Početni SCSS';
@@ -70,6 +75,7 @@ $string['secondarycolor_desc'] = 'Boja sekundarnih dugmadi i elemenata.';
 $string['showcoursecategory'] = 'Prikaži kategoriju na stranici kursa';
 $string['showcoursestart'] = 'Prikaži datum početka na stranici kursa';
 $string['social_desc'] = 'Adresa profila koja počinje s https://. Prazno sakriva vezu.';
+$string['taughtcourses'] = 'Predaje';
 $string['tiletext'] = 'Pločica {$a}: tekst';
 $string['tiletitle'] = 'Pločica {$a}: naslov';
 $string['tileurl'] = 'Pločica {$a}: adresa';
