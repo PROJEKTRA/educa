@@ -89,6 +89,61 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Makes the next page use the current theme settings.
+     *
+     * @Given /^the Educa theme caches are reset$/
+     */
+    public function the_educa_theme_caches_are_reset(): void {
+        theme_reset_all_caches();
+    }
+
+    /**
+     * Fails with everything found: a page that scrolls sideways, pictures that did not load, accessibility violations.
+     *
+     * @Then /^the Educa page has no layout or accessibility defects$/
+     */
+    public function the_educa_page_has_no_defects(): void {
+        $script = <<<'JS'
+return (function() {
+    var limit = document.documentElement.clientWidth + 1;
+    var found = [];
+    if (document.documentElement.scrollWidth > limit) {
+        document.querySelectorAll('.block *').forEach(function(element) {
+            var box = element.getBoundingClientRect();
+            if (box.width && box.right > limit && found.length < 12) {
+                found.push('too wide: ' + element.closest('.block').className + ' > ' + element.tagName + '.' + element.className);
+            }
+        });
+        found.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + (limit - 1));
+    }
+    document.querySelectorAll('.block img[src]').forEach(function(image) {
+        if (image.complete && !image.naturalWidth) {
+            found.push('broken picture: ' + image.src);
+        }
+    });
+    return found.join('; ');
+})();
+JS;
+        $defects = [];
+        foreach ([420, 1400] as $width) {
+            $this->getSession()->getDriver()->resizeWindow($width, 900);
+            $this->getSession()->wait(1000);
+            $found = $this->getSession()->evaluateScript($script);
+            if ($found) {
+                $defects[] = "At {$width} pixels: {$found}";
+            }
+        }
+        try {
+            $this->execute('behat_accessibility::run_axe_validation_for_tags', ['', '']);
+        } catch (\Exception $e) {
+            $defects[] = $e->getMessage();
+        }
+        if ($defects) {
+            throw new \Behat\Mink\Exception\ExpectationException(implode("\n", $defects), $this->getSession());
+        }
+    }
+
+    /**
      * Courses with pictures and prices, a teacher, news, an event and a blog entry for the blocks to show.
      *
      * @return array Ids: category, courses, users.

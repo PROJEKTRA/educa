@@ -61,6 +61,34 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
+    $picture = new admin_setting_configstoredfile(
+        'theme_educa/headingimage',
+        $s('headingimage'),
+        $s('headingimage_desc'),
+        'headingimage'
+    );
+    $menus = ['all' => $s('primarymenu_all'), 'loggedin' => $s('primarymenu_loggedin'), 'none' => $s('primarymenu_none')];
+    $looks = [
+        $picture,
+        new admin_setting_configcolourpicker('theme_educa/footercolour', $s('footercolour'), $s('footercolour_desc'), ''),
+        new admin_setting_configselect('theme_educa/primarymenu', $s('primarymenu'), $s('primarymenu_desc'), 'all', $menus),
+        new admin_setting_configcheckbox('theme_educa/breadcrumbcaps', $s('breadcrumbcaps'), '', 0),
+    ];
+    foreach ($looks as $field) {
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
+    }
+    foreach (['showcoursecategory', 'showcoursestart'] as $name) {
+        $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), '', 0));
+    }
+    $settings->add(new admin_setting_configtextarea('theme_educa/footermenu', $s('footermenu'), $s('footermenu_desc'), ''));
+    for ($i = 1; $i <= 4; $i++) {
+        foreach (['tiletitle' => PARAM_TEXT, 'tiletext' => PARAM_TEXT, 'tileurl' => PARAM_URL] as $name => $type) {
+            $title = get_string($name, 'theme_educa', $i);
+            $settings->add(new admin_setting_configtext('theme_educa/' . $name . $i, $title, '', '', $type));
+        }
+    }
+
     foreach (['backtotop', 'hidebreadcrumb'] as $name) {
         $field = new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s($name . '_desc'), 0);
         $field->set_updatedcallback('theme_reset_all_caches');
