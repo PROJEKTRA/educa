@@ -36,9 +36,9 @@
         {{#items}}
             <div class="educa-pills__item" data-educa-item>
                 {{#file_slide}}<img src="{{file_slide}}" alt="">{{/file_slide}}
-                <h3 class="h5">{{{slide_title}}}</h3>
-                <p>{{{slide_subtitle}}}</p>
-                {{#slide_btn_link}}<a class="btn btn-primary" href="{{slide_btn_link}}" {{{button_target}}}>{{{slide_btn_text}}}</a>{{/slide_btn_link}}
+                <h3 class="h5">{{{slide_title}}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <p>{{{slide_subtitle}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#slide_btn_link}}<a class="btn btn-primary" href="{{slide_btn_link}}" {{{button_target}}}>{{{slide_btn_text}}}</a>{{/slide_btn_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

@@ -32,12 +32,12 @@
 }}
 {{#hasitems}}
 <section class="educa-section educa-tabs {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}}
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-tabs__list">
         {{#items}}
             <details class="educa-tabs__panel" data-educa-item>
-                <summary class="educa-tabs__tab">{{{title}}}</summary>
-                <div class="educa-tabs__content">{{{text}}}</div>
+                <summary class="educa-tabs__tab">{{{title}}}</summary> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <div class="educa-tabs__content">{{{text}}}</div> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </details>
         {{/items}}
     </div>

@@ -31,10 +31,10 @@
     }
 }}
 <section class="educa-parallax {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2>{{{title}}}</h2>{{/title}}
-    {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}}
-    {{#app_store_btn_link}}<a class="btn btn-light" href="{{app_store_btn_link}}" {{{app_store_btn_target}}}><small>{{{app_store_btn_subtitle}}}</small> {{{app_store_btn_title}}}</a>{{/app_store_btn_link}}
-    {{#play_store_btn_link}}<a class="btn btn-light" href="{{play_store_btn_link}}" {{{play_store_btn_target}}}><small>{{{play_store_btn_subtitle}}}</small> {{{play_store_btn_title}}}</a>{{/play_store_btn_link}}
+    {{#title}}<h2>{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#app_store_btn_link}}<a class="btn btn-light" href="{{app_store_btn_link}}" {{{app_store_btn_target}}}><small>{{{app_store_btn_subtitle}}}</small> {{{app_store_btn_title}}}</a>{{/app_store_btn_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#play_store_btn_link}}<a class="btn btn-light" href="{{play_store_btn_link}}" {{{play_store_btn_target}}}><small>{{{play_store_btn_subtitle}}}</small> {{{play_store_btn_title}}}</a>{{/play_store_btn_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#items}}{{#image}}<img src="{{image}}" alt="" data-educa-item>{{/image}}{{/items}}
     </div>

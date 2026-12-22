@@ -1,0 +1,8 @@
+.educa-globalsearch {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.educa-globalsearch input[type="search"] {
+    flex: 1;
+}

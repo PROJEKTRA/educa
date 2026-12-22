@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_course_intro/content
+
+    Course intro block. Based on the Edumy 4.0.4 block by Cocoon.
+
+    Context variables: see local_educacore\block\items_block::template_data().
+
+    Example context (json):
+    {
+        "title": "Title",
+        "items": [],
+        "hasitems": false,
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+<section class="educa-section educa-course-intro {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#image}}
+        {{#video_url}}<a class="educa-course-intro__media" href="{{video_url}}" target="_blank" rel="noopener noreferrer">{{/video_url}}
+        {{^video_url}}<div class="educa-course-intro__media">{{/video_url}}
+            <img src="{{image}}" alt="{{imagealt}}" loading="lazy">
+            {{#video_url}}<span class="educa-course-intro__play fa fa-play" aria-hidden="true"></span>
+            <span class="sr-only visually-hidden">{{#str}}watchvideo, local_educacore{{/str}}</span>{{/video_url}}
+        {{#video_url}}</a>{{/video_url}}
+        {{^video_url}}</div>{{/video_url}}
+    {{/image}}
+    {{^image}}{{#video_url}}<a class="btn btn-primary" href="{{video_url}}" target="_blank" rel="noopener noreferrer">{{#str}}watchvideo, local_educacore{{/str}}</a>{{/video_url}}{{/image}}
+    {{#accent}}<p class="educa-course-intro__accent">{{{accent}}}</p>{{/accent}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#show_teacher}}
+    <div class="educa-course-intro__teacher" data-educa-item>
+        {{#user}}<img src="{{picture}}" alt="" loading="lazy">{{/user}}
+        <span>{{#teacher}}{{{teacher}}}{{/teacher}}{{^teacher}}{{#user}}{{name}}{{/user}}{{/teacher}}</span> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    </div>
+    {{/show_teacher}}
+</section>

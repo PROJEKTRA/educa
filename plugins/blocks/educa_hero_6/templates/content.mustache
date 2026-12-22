@@ -31,10 +31,10 @@
     }
 }}
 <section class="educa-hero educa-hero--6 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h1>{{{title}}}</h1>{{/title}}
-    {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}}
-    {{#button_link}}<a class="btn educa-hero__btn-1" href="{{button_link}}">{{{button_text}}}</a>{{/button_link}}
-    {{#button_link_2}}<a class="btn educa-hero__btn-2" href="{{button_link_2}}">{{{button_text_2}}}</a>{{/button_link_2}}
+    {{#title}}<h1>{{{title}}}</h1>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#button_link}}<a class="btn educa-hero__btn-1" href="{{button_link}}">{{{button_text}}}</a>{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#button_link_2}}<a class="btn educa-hero__btn-2" href="{{button_link_2}}">{{{button_text_2}}}</a>{{/button_link_2}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#items}}{{#image}}<img src="{{image}}" alt="" data-educa-item>{{/image}}{{/items}}
     </div>

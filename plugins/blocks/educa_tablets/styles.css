@@ -1,0 +1,42 @@
+.educa-tablets__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.educa-tablets__tile {
+    display: block;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--educa-color, #f4f6f8);
+    color: var(--educa-color-body, inherit);
+    text-decoration: none;
+}
+
+.educa-tablets__tile:hover,
+.educa-tablets__tile:focus {
+    background: var(--educa-color-hover, var(--educa-color, #e8ecf0));
+    color: var(--educa-color-body-hover, var(--educa-color-body, inherit));
+}
+
+.educa-tablets__icon {
+    font-size: 2rem;
+    color: var(--educa-color-icon, inherit);
+}
+
+.educa-tablets__tile:hover .educa-tablets__icon {
+    color: var(--educa-color-icon-hover, var(--educa-color-icon, inherit));
+}
+
+.educa-tablets__title {
+    color: var(--educa-color-title, inherit);
+}
+
+.educa-tablets__tile:hover .educa-tablets__title {
+    color: var(--educa-color-title-hover, var(--educa-color-title, inherit));
+}
+
+.educa-tablets__image {
+    max-width: 100%;
+    height: auto;
+}

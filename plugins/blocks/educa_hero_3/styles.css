@@ -1,0 +1,30 @@
+.educa-hero-3__slides {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.educa-hero-3__slides img {
+    flex: 0 0 100%;
+    width: 100%;
+    max-height: 28rem;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+.educa-hero-3__search {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 40rem;
+    margin: 1rem 0;
+}
+
+.educa-hero-3__search input[type="search"] {
+    flex: 1;
+}
+
+.educa-hero-3__features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1rem;
+}
