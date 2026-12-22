@@ -48,10 +48,13 @@ final class block_test extends \advanced_testcase {
      * Chosen users are shown with an escaped name; suspended and deleted accounts are not shown.
      */
     public function test_users_are_shown_safely(): void {
+        global $DB;
         $this->resetAfterTest();
         $this->setAdminUser();
         $generator = $this->getDataGenerator();
-        $shown = $generator->create_user(['firstname' => 'Ana<script>x</script>', 'lastname' => 'Vidic']);
+        $shown = $generator->create_user(['firstname' => 'Ana', 'lastname' => 'Vidic']);
+        // The generator refuses tags in a name, so the unsafe name is written directly.
+        $DB->set_field('user', 'firstname', 'Ana<script>x</script>', ['id' => $shown->id]);
         $suspended = $generator->create_user(['firstname' => 'Suspendovan', 'suspended' => 1]);
         $deleted = $generator->create_user(['firstname' => 'Obrisan']);
         delete_user($deleted);

@@ -12,3 +12,5 @@
 node_modules/
 vendor/
 .impeccable/config.local.json
+
+/dist/

@@ -27,7 +27,9 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje poslije zadnjeg CI-ja
 
-Zadnji CI-provjereni commit je `6fed1a7` (run `50987115430`). Svi blokovi i dodatak `local_projektra_formbuilder` dodani poslije toga (događaji, istaknute objave, ocjena kursa, hero 4, slider 1 video, pretplata, kontakt, filteri, moje narudžbe, pregledi profila, nedavni kursevi, forma) postoje samo lokalno, prošli su `php -l`, provjeru dužine redova, ravnotežu Mustache sekcija i jezičnih datoteka, ali NISU prošli CI. Do tada se ne smiju smatrati provjerenima.
+CI run `51043935483` na commitu `f118802` (stupanj `standard`: Moodle 5.3 s PostgreSQL i Behat, plus MariaDB bez Behata) je prošao u cijelosti: instalacija, statičke provjere, Grunt, PHPUnit i Behat te Semgrep, Gitleaks i Trivy. U tom runu su pronađeni i popravljeni: redoslijed interfejsa u privacy providerima, nedostajući docblock, upit cijene koji nije radio na PostgreSQL-u (`cost` je tekstualno polje) i prazan šablon bloka `recent_courses`. Svaki nalaz je pokriven PHPUnit testom koji je prije popravka padao. 
+
+`full` run `51046131467` (commit `f118802`): Moodle 5.0 (PHP 8.4 PostgreSQL, PHP 8.2 MariaDB), 5.1 (isto) i 5.2 (PHP 8.4 PostgreSQL) su prošli u cijelosti. Pali su: Moodle 5.2 s PHP 8.2 (greška u matrici: 5.2 traži PHP 8.3 ili novije, instalacija nije počela) i Moodle 4.5 na PostgreSQL i MariaDB (pet testova bloka korisnika; 4.5 javlja `debugging()` kad generator dobije ime s oznakama). Oba nalaza su popravljena (matrica: 5.2 s PHP 8.4 i 8.3; testovi upisuju nesigurno ime izravno u bazu) i čekaju novi `full` run. Dok on ne prođe, kompatibilnost se tvrdi samo za 5.0, 5.1 i 5.3 (PostgreSQL) te 5.0, 5.1 i 5.3 (MariaDB); 4.5 i 5.2 s MariaDB nisu potvrđeni.
 
 ## Nije testirano
 

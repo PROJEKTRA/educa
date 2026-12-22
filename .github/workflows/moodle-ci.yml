@@ -31,7 +31,7 @@ concurrency:
 env:
   # Neueste Version zuerst, PHP jeweils höchste vor niedrigster unterstützter Version
   MOODLE_MATRIX: >-
-    ${{ vars.MOODLE_MATRIX || '[{"branch":"MOODLE_503_STABLE","php":["8.4","8.3"]},{"branch":"MOODLE_502_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_501_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_500_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_405_STABLE","php":["8.3","8.1"]}]' }}
+    ${{ vars.MOODLE_MATRIX || '[{"branch":"MOODLE_503_STABLE","php":["8.4","8.3"]},{"branch":"MOODLE_502_STABLE","php":["8.4","8.3"]},{"branch":"MOODLE_501_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_500_STABLE","php":["8.4","8.2"]},{"branch":"MOODLE_405_STABLE","php":["8.3","8.1"]}]' }}
 
 jobs:
   plan:
