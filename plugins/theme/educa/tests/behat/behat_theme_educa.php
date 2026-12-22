@@ -138,6 +138,10 @@ JS;
         } catch (\Exception $e) {
             $defects[] = $e->getMessage();
         }
+        // The core step does nothing when accessibility testing is switched off; a pass must mean it ran.
+        if (!$this->getSession()->evaluateScript("return !!document.querySelector('script[data-purpose=\"axe\"]');")) {
+            $defects[] = 'The accessibility check did not run.';
+        }
         if ($defects) {
             throw new \Behat\Mink\Exception\ExpectationException(implode("\n", $defects), $this->getSession());
         }

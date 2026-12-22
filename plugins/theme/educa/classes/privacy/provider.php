@@ -16,20 +16,40 @@
 
 namespace theme_educa\privacy;
 
+use core_privacy\local\metadata\collection;
+use core_privacy\local\request\writer;
+
 /**
- * Privacy provider: no personal data is stored.
+ * Privacy provider: the number of views of a profile is kept as a preference of its owner.
  *
  * @package    theme_educa
  * @copyright  2026 PROJEKTRA
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements \core_privacy\local\metadata\null_provider {
+class provider implements
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\user_preference_provider {
     /**
-     * Reason no data is stored.
+     * Describes the stored data.
      *
-     * @return string
+     * @param collection $collection Collection to add to.
+     * @return collection
      */
-    public static function get_reason(): string {
-        return 'privacy:metadata';
+    public static function get_metadata(collection $collection): collection {
+        $collection->add_user_preference('theme_educa_profileviews', 'privacy:metadata:preference:profileviews');
+        return $collection;
+    }
+
+    /**
+     * Exports the preference of a user.
+     *
+     * @param int $userid The user.
+     */
+    public static function export_user_preferences(int $userid) {
+        $views = get_user_preferences('theme_educa_profileviews', null, $userid);
+        if ($views !== null) {
+            $description = get_string('privacy:metadata:preference:profileviews', 'theme_educa');
+            writer::export_user_preference('theme_educa', 'theme_educa_profileviews', $views, $description);
+        }
     }
 }

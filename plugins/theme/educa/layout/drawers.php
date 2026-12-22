@@ -24,6 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+if (!empty($PAGE->theme->settings->categorymenu)) {
+    // Only for this request: Boost builds the main menu from the custom menu items.
+    $CFG->custommenuitems = trim(($CFG->custommenuitems ?? '') . "\n" . theme_educa_category_menu());
+}
+
 $fullwidthtop = theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-top');
 if ($PAGE->pagelayout === 'mydashboard') {
     $fullwidthtop = theme_educa_dashboard_tiles($PAGE->theme) . $fullwidthtop;

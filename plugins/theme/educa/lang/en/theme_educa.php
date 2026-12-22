@@ -24,11 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['activitynavigation'] = 'Links to the previous and next activity';
 $string['backtotop'] = 'Back to top';
 $string['backtotop_desc'] = 'Adds a link to the top of the page to the footer.';
 $string['brandcolor'] = 'Brand colour';
 $string['brandcolor_desc'] = 'The accent colour of the site.';
 $string['breadcrumbcaps'] = 'Breadcrumb in capital letters';
+$string['categorymenu'] = 'Course categories in the main menu';
 $string['choosereadme'] = 'Educa by PROJEKTRA. A fork of the Edumy theme by Cocoon, built on Boost.';
 $string['configtitle'] = 'Educa';
 $string['exposeblocks'] = 'Allow every block everywhere';
@@ -55,7 +57,10 @@ $string['primarymenu_all'] = 'For everyone';
 $string['primarymenu_desc'] = 'Who sees the menu in the top bar.';
 $string['primarymenu_loggedin'] = 'Only for logged in users';
 $string['primarymenu_none'] = 'Hidden';
-$string['privacy:metadata'] = 'The Educa theme does not store any personal data.';
+$string['privacy:metadata:preference:profileviews'] = 'Number of views of the user profile. Nothing about the viewers is stored.';
+$string['profilecourses'] = 'Show the taught courses on user profiles';
+$string['profileviewcount'] = 'Profile views';
+$string['profileviews'] = 'Show the number of views on user profiles';
 $string['rawscss'] = 'Raw SCSS';
 $string['rawscss_desc'] = 'SCSS or CSS added at the end of the stylesheet.';
 $string['rawscsspre'] = 'Raw initial SCSS';
@@ -70,6 +75,7 @@ $string['secondarycolor_desc'] = 'The colour of secondary buttons and elements.'
 $string['showcoursecategory'] = 'Show the category on the course page';
 $string['showcoursestart'] = 'Show the start date on the course page';
 $string['social_desc'] = 'Address of the profile, starting with https://. Empty hides the link.';
+$string['taughtcourses'] = 'Teaches';
 $string['tiletext'] = 'Dashboard tile {$a}: text';
 $string['tiletitle'] = 'Dashboard tile {$a}: title';
 $string['tileurl'] = 'Dashboard tile {$a}: address';
