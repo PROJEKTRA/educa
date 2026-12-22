@@ -30,7 +30,10 @@ final class all_blocks_test extends \advanced_testcase {
     /** @var string Text that must never reach the page as markup. */
     private const EVILTEXT = 'Sample <script>alert(1)</script>" onmouseover="alert(2)';
 
-    /** @var array Ids of the test data: course, category and user. */
+    /** @var string[] Blocks that show something only on the page of a course. */
+    private const COURSEPAGE = ['educa_course_details', 'educa_course_rating'];
+
+    /** @var array Ids of the test data: course, category, user and form. */
     private array $data = [];
 
     /**
@@ -45,6 +48,7 @@ final class all_blocks_test extends \advanced_testcase {
             'course' => (int) $generator->create_course(['category' => $category->id, 'fullname' => 'Sample course'])->id,
             'user' => (int) $generator->create_user()->id,
         ];
+        $this->create_content();
 
         $problems = [];
         foreach (array_keys(\core_component::get_plugin_list('block')) as $name) {
@@ -77,7 +81,8 @@ final class all_blocks_test extends \advanced_testcase {
         $first = $this->instance($name);
         $second = $this->instance($name);
         $schema = $first instanceof items_block ? $first->schema() : [];
-        $variants = 1;
+        // Blocks without a schema have style settings of their own, with up to three values.
+        $variants = $schema ? 1 : 3;
         foreach (array_merge($schema['block'] ?? [], $schema['item'] ?? []) as $def) {
             if ($def['type'] === 'select') {
                 $variants = max($variants, min(8, count($def['options'] ?? [])));
@@ -117,6 +122,9 @@ final class all_blocks_test extends \advanced_testcase {
     private function instance(string $name): \block_base {
         $page = new \moodle_page();
         $page->set_url('/');
+        if (in_array($name, self::COURSEPAGE)) {
+            $page->set_course(get_course($this->data['course']));
+        }
         $record = $this->getDataGenerator()->create_block($name, ['parentcontextid' => \context_system::instance()->id]);
         return block_instance($name, $record, $page);
     }
@@ -161,7 +169,101 @@ final class all_blocks_test extends \advanced_testcase {
         if ($block instanceof items_block) {
             $this->add_files($block);
         }
-        return (object) $config;
+        if (isset($schema['block']['form'])) {
+            $config['form'] = (string) $this->data['form'];
+        }
+        return (object) ($this->own_settings($block, $variant, $evil) + $config);
+    }
+
+    /**
+     * Settings of the blocks that do not describe them with a schema.
+     *
+     * @param \block_base $block The block.
+     * @param int $variant Which style to take.
+     * @param bool $evil Whether the values try to break out of the page.
+     * @return array
+     */
+    private function own_settings(\block_base $block, int $variant, bool $evil): array {
+        $text = $evil ? self::EVILTEXT : 'Sample text';
+        $editor = ['text' => '<p>Sample paragraph</p>', 'format' => FORMAT_HTML];
+        switch ($block->name()) {
+            case 'educa_about_1':
+                $this->add_file($block->context->id, 'block_educa_about_1', 'content', 0);
+                return ['body' => $editor, 'imagealt' => $text, 'style' => (string) ($variant % 2)];
+            case 'educa_custom_html':
+                return ['body' => $editor, 'style' => (string) ($variant % 3)];
+            case 'educa_accordion':
+                $settings = ['slidesnumber' => 3];
+                for ($i = 1; $i <= 3; $i++) {
+                    $settings['title' . $i] = $text;
+                    $settings['text' . $i] = $editor;
+                }
+                return $settings;
+        }
+        return [];
+    }
+
+    /**
+     * The content that data blocks read: a paid and rated course with a teacher, news, events, a blog entry and a form.
+     */
+    private function create_content(): void {
+        global $CFG, $DB;
+
+        require_once($CFG->dirroot . '/mod/forum/lib.php');
+        require_once($CFG->dirroot . '/calendar/lib.php');
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $admin = (int) get_admin()->id;
+        $courseid = $this->data['course'];
+        $generator->enrol_user($admin, $courseid);
+        $generator->enrol_user($this->data['user'], $courseid, 'editingteacher');
+
+        $manual = ['courseid' => $courseid, 'enrol' => 'manual'];
+        $DB->set_field('enrol', 'cost', '25', $manual);
+        $DB->set_field('enrol', 'currency', 'EUR', $manual);
+        \block_educa_course_rating\rating::save($courseid, $admin, 4);
+        $DB->insert_record('user_lastaccess', (object) ['userid' => $admin, 'courseid' => $courseid, 'timeaccess' => time()]);
+        $DB->insert_record('payments', (object) [
+            'component' => 'enrol_fee',
+            'paymentarea' => 'fee',
+            'itemid' => $DB->get_field('enrol', 'id', $manual),
+            'userid' => $admin,
+            'amount' => '25',
+            'currency' => 'EUR',
+            'accountid' => 1,
+            'gateway' => 'paypal',
+            'timecreated' => time(),
+            'timemodified' => time(),
+        ]);
+
+        set_config('enableglobalsearch', 1);
+        set_config('enableblogs', 1);
+        $DB->insert_record('post', (object) [
+            'module' => 'blog',
+            'userid' => $admin,
+            'subject' => 'Sample entry',
+            'summary' => '<p>Sample entry text</p>',
+            'summaryformat' => FORMAT_HTML,
+            'publishstate' => 'site',
+            'created' => time(),
+            'lastmodified' => time(),
+        ]);
+        \calendar_event::create((object) [
+            'name' => 'Sample event',
+            'eventtype' => 'site',
+            'courseid' => SITEID,
+            'userid' => $admin,
+            'timestart' => time() + DAYSECS,
+        ], false);
+        $forum = forum_get_course_forum(SITEID, 'news');
+        $generator->get_plugin_generator('mod_forum')->create_discussion([
+            'course' => SITEID,
+            'forum' => $forum->id,
+            'userid' => $admin,
+            'name' => 'Sample news',
+        ]);
+        $definition = "text|fullname|Your name|required\nselect|topic|Topic|optional|One,Two\ncheckbox|agree|I agree|required";
+        $this->data['form'] = \local_projektra_formbuilder\manager::create_form('Sample form', $definition);
     }
 
     /**
@@ -217,21 +319,32 @@ final class all_blocks_test extends \advanced_testcase {
      * @param items_block $block The block.
      */
     private function add_files(items_block $block): void {
-        $storage = get_file_storage();
         foreach ($block->image_fields() as [$area, , $itemid]) {
-            $file = [
-                'contextid' => $block->context->id,
-                'component' => $block->component(),
-                'filearea' => $area,
-                'itemid' => $itemid,
-                'filepath' => '/',
-                'filename' => 'sample.png',
-            ];
-            $path = [$file['contextid'], $file['component'], $area, $itemid, '/', 'sample.png'];
-            if (!$storage->file_exists(...$path)) {
-                $storage->create_file_from_string($file, 'picture');
-            }
+            $this->add_file($block->context->id, $block->component(), $area, $itemid);
         }
+    }
+
+    /**
+     * Stores one picture, unless it is there already.
+     *
+     * @param int $contextid Context of the block.
+     * @param string $component Component of the block.
+     * @param string $area File area.
+     * @param int $itemid Item number.
+     */
+    private function add_file(int $contextid, string $component, string $area, int $itemid): void {
+        $storage = get_file_storage();
+        if ($storage->file_exists($contextid, $component, $area, $itemid, '/', 'sample.png')) {
+            return;
+        }
+        $storage->create_file_from_string([
+            'contextid' => $contextid,
+            'component' => $component,
+            'filearea' => $area,
+            'itemid' => $itemid,
+            'filepath' => '/',
+            'filename' => 'sample.png',
+        ], 'picture');
     }
 
     /**
