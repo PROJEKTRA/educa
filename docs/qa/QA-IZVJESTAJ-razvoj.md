@@ -2,43 +2,51 @@
 
 Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
-## Šta je stvarno pokrenuto (GitHub Actions, Moodle 4.5.17 i 5.3.2)
+## Šta se provjerava (GitHub Actions)
 
-| Vrsta testa | Rezultat | Napomena |
+| Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
-| Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache) | prošle za sve pushane blokove | zadnji zeleni run `50929086735` (commit `f5a63c2`) |
-| Unit i integracijski testovi (PHPUnit) | prošli | provjeravaju sigurnost ispisa (XSS, `javascript:` adrese, ograničenje broja stavki) i vidljivost kurseva |
-| End-to-end (Behat) | 4 scenarija prošla na staroj CI konfiguraciji | dodavanje bloka kroz sučelje i kroz generator, konfiguracija, prikaz u regiji |
-| Sigurnosni testovi | run `50987115430`: Semgrep, Gitleaks, Trivy i image provjera prošli | Semgrep je prošao tek nakon anotacija uz obrazloženje; anotacije treba pregledati sigurnosni recenzent |
-| Grunt (SCSS, Gherkin) | prošao u run `50987115430` | poziv bez putanje |
-| Performanse | nisu pokrenute | traže staging (`STAGING_URL`) |
+| Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
+| Unit i integracijski testovi (PHPUnit) | svaki dodatak; uz to test koji renderuje svaki Educa blok s popunjenim postavkama (ubacivanje HTML-a i skripti, prazne veze, imena elemenata, labele, dupli `id`) | prolaze |
+| End-to-end (Behat) | dodavanje i podešavanje blokova, regije, postavke teme u administraciji, podnožje | prolaze na PostgreSQL poslovima |
+| Pristupačnost (axe, u Behatu) | jedan konfigurisan blok na naslovnici | prošlo; ostali blokovi nisu provjereni axeom |
+| Performanse | broj upita nad bazom za kartice kurseva (4 i 24 kursa) | prošlo; opterećenje i vrijeme odziva nisu mjereni |
+| Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
 ## Nalazi
 
-| # | Nalaz | Težina | Popravka | Test prije/poslije | Status |
+| # | Nalaz | Težina | Popravka | Test | Status |
 |---|---|---|---|---|---|
-| 1 | Semgrep: neescapirani `{{{ }}}` u šablonima blokova | srednja | vrijednosti prolaze `format_string`/`format_text`; šabloni anotirani | PHPUnit provjere XSS; Semgrep run zelen | zatvoren (run 50987115430) |
-| 2 | Grunt: poziv s putanjom | nizak | poziv bez putanje | run zelen | zatvoren |
-| 3 | Testovi blokova bez sadržaja stavki (šablon se ne prikazuje) i test tijela kursa u povjerenom kontekstu | nizak (test) | testovi prepravljeni | PHPUnit run: preostao samo test predavača, popravljen lokalno | u provjeri |
+| 1 | Semgrep: neescapirani `{{{ }}}` u šablonima blokova | srednja | vrijednosti prolaze `format_string`/`format_text`; šabloni anotirani | PHPUnit provjere XSS; Semgrep | zatvoren |
+| 2 | Grunt: poziv s putanjom | niska | poziv bez putanje | Grunt | zatvoren |
+| 3 | Testovi blokova bez sadržaja stavki | niska (test) | testovi prepravljeni | PHPUnit | zatvoren |
+| 4 | **Stranica postavki teme nije postojala u administraciji**: nijedna postavka teme nije se mogla podesiti kroz sučelje | visoka | `settings.php` pravi vlastitu stranicu | `test_settings_page_loads` (pao prije popravke, run `51134649437`) i Behat scenarij kroz administraciju | zatvoren |
+| 5 | Tekst i društvene mreže podnožja bili su sakriveni u Boostovom prozoru pomoći | srednja | podnožje se ispisuje na stranici | Behat scenarij (dodan uz popravku, nije pokrenut na starom kodu) | zatvoren |
+| 6 | "Raw initial SCSS" se kompajlirao dvaput | niska | callback više ne poziva Boostov drugi put | `test_initial_scss_appears_once` (pao prije, run `51132328827`) | zatvoren |
+| 7 | Devet blokova zvalo funkciju zastarjelu od Moodlea 5.3 | niska | `core\\user::can_view_profile` uz staru funkciju za starije verzije | test svih blokova (pao prije) | zatvoren |
+| 8 | `slider_3`: veza s praznom adresom | niska | bez adrese se ispisuje samo tekst | test svih blokova (pao prije) | zatvoren |
+| 9 | Kartice kurseva: 3 upita po kursu (72 upita za 24 kursa) | srednja | kursevi i metode upisa čitaju se jednom za sve kartice | `performance_test` (pao prije, run `51127306829`) i test cijena | zatvoren |
 
 ## Napomena o povjerenom sadržaju
 
 Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste se (`noclean`), kao kod Moodleovog HTML bloka: samo korisnici koji smiju uređivati blokove mogu unijeti HTML. U korisničkom kontekstu tekst se čisti. Ovo je namjerno i treba ostati dokumentirano u sigurnosnom pregledu.
 
-## Stanje poslije zadnjeg CI-ja
+## Stanje CI-ja
 
-`full` run `51053596270` na commitu `cf6c8c6` je prošao u cijelosti na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na PostgreSQL poslovima te Semgrep, Gitleaks, Trivy i SBOM. Standardni run `51050164142` na istom commitu je također zelen.
+`full` run `51154829307` na commitu `23825bd` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na PostgreSQL poslovima te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `23825bd` mijenjaju samo dokumentaciju.
 
-Nalazi koje je CI otkrio na putu i koji su popravljeni uz test: redoslijed interfejsa u privacy providerima, nedostajući docblock, upit cijene koji nije radio na PostgreSQL-u, prazan šablon `recent_courses`, PHP verzija 5.2 u matrici i pet testova bloka korisnika na 4.5. Nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi popravljeni; za slučaj dvostrukog klika na ocjenu nema posebnog testa.
+Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Slučaj dvostrukog klika na ocjenu sada ima test.
+
+Od ovog stanja nije otvoren nijedan poznati nalaz. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
-- Moodle 5.0, 5.1, 5.2 (nikad pokrenuti), PHP 8.1, 8.2, MariaDB, Firefox profil.
-- Stupanj `full` pipeline-a nikad nije pokrenut.
-- Izgled u pregledniku: nijedan blok nije vizualno provjeren; nije provjerena ni pristupačnost (axe, tipkovnica, čitač ekrana).
-- Obrasci blokova u uređivaču (npr. odabir korisnika), jer testovi ne renderiraju formu.
-- Performanse, opterećenje, ZAP/DAST.
+- Izgled u pregledniku: nijedan blok ni postavka teme nisu vizualno provjereni; tipkovnica i čitač ekrana nisu provjereni.
+- Firefox profil; Behat na MariaDB.
+- Opterećenje i vrijeme odziva, ZAP/DAST.
+- Učitavanje vlastitih slika pozadine i fontova kroz preglednik (font je provjeren samo u stylesheetu).
 - Migracija sa starih instalacija (nije u opsegu).
+- Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 
 ## Uvjeti za izdanje
