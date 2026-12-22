@@ -72,6 +72,7 @@ class block_educa_accordion extends \local_educacore\block\base {
             $text = file_rewrite_pluginfile_urls($text, 'pluginfile.php', $this->context->id, $this->component(), 'content', $i);
             $options = ['context' => $this->context, 'noclean' => $this->content_is_trusted()];
             $items[] = [
+                'number' => $i,
                 'title' => format_string($config->{'title' . $i} ?? '', true, ['context' => $this->context]),
                 'body' => format_text($text, $config->$field['format'] ?? FORMAT_HTML, $options),
             ];

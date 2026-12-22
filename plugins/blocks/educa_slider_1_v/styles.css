@@ -3,3 +3,8 @@
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1rem;
 }
+
+.educa-slider-1-v__image {
+    max-width: 100%;
+    height: auto;
+}

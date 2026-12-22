@@ -37,7 +37,7 @@
     <p class="educa-rating__average">{{average}} <small>{{#str}}ratingcount, block_educa_course_rating, {{count}}{{/str}}</small></p>
     <ul class="educa-rating__bars">
         {{#distribution}}
-        <li data-educa-item><span>{{#str}}stars, block_educa_course_rating, {{stars}}{{/str}}</span><progress max="100" value="{{percent}}"></progress><span>{{number}}</span></li>
+        <li data-educa-item><span>{{#str}}stars, block_educa_course_rating, {{stars}}{{/str}}</span><progress max="100" value="{{percent}}" aria-hidden="true"></progress><span>{{number}}</span></li>
         {{/distribution}}
     </ul>
     {{/hasratings}}

@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['amount'] = 'Iznos';
 $string['defaulttitle'] = 'Moje narudžbe';
 $string['educa_myorders:addinstance'] = 'Dodaj novi Educa blok: Moje narudžbe';
 $string['educa_myorders:myaddinstance'] = 'Dodaj novi Educa blok: Moje narudžbe na Nadzornu ploču';

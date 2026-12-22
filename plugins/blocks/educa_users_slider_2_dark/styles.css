@@ -42,3 +42,7 @@
     flex: 0 0 12rem;
     scroll-snap-align: start;
 }
+
+.educa-dark .educa-users__card {
+    color: #fff;
+}

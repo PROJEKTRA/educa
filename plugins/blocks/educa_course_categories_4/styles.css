@@ -16,3 +16,13 @@
 .educa-categories__icon {
     font-size: 2rem;
 }
+
+.educa-dark .educa-categories__card {
+    background: var(--educa-color, rgba(255, 255, 255, 0.06));
+}
+
+.educa-dark .educa-categories__card:hover,
+.educa-dark .educa-categories__card:focus {
+    color: inherit;
+    background: var(--educa-color-bfbg-hover, var(--educa-color-hover, var(--educa-color, rgba(255, 255, 255, 0.12))));
+}

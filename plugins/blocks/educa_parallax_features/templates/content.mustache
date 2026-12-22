@@ -38,7 +38,7 @@
         {{#items}}
             <div class="educa-parallax__item" data-educa-item>
                 {{#icon}}<span class="educa-parallax__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
-                <h3 class="h5">{{#link}}<a href="{{link}}">{{{title}}}</a>{{/link}}{{^link}}{{{title}}}{{/link}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h3 class="h5">{{#link}}<a href="{{link}}">{{{title}}}</a>{{/link}}{{^link}}{{{title}}}{{/link}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

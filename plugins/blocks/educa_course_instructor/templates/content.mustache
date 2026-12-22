@@ -34,10 +34,8 @@
     {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#image}}<img class="educa-instructor__picture" src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
     {{^image}}{{#user}}<img class="educa-instructor__picture" src="{{picture}}" alt="" loading="lazy">{{/user}}{{/image}}
-    <h4 class="h6">
-        {{#display_name}}{{{display_name}}}{{/display_name}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-        {{^display_name}}{{#user}}{{#profileurl}}<a href="{{profileurl}}">{{name}}</a>{{/profileurl}}{{^profileurl}}{{name}}{{/profileurl}}{{/user}}{{/display_name}}
-    </h4>
+    {{#display_name}}<h4 class="h6">{{{display_name}}}</h4>{{/display_name}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{^display_name}}{{#user}}<h4 class="h6">{{#profileurl}}<a href="{{profileurl}}">{{name}}</a>{{/profileurl}}{{^profileurl}}{{name}}{{/profileurl}}</h4>{{/user}}{{/display_name}}
     {{#position}}<p>{{{position}}}</p>{{/position}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <ul class="educa-instructor__stats">
         {{#students}}<li data-educa-item>{{{students}}} {{#str}}students, block_educa_course_instructor{{/str}}</li>{{/students}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

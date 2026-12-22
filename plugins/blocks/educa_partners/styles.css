@@ -8,5 +8,6 @@
 
 .educa-partners__logos img {
     max-height: 4rem;
+    max-width: 100%;
     width: auto;
 }

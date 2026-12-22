@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['amount'] = 'Amount';
 $string['defaulttitle'] = 'My orders';
 $string['educa_myorders:addinstance'] = 'Add a new Educa My orders block';
 $string['educa_myorders:myaddinstance'] = 'Add a new Educa My orders block to the Dashboard';

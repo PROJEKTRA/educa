@@ -23,3 +23,8 @@
         background-attachment: scroll;
     }
 }
+
+.educa-subscribe__image {
+    max-width: 100%;
+    height: auto;
+}

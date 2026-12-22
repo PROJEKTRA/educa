@@ -33,5 +33,5 @@
 <section class="educa-parallax educa-parallax--white {{cssclass}}" style="{{#image}}background-image: url('{{image}}');{{/image}} {{inlinestyle}}">
     {{#title}}<h2>{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#button_link}}<a class="btn btn-primary" href="{{button_link}}" {{{button_target}}}>{{{button_text}}}</a>{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}" {{{button_target}}}>{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>

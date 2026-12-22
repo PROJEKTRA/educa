@@ -39,8 +39,9 @@
             {{#link}}<a class="educa-boxes__item" href="{{link}}" {{{link_target}}} {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             {{^link}}<div class="educa-boxes__item" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}}
                 {{#icon}}<span class="educa-boxes__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
-                <h3 class="educa-boxes__title h5">{{{title}}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h3 class="educa-boxes__title h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <p>{{{body}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#link}}{{^title}}{{^body}}<span class="sr-only visually-hidden">{{#str}}field_item, local_educacore, {{number}}{{/str}}</span>{{/body}}{{/title}}{{/link}}
             {{#link}}</a>{{/link}}
             {{^link}}</div>{{/link}}
         {{/items}}

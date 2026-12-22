@@ -27,3 +27,7 @@
     flex: 0 0 18rem;
     scroll-snap-align: start;
 }
+
+.educa-event-contact a {
+    overflow-wrap: anywhere;
+}

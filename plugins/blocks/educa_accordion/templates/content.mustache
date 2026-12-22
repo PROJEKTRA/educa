@@ -36,10 +36,10 @@
     }
 }}
 <div class="educa-accordion {{cssclass}}" {{#style}}style="{{style}}"{{/style}}>
-    {{#title}}<h4 class="educa-accordion__title">{{{title}}}</h4>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h3 class="educa-accordion__title h4">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#items}}
         <details class="educa-accordion__item">
-            <summary class="educa-accordion__heading">{{{title}}}</summary> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <summary class="educa-accordion__heading">{{{title}}}{{^title}}{{#str}}field_item, local_educacore, {{number}}{{/str}}{{/title}}</summary> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             <div class="educa-accordion__body">{{{body}}}</div> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         </details>
     {{/items}}

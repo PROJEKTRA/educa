@@ -36,7 +36,7 @@
     <div class="educa-tabs__list">
         {{#items}}
             <details class="educa-tabs__panel" data-educa-item>
-                <summary class="educa-tabs__tab">{{{title}}}</summary> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <summary class="educa-tabs__tab">{{{title}}}{{^title}}{{#str}}field_item, local_educacore, {{number}}{{/str}}{{/title}}</summary> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <div class="educa-tabs__content">{{{text}}}</div> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </details>
         {{/items}}
