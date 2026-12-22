@@ -99,6 +99,17 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The raw initial SCSS of the settings is compiled once, not once per theme in the chain.
+     */
+    public function test_initial_scss_appears_once(): void {
+        $this->resetAfterTest();
+        set_config('scsspre', '.educa-pre-marker { width: 1px; }', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+        $this->assertSame(1, substr_count($css, '.educa-pre-marker'));
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {
