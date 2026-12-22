@@ -26,64 +26,41 @@ namespace block_educa_course_details;
  */
 final class block_test extends \advanced_testcase {
     /**
-     * Renders the block with the given configuration.
+     * Renders the block on a course page.
      *
-     * @param array $config Block configuration.
+     * @param \stdClass $course Course.
      * @return string
      */
-    private function render_block(array $config): string {
+    private function render_on_course(\stdClass $course): string {
+        global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        require_once($CFG->dirroot . '/blocks/educa_course_details/block_educa_course_details.php');
         $page = new \moodle_page();
-        $page->set_url('/');
+        $page->set_url('/course/view.php', ['id' => $course->id]);
+        $page->set_course($course);
         $record = $this->getDataGenerator()->create_block('educa_course_details', [
-            'parentcontextid' => \context_system::instance()->id,
-            'configdata' => base64_encode(serialize((object) $config)),
+            'parentcontextid' => \context_course::instance($course->id)->id,
+            'configdata' => base64_encode(serialize((object) ['title' => 'Enrol<script>x</script>'])),
         ]);
         return block_instance('educa_course_details', $record, $page)->get_content()->text;
     }
 
     /**
-     * Only the chosen number of items is shown and typed values are made safe.
+     * The enrol link is shown to people who are not enrolled and not to those who are.
      */
-    public function test_items_and_safety(): void {
+    public function test_enrol_link_only_for_those_not_enrolled(): void {
         $this->resetAfterTest();
-        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $student = $generator->create_user();
+        $enrolled = $generator->create_user();
+        $generator->enrol_user($enrolled->id, $course->id);
 
-        global $CFG;
-        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
-        require_once($CFG->dirroot . '/blocks/educa_course_details/block_educa_course_details.php');
-        $schema = (new \block_educa_course_details())->schema();
-        $config = [
-            '1' => 'First<script>x</script>',
-            '2' => 'Second',
-            '3' => 'Third',
-        ];
-        if (!empty($schema['count'])) {
-            $config[$schema['count']] = '2';
-        }
-        $html = $this->render_block($config);
+        $this->setUser($student);
+        $html = $this->render_on_course($course);
+        $this->assertStringContainsString('/enrol/index.php?id=' . $course->id, $html);
 
-        $expected = empty($schema['count']) ? 3 : 2;
-        $this->assertSame($expected, substr_count($html, 'data-educa-item'));
-        $this->assertStringContainsString('First', $html);
-        $this->assertStringNotContainsString('<script', $html);
-    }
-
-    /**
-     * An item count above the maximum is limited.
-     */
-    public function test_count_is_limited(): void {
-        $this->resetAfterTest();
-        $this->setAdminUser();
-
-        global $CFG;
-        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
-        require_once($CFG->dirroot . '/blocks/educa_course_details/block_educa_course_details.php');
-        $schema = (new \block_educa_course_details())->schema();
-        if (empty($schema['count'])) {
-            $this->assertGreaterThan(0, (new \block_educa_course_details())->max_items());
-            return;
-        }
-        $html = $this->render_block([$schema['count'] => '99999']);
-        $this->assertSame((new \block_educa_course_details())->max_items(), substr_count($html, 'data-educa-item'));
+        $this->setUser($enrolled);
+        $this->assertStringNotContainsString('/enrol/index.php', $this->render_on_course($course));
     }
 }

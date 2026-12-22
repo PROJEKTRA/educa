@@ -30,13 +30,14 @@ final class block_test extends \advanced_testcase {
      */
     public function test_item_text_is_safe(): void {
         $this->resetAfterTest();
-        $this->setAdminUser();
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
 
         $page = new \moodle_page();
         $page->set_url('/');
         $config = (object) ['description' => ['text' => 'Hello<script>x</script>', 'format' => FORMAT_HTML]];
         $record = $this->getDataGenerator()->create_block('educa_course_overview', [
-            'parentcontextid' => \context_system::instance()->id,
+            'parentcontextid' => \context_user::instance($user->id)->id,
             'configdata' => base64_encode(serialize($config)),
         ]);
         $html = block_instance('educa_course_overview', $record, $page)->get_content()->text;

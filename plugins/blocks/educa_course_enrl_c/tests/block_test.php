@@ -34,7 +34,7 @@ final class block_test extends \advanced_testcase {
 
         $page = new \moodle_page();
         $page->set_url('/');
-        $config = (object) ['title' => 'Hello<script>x</script>'];
+        $config = (object) ['price_title' => 'Hello<script>x</script>'];
         $record = $this->getDataGenerator()->create_block('educa_course_enrl_c', [
             'parentcontextid' => \context_system::instance()->id,
             'configdata' => base64_encode(serialize($config)),
