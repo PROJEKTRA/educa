@@ -1,0 +1,38 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_parallax_subscribe_2/content
+
+    Parallax subscribe 2 block. Based on the Edumy 4.0.4 block by Cocoon.
+
+    Context variables: see local_educacore\block\items_block::template_data().
+
+    Example context (json):
+    {
+        "title": "Title",
+        "items": [],
+        "hasitems": false,
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+<section class="educa-section educa-subscribe educa-subscribe--parallax {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}{{#image}} data-educa-bg="{{image}}"{{/image}}>
+    {{#image}}<img class="educa-subscribe__image" src="{{image}}" alt="" loading="lazy">{{/image}}
+    {{#title}}<h2 class="educa-subscribe__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-subscribe__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#button_url}}<a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a>{{/button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+</section>

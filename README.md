@@ -12,7 +12,8 @@ U razvoju. U CI-ju (21.12.2026.) su instalacija, statičke provjere, PHPUnit (3 
 |---|---|
 | `plugins/theme/educa` | osnova: Boost child tema s regijama za blokove |
 | `plugins/local/educacore` | zajednički kod blokova |
-| `plugins/blocks/educa_*` | 61 bloka od 107 (o nama, značajke, FAQ, cijene, testimonijali, hero, parallax, slajderi, kartice kurseva, kategorije); stanje po bloku u [docs/migration-map.md](docs/migration-map.md) |
+| `plugins/local/projektra_formbuilder` | forme za blok `form` (zamjena za Form Builder originala) |
+| `plugins/blocks/educa_*` | 107 blokova od 107 (+1 novi, `recent_courses`) (od toga je samo dio prošao CI) (o nama, značajke, FAQ, cijene, testimonijali, hero, parallax, slajderi, kartice kurseva, kategorije); stanje po bloku u [docs/migration-map.md](docs/migration-map.md) |
 | `.github/workflows/moodle-ci.yml`, `security.yml` | gradirani testovi i sigurnosne provjere, vidi [TESTING.md](TESTING.md) |
 
 Instalacija na test Moodle 4.5 ili noviji: folderi iz `plugins/theme`, `plugins/local` i `plugins/blocks` idu u istoimene foldere Moodlea (od verzije 5.1 unutar `public/`).

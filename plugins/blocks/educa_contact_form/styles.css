@@ -1,0 +1,9 @@
+.educa-contact {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--educa-color-bg, transparent);
+}
+
+.educa-contact__title {
+    color: var(--educa-color-title, inherit);
+}
