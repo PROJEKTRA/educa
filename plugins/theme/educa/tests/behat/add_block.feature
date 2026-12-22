@@ -37,3 +37,32 @@ Feature: Adding an Educa block
     When I press "Save changes"
     Then I should see "Why Educa" in the ".educa-region--fullwidth-top" "css_element"
     And I should see "Quick" in the ".educa-region--fullwidth-top" "css_element"
+
+  @javascript
+  Scenario Outline: Settings of blocks with special fields can be opened and saved
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+    And the following "blocks" exist:
+      | blockname   | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion |
+      | <blockname> | System       |           | site-index      | 1                 | fullwidth-top |
+    And I log in as "admin"
+    And I am on site homepage
+    And I keep block drawer closed
+    And I turn editing mode on
+    And I configure the "<title>" block
+    And I set the field "config_title" to "Saved title"
+    And I press "Save changes"
+    When I configure the "<title>" block
+    Then the field "config_title" matches value "Saved title"
+
+    Examples:
+      | blockname         | title                     |
+      | educa_users       | [Educa] Users             |
+      | educa_form        | [Educa] Form              |
+      | educa_course_categories | [Educa] Course categories |
+      | educa_featured_teacher  | [Educa] Featured instructor |
+      | educa_event_details     | [Educa] Event details     |
+      | educa_blog_recent       | [Educa] Recent blog posts |
+      | educa_course_rating     | [Educa] Course rating     |
