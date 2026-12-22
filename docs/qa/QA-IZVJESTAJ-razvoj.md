@@ -29,6 +29,13 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 9 | Kartice kurseva: 3 upita po kursu (72 upita za 24 kursa) | srednja | kursevi i metode upisa čitaju se jednom za sve kartice | `performance_test` (pao prije, run `51127306829`) i test cijena | zatvoren |
 | 10 | Skripta za pakovanje je pod Git Bashom pravila tar arhive s nastavkom `.zip`; raniji paketi nisu se mogli instalirati | srednja | skripta koristi `zip` ili `bsdtar` i staje ako ih nema | `scripts/test-package.sh` (pao prije, prošao poslije; dodan u CI) | zatvoren |
 | 11 | Test svih blokova je za 18 blokova prolazio a da blok ništa nije ispisao | srednja (test) | testu dodan sadržaj i stranica kursa; prazan ispis je sada nalaz | isti test (pao prije, run `51166478745`) | zatvoren |
+| 12 | Nepotpuna adresa u meniju podnožja ili na pločici (npr. `https://`) rušila je svaku stranicu s podnožjem, i administraciju | visoka | adresa koju Moodle ne može pročitati se preskače | `test_footer_menu_and_tiles` | čeka CI |
+| 13 | Pločice Dashboarda pojavljivale su se i na stranici Poruka | srednja | prikazuju se samo na `my-index` | Behat | čeka CI |
+| 14 | Uz sliku zaglavlja stavke padajućih menija u zaglavlju bile su bijele na bijelom | srednja | pravilo ne obuhvata `.dropdown-item` | `test_setting_styles` | čeka CI |
+| 15 | Boja podnožja zadana imenom snimala se, a nije djelovala | niska | polje prima samo hex zapis | nema zasebnog testa | zatvoren pregledom koda |
+| 16 | Blokovi: bijeli tekst na bijelom (tamni blokovi), tekst preko slika bez kontrasta, veze i kontrole bez imena, slike šire od telefona, prazni naslovi | srednja | ispravke u šablonima i CSS-u; tekst preko slika dobio je tamni veo | axe i provjera širine u Behatu, test svih blokova | čeka CI |
+| 17 | Upiti nad bazom rasli su s brojem kurseva, korisnika, kategorija i slika | srednja | podaci se čitaju skupno | `query_budget_test.php` | čeka CI |
+| 18 | Stil teme za `.educa-section` poništavao je bijele kartice i razmake pojedinih blokova | niska | pravilo teme ima nulti prioritet (`:where`) | vizualno nije provjereno | čeka CI |
 
 ## Napomena o povjerenom sadržaju
 
