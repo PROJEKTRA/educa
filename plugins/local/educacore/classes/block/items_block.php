@@ -489,12 +489,30 @@ abstract class items_block extends base {
                 'name' => fullname($user),
                 'picture' => (new \user_picture($user))->get_url($this->page)->out(false),
             ];
-            if (user_can_view_profile($user)) {
+            if (self::may_view_profile($user)) {
                 $card['profileurl'] = (new \moodle_url('/user/profile.php', ['id' => $user->id]))->out(false);
             }
             $cards[] = $card;
         }
         return $cards;
+    }
+
+    /**
+     * Whether the current user may open the profile of another user.
+     *
+     * Moodle 5.3 moved the check into the user class; older versions only have the function.
+     *
+     * @param \stdClass $user User record.
+     * @return bool
+     */
+    private static function may_view_profile(\stdClass $user): bool {
+        global $CFG;
+
+        if (method_exists(\core\user::class, 'can_view_profile')) {
+            return \core\user::can_view_profile($user);
+        }
+        require_once($CFG->dirroot . '/user/lib.php');
+        return user_can_view_profile($user);
     }
 
     /**
