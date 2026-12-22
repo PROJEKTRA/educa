@@ -195,8 +195,7 @@ final class theme_test extends \advanced_testcase {
         $this->resetAfterTest();
         $theme = \theme_config::load('educa');
         foreach (['base', 'admin', 'report'] as $layout) {
-            $this->assertSame('drawers.php', $theme->layouts[$layout]['file']);
-            $this->assertSame('educa', $theme->layouts[$layout]['theme']);
+            $this->assertStringEndsWith('/theme/educa/layout/drawers.php', $theme->layout_file($layout));
         }
     }
 
