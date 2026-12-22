@@ -8,9 +8,10 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
 | Unit i integracijski testovi (PHPUnit) | svaki dodatak; uz to test koji renderuje svaki Educa blok s popunjenim postavkama (ubacivanje HTML-a i skripti, prazne veze, imena elemenata, labele, dupli `id`) | prolaze |
-| End-to-end (Behat) | dodavanje i podešavanje blokova, regije, postavke teme u administraciji, podnožje | prolaze na PostgreSQL poslovima |
+| End-to-end (Behat) | dodavanje i podešavanje blokova, regije, postavke teme u administraciji, podnožje | prolaze (Chrome na PostgreSQL, Firefox na MariaDB u stupnju `full`) |
 | Pristupačnost (axe, u Behatu) | jedan konfigurisan blok na naslovnici | prošlo; ostali blokovi nisu provjereni axeom |
 | Performanse | broj upita nad bazom za kartice kurseva (4 i 24 kursa) | prošlo; opterećenje i vrijeme odziva nisu mjereni |
+| Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
 | Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
 ## Nalazi
@@ -26,6 +27,7 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 7 | Devet blokova zvalo funkciju zastarjelu od Moodlea 5.3 | niska | `core\\user::can_view_profile` uz staru funkciju za starije verzije | test svih blokova (pao prije) | zatvoren |
 | 8 | `slider_3`: veza s praznom adresom | niska | bez adrese se ispisuje samo tekst | test svih blokova (pao prije) | zatvoren |
 | 9 | Kartice kurseva: 3 upita po kursu (72 upita za 24 kursa) | srednja | kursevi i metode upisa čitaju se jednom za sve kartice | `performance_test` (pao prije, run `51127306829`) i test cijena | zatvoren |
+| 10 | Skripta za pakovanje je pod Git Bashom pravila tar arhive s nastavkom `.zip`; raniji paketi nisu se mogli instalirati | srednja | skripta koristi `zip` ili `bsdtar` i staje ako ih nema | `scripts/test-package.sh` (pao prije, prošao poslije; dodan u CI) | zatvoren |
 
 ## Napomena o povjerenom sadržaju
 
@@ -33,7 +35,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51154829307` na commitu `23825bd` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na PostgreSQL poslovima te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `23825bd` mijenjaju samo dokumentaciju.
+`full` run `51154829307` na commitu `23825bd` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit za sve dodatke, Behat na svih deset poslova te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `23825bd` mijenjaju dokumentaciju, skriptu za pakovanje i jedan korak CI-ja; kod dodataka je isti.
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Slučaj dvostrukog klika na ocjenu sada ima test.
 
@@ -42,7 +44,6 @@ Od ovog stanja nije otvoren nijedan poznati nalaz. To ne znači da je spremno za
 ## Nije testirano
 
 - Izgled u pregledniku: nijedan blok ni postavka teme nisu vizualno provjereni; tipkovnica i čitač ekrana nisu provjereni.
-- Firefox profil; Behat na MariaDB.
 - Opterećenje i vrijeme odziva, ZAP/DAST.
 - Učitavanje vlastitih slika pozadine i fontova kroz preglednik (font je provjeren samo u stylesheetu).
 - Migracija sa starih instalacija (nije u opsegu).
