@@ -11,7 +11,7 @@ Opseg: 1 tema (`theme_edumy`, roditelj `theme_boost`), 107 blokova, 2 `local`, 2
 1. Paket u ovom obliku **ne radi na Moodle 4.5 ni 5.x**. Dvije nezavisne fatalne greške: PHP nekompatibilnost u `theme_edumy\navigation\primary` (B1) ruši praktično svaku stranicu, uključujući prijavu, a uklonjena funkcija `get_array_of_activities()` (B2) ruši 16 blokova za kurseve i prikaz liste kurseva u temi.
 2. Ciljne verzije danas: **4.5 LTS, 5.0, 5.1, 5.2 i 5.3 LTS** (najnovije izdanje je 5.3.2). Podrška za 5.0 je istekla 5. 10. 2026.
 3. Najveći posao: prelazak na Bootstrap 5, prepravka override-a iz doba 4.1 (renderi i 140 core šablona), zamjena starog renderera formata kursa i razdvajanje blokova od teme (svih 107 blokova uključuje fajlove iz `theme/edumy`).
-4. **Kritični sigurnosni propusti** u `local_cocoon_form_builder` (brisanje i SQL injekcija bez prijave). Ako je ovaj paket negdje u produkciji, to treba riješiti odmah, neovisno o forku (poglavlje 3, E).
+4. Paket ima i sigurnosne propuste (detalji nisu javni). Ako je negdje u produkciji, obratiti se PROJEKTRA bez odlaganja.
 
 ## 1. Verzije i zahtjevi
 
@@ -125,18 +125,9 @@ Web ekrani nadogradnje koriste `maintenance` raspored, koji na granama >= 400 ne
 - `amd/` ne postoji: sav JS ide kroz `$THEME->javascripts` (29 fajlova) i inline `<script>` (18 fajlova blokova).
 - 78 blokova sklapa HTML spajanjem stringova u `get_content()`.
 
-### E. Sigurnost (uočeno usput, nije potpuni audit)
+### E. Sigurnost
 
-| Težina | Nalaz |
-|---|---|
-| Kritično | `local/cocoon_form_builder/delete.php`: brisanje zapisa po `$_GET['id']` bez prijave, ovlasti i `sesskey` |
-| Kritično | `getformdetail.php`: SQL injekcija (`$_GET['id']` spojen u upit) bez prijave |
-| Kritično | `updateinsert.php`: bez prijave kreira/mijenja forme (uklj. primaoce e-maila), piše fajlove u `dataroot`, CORS `*` |
-| Visoko | `getformlist.php`: popis svih formi bez prijave |
-| Visoko | Ugrađen PHPMailer 5.1 (`blocks/cocoon_form/phpmailer`), u rasponu ranjivosti [CVE-2016-10033](https://nvd.nist.gov/vuln/detail/CVE-2016-10033) (< 5.2.18; iskoristivost zavisi od načina slanja, nije provjerena). Zamijeniti s `email_to_user()` |
-| Visoko | `require_sesskey`/`confirm_sesskey`: 0 pojava u cijelom paketu; npr. `ccn_lcvb_upd.php` mijenja konfiguraciju bloka bez CSRF zaštite |
-| Srednje | Direktni `$_GET/$_POST` i sl.: 111 pojava u 21 fajlu; `noclean => true` 19 pojava (provjeriti ko smije uređivati te blokove) |
-| Srednje | `submit.php` koristi fiksni prefiks `mdl_`; `updateinsert.php` MySQL-specifičan `INFORMATION_SCHEMA` → ne radi na PostgreSQL ([DML API](https://moodledev.io/docs/apis/core/dml)) |
+Nalazi o sigurnosti originalnog paketa namjerno nisu u ovom javnom repozitoriju: opisuju nepopravljene propuste tuđeg softvera. PROJEKTRA ih čuva lokalno.
 
 ## 4. Preporučena arhitektura forka
 
