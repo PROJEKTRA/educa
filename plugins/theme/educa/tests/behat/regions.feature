@@ -103,6 +103,6 @@ Feature: Educa block regions
     And I change viewport size to "large"
     Then "#theme_boost-drawers-primary a[href*='categoryid=']" "css_element" should exist
     And the Educa main menu shows "Home"
-    And the Educa main menu shows "Categories"
+    And the Educa main menu shows "Course categories"
     And I follow "Profile" in the user menu
     And I should see "Profile views"
