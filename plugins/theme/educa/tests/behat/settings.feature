@@ -22,6 +22,7 @@ Feature: Layout settings of Educa
       | headerphone   | +387 33 123 456   | theme_educa |
       | headerctatext | All courses       | theme_educa |
       | headerctaurl  | /course/index.php | theme_educa |
+      | footercolour  | #ffffff           | theme_educa |
     And the Educa theme caches are reset
     When I log in as "admin"
     Then the Educa contacts are in the top bar, and in the footer on narrow screens
@@ -32,9 +33,12 @@ Feature: Layout settings of Educa
   Scenario Outline: The login form stands where the setting says
     Given the following config values are set as admin:
       | loginposition | <position> | theme_educa |
+    And the following config values are set as admin:
+      | auth_instructions | Sign in with your school account. |
     And the Educa theme caches are reset
     When I visit "/login/index.php"
     Then the Educa login form is on the "<position>" side
+    And I should see "Sign in with your school account."
     And the Educa theme page has no layout or accessibility defects
 
     Examples:
@@ -46,10 +50,12 @@ Feature: Layout settings of Educa
   Scenario: Courses side by side on the front page, in the search and in the catalogue
     Given the following config values are set as admin:
       | coursegrid | 1 | theme_educa |
+    And the Educa courses have pictures
     And the Educa theme caches are reset
     When I log in as "admin"
     And I am on site homepage
     Then the Educa courses are side by side
+    And the Educa course picture stands above its text
     And the Educa theme page has no layout or accessibility defects
     And I visit "/course/index.php"
     And the Educa courses are side by side
