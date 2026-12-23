@@ -225,8 +225,10 @@ JS;
         $this->getSession()->getDriver()->resizeWindow(1400, 900);
         $this->getSession()->wait(1000);
         $script = <<<'JS'
-var box = document.querySelector('.login-container').getBoundingClientRect();
-return (box.left + box.right) / 2 / document.documentElement.clientWidth;
+return (function() {
+    var box = document.querySelector('.login-container').getBoundingClientRect();
+    return (box.left + box.right) / 2 / document.documentElement.clientWidth;
+})();
 JS;
         $centre = (float) $this->getSession()->evaluateScript($script);
         $bounds = ['left' => [0, 0.4], 'center' => [0.45, 0.55], 'right' => [0.6, 1]][$side];
