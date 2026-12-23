@@ -52,6 +52,31 @@ abstract class restore_local_educacore_block_task extends restore_block_task {
     }
 
     /**
+     * On another site the ids of chosen people, courses and categories belong to other records: the choices are
+     * emptied, and the block shows what it shows when nothing is chosen.
+     */
+    public function after_restore() {
+        global $DB;
+
+        if ($this->is_samesite() || !$this->get_blockid()) {
+            return;
+        }
+        $block = block_instance($this->get_blockname());
+        if (!$block instanceof \local_educacore\block\items_block) {
+            return;
+        }
+        $record = $DB->get_record('block_instances', ['id' => $this->get_blockid()], 'id, configdata', MUST_EXIST);
+        if (empty($record->configdata)) {
+            return;
+        }
+        $config = unserialize_object(base64_decode($record->configdata));
+        foreach ($block->id_fields() as $field) {
+            unset($config->$field);
+        }
+        $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+    }
+
+    /**
      * Settings holding links that need rewriting: none.
      *
      * @return array

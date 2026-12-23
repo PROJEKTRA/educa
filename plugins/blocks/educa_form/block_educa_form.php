@@ -46,6 +46,15 @@ class block_educa_form extends \local_educacore\block\items_block {
     }
 
     /**
+     * The chosen form is a record of this site.
+     *
+     * @return array
+     */
+    public function id_fields(): array {
+        return ['form'];
+    }
+
+    /**
      * The forms that can be chosen.
      *
      * @return array Form id => name, with an empty first choice.

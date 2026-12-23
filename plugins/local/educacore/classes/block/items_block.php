@@ -106,6 +106,28 @@ abstract class items_block extends base {
     }
 
     /**
+     * Names of the settings that hold ids of people, courses or categories.
+     *
+     * @return array
+     */
+    public function id_fields(): array {
+        $types = ['user', 'users', 'course', 'courses', 'category', 'categories'];
+        $schema = $this->schema();
+        $fields = [];
+        foreach ($schema['block'] ?? [] as $name => $def) {
+            if (in_array($def['type'], $types)) {
+                $fields[] = $name;
+            }
+        }
+        foreach ($schema['item'] ?? [] as $name => $def) {
+            for ($i = 1; in_array($def['type'], $types) && $i <= $this->max_items(); $i++) {
+                $fields[] = $name . $i;
+            }
+        }
+        return $fields;
+    }
+
+    /**
      * Editor fields: field name => [file area, item id].
      *
      * @return array
