@@ -87,6 +87,25 @@ final class links_test extends \advanced_testcase {
     }
 
     /**
+     * Courses rated alike keep one order, the newer one first, on every database.
+     */
+    public function test_equal_ratings_keep_one_order(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        foreach (['Older course', 'Newer course'] as $name) {
+            $course = $generator->create_course(['fullname' => $name]);
+            $rating = ['courseid' => $course->id, 'userid' => $generator->create_user()->id, 'rating' => 4];
+            $DB->insert_record('block_educa_course_rating', (object) ($rating + ['timecreated' => 1, 'timemodified' => 1]));
+        }
+
+        $html = $this->content('educa_cf_rating');
+        $this->assertStringContainsString('Older course', $html);
+        $this->assertLessThan(strpos($html, 'Older course'), strpos($html, 'Newer course'));
+    }
+
+    /**
      * Content of a new instance of a block on the site page.
      *
      * @param string $name Block name.

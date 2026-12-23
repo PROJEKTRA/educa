@@ -34,7 +34,8 @@ foreach ($blocks as $weight => $name) {
     $id = $DB->insert_record('block_instances', (object) [
         'blockname' => $name,
         'parentcontextid' => $context->id,
-        'showinsubcontexts' => 0,
+        // The front page is a context below the system, where the blocks are placed.
+        'showinsubcontexts' => 1,
         'requiredbytheme' => 0,
         'pagetypepattern' => 'site-index',
         'defaultregion' => 'fullwidth-top',

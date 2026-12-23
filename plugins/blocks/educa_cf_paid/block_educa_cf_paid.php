@@ -78,7 +78,8 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
         $wantpaid = ($this->config->show ?? 'paid') !== 'free';
         $chosen = parent::course_ids();
         $ids = [];
-        $records = $DB->get_records_select('course', 'id <> :site AND visible = 1', ['site' => SITEID], 'timecreated DESC', 'id');
+        $select = 'id <> :site AND visible = 1';
+        $records = $DB->get_records_select('course', $select, ['site' => SITEID], 'timecreated DESC, id DESC', 'id');
         foreach (array_keys($records) as $id) {
             if ($chosen && !in_array((int) $id, $chosen, true)) {
                 continue;
