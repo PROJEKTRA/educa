@@ -80,6 +80,61 @@ final class backup_test extends \advanced_testcase {
             ], 'picture');
         }
 
+        $target = $this->copy_course($course);
+
+        $targetcontext = \context_course::instance($target);
+        foreach ($files as $name => [$area, $itemid]) {
+            $params = ['blockname' => $name, 'parentcontextid' => $targetcontext->id];
+            $record = $DB->get_record('block_instances', $params, '*', MUST_EXIST);
+            $context = \context_block::instance($record->id);
+            $this->assertTrue($storage->file_exists($context->id, 'block_' . $name, $area, $itemid, '/', 'sample.png'), $name);
+        }
+    }
+
+    /**
+     * Blocks with equal settings and different pictures are two blocks, also after a restore.
+     */
+    public function test_blocks_that_differ_in_pictures_are_both_restored(): void {
+        global $CFG, $DB, $USER;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $coursecontext = \context_course::instance($course->id);
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $page->set_course($course);
+        foreach (['first picture', 'second picture'] as $content) {
+            $record = $this->getDataGenerator()->create_block('educa_hero_1', ['parentcontextid' => $coursecontext->id]);
+            $draft = file_get_unused_draft_itemid();
+            get_file_storage()->create_file_from_string([
+                'contextid' => \context_user::instance($USER->id)->id,
+                'component' => 'user',
+                'filearea' => 'draft',
+                'itemid' => $draft,
+                'filepath' => '/',
+                'filename' => 'sample.png',
+            ], $content);
+            block_instance('educa_hero_1', $record, $page)->instance_config_save((object) ['title' => 'Same', 'image' => $draft]);
+        }
+
+        $target = $this->copy_course($course);
+        $params = ['blockname' => 'educa_hero_1', 'parentcontextid' => \context_course::instance($target)->id];
+        $this->assertSame(2, $DB->count_records('block_instances', $params));
+    }
+
+    /**
+     * Backs a course up and restores it into a new one.
+     *
+     * @param \stdClass $course The course.
+     * @return int Id of the new course.
+     */
+    private function copy_course(\stdClass $course): int {
+        global $CFG, $USER;
+        require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
+        require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
+
         $backup = new \backup_controller(
             \backup::TYPE_1COURSE,
             $course->id,
@@ -107,12 +162,6 @@ final class backup_test extends \advanced_testcase {
         $restore->execute_plan();
         $restore->destroy();
 
-        $targetcontext = \context_course::instance($target);
-        foreach ($files as $name => [$area, $itemid]) {
-            $params = ['blockname' => $name, 'parentcontextid' => $targetcontext->id];
-            $record = $DB->get_record('block_instances', $params, '*', MUST_EXIST);
-            $context = \context_block::instance($record->id);
-            $this->assertTrue($storage->file_exists($context->id, 'block_' . $name, $area, $itemid, '/', 'sample.png'), $name);
-        }
+        return $target;
     }
 }

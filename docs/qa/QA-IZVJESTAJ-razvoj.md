@@ -53,6 +53,9 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 33 | Opis postavke „Dozvoli sve blokove svuda“ nije tačan (utiče samo na blok About) | niska | ispravljen opis | nema (samo tekst) | čeka CI |
 | 34 | Provjere rasporeda, slika i pristupačnosti te test skrivenog menija na 5.2 i 5.3 gledali su stranicu za prijavu, a ne naslovnicu: raniji „prolaz“ na tim verzijama nije vrijedio | srednja (test) | testovi uključuju javni pristup i padaju kad naslovnica ili blokovi nisu prikazani | Behat (pao na 5.2 i 5.3) | čeka CI |
 | 35 | Blok najbolje ocijenjenih kurseva pri istim ocjenama mijenjao je redoslijed (MariaDB) | niska | drugi kriterij sortiranja | `links_test.php`; `settings_effect_test.php` (pao na 4.5 MariaDB) | čeka CI |
+| 36 | U postavkama bloka nastavniku je prva osoba s liste bila unaprijed izabrana, pa bi snimanje tiho postavilo osobu koju nije izabrao | srednja | lista za jednu osobu počinje praznom stavkom | Behat scenarij s nastavnikom (pao na svim verzijama) | čeka CI |
+| 37 | Pri kopiranju kursa nestajao je drugi od dva bloka istih postavki a različitih slika | niska | postavke pamte otisak fajlova bloka (za već snimljene blokove od sljedećeg snimanja) | `backup_test.php` | čeka CI |
+| 38 | Poslije vraćanja kursa na **drugi** sajt, izabrane osobe, kursevi i kategorije u postavkama blokova mogu pokazivati na tuđe zapise. Isto ponašanje imaju osnovni backup zadatak Moodlea i izvorna tema | niska | nije popravljeno: poznato ograničenje, čeka odluku naručioca | nema | otvoren |
 
 ## Napomena o povjerenom sadržaju
 

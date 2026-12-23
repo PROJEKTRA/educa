@@ -172,7 +172,12 @@ jobs:
             --adminpass="Aa1!$(openssl rand -hex 16)" --adminemail=admin@example.com > /dev/null)
           (cd moodle && php "$GITHUB_WORKSPACE/repo/tests/perf/seed.php")
           php -S 127.0.0.1:8123 -t "$web" > php-server.log 2>&1 &
-          curl -fsS --retry 10 --retry-connrefused -o /dev/null "$BASE_URL/"
+          curl -fsSL --retry 10 --retry-connrefused -o front.html "$BASE_URL/"
+          # Say what was served when it is not the front page with blocks.
+          if ! grep -q "$EXPECT" front.html; then
+            grep -oE '<title>[^<]*</title>|<body[^>]*>|data-block="[a-z_0-9]*"' front.html | head -20
+            echo "::error::The front page shows no Educa region"; exit 1
+          fi
           k6 run --vus 8 --duration 1m repo/tests/perf/smoke.js
       - if: ${{ !cancelled() && matrix.behat == 'chrome' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

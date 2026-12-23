@@ -10,6 +10,7 @@ require_once($CFG->dirroot . '/course/lib.php');
 set_config('theme', 'educa');
 set_config('defaulthomepage', 0);
 set_config('forcelogin', 0);
+set_config('enablemyhome', 1);
 
 $courses = [];
 for ($i = 1; $i <= 12; $i++) {

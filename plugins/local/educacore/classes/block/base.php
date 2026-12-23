@@ -94,7 +94,37 @@ abstract class base extends \block_base {
             editor::save($config, $field, $this->context, $this->component(), $info['area'], $info['itemid']);
         }
         $this->save_files($config);
+        $this->note_files($config);
         parent::instance_config_save($config, $nolongerused);
+    }
+
+    /**
+     * Notes in the settings which files the block holds. Restore leaves out a block whose settings equal those
+     * of one already there, without looking at files: blocks that differ only in pictures must not be equal.
+     *
+     * @param \stdClass $config Configuration about to be stored.
+     */
+    private function note_files(\stdClass $config): void {
+        unset($config->educa_files);
+        $areas = $this->file_areas();
+        if (!$areas) {
+            return;
+        }
+        $sort = 'filearea, itemid, filepath, filename';
+        $files = get_file_storage()->get_area_files($this->context->id, $this->component(), $areas, false, $sort, false);
+        $list = [];
+        foreach ($files as $file) {
+            $list[] = implode('|', [
+                $file->get_filearea(),
+                $file->get_itemid(),
+                $file->get_filepath(),
+                $file->get_filename(),
+                $file->get_contenthash(),
+            ]);
+        }
+        if ($list) {
+            $config->educa_files = sha1(implode("\n", $list));
+        }
     }
 
     /**
