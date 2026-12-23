@@ -36,6 +36,9 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 16 | Blokovi: bijeli tekst na bijelom (tamni blokovi), tekst preko slika bez kontrasta, veze i kontrole bez imena, slike šire od telefona, prazni naslovi | srednja | ispravke u šablonima i CSS-u; tekst preko slika dobio je tamni veo | axe i provjera širine u Behatu, test svih blokova | čeka CI |
 | 17 | Upiti nad bazom rasli su s brojem kurseva, korisnika, kategorija i slika | srednja | podaci se čitaju skupno | `query_budget_test.php` | čeka CI |
 | 18 | Stil teme za `.educa-section` poništavao je bijele kartice i razmake pojedinih blokova | niska | pravilo teme ima nulti prioritet (`:where`) | vizualno nije provjereno | čeka CI |
+| 19 | **Nijedna slika otpremljena u blok nije se mogla prikazati** (hero, slajderi, galerije, partneri): kod za posluživanje fajlova ignorisao je `itemid` iz adrese. Postojala je od prvih blokova; testovi su gledali samo HTML | kritična | adresa i posluživanje koriste isti `itemid` | `files_test.php` i provjera učitanih slika u Behatu (pala na 4.5, 5.0 i 5.1) | čeka CI |
+| 20 | Klasa `sr-only` je zastarjela od Moodlea 5.0 | niska | Moodleova klasa `accesshide` | Behat (pao na 5.0 i 5.1) | čeka CI |
+| 21 | Postavka za sakrivanje glavnog menija od posjetilaca ne djeluje na Moodleu 4.5 do 5.1 | srednja | uzrok se utvrđuje | Behat (pao na 4.5, 5.0, 5.1) | otvoren |
 
 ## Napomena o povjerenom sadržaju
 
