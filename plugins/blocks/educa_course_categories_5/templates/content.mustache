@@ -36,13 +36,12 @@
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#items}}{{#category}}
-            <a class="educa-categories__card" href="{{url}}" {{#inlinestyle}}style="{{#color_bfbg}}--educa-color: {{color_bfbg}}; {{/color_bfbg}}{{inlinestyle}}"{{/inlinestyle}} data-educa-item>
+            <a class="educa-categories__card" href="{{url}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>
                 {{#icon}}<span class="educa-categories__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
                 <h3 class="h5">{{{name}}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 {{#body}}<span>{{count}}</span>{{/body}}
             </a>
         {{/category}}{{/items}}
     </div>
-    {{#button_text}}<p class="mt-3 text-center"><a class="btn btn-primary" href="{{config.wwwroot}}/course/index.php">{{{button_text}}}</a></p>{{/button_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>
 {{/hasitems}}

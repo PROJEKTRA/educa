@@ -8,7 +8,3 @@
 .educa-services__icon {
     font-size: 2rem;
 }
-
-.educa-services--wide .educa-grid {
-    grid-template-columns: 1fr;
-}

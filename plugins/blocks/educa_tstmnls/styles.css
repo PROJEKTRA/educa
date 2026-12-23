@@ -39,7 +39,3 @@
     box-shadow: none;
     border: 1px solid rgba(0, 0, 0, 0.15);
 }
-
-.educa-tstmnls--wide .educa-tstmnls__track {
-    grid-auto-columns: 100%;
-}

@@ -42,6 +42,5 @@
             </li>
         {{/events}}
     </ul>
-    {{#button_text}}<p class="mt-3 text-center"><a class="btn btn-primary" href="{{config.wwwroot}}/calendar/view.php?view=upcoming" {{#color_btn}}style="background: {{color_btn}}; border-color: {{color_btn}};"{{/color_btn}}>{{{button_text}}}</a></p>{{/button_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>
 {{/hasevents}}

@@ -25,23 +25,6 @@ namespace local_educacore\block;
  */
 final class files {
     /**
-     * The file a pluginfile address points to. The first part of the path is the item id, as in every address of the blocks.
-     *
-     * @param string $component Component of the block.
-     * @param int $contextid Block context.
-     * @param string $filearea File area.
-     * @param array $args Item id, folders and file name.
-     * @return \stored_file|null
-     */
-    public static function find(string $component, int $contextid, string $filearea, array $args): ?\stored_file {
-        $itemid = (int) array_shift($args);
-        $filename = (string) array_pop($args);
-        $filepath = $args ? '/' . implode('/', $args) . '/' : '/';
-        $file = get_file_storage()->get_file($contextid, $component, $filearea, $itemid, $filepath, $filename);
-        return $file && !$file->is_directory() ? $file : null;
-    }
-
-    /**
      * Checks access and sends a block file.
      *
      * @param string $component Component of the block.
@@ -88,8 +71,10 @@ final class files {
             send_file_not_found();
         }
 
-        $file = self::find($component, (int) $context->id, $filearea, $args);
-        if (!$file) {
+        $filename = array_pop($args);
+        $filepath = $args ? '/' . implode('/', $args) . '/' : '/';
+        $file = get_file_storage()->get_file($context->id, $component, $filearea, 0, $filepath, $filename);
+        if (!$file || $file->is_directory()) {
             send_file_not_found();
         }
 

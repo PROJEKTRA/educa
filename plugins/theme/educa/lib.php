@@ -213,7 +213,7 @@ function theme_educa_footer_html($theme): string {
         if (strpos($url, 'https://') !== 0) {
             continue;
         }
-        $label = html_writer::span($name, 'accesshide');
+        $label = html_writer::span($name, 'sr-only visually-hidden');
         $glyph = html_writer::tag('i', '', ['class' => $icon, 'aria-hidden' => 'true']);
         $links .= html_writer::tag('li', html_writer::link($url, $glyph . $label, [
             'rel' => 'noopener noreferrer',

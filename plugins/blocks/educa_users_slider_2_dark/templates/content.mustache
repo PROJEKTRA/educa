@@ -36,8 +36,8 @@
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-users__track" tabindex="0">
         {{#users}}
-            {{#profileurl}}<a class="educa-users__card" href="{{profileurl}}" {{#color_item_body}}style="color: {{color_item_body}};"{{/color_item_body}} data-educa-item>{{/profileurl}}
-            {{^profileurl}}<div class="educa-users__card" {{#color_item_body}}style="color: {{color_item_body}};"{{/color_item_body}} data-educa-item>{{/profileurl}}
+            {{#profileurl}}<a class="educa-users__card" href="{{profileurl}}" data-educa-item>{{/profileurl}}
+            {{^profileurl}}<div class="educa-users__card" data-educa-item>{{/profileurl}}
                 <img class="educa-users__picture" src="{{picture}}" alt="" loading="lazy">
                 <span class="educa-users__name">{{name}}</span>
             {{#profileurl}}</a>{{/profileurl}}

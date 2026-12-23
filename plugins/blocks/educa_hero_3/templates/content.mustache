@@ -39,7 +39,7 @@
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <form class="educa-hero-3__search" action="{{config.wwwroot}}/course/search.php" method="get" role="search">
-        <label class="accesshide" for="educa-hero-3-search-{{uniqid}}">{{#str}}searchcourses{{/str}}</label>
+        <label class="sr-only visually-hidden" for="educa-hero-3-search-{{uniqid}}">{{#str}}searchcourses{{/str}}</label>
         <input id="educa-hero-3-search-{{uniqid}}" class="form-control" type="search" name="search" required>
         <button class="btn btn-primary" type="submit">{{#str}}search{{/str}}</button>
     </form>

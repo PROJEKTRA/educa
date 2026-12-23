@@ -36,7 +36,3 @@
     color: inherit;
     text-decoration: underline;
 }
-
-.educa-services_dark--wide .educa-grid {
-    grid-template-columns: 1fr;
-}

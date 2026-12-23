@@ -30,12 +30,12 @@
         "inlinestyle": ""
     }
 }}
-<section class="educa-section educa-featured-video {{cssclass}}" {{#inlinestyle}}style="{{#color_bfbg}}--educa-color-bg: {{color_bfbg}}; {{/color_bfbg}}{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-section educa-featured-video {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#video_url}}
     <a class="educa-featured-video__media" href="{{video_url}}" target="_blank" rel="noopener noreferrer">
         {{#image}}<img src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
         <span class="educa-featured-video__play fa fa-play" aria-hidden="true"></span>
-        <span class="accesshide">{{#str}}watchvideo, local_educacore{{/str}}</span>
+        <span class="sr-only visually-hidden">{{#str}}watchvideo, local_educacore{{/str}}</span>
     </a>
     {{/video_url}}
     {{#hasitems}}

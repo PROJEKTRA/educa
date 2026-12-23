@@ -2,21 +2,3 @@
     padding: 2rem;
     border-radius: 0.5rem;
 }
-
-.educa-action_panels__panel--1 .btn {
-    background: var(--educa-panel-1-color-btn, transparent);
-}
-
-.educa-action_panels__panel--1 .btn:hover,
-.educa-action_panels__panel--1 .btn:focus {
-    background: var(--educa-panel-1-color-btn-hover, var(--educa-panel-1-color-btn, transparent));
-}
-
-.educa-action_panels__panel--2 .btn {
-    background: var(--educa-panel-2-color-btn, transparent);
-}
-
-.educa-action_panels__panel--2 .btn:hover,
-.educa-action_panels__panel--2 .btn:focus {
-    background: var(--educa-panel-2-color-btn-hover, var(--educa-panel-2-color-btn, transparent));
-}

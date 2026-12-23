@@ -43,5 +43,5 @@ function block_educa_parallax_subscribe_pluginfile(
     array $options = []
 ) {
     $serve = '\local_educacore\block\files::serve';
-    $serve('block_educa_parallax_subscribe', ['image'], $course, $birecord, $context, $filearea, $args, $forcedownload, $options);
+    $serve('block_educa_parallax_subscribe', [['image']], $course, $birecord, $context, $filearea, $args, $forcedownload, $options);
 }

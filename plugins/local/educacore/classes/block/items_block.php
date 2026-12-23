@@ -461,12 +461,7 @@ abstract class items_block extends base {
         foreach ($rows as $row) {
             $events[] = [
                 'name' => format_string($row->name, true, ['context' => $context]),
-                // The calendar has no page of a single event; like core, link to its day.
-                'url' => (new \moodle_url(
-                    '/calendar/view.php',
-                    ['view' => 'day', 'time' => $row->timestart],
-                    'event_' . $row->id
-                ))->out(false),
+                'url' => (new \moodle_url('/calendar/view.php', ['view' => 'event', 'id' => $row->id]))->out(false),
                 'date' => userdate($row->timestart, get_string('strftimedatetime', 'langconfig')),
                 'day' => userdate($row->timestart, '%d'),
                 'month' => userdate($row->timestart, '%b'),

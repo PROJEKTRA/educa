@@ -59,7 +59,7 @@ class block_educa_about_1 extends \local_educacore\block\base {
         $contextid = $this->context->id;
         $title = $config->title ?? get_string('defaulttitle', self::COMPONENT);
         $body = $config->body['text'] ?? get_string('defaultbody', self::COMPONENT);
-        $body = file_rewrite_pluginfile_urls($body, 'pluginfile.php', $contextid, self::COMPONENT, 'body', 0);
+        $body = file_rewrite_pluginfile_urls($body, 'pluginfile.php', $contextid, self::COMPONENT, 'body', null);
         $format = $config->body['format'] ?? FORMAT_HTML;
         $options = ['context' => $this->context, 'noclean' => $this->content_is_trusted()];
 
@@ -68,7 +68,7 @@ class block_educa_about_1 extends \local_educacore\block\base {
         if ($file = reset($files)) {
             $path = $file->get_filepath();
             $name = $file->get_filename();
-            $imageurl = \moodle_url::make_pluginfile_url($contextid, self::COMPONENT, 'content', 0, $path, $name);
+            $imageurl = \moodle_url::make_pluginfile_url($contextid, self::COMPONENT, 'content', null, $path, $name);
             $imageurl = $imageurl->out(false);
         }
 

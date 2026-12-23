@@ -60,8 +60,6 @@ class block_educa_featured_teacher extends \local_educacore\block\courses_block 
     /**
      * Courses in which the chosen user is enrolled and may edit the course; the viewer sees only the ones allowed.
      *
-     * When courses are chosen in the settings, only those are considered.
-     *
      * @return array
      */
     protected function course_ids(): array {
@@ -70,11 +68,10 @@ class block_educa_featured_teacher extends \local_educacore\block\courses_block 
             return [];
         }
         $ids = [];
-        $chosen = parent::course_ids();
         // The courses the user may edit are read once; asking course by course costs a query for each.
         $editable = array_column(get_user_capability_course('moodle/course:update', $userid) ?: [], 'id', 'id');
         foreach (enrol_get_all_users_courses($userid, true, 'id', 'visible DESC, sortorder ASC') as $course) {
-            if (isset($editable[$course->id]) && (!$chosen || in_array((int) $course->id, $chosen, true))) {
+            if (isset($editable[$course->id])) {
                 $ids[] = (int) $course->id;
             }
             if (count($ids) >= 12) {

@@ -36,7 +36,7 @@
         {{^video_url}}<div class="educa-course-intro__media">{{/video_url}}
             <img src="{{image}}" alt="{{imagealt}}" loading="lazy">
             {{#video_url}}<span class="educa-course-intro__play fa fa-play" aria-hidden="true"></span>
-            <span class="accesshide">{{#str}}watchvideo, local_educacore{{/str}}</span>{{/video_url}}
+            <span class="sr-only visually-hidden">{{#str}}watchvideo, local_educacore{{/str}}</span>{{/video_url}}
         {{#video_url}}</a>{{/video_url}}
         {{^video_url}}</div>{{/video_url}}
     {{/image}}

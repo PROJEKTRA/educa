@@ -87,17 +87,7 @@ abstract class items_edit_form extends edit_form {
                         return $user ? s(fullname($user)) : '';
                     },
                 ];
-                $choices = [];
-                if (!has_capability('moodle/user:viewalldetails', \context_system::instance())) {
-                    // The search of core would answer them with an error: offer the people they may see.
-                    unset($options['ajax'], $options['valuehtmlcallback']);
-                    $choices = people::choices($this->block->context, (array) ($this->block->config->$key ?? []));
-                    if (!$options['multiple']) {
-                        // Without an empty entry the first person would be chosen, and saved, unasked.
-                        $choices = ['' => ''] + $choices;
-                    }
-                }
-                $mform->addElement('autocomplete', $element, $label, $choices, $options);
+                $mform->addElement('autocomplete', $element, $label, [], $options);
                 $mform->setType($element, PARAM_INT);
                 break;
             case 'course':

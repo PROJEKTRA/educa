@@ -43,5 +43,5 @@ function block_educa_slider_1_v_pluginfile(
     array $options = []
 ) {
     $serve = '\local_educacore\block\files::serve';
-    $serve('block_educa_slider_1_v', ['image'], $course, $birecord, $context, $filearea, $args, $forcedownload, $options);
+    $serve('block_educa_slider_1_v', [['image']], $course, $birecord, $context, $filearea, $args, $forcedownload, $options);
 }

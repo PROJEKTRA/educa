@@ -65,7 +65,7 @@ class block_educa_custom_html extends \local_educacore\block\base {
 
         $config = $this->config;
         $body = $config->body['text'] ?? '';
-        $body = file_rewrite_pluginfile_urls($body, 'pluginfile.php', $this->context->id, $this->component(), 'body', 0);
+        $body = file_rewrite_pluginfile_urls($body, 'pluginfile.php', $this->context->id, $this->component(), 'body', null);
         $options = ['context' => $this->context, 'noclean' => $this->content_is_trusted()];
         $style = (int) ($config->style ?? 0);
 
