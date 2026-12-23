@@ -92,6 +92,10 @@ abstract class items_edit_form extends edit_form {
                     // The search of core would answer them with an error: offer the people they may see.
                     unset($options['ajax'], $options['valuehtmlcallback']);
                     $choices = people::choices($this->block->context, (array) ($this->block->config->$key ?? []));
+                    if (!$options['multiple']) {
+                        // Without an empty entry the first person would be chosen, and saved, unasked.
+                        $choices = ['' => ''] + $choices;
+                    }
                 }
                 $mform->addElement('autocomplete', $element, $label, $choices, $options);
                 $mform->setType($element, PARAM_INT);
