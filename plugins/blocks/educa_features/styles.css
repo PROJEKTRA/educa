@@ -14,3 +14,7 @@
 .educa-features__item-title {
     color: var(--educa-color-item-title, inherit);
 }
+
+.educa-features--wide .educa-grid {
+    grid-template-columns: 1fr;
+}

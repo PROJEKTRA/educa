@@ -57,6 +57,8 @@ class block_educa_recent_courses extends \local_educacore\block\courses_block {
     /**
      * The courses the current user has opened most recently.
      *
+     * When courses are chosen in the settings, only those are considered.
+     *
      * @return array
      */
     protected function course_ids(): array {
@@ -66,7 +68,9 @@ class block_educa_recent_courses extends \local_educacore\block\courses_block {
             return [];
         }
         $sql = 'SELECT courseid FROM {user_lastaccess} WHERE userid = :userid ORDER BY timeaccess DESC';
-        $records = $DB->get_records_sql($sql, ['userid' => $USER->id], 0, 12);
-        return array_map('intval', array_keys($records));
+        $chosen = parent::course_ids();
+        $records = $DB->get_records_sql($sql, ['userid' => $USER->id], 0, $chosen ? 0 : 12);
+        $ids = array_map('intval', array_keys($records));
+        return $chosen ? array_slice(array_values(array_intersect($ids, $chosen)), 0, 12) : $ids;
     }
 }

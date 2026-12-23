@@ -57,6 +57,8 @@ class block_educa_cf_rating extends \local_educacore\block\courses_block {
     /**
      * The visible courses with the best average rating of the Educa course rating block.
      *
+     * When courses are chosen in the settings, only those are considered.
+     *
      * @return array
      */
     protected function course_ids(): array {
@@ -70,6 +72,8 @@ class block_educa_cf_rating extends \local_educacore\block\courses_block {
                   JOIN {course} c ON c.id = r.courseid AND c.visible = 1
               GROUP BY r.courseid
               ORDER BY average DESC, total DESC';
-        return array_map('intval', array_keys($DB->get_records_sql($sql, [], 0, 12)));
+        $chosen = parent::course_ids();
+        $ids = array_map('intval', array_keys($DB->get_records_sql($sql, [], 0, $chosen ? 0 : 12)));
+        return $chosen ? array_slice(array_values(array_intersect($ids, $chosen)), 0, 12) : $ids;
     }
 }

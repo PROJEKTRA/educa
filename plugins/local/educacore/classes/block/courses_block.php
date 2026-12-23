@@ -171,7 +171,8 @@ abstract class courses_block extends items_block {
                 $card['description'] = $length === null ? $text : shorten_text($text, $length);
             }
             if ($enrol) {
-                $card['enroltext'] = format_string($this->config->enrol_btn_text ?? '', true, ['context' => $this->context]);
+                $text = format_string($this->config->enrol_btn_text ?? '', true, ['context' => $this->context]);
+                $card['enroltext'] = trim($text) === '' ? get_string('enrolme', 'core_enrol') : $text;
             }
             $cards[] = $card;
         }

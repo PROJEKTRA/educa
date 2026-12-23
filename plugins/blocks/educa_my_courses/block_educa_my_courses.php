@@ -57,6 +57,8 @@ class block_educa_my_courses extends \local_educacore\block\courses_block {
     /**
      * The courses the current user is enrolled in.
      *
+     * When courses are chosen in the settings, only those are considered.
+     *
      * @return array
      */
     protected function course_ids(): array {
@@ -66,6 +68,6 @@ class block_educa_my_courses extends \local_educacore\block\courses_block {
             return [];
         }
         require_once($CFG->libdir . '/enrollib.php');
-        return array_keys(enrol_get_my_courses('id', 'visible DESC, sortorder ASC', 12));
+        return array_keys(enrol_get_my_courses('id', 'visible DESC, sortorder ASC', 12, parent::course_ids()));
     }
 }
