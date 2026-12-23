@@ -89,3 +89,26 @@ Feature: Adding an Educa block
     When I turn editing mode off
     Then I should see "Quick" in the ".educa-region--fullwidth-top" "css_element"
     And the page should meet accessibility standards
+
+  @javascript
+  Scenario: A teacher chooses the instructor in the settings of a block
+    Given the following config values are set as admin:
+      | theme | educa |
+    And the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And the following "users" exist:
+      | username | firstname | lastname |
+      | teacher1 | Amina     | Hodzic   |
+    And the following "course enrolments" exist:
+      | user     | course | role           |
+      | teacher1 | WEB    | editingteacher |
+    And the following "blocks" exist:
+      | blockname               | contextlevel | reference | pagetypepattern | defaultregion |
+      | educa_course_instructor | Course       | WEB       | course-view-*   | side-pre      |
+    And I am on the "Web" "course" page logged in as "teacher1"
+    And I turn editing mode on
+    And I configure the "[Educa] Course instructor" block
+    And I set the field "config_user" to "Amina Hodzic"
+    And I press "Save changes"
+    Then I should see "Amina Hodzic" in the ".block_educa_course_instructor" "css_element"

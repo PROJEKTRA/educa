@@ -10,7 +10,7 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | Unit i integracijski testovi (PHPUnit) | svaki dodatak; uz to test koji renderuje svih 108 Educa blokova s popunjenim postavkama i sadržajem, traži da svaki nešto ispiše, i provjerava ubacivanje HTML-a i skripti, prazne veze, imena elemenata, labele, dupli `id`) | prolaze |
 | End-to-end (Behat) | dodavanje i podešavanje blokova, regije, postavke teme u administraciji, podnožje | prolaze (Chrome na PostgreSQL, Firefox na MariaDB u stupnju `full`) |
 | Pristupačnost (axe, u Behatu) | jedan konfigurisan blok na naslovnici | prošlo; ostali blokovi nisu provjereni axeom |
-| Performanse | broj upita nad bazom za kartice kurseva (4 i 24 kursa) | prošlo; opterećenje i vrijeme odziva nisu mjereni |
+| Performanse | broj upita nad bazom za kartice kurseva (4 i 24 kursa); test opterećenja naslovnice s temom i blokovima u CI-ju (k6, p95 ispod 2 s) | broj upita prošao; test opterećenja čeka prvi prolaz |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
 | Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
@@ -41,6 +41,16 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 21 | Behat za sakrivanje glavnog menija padao na 4.5 do 5.1: Moodle u prvom zahtjevu poslije promjene postavke vraća prethodni (rezervni) CSS. Postavka radi; greška je bila u testu | niska (test) | korak za keš briše rezervni CSS | Behat | čeka CI |
 | 22 | Pet blokova (`hero_4`, `subscribe`, `parallax_subscribe`, `parallax_subscribe_2`, `slider_1_v`) imalo je pogrešnu listu dozvoljenih fajlova, pa se njihove slike nisu mogle prikazati ni poslije popravke 19 | kritična | ispravljena lista | provjera slika u Behatu pita server za svaku sliku (pala na 4.5 do 5.1) | čeka CI |
 | 23 | Linkovi u bloku kontakta za događaj niži od 24 px (WCAG 2.2, `target-size`) | srednja | veća površina linka | axe u Behatu (pao na 4.5, Firefox) | čeka CI |
+| 24 | Backup, vraćanje, kopiranje i uvoz kursa gubili su sve slike i fajlove blokova | visoka | 53 bloka imaju svoje backup i restore zadatke | `backup_test.php` | čeka CI |
+| 25 | Klik na događaj nije otvarao događaj (kalendar nema prikaz `event`) | visoka | link vodi na dan događaja, kao u jezgri | `links_test.php` | čeka CI |
+| 26 | Nastavnik i korisnik na Nadzornoj ploči nisu mogli izabrati osobu u postavkama 8 blokova (pretraga traži sistemsku dozvolu) | visoka | ponuđeni su učesnici kursa koje smije vidjeti | `links_test.php`, Behat scenarij s nastavnikom | čeka CI |
+| 27 | Izbor kurseva ignorisan u 5 blokova | srednja | u popravci | `settings_effect_test.php` | otvoren |
+| 28 | Slika bloka `slider_4` nikad se nije prikazala | srednja | u popravci | `settings_effect_test.php` | otvoren |
+| 29 | Dugme „Kontaktirajte nas“ vraćalo je neprijavljene na naslovnicu | srednja | vodi na prijavu, a nema ga kad je podrška isključena | `links_test.php` | čeka CI |
+| 30 | Moodle 4.5: menadžer nije mogao otvoriti form builder | srednja | stranica se dodaje i bez kategorije za lokalne dodatke | `settings_test.php` | čeka CI |
+| 31 | Više postavki blokova se snima, ali nema efekta | srednja | u popravci | `settings_effect_test.php` | otvoren |
+| 32 | „Dugme za upis: da“ bez teksta nije prikazivalo dugme | niska | u popravci | `settings_effect_test.php` | otvoren |
+| 33 | Opis postavke „Dozvoli sve blokove svuda“ nije tačan (utiče samo na blok About) | niska | ispravljen opis | nema (samo tekst) | čeka CI |
 
 ## Napomena o povjerenom sadržaju
 
@@ -57,7 +67,7 @@ Od ovog stanja nije otvoren nijedan poznati nalaz. To ne znači da je spremno za
 ## Nije testirano
 
 - Izgled u pregledniku: nijedan blok ni postavka teme nisu vizualno provjereni; tipkovnica i čitač ekrana nisu provjereni.
-- Opterećenje i vrijeme odziva, ZAP/DAST.
+- Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
 - Učitavanje vlastitih slika pozadine i fontova kroz preglednik (font je provjeren samo u stylesheetu).
 - Migracija sa starih instalacija (nije u opsegu).
 - Instalacija na stvarnom serveru korisnika.
