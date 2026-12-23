@@ -68,10 +68,10 @@ class block_educa_featured_teacher extends \local_educacore\block\courses_block 
             return [];
         }
         $ids = [];
+        // The courses the user may edit are read once; asking course by course costs a query for each.
+        $editable = array_column(get_user_capability_course('moodle/course:update', $userid) ?: [], 'id', 'id');
         foreach (enrol_get_all_users_courses($userid, true, 'id', 'visible DESC, sortorder ASC') as $course) {
-            // The query above returns the context of each course; loading it here saves one query per course.
-            \context_helper::preload_from_record($course);
-            if (has_capability('moodle/course:update', \context_course::instance($course->id), $userid)) {
+            if (isset($editable[$course->id])) {
                 $ids[] = (int) $course->id;
             }
             if (count($ids) >= 12) {
