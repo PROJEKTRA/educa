@@ -1,0 +1,106 @@
+<?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+namespace local_educacore;
+
+/**
+ * Backup, restore and course copy keep the pictures and files of the blocks.
+ *
+ * @package    local_educacore
+ * @copyright  2026 PROJEKTRA
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @coversNothing
+ */
+final class backup_test extends \advanced_testcase {
+    /**
+     * Without its own tasks a block is backed up without any file.
+     */
+    public function test_every_block_with_files_has_backup_tasks(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        require_once($CFG->libdir . '/blocklib.php');
+
+        $checked = 0;
+        foreach (array_keys(\core_component::get_plugin_list('block')) as $name) {
+            if (strpos($name, 'educa_') !== 0) {
+                continue;
+            }
+            $block = block_instance($name);
+            if (!method_exists($block, 'file_areas') || !$block->file_areas()) {
+                continue;
+            }
+            $folder = \core_component::get_component_directory('block_' . $name) . '/backup/moodle2';
+            $this->assertFileExists("{$folder}/backup_{$name}_block_task.class.php");
+            $this->assertFileExists("{$folder}/restore_{$name}_block_task.class.php");
+            $checked++;
+        }
+        $this->assertGreaterThan(40, $checked);
+    }
+
+    /**
+     * A course with blocks is backed up and restored into a new one.
+     */
+    public function test_files_survive_backup_and_restore(): void {
+        global $CFG, $DB, $USER;
+        require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
+        require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $coursecontext = \context_course::instance($course->id);
+        $files = [
+            'educa_hero_1' => ['image', 0],
+            'educa_slider_1' => ['file_slide', 2],
+            'educa_accordion' => ['content', 3],
+        ];
+        $storage = get_file_storage();
+        foreach ($files as $name => [$area, $itemid]) {
+            $record = $this->getDataGenerator()->create_block($name, ['parentcontextid' => $coursecontext->id]);
+            $storage->create_file_from_string([
+                'contextid' => \context_block::instance($record->id)->id,
+                'component' => 'block_' . $name,
+                'filearea' => $area,
+                'itemid' => $itemid,
+                'filepath' => '/',
+                'filename' => 'sample.png',
+            ], 'picture');
+        }
+
+        $backup = new \backup_controller(\backup::TYPE_1COURSE, $course->id, \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO, \backup::MODE_GENERAL, $USER->id);
+        $backup->execute_plan();
+        $archive = $backup->get_results()['backup_destination'];
+        $backup->destroy();
+        $folder = 'educa_backup_test';
+        $archive->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'), make_backup_temp_directory($folder));
+
+        $target = \restore_dbops::create_new_course('Restored', 'restored', $course->category);
+        $restore = new \restore_controller($folder, $target, \backup::INTERACTIVE_NO, \backup::MODE_GENERAL,
+            $USER->id, \backup::TARGET_NEW_COURSE);
+        $restore->execute_precheck();
+        $restore->execute_plan();
+        $restore->destroy();
+
+        $targetcontext = \context_course::instance($target);
+        foreach ($files as $name => [$area, $itemid]) {
+            $record = $DB->get_record('block_instances',
+                ['blockname' => $name, 'parentcontextid' => $targetcontext->id], '*', MUST_EXIST);
+            $context = \context_block::instance($record->id);
+            $this->assertTrue($storage->file_exists($context->id, 'block_' . $name, $area, $itemid, '/', 'sample.png'), $name);
+        }
+    }
+}

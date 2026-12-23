@@ -24,7 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$ADMIN->add('localplugins', new admin_externalpage(
+// Moodle 4.5 creates the category of local plugins only for administrators.
+$ADMIN->add($ADMIN->locate('localplugins') ? 'localplugins' : 'root', new admin_externalpage(
     'local_projektra_formbuilder',
     get_string('pluginname', 'local_projektra_formbuilder'),
     new moodle_url('/local/projektra_formbuilder/manage.php'),

@@ -47,4 +47,24 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
             ],
         ];
     }
+
+    /**
+     * Adds the address of the support page, empty when support is switched off.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        global $CFG;
+
+        $data = parent::template_data();
+        $support = $CFG->supportavailability ?? CONTACT_SUPPORT_DISABLED;
+        $data['contacturl'] = '';
+        if ($support != CONTACT_SUPPORT_DISABLED) {
+            // The support page sends a visitor it does not accept to the front page without a word.
+            $login = $support == CONTACT_SUPPORT_AUTHENTICATED && (!isloggedin() || isguestuser());
+            $url = new \moodle_url($login ? get_login_url() : '/user/contactsitesupport.php');
+            $data['contacturl'] = $url->out(false);
+        }
+        return $data;
+    }
 }
