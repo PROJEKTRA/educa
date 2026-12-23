@@ -38,7 +38,9 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 18 | Stil teme za `.educa-section` poništavao je bijele kartice i razmake pojedinih blokova | niska | pravilo teme ima nulti prioritet (`:where`) | vizualno nije provjereno | čeka CI |
 | 19 | **Nijedna slika otpremljena u blok nije se mogla prikazati** (hero, slajderi, galerije, partneri): kod za posluživanje fajlova ignorisao je `itemid` iz adrese. Postojala je od prvih blokova; testovi su gledali samo HTML | kritična | adresa i posluživanje koriste isti `itemid` | `files_test.php` i provjera učitanih slika u Behatu (pala na 4.5, 5.0 i 5.1) | čeka CI |
 | 20 | Klasa `sr-only` je zastarjela od Moodlea 5.0 | niska | Moodleova klasa `accesshide` | Behat (pao na 5.0 i 5.1) | čeka CI |
-| 21 | Postavka za sakrivanje glavnog menija od posjetilaca ne djeluje na Moodleu 4.5 do 5.1 | srednja | uzrok se utvrđuje | Behat (pao na 4.5, 5.0, 5.1) | otvoren |
+| 21 | Behat za sakrivanje glavnog menija padao na 4.5 do 5.1: Moodle u prvom zahtjevu poslije promjene postavke vraća prethodni (rezervni) CSS. Postavka radi; greška je bila u testu | niska (test) | korak za keš briše rezervni CSS | Behat | čeka CI |
+| 22 | Pet blokova (`hero_4`, `subscribe`, `parallax_subscribe`, `parallax_subscribe_2`, `slider_1_v`) imalo je pogrešnu listu dozvoljenih fajlova, pa se njihove slike nisu mogle prikazati ni poslije popravke 19 | kritična | ispravljena lista | provjera slika u Behatu pita server za svaku sliku (pala na 4.5 do 5.1) | čeka CI |
+| 23 | Linkovi u bloku kontakta za događaj niži od 24 px (WCAG 2.2, `target-size`) | srednja | veća površina linka | axe u Behatu (pao na 4.5, Firefox) | čeka CI |
 
 ## Napomena o povjerenom sadržaju
 

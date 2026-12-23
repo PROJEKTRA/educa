@@ -181,7 +181,10 @@ JS;
      * @Given /^the Educa theme caches are reset$/
      */
     public function the_educa_theme_caches_are_reset(): void {
+        global $CFG;
         theme_reset_all_caches();
+        // While new CSS is compiled, Moodle answers with the CSS of before. Without it the first page waits for the new one.
+        fulldelete($CFG->tempdir . '/theme/educa');
     }
 
     /**
@@ -204,19 +207,29 @@ return (function() {
         found.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + (limit - 1));
     }
     document.querySelectorAll('.block img[src]').forEach(function(image) {
-        if (image.complete && !image.naturalWidth) {
-            found.push('broken picture: ' + image.src);
+        // Ask the server: a picture that waits for scrolling, or is still on its way, says nothing by itself.
+        var status = 200;
+        if (image.src.indexOf(window.location.origin + '/') === 0) {
+            var request = new XMLHttpRequest();
+            request.open('GET', image.src, false);
+            request.send();
+            status = request.status;
+        }
+        if (status !== 200 || (image.complete && !image.naturalWidth)) {
+            found.push('broken picture (' + status + '): ' + image.src);
         }
     });
     return found.join('; ');
 })();
 JS;
-        // Pictures that wait for scrolling would never be checked: load them all first.
-        $eager = 'document.querySelectorAll(".block img").forEach(function(i) { i.loading = "eager"; });';
-        $this->getSession()->executeScript($eager);
-        $loaded = 'Array.prototype.every.call(document.querySelectorAll(".block img[src]"), function(i) { return i.complete; })';
-        $this->getSession()->wait(15000, $loaded);
         $defects = [];
+        // A page without blocks or pictures would pass every check below; say what was looked at.
+        $blocks = (int) $this->getSession()->evaluateScript("return document.querySelectorAll('[data-block^=educa_]').length;");
+        $pictures = (int) $this->getSession()->evaluateScript("return document.querySelectorAll('.block img[src]').length;");
+        echo "Educa blocks on the page: {$blocks}, pictures: {$pictures}\n";
+        if (!$blocks) {
+            $defects[] = 'No Educa block is on the page.';
+        }
         foreach ([420, 1400] as $width) {
             $this->getSession()->getDriver()->resizeWindow($width, 900);
             $this->getSession()->wait(1000);

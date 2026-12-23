@@ -31,3 +31,8 @@
 .educa-event-contact a {
     overflow-wrap: anywhere;
 }
+
+.educa-event__meta a {
+    display: inline-block;
+    min-height: 1.5rem;
+}
