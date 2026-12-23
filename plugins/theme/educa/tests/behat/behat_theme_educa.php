@@ -163,6 +163,11 @@ return (function() {
     return 'Shown: ' + shown.join(', ') + '; body: ' + document.body.className + '; rules: ' + rules.join(' ').substring(0, 600);
 })();
 JS;
+        // On another page, such as the login page, there is no menu to hide and the check would prove nothing.
+        if (!$this->getSession()->evaluateScript("return document.body.classList.contains('pagelayout-frontpage');")) {
+            $message = 'The front page is not shown.';
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
         // The drawer button exists only on small screens; each width is checked with its own elements.
         foreach ([1400, 420] as $width) {
             $this->getSession()->getDriver()->resizeWindow($width, 900);
