@@ -45,7 +45,7 @@ function block_educa_parallax_subscribe_2_pluginfile(
     $serve = '\local_educacore\block\files::serve';
     $serve(
         'block_educa_parallax_subscribe_2',
-        [['image']],
+        ['image'],
         $course,
         $birecord,
         $context,
