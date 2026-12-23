@@ -61,6 +61,8 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
     /**
      * The newest visible courses that have, or have not, an enabled enrolment method with a price.
      *
+     * When courses are chosen in the settings, only those are considered.
+     *
      * @return array
      */
     protected function course_ids(): array {
@@ -74,9 +76,13 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
             }
         }
         $wantpaid = ($this->config->show ?? 'paid') !== 'free';
+        $chosen = parent::course_ids();
         $ids = [];
         $records = $DB->get_records_select('course', 'id <> :site AND visible = 1', ['site' => SITEID], 'timecreated DESC', 'id');
         foreach (array_keys($records) as $id) {
+            if ($chosen && !in_array((int) $id, $chosen, true)) {
+                continue;
+            }
             if (in_array((int) $id, $paid, true) === $wantpaid) {
                 $ids[] = (int) $id;
             }

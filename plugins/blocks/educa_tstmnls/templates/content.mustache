@@ -31,7 +31,7 @@
     }
 }}
 {{#hasitems}}
-<section class="educa-section educa-tstmnls educa-tstmnls--v1 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-section educa-tstmnls educa-tstmnls--v1 {{#style}}educa-tstmnls--wide{{/style}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-tstmnls__track" tabindex="0">

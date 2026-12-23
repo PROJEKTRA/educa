@@ -80,8 +80,14 @@ final class backup_test extends \advanced_testcase {
             ], 'picture');
         }
 
-        $backup = new \backup_controller(\backup::TYPE_1COURSE, $course->id, \backup::FORMAT_MOODLE,
-            \backup::INTERACTIVE_NO, \backup::MODE_GENERAL, $USER->id);
+        $backup = new \backup_controller(
+            \backup::TYPE_1COURSE,
+            $course->id,
+            \backup::FORMAT_MOODLE,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_GENERAL,
+            $USER->id
+        );
         $backup->execute_plan();
         $archive = $backup->get_results()['backup_destination'];
         $backup->destroy();
@@ -89,16 +95,22 @@ final class backup_test extends \advanced_testcase {
         $archive->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'), make_backup_temp_directory($folder));
 
         $target = \restore_dbops::create_new_course('Restored', 'restored', $course->category);
-        $restore = new \restore_controller($folder, $target, \backup::INTERACTIVE_NO, \backup::MODE_GENERAL,
-            $USER->id, \backup::TARGET_NEW_COURSE);
+        $restore = new \restore_controller(
+            $folder,
+            $target,
+            \backup::INTERACTIVE_NO,
+            \backup::MODE_GENERAL,
+            $USER->id,
+            \backup::TARGET_NEW_COURSE
+        );
         $restore->execute_precheck();
         $restore->execute_plan();
         $restore->destroy();
 
         $targetcontext = \context_course::instance($target);
         foreach ($files as $name => [$area, $itemid]) {
-            $record = $DB->get_record('block_instances',
-                ['blockname' => $name, 'parentcontextid' => $targetcontext->id], '*', MUST_EXIST);
+            $params = ['blockname' => $name, 'parentcontextid' => $targetcontext->id];
+            $record = $DB->get_record('block_instances', $params, '*', MUST_EXIST);
             $context = \context_block::instance($record->id);
             $this->assertTrue($storage->file_exists($context->id, 'block_' . $name, $area, $itemid, '/', 'sample.png'), $name);
         }

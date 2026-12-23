@@ -44,13 +44,14 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 24 | Backup, vraćanje, kopiranje i uvoz kursa gubili su sve slike i fajlove blokova | visoka | 53 bloka imaju svoje backup i restore zadatke | `backup_test.php` | čeka CI |
 | 25 | Klik na događaj nije otvarao događaj (kalendar nema prikaz `event`) | visoka | link vodi na dan događaja, kao u jezgri | `links_test.php` | čeka CI |
 | 26 | Nastavnik i korisnik na Nadzornoj ploči nisu mogli izabrati osobu u postavkama 8 blokova (pretraga traži sistemsku dozvolu) | visoka | ponuđeni su učesnici kursa koje smije vidjeti | `links_test.php`, Behat scenarij s nastavnikom | čeka CI |
-| 27 | Izbor kurseva ignorisan u 5 blokova | srednja | u popravci | `settings_effect_test.php` | otvoren |
-| 28 | Slika bloka `slider_4` nikad se nije prikazala | srednja | u popravci | `settings_effect_test.php` | otvoren |
+| 27 | Izbor kurseva ignorisan u 5 blokova | srednja | izbor se poštuje | `settings_effect_test.php` | čeka CI |
+| 28 | Slika bloka `slider_4` nikad se nije prikazala | srednja | slika je pozadina slajdova | `settings_effect_test.php` | čeka CI |
 | 29 | Dugme „Kontaktirajte nas“ vraćalo je neprijavljene na naslovnicu | srednja | vodi na prijavu, a nema ga kad je podrška isključena | `links_test.php` | čeka CI |
 | 30 | Moodle 4.5: menadžer nije mogao otvoriti form builder | srednja | stranica se dodaje i bez kategorije za lokalne dodatke | `settings_test.php` | čeka CI |
-| 31 | Više postavki blokova se snima, ali nema efekta | srednja | u popravci | `settings_effect_test.php` | otvoren |
-| 32 | „Dugme za upis: da“ bez teksta nije prikazivalo dugme | niska | u popravci | `settings_effect_test.php` | otvoren |
+| 31 | Više postavki blokova se snima, ali nema efekta | srednja | svaka postavka sada mijenja prikaz | `settings_effect_test.php` | čeka CI |
+| 32 | „Dugme za upis: da“ bez teksta nije prikazivalo dugme | niska | rezervni tekst iz jezgre | `settings_effect_test.php` | čeka CI |
 | 33 | Opis postavke „Dozvoli sve blokove svuda“ nije tačan (utiče samo na blok About) | niska | ispravljen opis | nema (samo tekst) | čeka CI |
+| 34 | Provjere rasporeda, slika i pristupačnosti te test skrivenog menija na 5.2 i 5.3 gledali su stranicu za prijavu, a ne naslovnicu: raniji „prolaz“ na tim verzijama nije vrijedio | srednja (test) | testovi uključuju javni pristup i padaju kad naslovnica ili blokovi nisu prikazani | Behat (pao na 5.2 i 5.3) | čeka CI |
 
 ## Napomena o povjerenom sadržaju
 

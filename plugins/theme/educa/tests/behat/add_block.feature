@@ -109,6 +109,7 @@ Feature: Adding an Educa block
     And I am on the "Web" "course" page logged in as "teacher1"
     And I turn editing mode on
     And I configure the "[Educa] Course instructor" block
-    And I set the field "config_user" to "Amina Hodzic"
+    And I open the autocomplete suggestions list in the "#fitem_id_config_user" "css_element"
+    And I click on "Amina Hodzic" item in the autocomplete list
     And I press "Save changes"
     Then I should see "Amina Hodzic" in the ".block_educa_course_instructor" "css_element"

@@ -36,8 +36,8 @@ final class links_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $start = time() + DAYSECS;
-        $event = \calendar_event::create((object) ['name' => 'Open day', 'eventtype' => 'site', 'courseid' => SITEID,
-            'timestart' => $start], false);
+        $details = ['name' => 'Open day', 'eventtype' => 'site', 'courseid' => SITEID, 'timestart' => $start];
+        $event = \calendar_event::create((object) $details, false);
 
         $html = $this->content('educa_event_list');
         $this->assertStringContainsString("calendar/view.php?view=day&amp;time={$start}#event_{$event->id}", $html);

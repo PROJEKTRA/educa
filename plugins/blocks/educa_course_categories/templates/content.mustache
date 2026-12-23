@@ -35,10 +35,11 @@
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#categories}}
-            <a class="educa-categories__card" href="{{url}}" data-educa-item>
+            <a class="educa-categories__card" href="{{url}}" {{#color_overlay}}style="--educa-color: {{color_overlay}};"{{/color_overlay}} data-educa-item>
                 <h3 class="h5">{{{name}}}</h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 {{#body}}<span>{{count}}</span>{{/body}}
             </a>
         {{/categories}}
     </div>
+    {{#button_text}}<p class="mt-3 text-center"><a class="btn btn-primary" href="{{config.wwwroot}}/course/index.php" {{#color_btn}}style="background: {{color_btn}}; border-color: {{color_btn}};"{{/color_btn}}>{{{button_text}}}</a></p>{{/button_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>

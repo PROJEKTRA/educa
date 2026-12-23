@@ -43,5 +43,6 @@
             </a>
         {{/category}}{{/items}}
     </div>
+    {{#button_text}}<p class="mt-3 text-center"><a class="btn btn-primary" href="{{config.wwwroot}}/course/index.php" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{button_text}}}</a></p>{{/button_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>
 {{/hasitems}}
