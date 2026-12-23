@@ -39,7 +39,12 @@ final class backup_test extends \advanced_testcase {
                 continue;
             }
             $block = block_instance($name);
-            if (!method_exists($block, 'file_areas') || !$block->file_areas()) {
+            if (!$block instanceof block\base) {
+                continue;
+            }
+            // Files must travel with the block, and ids must be emptied on another site.
+            $ids = $block instanceof block\items_block && $block->id_fields();
+            if (!$block->file_areas() && !$ids) {
                 continue;
             }
             $folder = \core_component::get_component_directory('block_' . $name) . '/backup/moodle2';
@@ -47,7 +52,7 @@ final class backup_test extends \advanced_testcase {
             $this->assertFileExists("{$folder}/restore_{$name}_block_task.class.php");
             $checked++;
         }
-        $this->assertGreaterThan(40, $checked);
+        $this->assertGreaterThan(70, $checked);
     }
 
     /**
@@ -125,12 +130,42 @@ final class backup_test extends \advanced_testcase {
     }
 
     /**
+     * Chosen people and courses stay on the same site and are emptied on another one.
+     */
+    public function test_choices_are_emptied_only_on_another_site(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $coursecontext = \context_course::instance($course->id);
+        $choices = ['educa_course_instructor' => 'user', 'educa_course_grid' => 'courses', 'educa_form' => 'form'];
+        foreach ($choices as $name => $field) {
+            $record = $this->getDataGenerator()->create_block($name, ['parentcontextid' => $coursecontext->id]);
+            $config = (object) ['title' => 'Kept', $field => $field === 'courses' ? [$course->id] : 2];
+            $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+        }
+
+        foreach (['' => true, 'another-site' => false] as $identifier => $kept) {
+            $target = $this->copy_course($course, $identifier);
+            foreach ($choices as $name => $field) {
+                $params = ['blockname' => $name, 'parentcontextid' => \context_course::instance($target)->id];
+                $record = $DB->get_record('block_instances', $params, '*', MUST_EXIST);
+                $config = unserialize_object(base64_decode($record->configdata));
+                $this->assertSame('Kept', $config->title, $name);
+                $this->assertSame($kept, isset($config->$field), "{$name} {$identifier}");
+            }
+        }
+    }
+
+    /**
      * Backs a course up and restores it into a new one.
      *
      * @param \stdClass $course The course.
+     * @param string $identifier Site identifier to take on before restoring, to restore as another site.
      * @return int Id of the new course.
      */
-    private function copy_course(\stdClass $course): int {
+    private function copy_course(\stdClass $course, string $identifier = ''): int {
         global $CFG, $USER;
         require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
         require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
@@ -146,10 +181,13 @@ final class backup_test extends \advanced_testcase {
         $backup->execute_plan();
         $archive = $backup->get_results()['backup_destination'];
         $backup->destroy();
-        $folder = 'educa_backup_test';
+        $folder = 'educa_backup_' . random_string(8);
+        if ($identifier !== '') {
+            set_config('siteidentifier', $identifier);
+        }
         $archive->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'), make_backup_temp_directory($folder));
 
-        $target = \restore_dbops::create_new_course('Restored', 'restored', $course->category);
+        $target = \restore_dbops::create_new_course('Restored', $folder, $course->category);
         $restore = new \restore_controller(
             $folder,
             $target,
