@@ -7,7 +7,7 @@ Stanje: 23.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 211 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| Unit i integracijski testovi (PHPUnit) | 212 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
 | End-to-end (Behat) | 38 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera | prolazi |
 | Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; na Moodleu 5.3 s PostgreSQL p95 = 134 ms, 0 grešaka |
@@ -55,7 +55,7 @@ Stanje: 23.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 35 | Blok najbolje ocijenjenih kurseva pri istim ocjenama mijenjao je redoslijed (MariaDB) | niska | drugi kriterij sortiranja | `links_test.php`; `settings_effect_test.php` (pao na 4.5 MariaDB) | zatvoren |
 | 36 | U postavkama bloka nastavniku je prva osoba s liste bila unaprijed izabrana, pa bi snimanje tiho postavilo osobu koju nije izabrao | srednja | lista za jednu osobu počinje praznom stavkom | Behat scenarij s nastavnikom (pao na svim verzijama) | zatvoren |
 | 37 | Pri kopiranju kursa nestajao je drugi od dva bloka istih postavki a različitih slika | niska | postavke pamte otisak fajlova bloka (za već snimljene blokove od sljedećeg snimanja) | `backup_test.php` | zatvoren |
-| 38 | Poslije vraćanja kursa na **drugi** sajt, izabrane osobe, kursevi, kategorije i forma u postavkama blokova mogli su pokazivati na tuđe zapise | niska | na drugom sajtu se ti izbori prazne; na istom ostaju | `backup_test.php` | čeka CI |
+| 38 | Poslije vraćanja kursa na **drugi** sajt, izabrane osobe, kursevi, kategorije i forma u postavkama blokova mogli su pokazivati na tuđe zapise | niska | na drugom sajtu se ti izbori prazne; na istom ostaju | `backup_test.php` | zatvoren |
 
 ## Napomena o povjerenom sadržaju
 
@@ -63,11 +63,13 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51422757635` na commitu `5b72fa1` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `5b72fa1` mijenjaju samo dokumentaciju.
+`full` run `51429337154` na commitu `39b3842` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `39b3842` mijenjaju samo dokumentaciju.
+
+Testovi su provjereni i obrnuto: run `51427971174` pokrenuo je testove iz `5b72fa1` protiv koda od prije popravki. Palo je svih 13 novih PHPUnit testova (jedan od njih samo na Moodleu 4.5, kako je i očekivano), a u Behatu scenarij s nastavnikom i 17 provjera stranica sa svim blokovima.
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Otvoren je jedan nalaz niske težine (broj 38). Kritičnih, visokih i srednjih otvorenih nalaza nema. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
