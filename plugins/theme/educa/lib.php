@@ -234,7 +234,8 @@ function theme_educa_footer_html($theme): string {
         // The anchor is the element of Boost that marks the top of the scrolling area.
         $html .= html_writer::link('#topofscroll', get_string('backtotop', 'theme_educa'), ['class' => 'educa-footer__top']);
     }
-    return html_writer::div($html, 'educa-footer container-fluid');
+    $class = 'educa-footer container-fluid' . ($html === $contacts ? ' educa-footer--contacts-only' : '');
+    return html_writer::div($html, $class);
 }
 
 /**
@@ -297,7 +298,9 @@ function theme_educa_login_scss(string $position): string {
     }
     if ($position === 'center') {
         return ".pagelayout-login .login-layout-left { display: none !important; }\n"
-            . ".pagelayout-login .login-layout-right { flex: 0 0 100%; max-width: 100%; }\n";
+            . ".pagelayout-login .login-layout-right { flex: 0 0 100%; max-width: 100%; }\n"
+            // From 5.2 the instructions of the site stand in that panel on wide screens; show those of the form instead.
+            . ".pagelayout-login .loginform .d-lg-none { display: block !important; }\n";
     }
     return '';
 }
@@ -319,7 +322,7 @@ function theme_educa_course_grid_scss(): string {
         padding: 1rem;
         border: 1px solid \$border-color;
         border-radius: \$border-radius;
-        .content > * { float: none !important; width: 100% !important; }
+        .content > .d-flex { flex-direction: column; }
     }
     > :not(.coursebox) { grid-column: 1 / -1; }
 }
@@ -477,7 +480,8 @@ function theme_educa_get_setting_scss($theme): string {
     if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $footer)) {
         $text = theme_educa_text_colour($footer);
         $scss .= ".educa-footer { background-color: {$footer}; color: {$text}; }\n";
-        $scss .= ".educa-footer a, .educa-footer a:hover { color: {$text}; text-decoration: underline; }\n";
+        $scss .= ".educa-footer a:not(.btn), .educa-footer a:not(.btn):hover { color: {$text}; "
+            . "text-decoration: underline; }\n";
     }
     $image = $theme->setting_file_url('headingimage', 'headingimage');
     if (!empty($image)) {

@@ -190,6 +190,12 @@
     }
 }
 
+@media (min-width: 992px) {
+    .educa-footer--contacts-only {
+        display: none;
+    }
+}
+
 .educa-contacts--footer {
     margin-bottom: 1rem;
 

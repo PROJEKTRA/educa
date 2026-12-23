@@ -65,15 +65,52 @@ abstract class restore_local_educacore_block_task extends restore_block_task {
         if (!$block instanceof \local_educacore\block\items_block) {
             return;
         }
-        $record = $DB->get_record('block_instances', ['id' => $this->get_blockid()], 'id, configdata', MUST_EXIST);
+        $record = $DB->get_record('block_instances', ['id' => $this->get_blockid()], '*', MUST_EXIST);
         if (empty($record->configdata)) {
             return;
         }
         $config = unserialize_object(base64_decode($record->configdata));
-        foreach ($block->id_fields() as $field) {
+        $chosen = array_filter($block->id_fields(), fn(string $field): bool => !empty($config->$field));
+        if (!$chosen) {
+            return;
+        }
+        foreach ($chosen as $field) {
             unset($config->$field);
         }
+        // Core leaves out a block that is already there by comparing settings. Ours changed, so the block remembers
+        // what it was made from: the same backup restored once more must not add it a second time.
+        $config->educa_restored = sha1($record->configdata);
+        if ($this->is_there_already($record, $config->educa_restored)) {
+            blocks_delete_instance($record);
+            return;
+        }
         $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+    }
+
+    /**
+     * Whether another block in the same place was restored from the same settings.
+     *
+     * @param \stdClass $record The block just restored.
+     * @param string $mark Mark of the settings it was made from.
+     * @return bool
+     */
+    private function is_there_already(\stdClass $record, string $mark): bool {
+        global $DB;
+
+        $place = [];
+        $columns = ['blockname', 'parentcontextid', 'showinsubcontexts', 'pagetypepattern', 'subpagepattern', 'defaultregion'];
+        foreach ($columns as $column) {
+            $place[$column] = $record->$column;
+        }
+        foreach ($DB->get_records('block_instances', $place) as $other) {
+            if ($other->id == $record->id || empty($other->configdata)) {
+                continue;
+            }
+            if ((unserialize_object(base64_decode($other->configdata))->educa_restored ?? '') === $mark) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
