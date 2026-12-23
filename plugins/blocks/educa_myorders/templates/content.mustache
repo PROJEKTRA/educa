@@ -35,7 +35,7 @@
     {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasorders}}
     <table class="table educa-orders">
-        <thead class="sr-only visually-hidden">
+        <thead class="accesshide">
             <tr><th scope="col">{{#str}}date{{/str}}</th><th scope="col">{{#str}}name{{/str}}</th><th scope="col">{{#str}}amount, block_educa_myorders{{/str}}</th></tr>
         </thead>
         <tbody>

@@ -129,6 +129,53 @@ JS;
     }
 
     /**
+     * Fails, saying why, when the menu of the top bar or the button that opens it on small screens is displayed.
+     *
+     * @Then /^the Educa main menu is hidden$/
+     */
+    public function the_educa_main_menu_is_hidden(): void {
+        $script = <<<'JS'
+return (function() {
+    var shown = ['.primary-navigation', '[data-target="theme_boost-drawers-primary"]'].filter(function(selector) {
+        var element = document.querySelector(selector);
+        for (var node = element; node && node.nodeType === 1; node = node.parentNode) {
+            if (window.getComputedStyle(node).display === 'none') {
+                return false;
+            }
+        }
+        return element !== null;
+    });
+    if (!shown.length) {
+        return '';
+    }
+    var rules = [];
+    Array.prototype.forEach.call(document.styleSheets, function(sheet) {
+        try {
+            Array.prototype.forEach.call(sheet.cssRules, function(rule) {
+                if (rule.cssText.indexOf('notloggedin') !== -1 && rule.cssText.indexOf('primary-navigation') !== -1) {
+                    rules.push(rule.cssText);
+                }
+            });
+        } catch (error) {
+            rules.push('unreadable sheet');
+        }
+    });
+    return 'Shown: ' + shown.join(', ') + '; body: ' + document.body.className + '; rules: ' + rules.join(' ').substring(0, 600);
+})();
+JS;
+        // The drawer button exists only on small screens; each width is checked with its own elements.
+        foreach ([1400, 420] as $width) {
+            $this->getSession()->getDriver()->resizeWindow($width, 900);
+            $this->getSession()->wait(1000);
+            $problem = $this->getSession()->evaluateScript($script);
+            if ($problem) {
+                $message = "At {$width} pixels. {$problem}";
+                throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+            }
+        }
+    }
+
+    /**
      * Makes the next page use the current theme settings.
      *
      * @Given /^the Educa theme caches are reset$/
@@ -164,6 +211,10 @@ return (function() {
     return found.join('; ');
 })();
 JS;
+        // Pictures that wait for scrolling would never be checked: load them all first.
+        $this->getSession()->executeScript('document.querySelectorAll(".block img").forEach(function(i) { i.loading = "eager"; });');
+        $loaded = 'Array.prototype.every.call(document.querySelectorAll(".block img[src]"), function(i) { return i.complete; })';
+        $this->getSession()->wait(15000, $loaded);
         $defects = [];
         foreach ([420, 1400] as $width) {
             $this->getSession()->getDriver()->resizeWindow($width, 900);
