@@ -394,7 +394,15 @@ final class theme_test extends \advanced_testcase {
         $this->assertStringContainsString('/course/index.php', $html);
         $this->assertStringNotContainsString('<script', $html);
         $this->assertStringNotContainsString('<x>', $html);
-        $this->assertStringContainsString('educa-contacts--footer', theme_educa_footer_html(\theme_config::load('educa')));
+        $footer = theme_educa_footer_html(\theme_config::load('educa'));
+        $this->assertStringContainsString('educa-contacts--footer', $footer);
+        $this->assertStringContainsString('educa-footer--contacts-only', $footer);
+        set_config('footertext', 'Line', 'theme_educa');
+        $footer = theme_educa_footer_html(\theme_config::load('educa'));
+        $this->assertStringNotContainsString('educa-footer--contacts-only', $footer);
+        set_config('footercolour', '#ffffff', 'theme_educa');
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringContainsString('.educa-footer a:not(.btn)', $scss);
 
         set_config('headeremail', 'not an address', 'theme_educa');
         set_config('headerphone', 'call us', 'theme_educa');

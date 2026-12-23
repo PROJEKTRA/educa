@@ -159,13 +159,40 @@ final class backup_test extends \advanced_testcase {
     }
 
     /**
+     * The same backup of another site restored twice into a course adds each block once.
+     */
+    public function test_a_second_restore_from_another_site_adds_nothing(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $course = $this->getDataGenerator()->create_course();
+        $coursecontext = \context_course::instance($course->id);
+        // Two blocks that differ only in the chosen person: after a restore elsewhere both must still be there.
+        foreach ([2, 3] as $userid) {
+            $record = $this->getDataGenerator()->create_block('educa_course_instructor', [
+                'parentcontextid' => $coursecontext->id,
+            ]);
+            $config = base64_encode(serialize((object) ['title' => 'Same', 'user' => $userid]));
+            $DB->set_field('block_instances', 'configdata', $config, ['id' => $record->id]);
+        }
+
+        $target = $this->copy_course($course, 'another-site');
+        $this->copy_course($course, 'another-site', $target);
+
+        $params = ['blockname' => 'educa_course_instructor', 'parentcontextid' => \context_course::instance($target)->id];
+        $this->assertSame(2, $DB->count_records('block_instances', $params));
+    }
+
+    /**
      * Backs a course up and restores it into a new one.
      *
      * @param \stdClass $course The course.
-     * @param string $identifier Site identifier to take on before restoring, to restore as another site.
-     * @return int Id of the new course.
+     * @param string $identifier Site identifier to take on while restoring, to restore as another site.
+     * @param int $into Course to add to, instead of a new one.
+     * @return int Id of the course restored into.
      */
-    private function copy_course(\stdClass $course, string $identifier = ''): int {
+    private function copy_course(\stdClass $course, string $identifier = '', int $into = 0): int {
         global $CFG, $USER;
         require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
         require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
@@ -182,23 +209,25 @@ final class backup_test extends \advanced_testcase {
         $archive = $backup->get_results()['backup_destination'];
         $backup->destroy();
         $folder = 'educa_backup_' . random_string(8);
+        $own = get_site_identifier();
         if ($identifier !== '') {
             set_config('siteidentifier', $identifier);
         }
         $archive->extract_to_pathname(get_file_packer('application/vnd.moodle.backup'), make_backup_temp_directory($folder));
 
-        $target = \restore_dbops::create_new_course('Restored', $folder, $course->category);
+        $target = $into ?: \restore_dbops::create_new_course('Restored', $folder, $course->category);
         $restore = new \restore_controller(
             $folder,
             $target,
             \backup::INTERACTIVE_NO,
             \backup::MODE_GENERAL,
             $USER->id,
-            \backup::TARGET_NEW_COURSE
+            $into ? \backup::TARGET_EXISTING_ADDING : \backup::TARGET_NEW_COURSE
         );
         $restore->execute_precheck();
         $restore->execute_plan();
         $restore->destroy();
+        set_config('siteidentifier', $own);
 
         return $target;
     }

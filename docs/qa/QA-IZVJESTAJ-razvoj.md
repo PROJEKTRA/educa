@@ -56,6 +56,11 @@ Stanje: 23.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 36 | U postavkama bloka nastavniku je prva osoba s liste bila unaprijed izabrana, pa bi snimanje tiho postavilo osobu koju nije izabrao | srednja | lista za jednu osobu počinje praznom stavkom | Behat scenarij s nastavnikom (pao na svim verzijama) | zatvoren |
 | 37 | Pri kopiranju kursa nestajao je drugi od dva bloka istih postavki a različitih slika | niska | postavke pamte otisak fajlova bloka (za već snimljene blokove od sljedećeg snimanja) | `backup_test.php` | zatvoren |
 | 38 | Poslije vraćanja kursa na **drugi** sajt, izabrane osobe, kursevi, kategorije i forma u postavkama blokova mogli su pokazivati na tuđe zapise | niska | na drugom sajtu se ti izbori prazne; na istom ostaju | `backup_test.php` | zatvoren |
+| 39 | Uz položaj prijave „Sredina“ na Moodleu 5.2 i 5.3 nestajale su upute za prijavu koje je administrator upisao | srednja | upute forme su vidljive i na širokom ekranu | Behat (`settings.feature`) | čeka CI |
+| 40 | Boja podnožja je mijenjala i boju teksta dugmeta ponovljenog u podnožju (slab kontrast) | srednja | pravilo za linkove ne dira dugmad | Behat, `theme_test.php` | čeka CI |
+| 41 | Kad su upisani samo kontakti, na širokom ekranu ostajao je prazan pojas podnožja | niska | takvo podnožje se na širokom ekranu ne prikazuje | Behat, `theme_test.php` | čeka CI |
+| 42 | U mreži kurseva slika je stajala pored teksta i stiskala ga | niska | slika je iznad teksta | Behat | čeka CI |
+| 43 | Dva uzastopna vraćanja iste kopije s drugog sajta u isti kurs udvajala su blokove s izborima | niska | vraćeni blok pamti iz čega je nastao | `backup_test.php` | čeka CI |
 
 ## Napomena o povjerenom sadržaju
 
@@ -69,7 +74,7 @@ Testovi su provjereni i obrnuto: run `51427971174` pokrenuo je testove iz `5b72f
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Nalazi 39 do 43 (pregled od 24.12.) popravljeni su i čekaju `full` run. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 

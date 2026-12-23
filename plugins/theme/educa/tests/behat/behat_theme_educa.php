@@ -268,16 +268,72 @@ JS;
     }
 
     /**
+     * Gives every course of the site a picture.
+     *
+     * @Given /^the Educa courses have pictures$/
+     */
+    public function the_educa_courses_have_pictures(): void {
+        global $DB;
+        $index = 0;
+        foreach ($DB->get_fieldset_select('course', 'id', 'id <> ?', [SITEID]) as $courseid) {
+            get_file_storage()->create_file_from_string([
+                'contextid' => \context_course::instance($courseid)->id,
+                'component' => 'course',
+                'filearea' => 'overviewfiles',
+                'itemid' => 0,
+                'filepath' => '/',
+                'filename' => 'cover.png',
+            ], $this->picture($index++));
+        }
+    }
+
+    /**
+     * Fails when the picture of the first course card does not stand above its text.
+     *
+     * @Then /^the Educa course picture stands above its text$/
+     */
+    public function the_educa_course_picture_stands_above_its_text(): void {
+        $script = <<<'JS'
+return (function() {
+    var box = document.querySelector('.courses .coursebox');
+    var image = box && box.querySelector('.content img');
+    var summary = box && box.querySelector('.summary');
+    if (!image || !summary) {
+        return 'No card with a picture and a summary.';
+    }
+    var above = image.getBoundingClientRect().bottom <= summary.getBoundingClientRect().top + 1;
+    return above ? '' : 'The picture stands beside the text: ' + box.querySelector('.content').innerHTML.substring(0, 500);
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
      * Fails when the contacts of the settings are not in the top bar of a wide window and in the footer of a narrow one.
      *
      * @Then /^the Educa contacts are in the top bar, and in the footer on narrow screens$/
      */
     public function the_educa_contacts_move_with_the_width(): void {
         $script = <<<'JS'
-return ['header', 'footer'].filter(function(place) {
-    var element = document.querySelector('.educa-contacts--' + place);
-    return element !== null && element.getClientRects().length > 0;
-}).join(',');
+return (function() {
+    var shown = ['header', 'footer'].filter(function(place) {
+        var element = document.querySelector('.educa-contacts--' + place);
+        return element !== null && element.getClientRects().length > 0;
+    }).join(',');
+    var footer = document.querySelector('.educa-footer');
+    if (footer && footer.getClientRects().length && !footer.innerText.trim()) {
+        return shown + ', and an empty footer';
+    }
+    // The button keeps its own text colour in a coloured footer.
+    var buttons = ['header', 'footer'].map(function(place) {
+        var button = document.querySelector('.educa-contacts--' + place + ' .educa-contacts__button');
+        return button ? window.getComputedStyle(button).color : '';
+    });
+    return buttons[0] === buttons[1] ? shown : shown + ', button colours ' + buttons.join(' and ');
+})();
 JS;
         foreach ([1400 => 'header', 420 => 'footer'] as $width => $expected) {
             $this->getSession()->getDriver()->resizeWindow($width, 900);
