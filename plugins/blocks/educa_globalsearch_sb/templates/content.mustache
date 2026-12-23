@@ -32,7 +32,7 @@
 }}
 {{#searchenabled}}
 <form class="educa-globalsearch {{cssclass}}" action="{{config.wwwroot}}/search/index.php" method="get" role="search" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    <label class="sr-only visually-hidden" for="educa-search-{{uniqid}}">{{#str}}search{{/str}}</label>
+    <label class="accesshide" for="educa-search-{{uniqid}}">{{#str}}search{{/str}}</label>
     <input id="educa-search-{{uniqid}}" class="form-control" type="search" name="q" required data-educa-item>
     <button class="btn btn-primary" type="submit">{{#str}}search{{/str}}</button>
 </form>

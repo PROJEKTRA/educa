@@ -86,9 +86,7 @@ Feature: Educa block regions
       | primarymenu | loggedin | theme_educa |
     And the Educa theme caches are reset
     When I am on site homepage
-    Then ".primary-navigation" "css_element" should not be visible
-    And I change viewport size to "420x800"
-    And "[data-target='theme_boost-drawers-primary']" "css_element" should not be visible
+    Then the Educa main menu is hidden
 
   @javascript
   Scenario: Course categories in the main menu and the number of views of a profile

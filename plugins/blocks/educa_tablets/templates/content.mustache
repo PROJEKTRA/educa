@@ -44,7 +44,7 @@
                 {{#icon}}<span class="educa-tablets__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
                 {{#title}}<h3 class="h5 educa-tablets__title">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 {{#subtitle}}<p>{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#link}}{{^title}}{{^subtitle}}<span class="sr-only visually-hidden">{{#str}}field_item, local_educacore, {{number}}{{/str}}</span>{{/subtitle}}{{/title}}{{/link}}
+                {{#link}}{{^title}}{{^subtitle}}<span class="accesshide">{{#str}}field_item, local_educacore, {{number}}{{/str}}</span>{{/subtitle}}{{/title}}{{/link}}
             {{#link}}</a>{{/link}}
             {{^link}}</div>{{/link}}
         {{/items}}
