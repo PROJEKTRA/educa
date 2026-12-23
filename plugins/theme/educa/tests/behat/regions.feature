@@ -84,6 +84,8 @@ Feature: Educa block regions
   Scenario: The main menu can be hidden from visitors on wide and narrow screens
     Given the following config values are set as admin:
       | primarymenu | loggedin | theme_educa |
+    And the following config values are set as admin:
+      | forcelogin | 0 |
     And the Educa theme caches are reset
     When I am on site homepage
     Then the Educa main menu is hidden

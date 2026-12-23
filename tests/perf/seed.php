@@ -9,6 +9,7 @@ require_once($CFG->dirroot . '/course/lib.php');
 \core\session\manager::set_user(get_admin());
 set_config('theme', 'educa');
 set_config('defaulthomepage', 0);
+set_config('forcelogin', 0);
 
 $courses = [];
 for ($i = 1; $i <= 12; $i++) {

@@ -9,6 +9,7 @@ Feature: Looking at the Educa blocks
       | theme           | educa |
       | defaulthomepage | 0     |
       | enablemyhome    | 1     |
+      | forcelogin      | 0     |
     And the front page shows Educa blocks "<from>" to "<to>" with sample content
     When I am on site homepage
     Then I save an Educa screenshot "blocks_<from>" of "1400" by "<height>" pixels
@@ -40,6 +41,7 @@ Feature: Looking at the Educa blocks
       | theme           | educa |
       | defaulthomepage | 0     |
       | enablemyhome    | 1     |
+      | forcelogin      | 0     |
     And the following config values are set as admin:
       | footertext | Educa footer line | theme_educa |
     And the front page shows Educa blocks "20" to "27" with sample content
