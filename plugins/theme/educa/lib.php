@@ -223,10 +223,11 @@ function theme_educa_footer_html($theme): string {
     $columns = theme_educa_footer_columns($theme);
     $menu = theme_educa_footer_menu($theme);
     $backtotop = !empty($theme->settings->backtotop);
-    if ($text === '' && $links === '' && $columns === '' && $menu === '' && !$backtotop) {
+    $contacts = theme_educa_contacts_html($theme, 'footer');
+    if ($text === '' && $links === '' && $columns === '' && $menu === '' && $contacts === '' && !$backtotop) {
         return '';
     }
-    $html = $columns . $menu;
+    $html = $columns . $menu . $contacts;
     $html .= $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
     $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
     if ($backtotop) {
@@ -234,6 +235,96 @@ function theme_educa_footer_html($theme): string {
         $html .= html_writer::link('#topofscroll', get_string('backtotop', 'theme_educa'), ['class' => 'educa-footer__top']);
     }
     return html_writer::div($html, 'educa-footer container-fluid');
+}
+
+/**
+ * The contact links and the button of the top bar, as set by the administrator.
+ *
+ * @param theme_config $theme The theme.
+ * @param string $place "header" or "footer": the footer repeats them for screens too narrow for the top bar.
+ * @return string HTML, empty when nothing usable is set.
+ */
+function theme_educa_contacts_html($theme, string $place): string {
+    $links = '';
+    $email = trim((string) ($theme->settings->headeremail ?? ''));
+    if (validate_email($email)) {
+        $links .= theme_educa_contact_link('mailto:' . $email, 'fa fa-envelope', $email, 'email');
+    }
+    $phone = trim((string) ($theme->settings->headerphone ?? ''));
+    $number = preg_replace('/[^0-9+]/', '', $phone);
+    if ($number !== '') {
+        $links .= theme_educa_contact_link('tel:' . $number, 'fa fa-phone', $phone, 'phone');
+    }
+    $text = trim((string) ($theme->settings->headerctatext ?? ''));
+    $url = theme_educa_safe_url((string) ($theme->settings->headerctaurl ?? ''));
+    if ($text !== '' && $url !== '') {
+        $links .= html_writer::link($url, format_string($text), ['class' => 'btn btn-primary btn-sm educa-contacts__button']);
+    }
+    return $links === '' ? '' : html_writer::div($links, 'educa-contacts educa-contacts--' . $place);
+}
+
+/**
+ * One contact link: an icon and its text, which narrow top bars show to screen readers only.
+ *
+ * @param string $href Address.
+ * @param string $icon Icon classes.
+ * @param string $text Visible text.
+ * @param string $kind Kind of contact.
+ * @return string
+ */
+function theme_educa_contact_link(string $href, string $icon, string $text, string $kind): string {
+    $glyph = html_writer::tag('i', '', ['class' => $icon, 'aria-hidden' => 'true']);
+    $label = html_writer::span(s($text), 'educa-contacts__text');
+    $attributes = ['href' => $href, 'class' => 'educa-contacts__link educa-contacts__link--' . $kind, 'title' => $text];
+    return html_writer::tag('a', $glyph . $label, $attributes);
+}
+
+/**
+ * The position of the login form. Moodle up to 5.1 centres a box, from 5.2 it has a panel on the left and the form
+ * on the right: both markups are styled.
+ *
+ * @param string $position "left", "center", "right" or empty for the arrangement of Moodle.
+ * @return string
+ */
+function theme_educa_login_scss(string $position): string {
+    $wrapper = '.pagelayout-login .login-wrapper';
+    if ($position === 'left') {
+        return "{$wrapper} { justify-content: flex-start; }\n"
+            . ".pagelayout-login .login-layout-right { order: -1; }\n";
+    }
+    if ($position === 'right') {
+        return "{$wrapper} { justify-content: flex-end; }\n";
+    }
+    if ($position === 'center') {
+        return ".pagelayout-login .login-layout-left { display: none !important; }\n"
+            . ".pagelayout-login .login-layout-right { flex: 0 0 100%; max-width: 100%; }\n";
+    }
+    return '';
+}
+
+/**
+ * The courses of the catalogue as cards side by side.
+ *
+ * @return string
+ */
+function theme_educa_course_grid_scss(): string {
+    $list = '.courses:is(.category-browse, .frontpage-course-list-all, .frontpage-course-list-enrolled, .course-search-result)';
+    return <<<SCSS
+{$list} {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(18rem, 100%)"}, 1fr));
+    gap: 1rem;
+    > .coursebox {
+        margin: 0;
+        padding: 1rem;
+        border: 1px solid \$border-color;
+        border-radius: \$border-radius;
+        .content > * { float: none !important; width: 100% !important; }
+    }
+    > :not(.coursebox) { grid-column: 1 / -1; }
+}
+
+SCSS;
 }
 
 /**
@@ -395,6 +486,8 @@ function theme_educa_get_setting_scss($theme): string {
             . "rgba(0, 0, 0, 0.55)), url(\"{$image}\") center / cover; }\n";
         $scss .= "#page-header h1, #page-header a:not(.dropdown-item), #page-header .breadcrumb-item { color: #fff; }\n";
     }
+    $scss .= theme_educa_login_scss((string) ($theme->settings->loginposition ?? ''));
+    $scss .= empty($theme->settings->coursegrid) ? '' : theme_educa_course_grid_scss();
     if (!empty($theme->settings->breadcrumbcaps)) {
         $scss .= ".breadcrumb { text-transform: uppercase; }\n";
     }

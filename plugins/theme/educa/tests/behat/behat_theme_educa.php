@@ -198,6 +198,102 @@ JS;
      * @Then /^the Educa page has no layout or accessibility defects$/
      */
     public function the_educa_page_has_no_defects(): void {
+        // A page without blocks or pictures would pass every check below; say what was looked at.
+        $blocks = (int) $this->getSession()->evaluateScript("return document.querySelectorAll('[data-block^=educa_]').length;");
+        $pictures = (int) $this->getSession()->evaluateScript("return document.querySelectorAll('.block img[src]').length;");
+        echo "Educa blocks on the page: {$blocks}, pictures: {$pictures}\n";
+        $this->check_defects($blocks ? [] : ['No Educa block is on the page.']);
+    }
+
+    /**
+     * The same checks for a page of Moodle that shows no block: sideways scrolling and accessibility violations.
+     *
+     * @Then /^the Educa theme page has no layout or accessibility defects$/
+     */
+    public function the_educa_theme_page_has_no_defects(): void {
+        $this->check_defects([]);
+    }
+
+    /**
+     * Fails when the login form is not in the named part of a wide window.
+     *
+     * @Then /^the Educa login form is on the "(?P<side>left|center|right)" side$/
+     *
+     * @param string $side Where the form should stand.
+     */
+    public function the_educa_login_form_is_on_the_side(string $side): void {
+        $this->getSession()->getDriver()->resizeWindow(1400, 900);
+        $this->getSession()->wait(1000);
+        $script = <<<'JS'
+var box = document.querySelector('.login-container').getBoundingClientRect();
+return (box.left + box.right) / 2 / document.documentElement.clientWidth;
+JS;
+        $centre = (float) $this->getSession()->evaluateScript($script);
+        $bounds = ['left' => [0, 0.4], 'center' => [0.45, 0.55], 'right' => [0.6, 1]][$side];
+        if ($centre < $bounds[0] || $centre > $bounds[1]) {
+            $message = "The centre of the login form is at {$centre} of the width, expected on the {$side}.";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
+     * Fails when the first two courses of a list do not stand next to each other in a wide window.
+     *
+     * @Then /^the Educa courses are side by side$/
+     */
+    public function the_educa_courses_are_side_by_side(): void {
+        $this->getSession()->getDriver()->resizeWindow(1400, 900);
+        $this->getSession()->wait(1000);
+        $script = <<<'JS'
+return (function() {
+    var boxes = document.querySelectorAll('.courses .coursebox');
+    if (boxes.length < 2) {
+        return 'Courses found: ' + boxes.length;
+    }
+    var first = boxes[0].getBoundingClientRect();
+    var second = boxes[1].getBoundingClientRect();
+    if (Math.abs(first.top - second.top) < 2 && second.left >= first.right) {
+        return '';
+    }
+    return 'First at ' + first.left + ',' + first.top + ', second at ' + second.left + ',' + second.top +
+        '; list: ' + boxes[0].parentNode.className;
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
+     * Fails when the contacts of the settings are not in the top bar of a wide window and in the footer of a narrow one.
+     *
+     * @Then /^the Educa contacts are in the top bar, and in the footer on narrow screens$/
+     */
+    public function the_educa_contacts_move_with_the_width(): void {
+        $script = <<<'JS'
+return ['header', 'footer'].filter(function(place) {
+    var element = document.querySelector('.educa-contacts--' + place);
+    return element !== null && element.getClientRects().length > 0;
+}).join(',');
+JS;
+        foreach ([1400 => 'header', 420 => 'footer'] as $width => $expected) {
+            $this->getSession()->getDriver()->resizeWindow($width, 900);
+            $this->getSession()->wait(1000);
+            $shown = $this->getSession()->evaluateScript($script);
+            if ($shown !== $expected) {
+                $message = "At {$width} pixels the contacts are shown in \"{$shown}\", expected in \"{$expected}\".";
+                throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+            }
+        }
+    }
+
+    /**
+     * Checks the page at two widths and with axe, and fails with everything found.
+     *
+     * @param array $defects Defects already known.
+     */
+    private function check_defects(array $defects): void {
         $script = <<<'JS'
 return (function() {
     var limit = document.documentElement.clientWidth + 1;
@@ -227,14 +323,6 @@ return (function() {
     return found.join('; ');
 })();
 JS;
-        $defects = [];
-        // A page without blocks or pictures would pass every check below; say what was looked at.
-        $blocks = (int) $this->getSession()->evaluateScript("return document.querySelectorAll('[data-block^=educa_]').length;");
-        $pictures = (int) $this->getSession()->evaluateScript("return document.querySelectorAll('.block img[src]').length;");
-        echo "Educa blocks on the page: {$blocks}, pictures: {$pictures}\n";
-        if (!$blocks) {
-            $defects[] = 'No Educa block is on the page.';
-        }
         foreach ([420, 1400] as $width) {
             $this->getSession()->getDriver()->resizeWindow($width, 900);
             $this->getSession()->wait(1000);

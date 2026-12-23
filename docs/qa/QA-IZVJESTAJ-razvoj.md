@@ -63,7 +63,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51429337154` na commitu `39b3842` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Commiti poslije `39b3842` mijenjaju samo dokumentaciju.
+`full` run `51429337154` na commitu `39b3842` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Poslije toga su dodane tri postavke (kontakt u zaglavlju, položaj prijave, mreža kurseva); njihov `full` run još nije završen.
 
 Testovi su provjereni i obrnuto: run `51427971174` pokrenuo je testove iz `5b72fa1` protiv koda od prije popravki. Palo je svih 13 novih PHPUnit testova (jedan od njih samo na Moodleu 4.5, kako je i očekivano), a u Behatu scenarij s nastavnikom i 17 provjera stranica sa svim blokovima.
 
