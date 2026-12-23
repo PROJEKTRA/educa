@@ -71,7 +71,7 @@ class block_educa_cf_rating extends \local_educacore\block\courses_block {
                   FROM {block_educa_course_rating} r
                   JOIN {course} c ON c.id = r.courseid AND c.visible = 1
               GROUP BY r.courseid
-              ORDER BY average DESC, total DESC';
+              ORDER BY average DESC, total DESC, r.courseid DESC';
         $chosen = parent::course_ids();
         $ids = array_map('intval', array_keys($DB->get_records_sql($sql, [], 0, $chosen ? 0 : 12)));
         return $chosen ? array_slice(array_values(array_intersect($ids, $chosen)), 0, 12) : $ids;

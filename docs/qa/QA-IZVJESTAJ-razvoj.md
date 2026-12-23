@@ -52,6 +52,7 @@ Stanje: 22.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 32 | „Dugme za upis: da“ bez teksta nije prikazivalo dugme | niska | rezervni tekst iz jezgre | `settings_effect_test.php` | čeka CI |
 | 33 | Opis postavke „Dozvoli sve blokove svuda“ nije tačan (utiče samo na blok About) | niska | ispravljen opis | nema (samo tekst) | čeka CI |
 | 34 | Provjere rasporeda, slika i pristupačnosti te test skrivenog menija na 5.2 i 5.3 gledali su stranicu za prijavu, a ne naslovnicu: raniji „prolaz“ na tim verzijama nije vrijedio | srednja (test) | testovi uključuju javni pristup i padaju kad naslovnica ili blokovi nisu prikazani | Behat (pao na 5.2 i 5.3) | čeka CI |
+| 35 | Blok najbolje ocijenjenih kurseva pri istim ocjenama mijenjao je redoslijed (MariaDB) | niska | drugi kriterij sortiranja | `links_test.php`; `settings_effect_test.php` (pao na 4.5 MariaDB) | čeka CI |
 
 ## Napomena o povjerenom sadržaju
 
