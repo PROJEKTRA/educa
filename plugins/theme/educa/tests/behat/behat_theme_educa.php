@@ -212,7 +212,8 @@ return (function() {
 })();
 JS;
         // Pictures that wait for scrolling would never be checked: load them all first.
-        $this->getSession()->executeScript('document.querySelectorAll(".block img").forEach(function(i) { i.loading = "eager"; });');
+        $eager = 'document.querySelectorAll(".block img").forEach(function(i) { i.loading = "eager"; });';
+        $this->getSession()->executeScript($eager);
         $loaded = 'Array.prototype.every.call(document.querySelectorAll(".block img[src]"), function(i) { return i.complete; })';
         $this->getSession()->wait(15000, $loaded);
         $defects = [];
