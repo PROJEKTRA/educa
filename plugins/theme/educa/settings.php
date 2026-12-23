@@ -89,6 +89,31 @@ if ($ADMIN->fulltree) {
     foreach ($switches as $name) {
         $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), '', 0));
     }
+    // Contact details and a button in the top bar.
+    $header = [
+        'headeremail' => PARAM_EMAIL,
+        'headerphone' => PARAM_TEXT,
+        'headerctatext' => PARAM_TEXT,
+        // Checked when it is shown: only https addresses and paths of this site are linked.
+        'headerctaurl' => PARAM_RAW,
+    ];
+    foreach ($header as $name => $type) {
+        $settings->add(new admin_setting_configtext('theme_educa/' . $name, $s($name), $s($name . '_desc'), '', $type));
+    }
+
+    $positions = ['' => $s('loginposition_default')];
+    foreach (['left', 'center', 'right'] as $position) {
+        $positions[$position] = $s('loginposition_' . $position);
+    }
+    $choices = [
+        new admin_setting_configselect('theme_educa/loginposition', $s('loginposition'), $s('loginposition_desc'), '', $positions),
+        new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 0),
+    ];
+    foreach ($choices as $field) {
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
+    }
+
     $settings->add(new admin_setting_configtextarea('theme_educa/footermenu', $s('footermenu'), $s('footermenu_desc'), ''));
     for ($i = 1; $i <= 4; $i++) {
         foreach (['tiletitle' => PARAM_TEXT, 'tiletext' => PARAM_TEXT, 'tileurl' => PARAM_URL] as $name => $type) {

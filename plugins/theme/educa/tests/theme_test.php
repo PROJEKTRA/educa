@@ -374,4 +374,52 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame('<body>T</body>', theme_educa_insert_regions('<body></body>', 'T', ''));
         $this->assertDebuggingCalled();
     }
+
+    /**
+     * Contact links and the button are shown safely, and only what is usable.
+     */
+    public function test_contacts_of_the_settings(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertSame('', theme_educa_contacts_html(\theme_config::load('educa'), 'header'));
+
+        set_config('headeremail', 'info@example.com', 'theme_educa');
+        set_config('headerphone', '+387 33 123-456 <x>', 'theme_educa');
+        set_config('headerctatext', 'Enrol <script>x</script>', 'theme_educa');
+        set_config('headerctaurl', '/course/index.php', 'theme_educa');
+        $html = theme_educa_contacts_html(\theme_config::load('educa'), 'header');
+        $this->assertStringContainsString('href="mailto:info@example.com"', $html);
+        $this->assertStringContainsString('href="tel:+38733123456"', $html);
+        $this->assertStringContainsString('/course/index.php', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringNotContainsString('<x>', $html);
+        $this->assertStringContainsString('educa-contacts--footer', theme_educa_footer_html(\theme_config::load('educa')));
+
+        set_config('headeremail', 'not an address', 'theme_educa');
+        set_config('headerphone', 'call us', 'theme_educa');
+        set_config('headerctaurl', 'javascript:alert(1)', 'theme_educa');
+        $this->assertSame('', theme_educa_contacts_html(\theme_config::load('educa'), 'header'));
+    }
+
+    /**
+     * The login position and the course grid reach the stylesheet only when chosen.
+     */
+    public function test_layout_settings(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringNotContainsString('.pagelayout-login', $scss);
+        $this->assertStringNotContainsString('.coursebox', $scss);
+
+        set_config('loginposition', 'right', 'theme_educa');
+        set_config('coursegrid', 1, 'theme_educa');
+        theme_reset_all_caches();
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringContainsString('.pagelayout-login .login-wrapper { justify-content: flex-end; }', $scss);
+        $this->assertStringContainsString('.coursebox', $scss);
+        // The whole stylesheet still compiles with them.
+        $this->assertStringContainsString('min(18rem, 100%)', \theme_config::load('educa')->get_css_content());
+    }
 }

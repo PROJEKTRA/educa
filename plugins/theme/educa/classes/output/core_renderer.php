@@ -69,6 +69,15 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Contact links and the button of the settings, ahead of the icons of the top bar.
+     *
+     * @return string
+     */
+    public function navbar_plugin_output() {
+        return theme_educa_contacts_html($this->page->theme, 'header') . parent::navbar_plugin_output();
+    }
+
+    /**
      * A region the first time it is asked for.
      *
      * @param string $region Region name.
