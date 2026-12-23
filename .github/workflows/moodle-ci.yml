@@ -153,6 +153,24 @@ jobs:
         env:
           EDUCA_SCREENSHOTS: ${{ github.workspace }}/screenshots
         run: moodle-plugin-ci behat --profile ${{ matrix.behat }} --scss-deprecations ./repo/plugins/theme/educa
+      - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
+        if: ${{ !cancelled() && matrix.behat == 'chrome' }}
+        with:
+          k6-version: '2.4.0'
+      - name: Lasttest der Startseite mit Theme und Blöcken
+        if: ${{ !cancelled() && matrix.behat == 'chrome' }}
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          EXPECT: educa-region--fullwidth-top
+          P95: '2000'
+          PHP_CLI_SERVER_WORKERS: '8'
+        run: |
+          web=moodle; [ -d moodle/public ] && web=moodle/public
+          sed -i "s|^\$CFG->wwwroot.*|\$CFG->wwwroot = '$BASE_URL';|" moodle/config.php
+          (cd moodle && php "$GITHUB_WORKSPACE/repo/tests/perf/seed.php")
+          php -S 127.0.0.1:8123 -t "$web" > php-server.log 2>&1 &
+          curl -fsS --retry 10 --retry-connrefused -o /dev/null "$BASE_URL/"
+          k6 run --vus 8 --duration 1m repo/tests/perf/smoke.js
       - if: ${{ !cancelled() && matrix.behat == 'chrome' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

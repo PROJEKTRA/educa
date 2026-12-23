@@ -24,7 +24,7 @@ Volle Prüfung erzwingen: Label `test:full` an die PR hängen oder unter Actions
 | `tests/regression` | ein Test pro behobenem Fehler, Dateiname mit Ticketnummer | muss vor dem Fix rot gewesen sein |
 | `tests/e2e` | Abläufe im Browser aus Nutzersicht | wichtige Abläufe mit `@smoke` markieren |
 | `tests/security` | Sicherheitsheader, Zugriff ohne Anmeldung, Rechte zwischen Rollen | läuft mit den E2E-Tests |
-| `tests/perf` | k6-Skripte gegen Staging | Schwellen im Skript festlegen |
+| `tests/perf` | k6: in der CI gegen die frisch installierte Testseite mit Theme und Blöcken (Chrome-Jobs, p95 unter 2 s); gegen Staging mit `STAGING_URL` | Schwellen im Skript und im Workflow |
 
 Moodle nutzt die Moodle-Konventionen: PHPUnit unter `tests/`, Behat unter `tests/behat/`. Barrierefreiheit dort mit dem Schritt `the page should meet accessibility standards` und dem Tag `@accessibility`.
 
