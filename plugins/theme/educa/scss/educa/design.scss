@@ -52,6 +52,7 @@ $educa-end: mix(#000012, $primary, 12%);
 }
 
 [data-bs-theme="dark"] {
+    --bs-secondary-color: #a9b5c9;
     --educa-accent-soft: #{rgba($educa-accent, 0.2)};
     --educa-accent-ink: #{mix(#fff, $educa-accent, 30%)};
     --educa-brand-text: #{mix(#fff, $primary, 52%)};

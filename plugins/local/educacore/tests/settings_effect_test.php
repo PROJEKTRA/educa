@@ -267,6 +267,10 @@ final class settings_effect_test extends \advanced_testcase {
      * @return array
      */
     private function values(array $def, string $key): array {
+        if ($def['type'] === 'datetime') {
+            // One date to come and one long past.
+            return [4000000000, 1];
+        }
         if ($def['type'] === 'select') {
             return array_map('strval', array_keys($def['options'] ?? []));
         }
@@ -553,13 +557,16 @@ final class settings_effect_test extends \advanced_testcase {
             'created' => time(),
             'lastmodified' => time(),
         ]);
-        \calendar_event::create((object) [
-            'name' => 'Sample event',
-            'eventtype' => 'site',
-            'courseid' => SITEID,
-            'userid' => $admin,
-            'timestart' => time() + DAYSECS,
-        ], false);
+        // Two of them, so that their number makes a difference.
+        foreach ([1, 2] as $day) {
+            \calendar_event::create((object) [
+                'name' => 'Sample event',
+                'eventtype' => 'site',
+                'courseid' => SITEID,
+                'userid' => $admin,
+                'timestart' => time() + $day * DAYSECS,
+            ], false);
+        }
         $forum = forum_get_course_forum(SITEID, 'news');
         $generator->get_plugin_generator('mod_forum')->create_discussion([
             'course' => SITEID,

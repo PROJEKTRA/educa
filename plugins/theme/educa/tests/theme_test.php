@@ -436,21 +436,26 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
-     * The login position and the course grid reach the stylesheet only when chosen.
+     * The arrangement of the login page is a class of the page, the course grid reaches the stylesheet only when chosen.
      */
     public function test_layout_settings(): void {
         global $CFG;
         require_once($CFG->dirroot . '/theme/educa/lib.php');
         $this->resetAfterTest();
-        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
-        $this->assertStringNotContainsString('.pagelayout-login', $scss);
+        $theme = \theme_config::load('educa');
+        $scss = theme_educa_get_setting_scss($theme);
+        // Without a picture in the settings the artwork of the theme is used, not the one of Moodle.
+        $this->assertStringContainsString('--educa-login-picture: url("[[pix:theme|login]]")', $scss);
+        $this->assertFileExists($CFG->dirroot . '/theme/educa/pix/login.svg');
+        $this->assertSame('educa-login-split', theme_educa_login_class($theme));
         $this->assertStringNotContainsString('.coursebox', $scss);
 
         set_config('loginposition', 'right', 'theme_educa');
         set_config('coursegrid', 1, 'theme_educa');
         theme_reset_all_caches();
-        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
-        $this->assertStringContainsString('.pagelayout-login .login-wrapper { justify-content: flex-end; }', $scss);
+        $theme = \theme_config::load('educa');
+        $scss = theme_educa_get_setting_scss($theme);
+        $this->assertSame('educa-login-right', theme_educa_login_class($theme));
         $this->assertStringContainsString('.coursebox', $scss);
         // The whole stylesheet still compiles with them.
         $this->assertStringContainsString('min(18rem, 100%)', \theme_config::load('educa')->get_css_content());

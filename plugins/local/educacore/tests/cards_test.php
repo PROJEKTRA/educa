@@ -182,6 +182,7 @@ final class cards_test extends \advanced_testcase {
      */
     private function render(string $name, array $config): string {
         $page = new \moodle_page();
+        $page->set_context(\context_system::instance());
         $page->set_url('/');
         $record = $this->getDataGenerator()->create_block($name, ['parentcontextid' => \context_system::instance()->id]);
         $block = block_instance($name, $record, $page);
