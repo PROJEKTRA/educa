@@ -69,7 +69,7 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
-     * Saves a picture of the window, when the environment names a folder for the pictures.
+     * Saves a picture and the markup of the window, when the environment names a folder for the pictures.
      *
      * @Then /^I save an Educa screenshot "(?P<name>[a-z0-9_]+)" of "(?P<width>\d+)" by "(?P<height>\d+)" pixels$/
      *
@@ -87,6 +87,7 @@ class behat_theme_educa extends behat_base {
         // Give the page a moment to lay itself out at the new size.
         $this->getSession()->wait(1000);
         file_put_contents($folder . '/' . $name . '.png', $this->getSession()->getDriver()->getScreenshot());
+        file_put_contents($folder . '/' . $name . '.html', $this->getSession()->getPage()->getOuterHtml());
     }
 
     /**
