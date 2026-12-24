@@ -519,6 +519,11 @@
     letter-spacing: -0.035em;
 }
 
+.educa-price_tables__features {
+    margin-bottom: 1.75rem;
+    line-height: 2;
+}
+
 .educa-price_tables__item:has(.badge) {
     border-color: var(--educa-accent);
     background: var(--educa-accent-soft);
