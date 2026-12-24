@@ -489,7 +489,12 @@ function theme_educa_course_grid_scss(): string {
         .courseimage, &:not(:has(.courseimage))::before { order: 1; margin: -1.5rem -1.5rem 1.25rem; }
         .courseimage img { display: block; width: 100%; border-radius: 0; }
         .courseimage ~ .courseimage { display: none; }
-        &:not(:has(.courseimage))::before { flex: none; aspect-ratio: 16 / 10; background: var(--educa-art) 0 0 / 60rem; content: ""; }
+        &:not(:has(.courseimage))::before {
+            flex: none;
+            aspect-ratio: 16 / 10;
+            background: var(--educa-art) 0 0 / 60rem;
+            content: "";
+        }
         &:nth-of-type(3n + 1)::before { background-position: -13.7rem -8.6rem; }
         &:nth-of-type(3n + 2)::before { background-position: -27.4rem -17.2rem; }
         > .info { order: 2; align-items: flex-start; justify-content: space-between; }
