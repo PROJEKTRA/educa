@@ -216,3 +216,8 @@
         display: none;
     }
 }
+
+[data-block^="educa_"] a:focus {
+    outline: 0 !important;
+    box-shadow: none !important;
+}

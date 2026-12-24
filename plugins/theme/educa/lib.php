@@ -282,6 +282,7 @@ function theme_educa_header_scss(string $colour): string {
     .usermenu > .login a,
     .usermenu .dropdown-toggle,
     .editmode-switch-form label,
+    .editmode-switch-form .mds-switch-label,
     .educa-contacts__link,
     .divider {
         color: {$text} !important;
