@@ -39,7 +39,7 @@ Ne zadržavamo samo postojeće funkcije. Temu razvijamo dalje.
 
 Uz blokove:
 
-- **14 varijanti zaglavlja** i **9 varijanti podnožja**
+- **15 varijanti zaglavlja** i **10 varijanti podnožja**
 - **4 rasporeda stranice za prijavu**
 - **6 stilova bloga** i **3 stila stranice kursa**
 - **vizuelno uređivanje blokova** direktno na stranici

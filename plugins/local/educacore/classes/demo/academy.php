@@ -35,7 +35,7 @@ class academy extends page {
             'footerstyle' => '1',
             'headerctatext' => $this->t('Browse courses', 'Pogledaj kurseve'),
             'headerctaurl' => $this->url('/course/index.php'),
-            'footercall' => $this->t('Start learning today', 'Počnite učiti već danas'),
+            'footercall' => '',
         ];
     }
 
@@ -125,7 +125,7 @@ class academy extends page {
                     'Pass the final test and download a certificate that anyone can check.',
                     'Položite završni test i preuzmite certifikat koji svako može provjeriti.'
                 ),
-                'graduation.jpg',
+                'library.jpg',
             ],
         ])];
         $blocks[] = ['live_counters', ['title' => $this->t('Our academy today', 'Naša akademija danas')]];

@@ -64,6 +64,10 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 44 | Uz uključen tamni način Moodlea 5.3 tekst u karticama blokova bio je nečitljiv (svijetao tekst na bijeloj pozadini, kontrast 1,3) | visoka | pozadine kartica prate boju teme; u svijetlom načinu ostaju kao prije | `darkmode.feature` (svi blokovi, axe; pao na 5.3 prije popravke) | zatvoren |
 | 45 | Blok s vlastitom svijetlom podlogom imao je u tamnom načinu Moodlea 5.3 svijetao tekst na njoj | visoka | blok s izabranim bojama zadržava svijetli prikaz | `darkmode.feature`, `all_blocks_test.php` | zatvoren |
 | 46 | Natpis prekidača „Edit mode“ taman na tamnom obojenom zaglavlju (nova postavka, samo 5.3) | srednja | boja natpisa prati zaglavlje | `settings.feature` | zatvoren |
+| 47 | Svijetla glavna boja (npr. žuta) davala je bijeli tekst na svijetloj podlozi i nečitljive linkove; na nekim srednjim tonovima druge boje tamni tekst je imao kontrast ispod 4,5 | srednja | tema računa boju teksta i čitljiv oblik glavne boje | `theme_test::test_text_on_own_colours`; uz to 20.000 nasumičnih boja, bez vrijednosti ispod 4,5 | popravljen, čeka CI |
+| 48 | Bijeli tekst na tirkiznom kraju prelaza (brojači, podnožje 5, prednosti u uvodnoj slici) imao je slab kontrast | srednja | mirniji prelaz iza teksta, tamniji donji dio slike | nema automatskog testa: axe ne mjeri kontrast na prelazima; pregledano na snimkama | popravljen |
+| 49 | Tabela poređenja je na telefonu bila odsječena na preporučenoj koloni | srednja | naziv reda stoji iznad vrijednosti, sve kolone stanu na ekran | snimka na 390 px; provjera rasporeda demo stranica u `demo.feature` | popravljen, čeka CI |
+| 50 | Slika objave je na listi bloga pokrivala link na komentare | niska | link stoji na kraju kartice | `pages.feature` snima stranicu | popravljen, čeka CI |
 
 ## Napomena o povjerenom sadržaju
 
@@ -81,7 +85,8 @@ Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 | `51434686515` | test za nalaz 38 | pao |
 | `51465126813` | testovi za nalaze 39 do 43 | pala 2 PHPUnit testa i 3 scenarija; boju dugmeta (40) tu potvrđuje samo PHPUnit provjera pravila |
 | `51570628848` | test za nalaz 15 uz ranije polje za boju (samo Moodle 5.3) | pao |
-| `51623465310` | testovi za nalaz 45 na kodu bez popravke | pao 1 PHPUnit test i 3 scenarija; provjera vidljivog fokusa pri tome **nije** pala iako je fokus bio sakriven, pa je test popravljen i ponovo se provjerava |
+| `51623465310` | testovi za nalaz 45 na kodu bez popravke | pao 1 PHPUnit test i 3 scenarija; provjera vidljivog fokusa pri tome **nije** pala iako je fokus bio sakriven, pa je test popravljen |
+| `51628327246` | popravljena provjera fokusa na kodu sa sakrivenim fokusom | palo 12 od 54 scenarija s porukom „No visible focus“ i 1 PHPUnit test; provjera dakle radi |
 | `51465493231` | test za nalaz 44 (samo Moodle 5.3) | palo svih 6 stranica |
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
@@ -90,7 +95,7 @@ Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod ni
 
 ## Nije testirano
 
-- Izgled: snimke su pregledane 24.12.2026. i ocijenjene kao nedovoljne (jednolični blokovi, neuredni razmaci, goli Moodle izgled); dizajn se radi iznova. čitač ekrana nije provjeren. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; vidljiv fokus još nije dokazan, a ostatak stranice nije provjeren.
+- Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Čitač ekrana nije provjeren. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`); ostatak stranice nije provjeren.
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
 - Učitavanje vlastitih slika pozadine i fontova kroz preglednik (font je provjeren samo u stylesheetu).

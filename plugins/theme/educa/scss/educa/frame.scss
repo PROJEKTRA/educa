@@ -4,7 +4,7 @@
 :root {
     --educa-bar: #{$navbar-height};
     --educa-row: var(--educa-bar);
-    --educa-edge: max(1.25rem, calc((100% - 82rem) / 2));
+    --educa-edge: max(1.25rem, calc((100% - 77.5rem) / 2));
 }
 
 .navbar.fixed-top {
@@ -68,7 +68,18 @@
 
     .btn {
         padding: 0.5rem 1.125rem;
+        border-radius: 50rem;
         font-size: 0.9688rem;
+    }
+}
+
+@media (max-width: 1499.98px) {
+    .educa-contacts--header .educa-contacts__text {
+        position: absolute;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        width: 1px;
+        height: 1px;
     }
 }
 
@@ -215,6 +226,20 @@
     }
 }
 
+@media (max-width: 1499.98px) {
+    .educa-bar-cats .educa-find-field {
+        width: 11rem;
+
+        .form-control {
+            padding-inline: 0.875rem 0.25rem;
+        }
+    }
+
+    .educa-bar-cats .educa-contacts--header {
+        column-gap: 0.625rem;
+    }
+}
+
 .educa-find {
     display: inline-flex;
     align-items: center;
@@ -346,7 +371,7 @@
 
     .educa-bar-strippaint .educa-strip {
         color: #fff;
-        background: linear-gradient(90deg, #{mix(#000012, $primary, 72%)}, var(--educa-brand));
+        background: linear-gradient(90deg, #{mix(#000012, $educa-brand-readable, 72%)}, #{$educa-brand-readable});
     }
     // The menu in a row of its own.
     .educa-bar-row {
@@ -401,7 +426,7 @@
     .educa-bar-rowdark .navbar.fixed-top .primary-navigation {
         &::before {
             border: 0;
-            background: linear-gradient(90deg, #{mix(#000012, $primary, 72%)}, var(--educa-brand));
+            background: linear-gradient(90deg, #{mix(#000012, $educa-brand-readable, 72%)}, #{$educa-brand-readable});
         }
 
         .nav-link:not(.dropdown-item),
@@ -484,7 +509,7 @@
 }
 
 .educa-bar-paint .navbar.fixed-top {
-    background-image: linear-gradient(100deg, #{mix(#000012, $primary, 72%)}, #{mix(#000012, $primary, 14%)});
+    background-image: linear-gradient(100deg, #{mix(#000012, $educa-brand-readable, 72%)}, #{$educa-end});
 }
 
 .educa-bar-paint,
@@ -919,7 +944,7 @@
 }
 
 .educa-footer--5 {
-    background-image: var(--educa-hero-solid);
+    background-image: var(--educa-panel);
     color: #fff;
 
     .educa-footer__social a {
@@ -1035,7 +1060,7 @@
     background-color: #000012;
     background-image:
         radial-gradient(70rem 34rem at 50% 118%, #{rgba($educa-accent, 0.95)}, transparent 72%),
-        radial-gradient(80rem 40rem at 50% 128%, var(--educa-brand), transparent 72%);
+        radial-gradient(80rem 40rem at 50% 128%, #{$educa-brand-readable}, transparent 72%);
 
     .educa-footer__call {
         flex-direction: column;

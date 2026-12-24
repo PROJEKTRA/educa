@@ -16,10 +16,6 @@ facade.jpg
     Author: Chance Anderson chanceanderson
     Source: https://commons.wikimedia.org/wiki/File:Seattle_Public_Library-Central_Library,_Seattle,_United_States_(Unsplash).jpg
 
-graduation.jpg
-    Author: Faustin Tuyambaze tfaustin
-    Source: https://commons.wikimedia.org/wiki/File:University_graduation_(Unsplash).jpg
-
 group.jpg
     Author: Alexis Brown alexisrbrown
     Source: https://commons.wikimedia.org/wiki/File:Students_learning_together_(Unsplash).jpg

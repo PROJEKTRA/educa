@@ -77,9 +77,12 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | Breadcrumb | `hidebreadcrumb`, `breadcrumbcaps`, `headingimage`; ostali stilovi nisu preneseni |
 | Header: `header_main_menu`, `disable_primary_nav` | `primarymenu`: svi / samo prijavljeni / sakriven |
 | Header: `email_address`, `phone`, `cta_text`, `cta_link` | `headeremail`, `headerphone`, `headerctatext`, `headerctaurl`: u gornjoj traci, na uskim ekranima kontakt i dugme su u podnožju; ikona dugmeta nije prenesena |
-| User: `login_layout` (4 stila) | `loginposition`: forma lijevo, u sredini ili desno; ostali izgled prijave je Moodleov |
+| User: `login_layout` (4 stila) | `loginposition`: 4 rasporeda (slika lijevo ili desno, kartica u sredini ili desno na slici) |
 | Course: `courseliststyle` (mreža/lista) | `coursegrid`: kartice jedna pored druge u katalogu, pretrazi i na naslovnici |
-| Header (14 varijanti), Preloader | nisu preneseni: standardno Boost zaglavlje; preloader namjerno izostavljen (usporava prikaz) |
+| Header (14 varijanti), Preloader | `headerstyle`: 15 zaglavlja, svako i za telefon; preloader namjerno izostavljen (usporava prikaz) |
+| Footer: `footertype` (9 varijanti) | `footerstyle`: 10 podnožja |
+| Blog: 6 stilova | `blogstyle` (1-6) |
+| Course: 3 stila stranice kursa | `coursestyle` (1-3) |
 | Course: datum početka i kategorija | `showcoursestart`, `showcoursecategory` |
 | Header: `library_list` | `categorymenu`: kategorije u glavnom meniju |
 | Navigacija aktivnosti | `activitynavigation` |
