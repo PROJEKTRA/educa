@@ -50,6 +50,9 @@ class block_educa_hero_4 extends \local_educacore\block\items_block {
                 'imagealt' => ['type' => 'text'],
                 'color_title' => ['type' => 'colour'],
                 'color_subtitle' => ['type' => 'colour'],
+                'color_features' => ['type' => 'colour'],
+                'color_btn' => ['type' => 'colour'],
+                'color_btn_hover' => ['type' => 'colour'],
             ],
             'item' => [
                 'title' => ['type' => 'text'],

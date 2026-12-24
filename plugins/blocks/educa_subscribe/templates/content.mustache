@@ -30,7 +30,7 @@
         "inlinestyle": ""
     }
 }}
-<section class="educa-section educa-subscribe {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}{{#image}} data-educa-bg="{{image}}"{{/image}}>
+<section class="educa-section educa-subscribe{{#color_btn}} educa-subscribe--btn{{/color_btn}}{{#color_btn_hover}} educa-subscribe--btn-hover{{/color_btn_hover}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}{{#image}} data-educa-bg="{{image}}"{{/image}}>
     {{#image}}<img class="educa-subscribe__image" src="{{image}}" alt="" loading="lazy">{{/image}}
     {{#title}}<h2 class="educa-subscribe__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-subscribe__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

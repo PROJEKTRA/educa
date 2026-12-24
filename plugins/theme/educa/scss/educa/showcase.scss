@@ -561,7 +561,7 @@
         padding: 1rem 0;
         border-top: 1px solid var(--educa-line);
         font-weight: 800;
-        color: var(--educa-heading);
+        color: var(--educa-color-features, var(--educa-heading));
     }
 
     [class*="fa-"] {
