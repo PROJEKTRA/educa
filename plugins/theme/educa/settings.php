@@ -87,6 +87,11 @@ if ($ADMIN->fulltree) {
     $looks = [
         $style('header', 15),
         $style('footer', 10),
+        new admin_setting_configselect('theme_educa/titleband', $s('titleband'), $s('titleband_desc'), 'large', [
+            'large' => $s('titleband_large'),
+            'small' => $s('titleband_small'),
+            'none' => $s('titleband_none'),
+        ]),
         $picture,
         $footerlogo,
         // Not the colour picker: it also accepts colour names, which the text colour cannot be computed from.
@@ -136,7 +141,9 @@ if ($ADMIN->fulltree) {
     }
     $choices = [
         new admin_setting_configselect('theme_educa/loginposition', $s('loginposition'), $s('loginposition_desc'), '', $positions),
-        new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 0),
+        new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 1),
+        $style('course', 3),
+        $style('blog', 6),
     ];
     foreach ($choices as $field) {
         $field->set_updatedcallback('theme_reset_all_caches');

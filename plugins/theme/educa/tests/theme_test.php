@@ -275,12 +275,44 @@ final class theme_test extends \advanced_testcase {
 
         set_config('headingimage', '/picture.png', 'theme_educa');
         $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
-        // The entries of the menus in the header keep their colour on the white background of the menu.
-        $this->assertStringContainsString('#page-header a:not(.dropdown-item)', $scss);
+        $this->assertStringContainsString('--educa-band-picture: url("', $scss);
 
         set_config('footercolour', 'red; } body {', 'theme_educa');
         $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
         $this->assertStringNotContainsString('red', $scss);
+    }
+
+    /**
+     * Title band, blog and course page carry the styles of the settings as classes of the page.
+     */
+    public function test_page_classes(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $classes = function (string $layout, string $type) use ($course): array {
+            $page = new \moodle_page();
+            $page->set_context(\context_course::instance($course->id));
+            $page->set_course($course);
+            $page->set_pagelayout($layout);
+            $page->set_pagetype($type);
+            $page->force_theme('educa');
+            return theme_educa_page_classes($page);
+        };
+        $this->assertSame(['educa-band', 'educa-band-large', 'educa-coursepage-1'], $classes('course', 'course-view-topics'));
+        $this->assertSame(['educa-band', 'educa-band-small'], $classes('incourse', 'mod-page-view'));
+        $this->assertSame(['educa-band', 'educa-band-large', 'educa-blog-1'], $classes('standard', 'blog-index'));
+        $this->assertSame([], $classes('admin', 'admin-index'));
+        $this->assertSame(['educa-login-split'], $classes('login', 'login-index'));
+
+        set_config('titleband', 'none', 'theme_educa');
+        set_config('coursestyle', 9, 'theme_educa');
+        set_config('blogstyle', 6, 'theme_educa');
+        theme_reset_all_caches();
+        // A number that does not exist falls back to the first style.
+        $this->assertSame(['educa-coursepage-1'], $classes('course', 'course-view-topics'));
+        $this->assertSame(['educa-blog-6'], $classes('standard', 'blog-index'));
     }
 
     /**
