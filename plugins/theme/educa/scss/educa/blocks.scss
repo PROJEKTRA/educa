@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 // Categories: photographs, icon cards, rows, dark tiles and tinted tiles.
 .educa-categories .educa-grid {
     grid-template-columns: repeat(auto-fit, minmax(#{"min(14.5rem, 100%)"}, 1fr));
@@ -36,12 +38,20 @@
 }
 
 .block_educa_course_categories .educa-categories__card {
+    background-image:
+        radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.16) 5.5rem, transparent 5.6rem),
+        radial-gradient(circle at 100% 0, transparent 7.5rem, rgba(#fff, 0.09) 7.6rem 10rem, transparent 10.1rem) !important;
+
     &:nth-child(4n+2) {
-        background: var(--educa-color, #0e285c);
+        background: var(--educa-color, var(--educa-accent));
     }
 
     &:nth-child(4n+3) {
         background: var(--educa-color, var(--educa-accent-deep));
+    }
+
+    &:nth-child(4n+2) {
+        color: var(--educa-on-accent);
     }
 
     &:nth-child(4n+4) {
@@ -56,14 +66,14 @@
     color: var(--educa-heading);
 
     .educa-categories__icon {
-        background: var(--educa-brand-soft);
-        color: var(--educa-brand-text);
+        background: var(--educa-accent-soft);
+        color: var(--educa-accent-ink);
     }
 
     &:hover .educa-categories__icon,
     &:focus .educa-categories__icon {
-        background: var(--educa-brand);
-        color: #fff;
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
     }
 
     span:last-child {
@@ -115,18 +125,19 @@
     color: #fff;
 
     .educa-categories__icon {
-        background: rgba(255, 255, 255, 0.13);
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
     }
 }
 
 .block_educa_course_categories_5 .educa-categories__card {
     min-height: 15rem;
     justify-content: space-between;
-    background: var(--educa-color, #e1edff);
+    background: var(--educa-color, #{mix(#fff, $primary, 84%)});
     color: #06122b;
 
     &:nth-child(4n+2) {
-        background: var(--educa-color, #d9f0f1);
+        background: var(--educa-color, var(--educa-accent));
     }
 
     &:nth-child(4n+3) {
@@ -176,7 +187,7 @@
 
     > div {
         padding-top: 1.75rem;
-        border-top: 2px solid var(--educa-heading);
+        border-top: 4px solid var(--educa-accent);
     }
 
     h3 {
@@ -212,8 +223,8 @@
 }
 
 .educa-boxes__icon {
-    background: var(--educa-brand-soft);
-    color: var(--educa-color-icon, var(--educa-brand-text));
+    background: var(--educa-accent);
+    color: var(--educa-color-icon, var(--educa-on-accent));
 }
 
 .educa-features .educa-grid {
@@ -225,8 +236,8 @@
     width: 5.25rem;
     height: 5.25rem;
     border-radius: 50%;
-    background: var(--educa-brand-soft);
-    color: var(--educa-color-item-icon, var(--educa-brand-text));
+    background: var(--educa-accent);
+    color: var(--educa-color-item-icon, var(--educa-on-accent));
     font-size: 1.875rem;
 }
 
@@ -278,8 +289,8 @@
 }
 
 .educa-services__icon {
-    background: var(--educa-brand);
-    color: #fff;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
 }
 
 .educa-services--wide .educa-services__item {
@@ -310,8 +321,8 @@
             left: 1rem;
             width: 3rem;
             height: 3rem;
-            background: #fff;
-            color: #06122b;
+            background: var(--educa-accent);
+            color: var(--educa-on-accent);
             font-size: 1.375rem;
             font-weight: 900;
         }
@@ -360,7 +371,7 @@
 }
 
 .educa-dark__item {
-    a {
+    a:not(.btn) {
         color: inherit;
         text-decoration: none;
 
@@ -395,7 +406,8 @@
 }
 
 .educa-dark__icon {
-    background: rgba(255, 255, 255, 0.13);
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
 }
 
 .educa-tablets {
@@ -508,11 +520,44 @@
 }
 
 .educa-price_tables__item:has(.badge) {
-    border-color: var(--educa-brand);
-    background: var(--educa-brand-soft);
+    border-color: var(--educa-accent);
+    background: var(--educa-accent-soft);
+}
+
+.educa-price_tables,
+.educa-price_tables_dark {
+    .badge {
+        background: var(--educa-accent) !important;
+        color: var(--educa-on-accent) !important;
+    }
 }
 
 // Figures.
+.educa-region--fullwidth-top,
+.educa-region--fullwidth-bottom {
+    .educa-simple_counters {
+        background: var(--educa-color-bg, var(--educa-accent));
+        --educa-heading: var(--educa-on-accent);
+        --educa-text: var(--educa-on-accent);
+        --educa-brand-text: var(--educa-on-accent);
+        color: var(--educa-on-accent);
+    }
+
+    .educa-simple_counters__item {
+        border-color: currentcolor;
+        border-width: 2px;
+    }
+
+    .educa-price_tables,
+    .educa-services {
+        background: var(--educa-color-bg, var(--educa-mist));
+    }
+
+    .educa-services__item {
+        background: var(--educa-surface);
+    }
+}
+
 .educa-simple_counters {
     .educa-grid {
         grid-template-columns: repeat(auto-fit, minmax(#{"min(11rem, 44%)"}, 1fr));
@@ -533,7 +578,7 @@
 
 .educa-simple_counters__item {
     padding-top: 1.5rem;
-    border-top: 2px solid var(--educa-heading);
+    border-top: 4px solid var(--educa-accent);
 }
 
 .educa-simple_counters__figure {
@@ -580,8 +625,8 @@
         width: 2.5rem;
         height: 2.5rem;
         border-radius: 50%;
-        background: var(--educa-brand-soft);
-        color: var(--educa-brand-text);
+        background: var(--educa-accent-soft);
+        color: var(--educa-accent-ink);
         font-size: 1.625rem;
         font-weight: 600;
         line-height: 2.4rem;
@@ -786,12 +831,12 @@
 
     .educa-tstmnls__item {
         border: 0;
-        background: var(--educa-brand-deep);
+        background: var(--educa-accent);
 
         blockquote,
         figcaption,
         figcaption strong {
-            color: #fff;
+            color: var(--educa-on-accent);
         }
 
         blockquote {
@@ -817,7 +862,7 @@
         position: relative;
         padding: 1.75rem;
         border-radius: 1.5rem 1.5rem 1.5rem 0.25rem;
-        background: var(--educa-brand-soft);
+        background: var(--educa-accent-soft);
     }
 
     &:nth-child(3n+2) blockquote {
@@ -963,7 +1008,7 @@
     min-width: 5rem;
     padding: 0.75rem 0;
     border-radius: var(--educa-radius);
-    background: var(--educa-mist);
+    background: var(--educa-accent-soft);
     color: var(--educa-color-date, var(--educa-heading));
     line-height: 1.15;
     transition: background-color 0.3s, color 0.3s;
@@ -975,8 +1020,8 @@
 }
 
 .educa-event-list__item:hover .educa-event-list__day {
-    background: var(--educa-brand);
-    color: #fff;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
 }
 
 .block_educa_event_list_2 {
@@ -1253,9 +1298,9 @@
 
     .btn {
         margin-top: 1.25rem;
-        border-color: #fff;
-        background: #fff;
-        color: #06122b;
+        border-color: var(--educa-accent);
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
     }
 }
 

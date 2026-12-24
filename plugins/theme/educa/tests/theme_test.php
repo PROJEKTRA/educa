@@ -546,6 +546,10 @@ final class theme_test extends \advanced_testcase {
         set_config('headerstyle', 2, 'theme_educa');
         $theme = \theme_config::load('educa');
         $this->assertSame('', theme_educa_strip_html($theme));
+        // A visitor who may not browse the courses gets the bar without the menu, not an error.
+        $this->assertStringNotContainsString('Languages', theme_educa_header_tools($theme));
+        $this->setAdminUser();
+        \cache_helper::purge_by_event('changesincoursecat');
         $tools = theme_educa_header_tools($theme);
         $this->assertStringContainsString('Languages', $tools);
         $this->assertStringContainsString('/course/search.php', $tools);
