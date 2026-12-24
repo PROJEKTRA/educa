@@ -1,16 +1,16 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 25.12.2026., commit `50e8e95`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 219 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 54 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| Unit i integracijski testovi (PHPUnit) | 261 test za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| End-to-end (Behat) | 80 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
-| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 137 do 237 ms na pet verzija, bez grešaka |
+| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 163 do 339 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
 | Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
@@ -64,20 +64,20 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 44 | Uz uključen tamni način Moodlea 5.3 tekst u karticama blokova bio je nečitljiv (svijetao tekst na bijeloj pozadini, kontrast 1,3) | visoka | pozadine kartica prate boju teme; u svijetlom načinu ostaju kao prije | `darkmode.feature` (svi blokovi, axe; pao na 5.3 prije popravke) | zatvoren |
 | 45 | Blok s vlastitom svijetlom podlogom imao je u tamnom načinu Moodlea 5.3 svijetao tekst na njoj | visoka | blok s izabranim bojama zadržava svijetli prikaz | `darkmode.feature`, `all_blocks_test.php` | zatvoren |
 | 46 | Natpis prekidača „Edit mode“ taman na tamnom obojenom zaglavlju (nova postavka, samo 5.3) | srednja | boja natpisa prati zaglavlje | `settings.feature` | zatvoren |
-| 47 | Svijetla glavna boja (npr. žuta) davala je bijeli tekst na svijetloj podlozi i nečitljive linkove; na nekim srednjim tonovima druge boje tamni tekst je imao kontrast ispod 4,5 | srednja | tema računa boju teksta i čitljiv oblik glavne boje | `theme_test::test_text_on_own_colours`; uz to 20.000 nasumičnih boja, bez vrijednosti ispod 4,5 | popravljen, čeka CI |
+| 47 | Svijetla glavna boja (npr. žuta) davala je bijeli tekst na svijetloj podlozi i nečitljive linkove; na nekim srednjim tonovima druge boje tamni tekst je imao kontrast ispod 4,5 | srednja | tema računa boju teksta i čitljiv oblik glavne boje | `theme_test::test_text_on_own_colours`; uz to 20.000 nasumičnih boja, bez vrijednosti ispod 4,5 | zatvoren |
 | 48 | Bijeli tekst na tirkiznom kraju prelaza (brojači, podnožje 5, prednosti u uvodnoj slici) imao je slab kontrast | srednja | mirniji prelaz iza teksta, tamniji donji dio slike | nema automatskog testa: axe ne mjeri kontrast na prelazima; pregledano na snimkama | popravljen |
-| 49 | Tabela poređenja je na telefonu bila odsječena na preporučenoj koloni | srednja | naziv reda stoji iznad vrijednosti, sve kolone stanu na ekran | provjera rasporeda u Behatu javlja odsječenu tabelu (`comparison cut off`) | popravljen, čeka CI |
-| 50 | Slika objave je na listi bloga pokrivala link na komentare | niska | link stoji na kraju kartice | `pages.feature` snima stranicu | popravljen, čeka CI |
-| 51 | Na Moodleu 5 naslovnica je zadano isključena, pa se postavljena demo stranica nije mogla vidjeti | srednja | postavljanje demo stranice uključuje naslovnicu, uklanjanje vraća staro stanje | `demo.feature` (pao u runu `51664294656`), `demo_test.php` | popravljen, čeka CI |
-| 52 | Vlastiti varijabilni font se učitavao bez raspona debljina, pa su naslovi bili umjetno podebljani | niska | tema prepoznaje varijabilni font i navodi raspon | `theme_test::test_fonts_of_the_theme` provjerava prepoznavanje na svim isporučenim fontovima | popravljen, čeka CI |
+| 49 | Tabela poređenja je na telefonu bila odsječena na preporučenoj koloni | srednja | naziv reda stoji iznad vrijednosti, sve kolone stanu na ekran | provjera rasporeda u Behatu javlja odsječenu tabelu (`comparison cut off`) | zatvoren |
+| 50 | Slika objave je na listi bloga pokrivala link na komentare | niska | link stoji na kraju kartice | `pages.feature` snima stranicu | zatvoren |
+| 51 | Na Moodleu 5 naslovnica je zadano isključena, pa se postavljena demo stranica nije mogla vidjeti | srednja | postavljanje demo stranice uključuje naslovnicu, uklanjanje vraća staro stanje | `demo.feature` (pao u runu `51664294656`), `demo_test.php` | zatvoren |
+| 52 | Vlastiti varijabilni font se učitavao bez raspona debljina, pa su naslovi bili umjetno podebljani | niska | tema prepoznaje varijabilni font i navodi raspon | `theme_test::test_fonts_of_the_theme` provjerava prepoznavanje na svim isporučenim fontovima | zatvoren |
 | 53 | Lato iz Google fontova nema slova Č, č, Đ i đ (isto i u originalu), pa bi ih preglednik crtao drugim fontom | srednja | proširena slova dolaze iz verzije Lato 2.015 istog autora | sva slova svih 20 fontova provjerena čitanjem datoteka (ručno, nije u CI-ju); jedini preostali nedostatak za bosanski je podebljano Đ u fontu Oxygen, navedeno uz postavku | popravljen |
 | 54 | Postavljanje demo stranice za firme se rušilo: stavke mozaika bez slike upisivale su datoteku bez imena | visoka | prazna polja stavki se ne spremaju | `demo_test.php` (3 testa pala na svim verzijama u runu `51672827887`, prošla u `51675483331`) | zatvoren |
 | 55 | Test zaglavlja je pretpostavio da posjetilac ne vidi kategorije, što zadano važi tek od Moodlea 5.2 | niska (test) | test sam uključuje obaveznu prijavu | `theme_test::test_parts_of_the_header` (pao na 4.5 u runu `51672827887`, prošao u `51675483331`) | zatvoren |
-| 56 | Na Moodleu 4.5 i 5.0 dugmad za uređivanje bloka preko cijele širine stajala su uz samu ivicu prozora, pa ih je Firefox prekrivao trakom za pomicanje | srednja | isti razmak kao naslov bloka | `regions.feature` provjerava razmak; na 5.0 s Firefoxom palo 10 scenarija u runu `51675483331` | popravljen, čeka CI |
-| 57 | Na Moodleu 5.3 sekcije početne stranice nisu bile preko cijele širine (57 px prazno sa svake strane) | srednja | tema poništava i novo pravilo Boosta 5.3 | provjera rasporeda u Behatu mjeri širinu regija (`not as wide as the page`); greška nađena na snimkama, ranije je nijedan test nije hvatao | popravljen, čeka CI |
-| 58 | Na Moodleu 5.3 glavni meni i prekidač za uređivanje nisu koristili izabrani font | niska | font Moodleovih novih komponenti prati temu | `settings.feature` provjerava font menija | popravljen, čeka CI |
+| 56 | Na Moodleu 4.5 i 5.0 dugmad za uređivanje bloka preko cijele širine stajala su uz samu ivicu prozora, pa ih je Firefox prekrivao trakom za pomicanje | srednja | isti razmak kao naslov bloka | `regions.feature` provjerava razmak; na 5.0 s Firefoxom palo 10 scenarija u runu `51675483331` | zatvoren |
+| 57 | Na Moodleu 5.3 sekcije početne stranice nisu bile preko cijele širine (57 px prazno sa svake strane) | srednja | tema poništava i novo pravilo Boosta 5.3 | provjera rasporeda u Behatu mjeri širinu regija (`not as wide as the page`); greška nađena na snimkama, ranije je nijedan test nije hvatao. Ista provjera nad snimljenom stranicom pada sa starim stilovima (1253 od 1367 px) i prolazi s novim | zatvoren |
+| 58 | Na Moodleu 5.3 glavni meni i prekidač za uređivanje nisu koristili izabrani font | niska | font Moodleovih novih komponenti prati temu | `settings.feature` provjerava font menija; nad snimljenom stranicom pada sa starim stilovima (Noto Sans) i prolazi s novim | zatvoren |
 | 59 | Pločice na kontrolnoj tabli dodirivale su karticu ispod i nisu bile poravnate s njom | niska | razmak i poravnanje | pregled na snimkama | popravljen |
-| 60 | Provjera fontova je padala zbog skripte MathJax, koju sam Moodle učitava s cdn.jsdelivr.net | niska (test) | provjera gleda fontove i stilove, ne skripte | `settings.feature` (pao na 4.5) | popravljen, čeka CI |
+| 60 | Provjera fontova je padala zbog skripte MathJax, koju sam Moodle učitava s cdn.jsdelivr.net | niska (test) | provjera gleda fontove i stilove, ne skripte | `settings.feature` (pao na 4.5) | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -87,7 +87,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51623491240` na commitu `7a8bf91` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Posljednji instalacijski paket je napravljen iz starijeg commita `edddd8d` i ne sadrži nalaze 45 i 46.
+`full` run `51680343574` na commitu `50e8e95` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (261 test), Behat (80 od 80 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
@@ -100,10 +100,15 @@ Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 | `51623465310` | testovi za nalaz 45 na kodu bez popravke | pao 1 PHPUnit test i 3 scenarija; provjera vidljivog fokusa pri tome **nije** pala iako je fokus bio sakriven, pa je test popravljen |
 | `51628327246` | popravljena provjera fokusa na kodu sa sakrivenim fokusom | palo 12 od 54 scenarija s porukom „No visible focus“ i 1 PHPUnit test; provjera dakle radi |
 | `51465493231` | test za nalaz 44 (samo Moodle 5.3) | palo svih 6 stranica |
+| `51664294656` | demo stranice prije popravke nalaza 51 | pala 4 scenarija |
+| `51672827887` | testovi za nalaze 54 i 55 na kodu bez popravke | pala 3 testa na svim verzijama i 1 na starijim |
+| `51675483331` | nalazi 56 i 60 | palo 10 scenarija na 5.0 s Firefoxom, 2 na 4.5 |
+
+Za nalaze 47, 49, 50, 52 i 59 test nije pokretan na kodu bez popravke. Nalazi 48, 53 i 59 nemaju automatski test.
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
@@ -111,6 +116,8 @@ Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod ni
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
 - Učitavanje vlastitih slika pozadine i vlastitih fontova kroz preglednik (vlastiti font je provjeren samo u stylesheetu; fontovi teme se provjeravaju i u pregledniku).
+- Svijetli logo za tamnu traku i visina loga s pravom slikom u pregledniku (provjerena su pravila stilova, ne prikaz); štampanje potvrde o uplati na papir ili u PDF.
+- Nove postavke na telefonu pregledane su samo provjerom rasporeda, ne pojedinačno na snimkama.
 - Fontovi direktno s Googlea u stvarnom pregledniku: provjereno je da se adresa pojavljuje na stranici samo uz dozvolu i da Google na nju odgovara.
 - Migracija sa starih instalacija (nije u opsegu).
 - Instalacija na stvarnom serveru korisnika.
