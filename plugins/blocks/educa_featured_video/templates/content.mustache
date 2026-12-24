@@ -42,9 +42,9 @@
     <div class="educa-featured-video__items">
         {{#items}}
             <div data-educa-item>
-                {{#title}}<h3 class="h5 educa-featured-video__title">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#subtitle}}<p class="educa-featured-video__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#subtitle_2}}<p>{{{subtitle_2}}}</p>{{/subtitle_2}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h3 class="h5 educa-featured-video__title">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#subtitle}}<p class="educa-featured-video__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#subtitle_2}}<p>{{{subtitle_2}}}</p>{{/subtitle_2}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

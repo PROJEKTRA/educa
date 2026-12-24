@@ -32,17 +32,17 @@
 }}
 {{#hasitems}}
 <section class="educa-section educa-price_tables {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#items}}
             <div class="educa-price_tables__item" data-educa-item>
-                {{#featured_text}}<span class="badge bg-primary text-white">{{{featured_text}}}</span>{{/featured_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                <p>{{{subtitle}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                <div class="educa-price_tables__price">{{{price}}}</div> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                <div class="educa-price_tables__features">{{{features}}}</div> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#featured_text}}<span class="badge bg-primary text-white">{{{featured_text}}}</span>{{/featured_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <p>{{{subtitle}}}</p> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <div class="educa-price_tables__price">{{{price}}}</div> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <div class="educa-price_tables__features">{{{features}}}</div> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

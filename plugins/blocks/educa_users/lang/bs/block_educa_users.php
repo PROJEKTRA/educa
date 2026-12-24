@@ -29,4 +29,4 @@ $string['educa_users:addinstance'] = 'Dodaj novi Educa blok: Korisnici';
 $string['educa_users:myaddinstance'] = 'Dodaj novi Educa blok: Korisnici na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Korisnici';
 $string['privacy:metadata'] = 'Educa blok „Korisnici“ ne pohranjuje lične podatke.';
-$string['users'] = 'Users';
+$string['users'] = 'Korisnici';

@@ -31,8 +31,8 @@
     }
 }}
 <section class="educa-section educa-contact {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2 class="educa-contact__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#subtitle}}<p>{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h2 class="educa-contact__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p>{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasways}}
     <ul class="educa-contact__ways list-unstyled">
         {{#address}}
@@ -47,6 +47,6 @@
     {{/hasways}}
     {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
     {{^hasform}}
-        {{#contacturl}}<a class="btn btn-primary" href="{{contacturl}}">{{#button_text}}{{{button_text}}}{{/button_text}}{{^button_text}}{{#str}}contactus, block_educa_contact_form{{/str}}{{/button_text}}</a>{{/contacturl}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#contacturl}}<a class="btn btn-primary" href="{{contacturl}}">{{#button_text}}{{{button_text}}}{{/button_text}}{{^button_text}}{{#str}}contactus, block_educa_contact_form{{/str}}{{/button_text}}</a>{{/contacturl}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{/hasform}}
 </section>

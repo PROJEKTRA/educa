@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $string['defaulttitle'] = 'Forma';
 $string['educa_form:addinstance'] = 'Dodaj novi Educa blok: Forma';
 $string['educa_form:myaddinstance'] = 'Dodaj novi Educa blok: Forma na Nadzornu ploču';
-$string['form'] = 'Form';
+$string['form'] = 'Obrazac';
 $string['pluginname'] = '[Educa] Forma';
 $string['privacy:metadata'] = 'Educa blok „Forma“ ne pohranjuje lične podatke.';

@@ -32,15 +32,15 @@
 }}
 {{#hasitems}}
 <section class="educa-section educa-boxes {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#items}}
-            {{#link}}<a class="educa-boxes__item" href="{{link}}" {{{link_target}}} {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#link}}<a class="educa-boxes__item" href="{{link}}" {{{link_target}}} {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             {{^link}}<div class="educa-boxes__item" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}}
                 {{#icon}}<span class="educa-boxes__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
-                {{#title}}<h3 class="educa-boxes__title h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                <p>{{{body}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#title}}<h3 class="educa-boxes__title h5">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <p>{{{body}}}</p> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 {{#link}}{{^title}}{{^body}}<span class="accesshide">{{#str}}field_item, local_educacore, {{number}}{{/str}}</span>{{/body}}{{/title}}{{/link}}
             {{#link}}</a>{{/link}}
             {{^link}}</div>{{/link}}

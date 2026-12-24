@@ -34,4 +34,4 @@ $string['educa_users_slider_2:addinstance'] = 'Dodaj novi Educa blok: Veliki kli
 $string['educa_users_slider_2:myaddinstance'] = 'Dodaj novi Educa blok: Veliki klizač korisnika na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Veliki klizač korisnika';
 $string['privacy:metadata'] = 'Educa blok „Veliki klizač korisnika“ ne pohranjuje lične podatke.';
-$string['users'] = 'Users';
+$string['users'] = 'Korisnici';

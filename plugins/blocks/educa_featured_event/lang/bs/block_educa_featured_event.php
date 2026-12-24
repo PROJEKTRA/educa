@@ -26,12 +26,12 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['button_link'] = 'Dugme poveznica';
 $string['button_text'] = 'Dugme tekst';
-$string['date'] = 'Date';
+$string['date'] = 'Datum';
 $string['defaulttitle'] = 'Događaj';
 $string['educa_featured_event:addinstance'] = 'Dodaj novi Educa blok: Istaknuti događaj';
 $string['educa_featured_event:myaddinstance'] = 'Dodaj novi Educa blok: Istaknuti događaj na Nadzornu ploču';
-$string['end_date'] = 'End date';
-$string['location'] = 'Location';
+$string['end_date'] = 'Datum završetka';
+$string['location'] = 'Lokacija';
 $string['pluginname'] = '[Educa] Istaknuti događaj';
 $string['privacy:metadata'] = 'Educa blok „Istaknuti događaj“ ne pohranjuje lične podatke.';
-$string['time'] = 'Time';
+$string['time'] = 'Vrijeme';

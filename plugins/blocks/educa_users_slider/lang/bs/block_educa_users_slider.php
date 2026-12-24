@@ -29,4 +29,4 @@ $string['educa_users_slider:addinstance'] = 'Dodaj novi Educa blok: Klizač kori
 $string['educa_users_slider:myaddinstance'] = 'Dodaj novi Educa blok: Klizač korisnika na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Klizač korisnika';
 $string['privacy:metadata'] = 'Educa blok „Klizač korisnika“ ne pohranjuje lične podatke.';
-$string['users'] = 'Users';
+$string['users'] = 'Korisnici';

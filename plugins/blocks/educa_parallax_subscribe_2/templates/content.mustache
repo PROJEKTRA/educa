@@ -32,10 +32,10 @@
 }}
 <section class="educa-section educa-subscribe educa-subscribe--parallax {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}{{#image}} data-educa-bg="{{image}}"{{/image}}>
     {{#image}}<img class="educa-subscribe__image" src="{{image}}" alt="" loading="lazy">{{/image}}
-    {{#title}}<h2 class="educa-subscribe__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#subtitle}}<p class="educa-subscribe__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h2 class="educa-subscribe__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-subscribe__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
     {{^hasform}}
-        {{#button_url}}{{#button_text}}<a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a>{{/button_text}}{{/button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#button_url}}{{#button_text}}<a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a>{{/button_text}}{{/button_url}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{/hasform}}
 </section>

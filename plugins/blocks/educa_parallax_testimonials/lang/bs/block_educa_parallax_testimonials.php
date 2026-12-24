@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['avatar'] = 'Avatar';
+$string['avatar'] = 'Slika osobe';
 $string['color_bg'] = 'Boja pozadina';
 $string['color_subtitle'] = 'Boja podnaslov';
 $string['color_title'] = 'Boja naslov';

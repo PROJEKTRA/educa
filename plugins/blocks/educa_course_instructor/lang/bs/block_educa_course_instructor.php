@@ -26,11 +26,11 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['bio'] = 'Bio';
 $string['defaulttitle'] = 'Predavač';
-$string['display_name'] = 'Display name';
+$string['display_name'] = 'Ime za prikaz';
 $string['educa_course_instructor:addinstance'] = 'Dodaj novi Educa blok: Predavač kursa';
 $string['educa_course_instructor:myaddinstance'] = 'Dodaj novi Educa blok: Predavač kursa na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Predavač kursa';
-$string['position'] = 'Position';
+$string['position'] = 'Radno mjesto';
 $string['privacy:metadata'] = 'Educa blok „Predavač kursa“ ne pohranjuje lične podatke.';
-$string['students'] = 'Students';
-$string['user'] = 'User';
+$string['students'] = 'Polaznici';
+$string['user'] = 'Korisnik';

@@ -32,11 +32,11 @@
 }}
 {{#hasitems}}
 <section class="educa-section educa-faqs {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#items}}
         <details class="educa-faqs__panel" data-educa-item>
-            <summary class="educa-faqs__question">{{{faq_title}}}{{^faq_title}}{{#str}}field_item, local_educacore, {{number}}{{/str}}{{/faq_title}}{{#faq_subtitle}}<span class="educa-faqs__subtitle">{{{faq_subtitle}}}</span>{{/faq_subtitle}}</summary> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-            <div class="educa-faqs__answer">{{{faq_html}}}</div> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <summary class="educa-faqs__question">{{{faq_title}}}{{^faq_title}}{{#str}}field_item, local_educacore, {{number}}{{/str}}{{/faq_title}}{{#faq_subtitle}}<span class="educa-faqs__subtitle">{{{faq_subtitle}}}</span>{{/faq_subtitle}}</summary> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <div class="educa-faqs__answer">{{{faq_html}}}</div> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         </details>
     {{/items}}
 </section>

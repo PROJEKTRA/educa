@@ -32,9 +32,9 @@
 }}
 {{#hasnews}}
 <section class="educa-section educa-mynews {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <ul class="educa-mynews__list">
-        {{#news}}<li data-educa-item><a href="{{url}}">{{{subject}}}</a> <span>{{date}}</span><p>{{summary}}</p></li>{{/news}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#news}}<li data-educa-item><a href="{{url}}">{{{subject}}}</a> <span>{{date}}</span><p>{{summary}}</p></li>{{/news}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </ul>
 </section>
 {{/hasnews}}
