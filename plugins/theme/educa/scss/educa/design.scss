@@ -25,6 +25,8 @@ $educa-middle: mix($educa-start, $educa-end, 34%);
 
 :root,
 [data-bs-theme="light"] {
+    // The components of Moodle 5.3 bring a font of their own.
+    --mds-font-family-base: #{$font-family-sans-serif};
     --bs-primary: #{$primary};
     --bs-secondary-color: #56617a;
     --educa-brand: #{$primary};
@@ -136,6 +138,10 @@ h3,
     /* stylelint-enable declaration-no-important */
     .block:not(.block_educa_a) > .card-body > .card-title {
         padding: 1.5rem var(--educa-gutter) 0;
+    }
+    // Up to Moodle 5.0 the controls float beside the title and would touch the edge of the window.
+    .block > .card-body > .block-controls {
+        margin-inline-end: var(--educa-gutter);
     }
 }
 

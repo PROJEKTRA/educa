@@ -71,8 +71,15 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 51 | Na Moodleu 5 naslovnica je zadano isključena, pa se postavljena demo stranica nije mogla vidjeti | srednja | postavljanje demo stranice uključuje naslovnicu, uklanjanje vraća staro stanje | `demo.feature` (pao u runu `51664294656`), `demo_test.php` | popravljen, čeka CI |
 | 52 | Vlastiti varijabilni font se učitavao bez raspona debljina, pa su naslovi bili umjetno podebljani | niska | tema prepoznaje varijabilni font i navodi raspon | `theme_test::test_fonts_of_the_theme` provjerava prepoznavanje na svim isporučenim fontovima | popravljen, čeka CI |
 | 53 | Lato iz Google fontova nema slova Č, č, Đ i đ (isto i u originalu), pa bi ih preglednik crtao drugim fontom | srednja | proširena slova dolaze iz verzije Lato 2.015 istog autora | sva slova svih 20 fontova provjerena čitanjem datoteka (ručno, nije u CI-ju); jedini preostali nedostatak za bosanski je podebljano Đ u fontu Oxygen, navedeno uz postavku | popravljen |
-| 54 | Postavljanje demo stranice za firme se rušilo: stavke mozaika bez slike upisivale su datoteku bez imena | visoka | prazna polja stavki se ne spremaju | `demo_test.php` (3 testa pala na svim verzijama u runu `51672827887`) | popravljen, čeka CI |
-| 55 | Test zaglavlja je pretpostavio da posjetilac ne vidi kategorije, što zadano važi tek od Moodlea 5.2 | niska (test) | test sam uključuje obaveznu prijavu | `theme_test::test_parts_of_the_header` (pao na 4.5) | popravljen, čeka CI |
+| 54 | Postavljanje demo stranice za firme se rušilo: stavke mozaika bez slike upisivale su datoteku bez imena | visoka | prazna polja stavki se ne spremaju | `demo_test.php` (3 testa pala na svim verzijama u runu `51672827887`, prošla u `51675483331`) | zatvoren |
+| 55 | Test zaglavlja je pretpostavio da posjetilac ne vidi kategorije, što zadano važi tek od Moodlea 5.2 | niska (test) | test sam uključuje obaveznu prijavu | `theme_test::test_parts_of_the_header` (pao na 4.5 u runu `51672827887`, prošao u `51675483331`) | zatvoren |
+| 56 | Na Moodleu 4.5 i 5.0 dugmad za uređivanje bloka preko cijele širine stajala su uz samu ivicu prozora, pa ih je Firefox prekrivao trakom za pomicanje | srednja | isti razmak kao naslov bloka | `regions.feature` provjerava razmak; na 5.0 s Firefoxom palo 10 scenarija u runu `51675483331` | popravljen, čeka CI |
+| 57 | Na Moodleu 5.3 sekcije početne stranice nisu bile preko cijele širine (57 px prazno sa svake strane) | srednja | tema poništava i novo pravilo Boosta 5.3 | provjera rasporeda u Behatu mjeri širinu regija (`not as wide as the page`); greška nađena na snimkama, ranije je nijedan test nije hvatao | popravljen, čeka CI |
+| 58 | Na Moodleu 5.3 glavni meni i prekidač za uređivanje nisu koristili izabrani font | niska | font Moodleovih novih komponenti prati temu | `settings.feature` provjerava font menija | popravljen, čeka CI |
+| 59 | Pločice na kontrolnoj tabli dodirivale su karticu ispod i nisu bile poravnate s njom | niska | razmak i poravnanje | pregled na snimkama | popravljen |
+| 60 | Provjera fontova je padala zbog skripte MathJax, koju sam Moodle učitava s cdn.jsdelivr.net | niska (test) | provjera gleda fontove i stilove, ne skripte | `settings.feature` (pao na 4.5) | popravljen, čeka CI |
+
+Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
 ## Napomena o povjerenom sadržaju
 
