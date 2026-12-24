@@ -1367,3 +1367,72 @@ body:not(.editing).educa-coursepage-3 .course-content {
         }
     }
 }
+
+// Facts of the settings on the cards of the catalogue.
+.educa-cardfacts {
+    order: 5;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--educa-line);
+}
+
+.educa-cardfacts__price {
+    margin-inline-start: auto;
+    color: var(--educa-go);
+    font-size: 1.125rem;
+    font-weight: 900;
+}
+
+// The tiles of the dashboard.
+.educa-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 9rem;
+    padding: 1.375rem 1.5rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-tile, var(--educa-surface));
+    color: var(--educa-tile-text, var(--educa-text));
+    text-decoration: none;
+
+    .h5 {
+        margin: 0;
+        color: var(--educa-tile-text, var(--educa-heading));
+        font-weight: 800;
+    }
+
+    .d-block + .d-block {
+        margin-top: 0.25rem;
+    }
+}
+
+a.educa-tile {
+    transition: transform 0.35s var(--educa-ease), box-shadow 0.35s var(--educa-ease);
+
+    &:hover,
+    &:focus {
+        box-shadow: var(--educa-lift);
+        color: var(--educa-tile-text, var(--educa-text));
+        transform: translateY(-3px);
+    }
+}
+
+.educa-tile__icon {
+    margin-bottom: auto;
+    padding-bottom: 1rem;
+    color: var(--educa-tile-text, var(--educa-accent-ink));
+    font-size: 1.75rem;
+}
+
+// An activity without anything that distracts. A header with a row for the menu keeps it, the row would stand empty.
+.educa-quiet {
+    .educa-contacts--header {
+        display: none !important;
+    }
+
+    &:not(.educa-bar-row) .primary-navigation,
+    &:not(.educa-bar-row) .educa-tools {
+        display: none !important;
+    }
+}

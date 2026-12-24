@@ -103,7 +103,7 @@ abstract class courses_block extends items_block {
      * @param array $instances Enabled enrolment instances of one course.
      * @return string
      */
-    private static function price_of(array $instances): string {
+    public static function price_of(array $instances): string {
         foreach ($instances as $instance) {
             $cost = $instance->cost ?? null;
             if (is_numeric($cost) && (float) $cost > 0 && !empty($instance->currency)) {
@@ -138,7 +138,8 @@ abstract class courses_block extends items_block {
                 }
             }
         }
-        $facts = $this->course_facts($courses);
+        $wanted = array_filter(['rating', 'participants', 'activities', 'teacher'], fn($fact) => $this->shows('card_' . $fact));
+        $facts = self::course_facts($courses, $wanted);
         foreach ($ids as $id) {
             $course = $courses[$id] ?? null;
             if (!$course || $course->id == SITEID || !\core_course_category::can_view_course_info($course)) {
@@ -188,14 +189,15 @@ abstract class courses_block extends items_block {
     }
 
     /**
-     * Rating, participants, activities and teachers of the courses, as chosen in the settings.
+     * Rating, participants, activities and teachers of the courses.
      *
      * Each fact is read with one query for all courses. A fact without a value is left empty and not shown.
      *
-     * @param \stdClass[] $courses Course records by id.
+     * @param array $courses Course records by id; without the teachers the ids are enough.
+     * @param string[] $wanted Facts to read: rating, participants, activities, teacher.
      * @return array[] Card data by course id.
      */
-    private function course_facts(array $courses): array {
+    public static function course_facts(array $courses, array $wanted): array {
         global $DB;
 
         $empty = array_fill_keys(['average', 'rating', 'ratingtext', 'participants', 'activities', 'teacher', 'hasfacts'], '');
@@ -204,7 +206,7 @@ abstract class courses_block extends items_block {
             return $facts;
         }
         [$insql, $params] = $DB->get_in_or_equal(array_keys($courses), SQL_PARAMS_NAMED);
-        if ($this->shows('card_rating') && $DB->get_manager()->table_exists('block_educa_course_rating')) {
+        if (in_array('rating', $wanted) && $DB->get_manager()->table_exists('block_educa_course_rating')) {
             $sql = "SELECT r.courseid, AVG(r.rating) AS average, COUNT(1) AS total
                       FROM {block_educa_course_rating} r
                      WHERE r.courseid $insql
@@ -217,7 +219,7 @@ abstract class courses_block extends items_block {
                 $facts[$row->courseid]['ratingtext'] = get_string('card_ratingtext', 'local_educacore', $about);
             }
         }
-        if ($this->shows('card_participants')) {
+        if (in_array('participants', $wanted)) {
             $sql = "SELECT e.courseid, COUNT(DISTINCT ue.userid) AS total
                       FROM {enrol} e
                       JOIN {user_enrolments} ue ON ue.enrolid = e.id AND ue.status = :active
@@ -228,7 +230,7 @@ abstract class courses_block extends items_block {
                 $facts[$row->courseid]['participants'] = get_string('card_participants', 'local_educacore', (int) $row->total);
             }
         }
-        if ($this->shows('card_activities')) {
+        if (in_array('activities', $wanted)) {
             // Labels only structure the course page and are not counted.
             $sql = "SELECT cm.course AS courseid, COUNT(1) AS total
                       FROM {course_modules} cm
@@ -240,7 +242,7 @@ abstract class courses_block extends items_block {
                 $facts[$row->courseid]['activities'] = get_string('card_activities', 'local_educacore', (int) $row->total);
             }
         }
-        if ($this->shows('card_teacher')) {
+        if (in_array('teacher', $wanted)) {
             \core_course_category::preload_course_contacts($courses);
             foreach ($courses as $course) {
                 $contacts = (new \core_course_list_element($course))->get_course_contacts();

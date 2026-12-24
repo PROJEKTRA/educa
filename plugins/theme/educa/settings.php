@@ -34,9 +34,18 @@ if ($ADMIN->fulltree) {
         return get_string($key, 'theme_educa');
     };
 
+    // Not the colour picker: it also accepts colour names, which the text colour cannot be computed from.
+    $hex = function (string $name, ?string $title = null, ?string $description = null) use ($s): admin_setting {
+        $pattern = '/^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$/';
+        $title = $title ?? $s($name);
+        return new admin_setting_configtext('theme_educa/' . $name, $title, $description ?? $s($name . '_desc'), '', $pattern);
+    };
+
     $fields = [
         new admin_setting_configcolourpicker('theme_educa/brandcolor', $s('brandcolor'), $s('brandcolor_desc'), ''),
         new admin_setting_configcolourpicker('theme_educa/secondarycolor', $s('secondarycolor'), $s('secondarycolor_desc'), ''),
+        $hex('gradientstart'),
+        $hex('gradientend'),
         new admin_setting_scsscode('theme_educa/scsspre', $s('rawscsspre'), $s('rawscsspre_desc'), '', PARAM_RAW),
         new admin_setting_scsscode('theme_educa/scss', $s('rawscss'), $s('rawscss_desc'), '', PARAM_RAW),
     ];
@@ -83,9 +92,6 @@ if ($ADMIN->fulltree) {
         $field->set_updatedcallback('theme_reset_all_caches');
         $settings->add($field);
     }
-    foreach (['googletextfont', 'googleheadingfont'] as $name) {
-        $settings->hide_if('theme_educa/' . $name, 'theme_educa/googlefonts');
-    }
 
     // Files: page background, login background and own fonts. The titles of the pictures are those of Boost.
     $files = [];
@@ -117,6 +123,15 @@ if ($ADMIN->fulltree) {
         0,
         ['maxfiles' => 1, 'accepted_types' => ['.jpg', '.png', '.svg', '.webp']]
     );
+    $logo = new admin_setting_configstoredfile(
+        'theme_educa/logolight',
+        $s('logolight'),
+        $s('logolight_desc'),
+        'logolight',
+        0,
+        ['maxfiles' => 1, 'accepted_types' => ['.jpg', '.png', '.svg', '.webp']]
+    );
+    $height = '/^([2-9][0-9]|1[01][0-9]|120)?$/';
     $menus = ['all' => $s('primarymenu_all'), 'loggedin' => $s('primarymenu_loggedin'), 'none' => $s('primarymenu_none')];
     $style = function (string $kind, int $count) use ($s): admin_setting {
         $list = [];
@@ -136,21 +151,10 @@ if ($ADMIN->fulltree) {
         ]),
         $picture,
         $footerlogo,
-        // Not the colour picker: it also accepts colour names, which the text colour cannot be computed from.
-        new admin_setting_configtext(
-            'theme_educa/headercolour',
-            $s('headercolour'),
-            $s('headercolour_desc'),
-            '',
-            '/^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$/'
-        ),
-        new admin_setting_configtext(
-            'theme_educa/footercolour',
-            $s('footercolour'),
-            $s('footercolour_desc'),
-            '',
-            '/^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$/'
-        ),
+        $logo,
+        new admin_setting_configtext('theme_educa/logoheight', $s('logoheight'), $s('logoheight_desc'), '', $height),
+        $hex('headercolour'),
+        $hex('footercolour'),
         new admin_setting_configselect('theme_educa/primarymenu', $s('primarymenu'), $s('primarymenu_desc'), 'all', $menus),
         new admin_setting_configcheckbox('theme_educa/breadcrumbcaps', $s('breadcrumbcaps'), '', 0),
     ];
@@ -162,6 +166,17 @@ if ($ADMIN->fulltree) {
     foreach ($switches as $name) {
         $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), '', 0));
     }
+    foreach (['cardprice', 'cardrating', 'cardparticipants', 'cardupdated'] as $name) {
+        $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s('cards_desc'), 0));
+    }
+    $quiet = ['' => get_string('no'), 'learners' => $s('quietactivities_learners'), 'all' => $s('quietactivities_all')];
+    $settings->add(new admin_setting_configselect(
+        'theme_educa/quietactivities',
+        $s('quietactivities'),
+        $s('quietactivities_desc'),
+        '',
+        $quiet
+    ));
     // Contact details and a button in the top bar.
     $header = [
         'headeremail' => PARAM_EMAIL,
@@ -186,18 +201,27 @@ if ($ADMIN->fulltree) {
         new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 1),
         $style('course', 3),
         $style('blog', 6),
+        new admin_setting_configcheckbox('theme_educa/blogbyline', $s('blogbyline'), $s('blogbyline_desc'), 1),
     ];
     foreach ($choices as $field) {
         $field->set_updatedcallback('theme_reset_all_caches');
         $settings->add($field);
     }
 
+    // The icons are those of the blocks.
+    $icons = class_exists('\local_educacore\safe') ? array_keys(\local_educacore\safe::icons()) : [];
+    $icons = ['' => get_string('none')] + array_combine($icons, $icons);
     $settings->add(new admin_setting_configtextarea('theme_educa/footermenu', $s('footermenu'), $s('footermenu_desc'), ''));
     for ($i = 1; $i <= 4; $i++) {
         foreach (['tiletitle' => PARAM_TEXT, 'tiletext' => PARAM_TEXT, 'tileurl' => PARAM_URL] as $name => $type) {
             $title = get_string($name, 'theme_educa', $i);
             $settings->add(new admin_setting_configtext('theme_educa/' . $name . $i, $title, '', '', $type));
         }
+        $title = get_string('tileicon', 'theme_educa', $i);
+        $settings->add(new admin_setting_configselect('theme_educa/tileicon' . $i, $title, '', '', $icons));
+        $field = $hex('tilecolour' . $i, get_string('tilecolour', 'theme_educa', $i), $s('tilecolour_desc'));
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
     }
 
     foreach (['backtotop', 'hidebreadcrumb'] as $name) {
@@ -224,5 +248,26 @@ if ($ADMIN->fulltree) {
             '',
             PARAM_URL
         ));
+    }
+
+    // One page with tabs in place of one long page.
+    $all = [];
+    foreach ($settings->settings as $setting) {
+        $all[$setting->name] = $setting;
+    }
+    $forgotten = array_diff(array_keys($all), array_merge(...array_values(theme_educa_setting_tabs())));
+    if ($forgotten) {
+        debugging('Educa: settings without a tab: ' . implode(', ', $forgotten), DEBUG_DEVELOPER);
+    }
+    $settings = new theme_boost_admin_settingspage_tabs('themesettingeduca', get_string('configtitle', 'theme_educa'));
+    foreach (theme_educa_setting_tabs() as $tab => $names) {
+        $part = new admin_settingpage('theme_educa_' . $tab, $s('tab_' . $tab));
+        foreach ($names as $name) {
+            $part->add($all[$name]);
+        }
+        $settings->add($part);
+    }
+    foreach (['googletextfont', 'googleheadingfont'] as $name) {
+        $settings->hide_if('theme_educa/' . $name, 'theme_educa/googlefonts');
     }
 }

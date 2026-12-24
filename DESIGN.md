@@ -254,7 +254,7 @@ Flat at rest, lifted on contact. Depth comes from tonal bands and a 1px line; sh
 
 ### The night gradient
 
-`--educa-hero-solid` runs at 108 degrees from near-black (#000012) through #00379b to #0053e3, with a radial aqua glow at the lower right. `--educa-hero-paint` is the translucent version that lies over photographs. `--educa-panel` has a much smaller glow and stands behind panels with text up to their lower right edge (live counters, footer 5). Other picture surfaces use a navy layer; its strength follows the place of the text.
+`--educa-hero-solid` runs at 108 degrees from near-black (#000012) through #00379b to #0053e3, with a radial aqua glow at the lower right. The settings may give the first and the last colour (`$educa-start`, `$educa-end`); the middle is mixed from them, and a colour too light for white text is darkened. `--educa-hero-paint` is the translucent version that lies over photographs. `--educa-panel` has a much smaller glow and stands behind panels with text up to their lower right edge (live counters, footer 5). Other picture surfaces use a navy layer; its strength follows the place of the text.
 
 ### Motion
 

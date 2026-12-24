@@ -59,6 +59,27 @@ class block_educa_myorders extends \local_educacore\block\items_block {
             return $data;
         }
         $payments = $DB->get_records('payments', ['userid' => $USER->id], 'timecreated DESC', '*', 0, 12);
+        $sold = self::describe_payments($payments);
+        foreach ($payments as $payment) {
+            $data['orders'][] = $sold[$payment->id] + [
+                'date' => userdate($payment->timecreated, get_string('strftimedatefullshort', 'langconfig')),
+                'amount' => \core_payment\helper::get_cost_as_string((float) $payment->amount, $payment->currency),
+                'receipt' => (new \moodle_url('/blocks/educa_myorders/receipt.php', ['id' => $payment->id]))->out(false),
+            ];
+        }
+        $data['hasorders'] = !empty($data['orders']);
+        return $data;
+    }
+
+    /**
+     * What was paid for: the name of the course, with a link if the user may see it, or the kind of payment.
+     *
+     * @param \stdClass[] $payments Records of the payments.
+     * @return array[] Name, ready for output, and address by payment id.
+     */
+    public static function describe_payments(array $payments): array {
+        global $DB;
+
         // The paid courses are read for all payments together.
         $enrolids = [];
         foreach ($payments as $payment) {
@@ -68,6 +89,7 @@ class block_educa_myorders extends \local_educacore\block\items_block {
         }
         $enrolments = $enrolids ? $DB->get_records_list('enrol', 'id', $enrolids, '', 'id, courseid') : [];
         $courses = self::load_courses(array_column($enrolments, 'courseid'));
+        $sold = [];
         foreach ($payments as $payment) {
             $name = get_string('pluginname', $payment->component);
             $url = '';
@@ -79,14 +101,50 @@ class block_educa_myorders extends \local_educacore\block\items_block {
                     $url = (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false);
                 }
             }
-            $data['orders'][] = [
-                'date' => userdate($payment->timecreated, get_string('strftimedatefullshort', 'langconfig')),
-                'name' => $name,
-                'url' => $url,
-                'amount' => \core_payment\helper::get_cost_as_string((float) $payment->amount, $payment->currency),
-            ];
+            $sold[$payment->id] = ['name' => $name, 'url' => $url];
         }
-        $data['hasorders'] = !empty($data['orders']);
-        return $data;
+        return $sold;
+    }
+
+    /**
+     * Data of the receipt of a payment of the current user.
+     *
+     * @param int $id Payment id.
+     * @return array
+     */
+    public static function receipt_data(int $id): array {
+        global $DB, $OUTPUT, $SITE, $USER;
+
+        // The payment of somebody else is answered like one that does not exist.
+        $payment = $DB->get_record('payments', ['id' => $id, 'userid' => $USER->id]);
+        if (!$payment) {
+            throw new \moodle_exception('noreceipt', 'block_educa_myorders');
+        }
+        $config = get_config('block_educa_myorders');
+        $lines = function (string $text): array {
+            return array_values(array_filter(array_map('trim', preg_split('/\R/', $text)), 'strlen'));
+        };
+        $logo = $OUTPUT->get_logo_url();
+        return [
+            'number' => $payment->id,
+            'date' => userdate($payment->timecreated, get_string('strftimedate', 'langconfig')),
+            'buyer' => fullname($USER),
+            'email' => $USER->email,
+            'name' => self::describe_payments([$payment->id => $payment])[$payment->id]['name'],
+            'amount' => \core_payment\helper::get_cost_as_string((float) $payment->amount, $payment->currency),
+            'logo' => $logo ? $logo->out(false) : '',
+            'site' => format_string($SITE->fullname, true, ['context' => \context_system::instance()]),
+            'seller' => $lines((string) ($config->seller ?? '')),
+            'note' => $lines((string) ($config->receiptnote ?? '')),
+        ];
+    }
+
+    /**
+     * The block has settings: the seller and the note on the receipts.
+     *
+     * @return bool
+     */
+    public function has_config() {
+        return true;
     }
 }

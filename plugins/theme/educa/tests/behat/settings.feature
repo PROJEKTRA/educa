@@ -93,3 +93,78 @@ Feature: Layout settings of Educa
       | text   | heading | textname | headingname |
       |        |         | Figtree  | Figtree     |
       | lexend | poppins | Lexend   | Poppins     |
+
+  Scenario: Price, rating, participants and last change on the courses of the catalogue
+    Given the following config values are set as admin:
+      | coursegrid       | 1 | theme_educa |
+      | cardprice        | 1 | theme_educa |
+      | cardrating       | 1 | theme_educa |
+      | cardparticipants | 1 | theme_educa |
+      | cardupdated      | 1 | theme_educa |
+    And the Educa course "WEB" costs "49" and is rated "5"
+    And the Educa courses have pictures
+    And the Educa theme caches are reset
+    When I log in as "admin"
+    And I visit "/course/index.php"
+    Then I should see "49" in the "//div[contains(@class, 'coursebox')][contains(., 'Web design')]" "xpath_element"
+    And I should see "Updated" in the ".educa-cardfacts__updated" "css_element"
+    And the Educa courses are side by side
+    And the Educa course picture stands above its text
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_catalogue" of "1400" by "1600" pixels
+
+  Scenario: Activities without distraction, tiles with icons and colours, the tabs of the settings
+    Given the following config values are set as admin:
+      | quietactivities | learners          | theme_educa |
+      | footertext      | Educa footer line | theme_educa |
+      | tiletitle1      | My courses        | theme_educa |
+      | tiletext1       | Go on learning    | theme_educa |
+      | tileurl1        | /my/courses.php   | theme_educa |
+      | tileicon1       | book              | theme_educa |
+      | tilecolour1     | #85ced1           | theme_educa |
+      | tiletitle2      | Help              | theme_educa |
+      | tileicon2       | headset           | theme_educa |
+      | gradientstart   | #3a0a52           | theme_educa |
+      | gradientend     | #b0186a           | theme_educa |
+    And the following "users" exist:
+      | username | firstname | lastname |
+      | learner  | Lea       | Example  |
+    And the following "course enrolments" exist:
+      | user    | course | role    |
+      | learner | WEB    | student |
+    And the following "activities" exist:
+      | activity | course | name         | content          |
+      | page     | WEB    | First lesson | Read this first. |
+    And the Educa theme caches are reset
+    When I log in as "learner"
+    And I visit "/my/"
+    Then ".educa-tile__icon" "css_element" should be visible
+    And I should see "Educa footer line" in the ".educa-footer" "css_element"
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_dashboard" of "1400" by "1200" pixels
+    And I am on the "First lesson" "page activity" page
+    And I should see "Read this first."
+    And ".educa-footer" "css_element" should not exist
+    And ".primary-navigation" "css_element" should not be visible
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_quiet" of "1400" by "1200" pixels
+    And I log out
+    And I log in as "admin"
+    And I am on the "First lesson" "page activity" page
+    And I should see "Educa footer line" in the ".educa-footer" "css_element"
+    And I visit "/admin/settings.php?section=themesettingeduca"
+    And I save an Educa screenshot "options_settings" of "1400" by "2600" pixels
+
+  Scenario: A receipt of a payment
+    Given the following config values are set as admin:
+      | seller      | Academy Ltd             | block_educa_myorders |
+      | receiptnote | This is not an invoice. | block_educa_myorders |
+    And the administrator has paid "49" for the Educa course "WEB"
+    When I log in as "admin"
+    And I open the receipt of the last Educa payment
+    Then I should see "Academy Ltd"
+    And I should see "Web design"
+    And I should see "This is not an invoice."
+    And "Print or save as PDF" "button" should be visible
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_receipt" of "1000" by "900" pixels

@@ -86,6 +86,13 @@ function theme_educa_get_pre_scss($theme): string {
     } else {
         $scss .= '$educa-accent: #85ced1; $educa-accent-deep: #0a5866; $educa-on-accent: #06122b;' . "\n";
     }
+    // White text stands on the gradients, so a light colour is darkened until it can be read.
+    foreach (['gradientstart' => '$educa-start', 'gradientend' => '$educa-end'] as $setting => $variable) {
+        $colour = trim((string) ($theme->settings->$setting ?? ''));
+        if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
+            $scss .= $variable . ': ' . theme_educa_readable_colour($colour) . ";\n";
+        }
+    }
     $brand = trim((string) ($theme->settings->brandcolor ?? ''));
     $brand = preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $brand) ? $brand : '#005eff';
     $readable = theme_educa_readable_colour($brand);
@@ -291,7 +298,7 @@ function theme_educa_get_extra_scss($theme): string {
  * @return bool
  */
 function theme_educa_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    $images = ['backgroundimage', 'loginbackgroundimage', 'headingimage', 'footerlogo'];
+    $images = ['backgroundimage', 'loginbackgroundimage', 'headingimage', 'footerlogo', 'logolight'];
     $areas = array_merge($images, array_keys(theme_educa_font_families()));
     if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, $areas, true)) {
         send_file_not_found();
@@ -601,6 +608,9 @@ function theme_educa_page_classes($page): array {
             $classes[] = 'educa-band-pictured';
         }
     }
+    if (theme_educa_is_quiet($page)) {
+        $classes[] = 'educa-quiet';
+    }
     if (strpos((string) $page->pagetype, 'blog-') === 0) {
         $single = optional_param('entryid', 0, PARAM_INT) || $page->pagetype !== 'blog-index';
         $classes[] = $single ? 'educa-blog-single' : 'educa-blog-' . theme_educa_style_number($theme, 'blogstyle', 6);
@@ -609,6 +619,20 @@ function theme_educa_page_classes($page): array {
         $classes[] = 'educa-coursepage-' . theme_educa_style_number($theme, 'coursestyle', 3);
     }
     return $classes;
+}
+
+/**
+ * Whether the page is an activity that is shown without the footer, the menu and the full width blocks.
+ *
+ * @param moodle_page $page The page.
+ * @return bool
+ */
+function theme_educa_is_quiet($page): bool {
+    $setting = (string) ($page->theme->settings->quietactivities ?? '');
+    if (!in_array($setting, ['learners', 'all'], true) || $page->pagelayout !== 'incourse' || $page->user_is_editing()) {
+        return false;
+    }
+    return $setting === 'all' || !has_capability('moodle/course:manageactivities', $page->context);
 }
 
 /**
@@ -749,6 +773,44 @@ function theme_educa_footer_menu($theme): string {
 }
 
 /**
+ * The tabs of the settings page and the settings on them, in this order.
+ *
+ * @return array[] Tab => names of the settings.
+ */
+function theme_educa_setting_tabs(): array {
+    $columns = $tiles = [];
+    for ($i = 1; $i <= 4; $i++) {
+        array_push($columns, 'footertitle' . $i, 'footerbody' . $i);
+        array_push($tiles, 'tiletitle' . $i, 'tiletext' . $i, 'tileurl' . $i, 'tileicon' . $i, 'tilecolour' . $i);
+    }
+    return [
+        'general' => ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
+        'fonts' => [
+            'textfont', 'headingfont', 'googlefonts', 'googletextfont', 'googleheadingfont', 'fontbody', 'fontheading',
+        ],
+        'header' => [
+            'headerstyle', 'headercolour', 'logolight', 'logoheight', 'primarymenu', 'categorymenu', 'headeremail',
+            'headerphone', 'headerctatext', 'headerctaurl', 'titleband', 'headingimage', 'hidebreadcrumb', 'breadcrumbcaps',
+        ],
+        'footer' => array_merge(
+            ['footerstyle', 'footercolour', 'footerlogo', 'footercall'],
+            $columns,
+            ['footermenu', 'footertext']
+        ),
+        'social' => array_map(fn($name) => 'social_' . $name, array_keys(theme_educa_social_networks())),
+        'courses' => [
+            'coursestyle', 'coursegrid', 'cardprice', 'cardrating', 'cardparticipants', 'cardupdated', 'showcoursecategory',
+            'showcoursestart', 'activitynavigation', 'quietactivities',
+        ],
+        'pages' => array_merge(
+            ['loginposition', 'loginbackgroundimage', 'blogstyle', 'blogbyline', 'profilecourses', 'profileviews'],
+            $tiles
+        ),
+        'advanced' => ['exposeblocks', 'scsspre', 'scss'],
+    ];
+}
+
+/**
  * The four tiles of the Dashboard.
  *
  * @param theme_config $theme The theme.
@@ -763,7 +825,10 @@ function theme_educa_dashboard_tiles($theme): string {
         }
         $text = trim((string) ($theme->settings->{'tiletext' . $i} ?? ''));
         $url = theme_educa_safe_url((string) ($theme->settings->{'tileurl' . $i} ?? ''));
-        $body = html_writer::tag('span', format_string($title), ['class' => 'h5 d-block']);
+        $icon = (string) ($theme->settings->{'tileicon' . $i} ?? '');
+        $body = preg_match('/^[a-z-]+$/', $icon)
+            ? html_writer::tag('i', '', ['class' => 'educa-tile__icon fa fa-' . $icon, 'aria-hidden' => 'true']) : '';
+        $body .= html_writer::tag('span', format_string($title), ['class' => 'h5 d-block']);
         $body .= $text === '' ? '' : html_writer::tag('span', format_string($text), ['class' => 'd-block']);
         $attributes = ['class' => 'educa-tile educa-tile--' . $i];
         $tile = $url === '' ? html_writer::div($body, $attributes['class']) : html_writer::link($url, $body, $attributes);
@@ -887,7 +952,17 @@ function theme_educa_get_setting_scss($theme): string {
         // A colour of the settings replaces the gradient of the style.
         $scss .= ".navbar.fixed-top { background-image: none !important; }\n";
     }
+    $scss .= theme_educa_logo_scss($theme, $colour === '' ? $style['colour'] : $colour);
     $scss .= theme_educa_login_scss($theme);
+    for ($i = 1; $i <= 4; $i++) {
+        $tile = trim((string) ($theme->settings->{'tilecolour' . $i} ?? ''));
+        if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $tile)) {
+            $scss .= ".educa-tile--{$i} { --educa-tile: {$tile}; --educa-tile-text: " . theme_educa_text_colour($tile) . "; }\n";
+        }
+    }
+    if (isset($theme->settings->blogbyline) && empty($theme->settings->blogbyline)) {
+        $scss .= ".path-blog .blog_entry .author { display: none; }\n";
+    }
     $scss .= empty($theme->settings->coursegrid) ? '' : theme_educa_course_grid_scss();
     if (!empty($theme->settings->breadcrumbcaps)) {
         $scss .= ".breadcrumb { text-transform: uppercase; }\n";
@@ -899,6 +974,33 @@ function theme_educa_get_setting_scss($theme): string {
         $scss .= ".primary-navigation, {$toggler} { display: none !important; }\n";
     } else if ($menu === 'loggedin') {
         $scss .= "body.notloggedin .primary-navigation, body.notloggedin {$toggler} { display: none !important; }\n";
+    }
+    return $scss;
+}
+
+/**
+ * The logo of the top bar: a light version for dark bars, and its height on wide screens.
+ *
+ * @param theme_config $theme The theme.
+ * @param string $colour Colour of the bar, empty when it follows the colour mode.
+ * @return string
+ */
+function theme_educa_logo_scss($theme, string $colour): string {
+    $scss = '';
+    $image = $theme->setting_file_url('logolight', 'logolight');
+    if (!empty($image)) {
+        // Only the picture is exchanged; its name for screen readers stays that of the site.
+        $rule = "{ content: url(\"{$image}\"); }\n";
+        if ($colour === '') {
+            $scss .= "[data-bs-theme=\"dark\"] .navbar.fixed-top .logo {$rule}";
+        } else if (theme_educa_text_colour($colour) === '#ffffff') {
+            $scss .= ".navbar.fixed-top .logo {$rule}";
+        }
+        $scss .= "[data-bs-theme=\"dark\"] .drawer-primary .logo {$rule}";
+    }
+    $height = (int) ($theme->settings->logoheight ?? 0);
+    if ($height >= 20 && $height <= 120) {
+        $scss .= "@media (min-width: 992px) { .navbar.fixed-top .navbar-brand .logo { height: {$height}px !important; } }\n";
     }
     return $scss;
 }

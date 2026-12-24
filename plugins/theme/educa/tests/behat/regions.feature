@@ -48,6 +48,7 @@ Feature: Educa block regions
   Scenario: An administrator sets the footer text on the settings page of the theme
     Given I log in as "admin"
     And I visit "/admin/settings.php?section=themesettingeduca"
+    And I click on "Footer" "link" in the "#adminsettings" "css_element"
     And I set the field "Footer text" to "Set on the settings page"
     And I press "Save changes"
     When I am on site homepage
