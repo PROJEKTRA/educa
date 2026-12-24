@@ -40,3 +40,13 @@
     max-width: 100%;
     height: auto;
 }
+
+/* The dark colour mode of Moodle 5.3: the light greys would swallow its light text. */
+[data-bs-theme="dark"] .educa-tablets__tile {
+    background: var(--educa-color, var(--bs-tertiary-bg, #2b3035));
+}
+
+[data-bs-theme="dark"] .educa-tablets__tile:hover,
+[data-bs-theme="dark"] .educa-tablets__tile:focus {
+    background: var(--educa-color-hover, var(--educa-color, var(--bs-secondary-bg, #343a40)));
+}

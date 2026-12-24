@@ -2,14 +2,14 @@
     display: block;
     padding: 1.5rem;
     border-radius: 0.5rem;
-    background: var(--educa-color, #fff);
+    background: var(--educa-color, var(--bs-body-bg, #fff));
     color: var(--educa-color-body, inherit);
     text-decoration: none;
 }
 
 .educa-boxes__item:hover,
 .educa-boxes__item:focus {
-    background: var(--educa-color-hover, var(--educa-color, #fff));
+    background: var(--educa-color-hover, var(--educa-color, var(--bs-body-bg, #fff)));
     color: var(--educa-color-body-hover, var(--educa-color-body, inherit));
 }
 

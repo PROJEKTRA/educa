@@ -2,7 +2,7 @@
     border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: 0.5rem;
     margin-bottom: 0.5rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
 }
 
 .educa-accordion__heading {
