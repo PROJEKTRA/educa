@@ -174,7 +174,7 @@ Blokovi u bazi čuvaju nazive klasa ikonica (`flaticon-*`, `la-*`, `fa-*`). Za m
 | `local/contact/pix`, `report/overviewstats/pix` | dio dodataka (GPL) | ide s dodatkom iz izvora |
 | `local/cocoon_form_builder/pix` | Cocoon | **NAPISATI** |
 
-**Slike koje Educa isporučuje.** Demo početne stranice koriste 11 fotografija pod licencom CC0 1.0 (autor i izvor svake: `plugins/local/educacore/demo/README.txt`). Nijedna osoba na njima nije prepoznatljiva. Crtež na stranici za prijavu (`theme/educa/pix/login.svg`) je vlastiti rad. Iz originalnog paketa nije uzeta nijedna slika.
+**Slike koje Educa isporučuje.** Demo početne stranice koriste 10 fotografija pod licencom CC0 1.0 (autor i izvor svake: `plugins/local/educacore/demo/README.txt`). Nijedna osoba na njima nije prepoznatljiva. Crtež na stranici za prijavu (`theme/educa/pix/login.svg`) je vlastiti rad. Iz originalnog paketa nije uzeta nijedna slika.
 
 ## 9. Dodaci, PHP biblioteke, form builder i vizuelni uređivač
 

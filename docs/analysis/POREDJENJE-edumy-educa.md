@@ -6,6 +6,26 @@ Educa commit: `ee11f9e`. Oba sajta su instalirana lokalno, s istim demo sadržaj
 
 Ograničenje koje važi za prvi prolaz (odjeljci do "Drugi prolaz"): Edumy je radio s gotovim podešavanjima teme iz demoa proizvođača, a Educa bez ikakvih podešavanja teme (zaglavlje, podnožje, boje, logo). Postavke blokova su prenesene samo tamo gdje se ime postavke poklapa.
 
+## Stanje nakon poređenja (dopuna, 24. 12. 2026.)
+
+Tekst ispod opisuje commit `ee11f9e`. Od tada je dizajn urađen iznova, a razlike iz tabele "Šta Educa nema ni kad je podešena" su riješene u kodu. Poređenje dvaju sajtova jedan uz drugi **nije ponovljeno**, pa brojevi ispod nisu mjera današnjeg stanja.
+
+| Ranija razlika | Danas u kodu |
+|---|---|
+| Forma u bloku | `subscribe`, `parallax_subscribe`, `parallax_subscribe_2`, `hero_4` i `contact_form` prikazuju formu iz dodatka Projektra Form Builder |
+| Cijena, puna cijena, korpa | `course_details` |
+| Red veza ispod slajdera | `slider_1`, `slider_2` |
+| Karusel | strelice i, ako se uključi, samostalno pomicanje; staje za posjetioce koji žele manje pokreta |
+| Ocjena i broj polaznika na kartici | sve kartice kurseva |
+| Slika blog objave | prvi prilog objave koji je slika |
+| Ručni izbor događaja i objava | `event_list`, `event_list_2`; `blog_recent`, `blog_recent_list`, `blog_recent_slider`, `featured_posts` |
+| Filteri po cijeni i ocjeni | `course_finder` (tekst, kategorija, cijena, ocjena); `cf_paid` i `cf_rating` ostaju kartice kurseva |
+| Boje dugmadi | `subscribe`, `hero_4` |
+| Sekcije od ruba do ruba, traka s naslovom i putanjom | regije pune širine, `titleband` |
+| Zaglavlja, podnožja, prijava, blog, stranica kursa | 15, 10, 4, 6 i 3 varijante |
+
+Boje: Educa vodi boja Aqua Splash `#85CED1` uz plavu `#005EFF` i tamnoplavu `#06122B`. Boje originala (`#2441E7`, `#FF1053`, `#192675`) nisu zadane, ali se mogu upisati u dvije postavke za boje teme.
+
 ## Postavka
 
 | | Edumy | Educa |

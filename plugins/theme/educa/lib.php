@@ -82,10 +82,16 @@ function theme_educa_get_pre_scss($theme): string {
         // The second colour also leads the gradients of the design.
         $scss .= '$secondary: ' . $colour . ";\n" . '$educa-accent: ' . $colour . ";\n"
             . '$educa-accent-deep: mix(#000012, ' . $colour . ", 58%);\n"
-            . '$educa-on-accent: ' . (theme_educa_text_colour($colour) === '#ffffff' ? '#ffffff' : '#06122b') . ";\n";
+            . '$educa-on-accent: ' . theme_educa_text_on($colour) . ";\n";
     } else {
         $scss .= '$educa-accent: #85ced1; $educa-accent-deep: #0a5866; $educa-on-accent: #06122b;' . "\n";
     }
+    $brand = trim((string) ($theme->settings->brandcolor ?? ''));
+    $brand = preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $brand) ? $brand : '#005eff';
+    $readable = theme_educa_readable_colour($brand);
+    $scss .= '$educa-on-brand: ' . theme_educa_text_on($brand) . '; $educa-brand-readable: ' . $readable . ";\n";
+    // A light main colour would give links nobody can read.
+    $scss .= $readable === $brand ? '' : '$link-color: ' . $readable . ";\n";
     $scss .= '$navbar-height: ' . theme_educa_header_height($theme) . "px !default;\n";
     $fallback = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     foreach (['fontbody' => '$font-family-sans-serif', 'fontheading' => '$headings-font-family'] as $setting => $variable) {
@@ -645,12 +651,12 @@ function theme_educa_course_meta($page): string {
 }
 
 /**
- * Black or white, whichever reads better on a background colour.
+ * Relative luminance of a colour as defined by WCAG.
  *
- * @param string $colour Hex colour with three or six digits.
- * @return string
+ * @param string $colour Colour as #rgb or #rrggbb.
+ * @return float
  */
-function theme_educa_text_colour(string $colour): string {
+function theme_educa_luminance(string $colour): float {
     $hex = ltrim($colour, '#');
     if (strlen($hex) === 3) {
         $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
@@ -660,9 +666,49 @@ function theme_educa_text_colour(string $colour): string {
         $value = hexdec($part) / 255;
         $channels[] = $value <= 0.04045 ? $value / 12.92 : pow(($value + 0.055) / 1.055, 2.4);
     }
-    $luminance = 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+    return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+}
+
+/**
+ * Black or white, whichever reads better on a background colour.
+ *
+ * @param string $colour Hex colour with three or six digits.
+ * @return string
+ */
+function theme_educa_text_colour(string $colour): string {
     // The contrast with black is higher than with white above this luminance.
-    return $luminance > 0.179 ? '#000000' : '#ffffff';
+    return theme_educa_luminance($colour) > 0.179 ? '#000000' : '#ffffff';
+}
+
+/**
+ * Text colour for a surface of the design: white, the navy of the theme, or black where navy is not dark enough.
+ *
+ * @param string $colour Colour of the surface as #rgb or #rrggbb.
+ * @return string
+ */
+function theme_educa_text_on(string $colour): string {
+    $text = theme_educa_text_colour($colour);
+    $contrast = (theme_educa_luminance($colour) + 0.05) / (theme_educa_luminance('#06122b') + 0.05);
+    return $text === '#000000' && $contrast >= 4.5 ? '#06122b' : $text;
+}
+
+/**
+ * The colour itself when it can be read on white, otherwise the lightest darker form of it that can.
+ *
+ * @param string $colour Colour as #rgb or #rrggbb.
+ * @return string
+ */
+function theme_educa_readable_colour(string $colour): string {
+    $hex = ltrim($colour, '#');
+    if (strlen($hex) === 3) {
+        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+    }
+    // Five to one leaves room for the lightly tinted surfaces.
+    for ($share = 100; 1.05 / (theme_educa_luminance($colour) + 0.05) < 5; $share -= 4) {
+        $parts = array_map(fn($part) => (int) round(hexdec($part) * ($share - 4) / 100), str_split($hex, 2));
+        $colour = sprintf('#%02x%02x%02x', ...$parts);
+    }
+    return $colour;
 }
 
 /**

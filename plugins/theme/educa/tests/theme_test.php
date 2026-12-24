@@ -650,4 +650,27 @@ final class theme_test extends \advanced_testcase {
         $classes = theme_educa_header_classes(\theme_config::load('educa'), true);
         $this->assertContains('educa-bar-over', $classes);
     }
+
+    /**
+     * Whatever two colours an administrator chooses, texts on them and links in the main colour can be read.
+     */
+    public function test_text_on_own_colours(): void {
+        $contrast = function (string $one, string $two): float {
+            $light = max(theme_educa_luminance($one), theme_educa_luminance($two));
+            return ($light + 0.05) / (min(theme_educa_luminance($one), theme_educa_luminance($two)) + 0.05);
+        };
+        foreach (['#ffd400', '#777777', '#7a7a7a', '#85ced1', '#ff1053', '#2441e7', '#fff', '#000', '#0a8f5a'] as $colour) {
+            $theme = (object) ['settings' => (object) ['brandcolor' => $colour, 'secondarycolor' => $colour]];
+            $scss = theme_educa_get_pre_scss($theme);
+            foreach (['educa-on-accent', 'educa-on-brand', 'educa-brand-readable'] as $name) {
+                $this->assertSame(1, preg_match('/\$' . $name . ': (#[0-9a-f]+);/i', $scss, $found), $name);
+                $ground = $name === 'educa-brand-readable' ? '#ffffff' : $colour;
+                $this->assertGreaterThanOrEqual(4.5, $contrast($found[1], $ground), $name . ' with ' . $colour);
+            }
+        }
+        // The colours of the theme itself stay as they are.
+        $scss = theme_educa_get_pre_scss((object) ['settings' => (object) []]);
+        $this->assertStringContainsString('$educa-on-brand: #ffffff; $educa-brand-readable: #005eff;', $scss);
+        $this->assertStringNotContainsString('$link-color', $scss);
+    }
 }

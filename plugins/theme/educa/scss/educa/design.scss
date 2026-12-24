@@ -17,16 +17,17 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
 }
 $educa-glow: rgba($educa-accent, 0.9);
-$educa-middle: mix(#000012, $primary, 42%);
-$educa-end: mix(#000012, $primary, 12%);
+$educa-middle: mix(#000012, $educa-brand-readable, 42%);
+$educa-end: mix(#000012, $educa-brand-readable, 12%);
 
 :root,
 [data-bs-theme="light"] {
     --bs-primary: #{$primary};
     --bs-secondary-color: #56617a;
     --educa-brand: #{$primary};
-    --educa-brand-deep: #{mix(#000012, $primary, 58%)};
-    --educa-brand-text: #{$primary};
+    --educa-brand-deep: #{mix(#000012, $educa-brand-readable, 58%)};
+    --educa-on-brand: #{$educa-on-brand};
+    --educa-brand-text: #{$educa-brand-readable};
     --educa-brand-soft: #{mix(#fff, $primary, 91%)};
     --educa-accent: #{$educa-accent};
     --educa-accent-deep: #{$educa-accent-deep};
@@ -49,6 +50,9 @@ $educa-end: mix(#000012, $primary, 12%);
     --educa-hero-paint:
         var(--educa-glow),
         linear-gradient(108deg, rgba(0, 0, 18, 0.95), #{rgba($educa-middle, 0.88)} 52%, #{rgba($educa-end, 0.8)});
+    --educa-panel:
+        radial-gradient(56rem 26rem at 100% 165%, #{$educa-glow}, transparent 72%),
+        linear-gradient(108deg, #000012, #{$educa-middle} 58%, #{mix(#000012, $educa-brand-readable, 24%)});
     --educa-hero-solid: var(--educa-glow), linear-gradient(108deg, #000012, #{$educa-middle} 52%, #{$educa-end});
 }
 

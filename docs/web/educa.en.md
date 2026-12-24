@@ -39,7 +39,7 @@ We do more than keep the existing features. We build on them.
 
 Along with the blocks:
 
-- **14 header** and **9 footer** variants
+- **15 header** and **10 footer** variants
 - **4 login page layouts**
 - **6 blog styles** and **3 course page styles**
 - **visual block editing** directly on the page

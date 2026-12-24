@@ -449,7 +449,7 @@
     margin-bottom: 0;
     padding: #{"clamp(2rem, 1.5rem + 2vw, 3.5rem)"} 1.5rem;
     border-radius: 1.5rem;
-    background: var(--educa-hero-solid);
+    background: var(--educa-panel);
     color: #fff;
     text-align: center;
 }
@@ -627,7 +627,7 @@
 }
 
 .educa-finder .educa-grid {
-    grid-template-columns: repeat(auto-fill, minmax(#{"min(16.5rem, 100%)"}, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(22rem, 100%)"}, 1fr));
 }
 
 .educa-finder__card > .educa-course {
@@ -859,5 +859,117 @@
 
     .educa-notice {
         align-items: flex-start;
+    }
+}
+
+// On phones the name of a row stands above its values, so every column fits the screen.
+@media (max-width: 575.98px) {
+    .educa-compare__table {
+        display: block;
+        min-width: 0;
+
+        thead,
+        tbody,
+        tfoot {
+            display: block;
+        }
+
+        tr {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        th,
+        td {
+            flex: 1 1 0;
+            min-width: 0;
+            padding: 0.75rem 0.375rem;
+            font-size: 0.875rem;
+            overflow-wrap: break-word;
+        }
+
+        thead th {
+            font-size: 0.9375rem;
+        }
+
+        thead td,
+        tfoot td:first-child {
+            display: none;
+        }
+
+        tbody th {
+            flex: 0 0 100%;
+            padding: 1rem 1rem 0.25rem;
+            font-size: 0.9375rem;
+        }
+
+        tbody td {
+            border-top: 0;
+        }
+
+        .btn {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+        }
+    }
+}
+
+// Side by side: the title on the left, the steps on the right. Neighbouring sections change their ground.
+.educa-region--fullwidth-top,
+.educa-region--fullwidth-bottom {
+    .educa-continue,
+    .educa-finder,
+    .educa-path {
+        background: var(--educa-color-bg, var(--educa-mist));
+    }
+
+    .educa-timeline:not([style*="--educa-color-bg"]) {
+        --educa-heading: #fff;
+        --educa-text: #c9d5e8;
+        --educa-line: rgba(255, 255, 255, 0.24);
+        background: var(--educa-ink);
+        color: var(--educa-text);
+    }
+}
+
+@media (min-width: 992px) {
+    .educa-region--fullwidth-top,
+    .educa-region--fullwidth-bottom {
+        .educa-timeline:has(> .educa-section__title),
+        .educa-path:has(> .educa-section__title) {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            grid-template-rows: auto auto 1fr;
+            column-gap: #{"clamp(3rem, 6vw, 6rem)"};
+
+            > .educa-section__title,
+            > .educa-section__subtitle {
+                grid-column: 1;
+                margin-inline: 0;
+                text-align: start;
+            }
+
+            > ol {
+                grid-column: 2;
+                grid-row: 1 / span 3;
+                width: 100%;
+                max-width: none;
+                margin: 0;
+            }
+
+            &::after {
+                grid-column: 1;
+                grid-row: 3;
+                min-height: 13rem;
+                margin-top: 1rem;
+                border-radius: 1.25rem;
+                background: var(--educa-art) 0 0 / 56rem auto;
+                content: "";
+            }
+        }
+
+        .educa-path::after {
+            background-position: 100% 100%;
+        }
     }
 }

@@ -92,6 +92,37 @@ class company extends page {
                 'chart-line',
             ],
         ])];
+        $blocks[] = ['mosaic', [
+            'title' => $this->t('Learning belongs to the job', 'Učenje pripada poslu'),
+            'items' => 5,
+        ] + $this->items(['title', 'body', 'image', 'size', 'tone', 'icon'], [
+            [
+                $this->t('Together in the room', 'Zajedno u prostoriji'),
+                $this->t('Workshops for the topics that need a talk.', 'Radionice za teme koje traže razgovor.'),
+                'group.jpg',
+                'large',
+                'accent',
+                '',
+            ],
+            [
+                $this->t('Ten minutes are enough', 'Deset minuta je dovoljno'),
+                $this->t('Short lessons between two meetings.', 'Kratke lekcije između dva sastanka.'),
+                '',
+                'normal',
+                'accent',
+                'clock',
+            ],
+            [$this->t('At your own desk', 'Za vlastitim stolom'), '', 'typing.jpg', 'normal', 'accent', ''],
+            [
+                $this->t('A certificate for every topic', 'Certifikat za svaku temu'),
+                $this->t('Ready for the next audit.', 'Spremno za sljedeću provjeru.'),
+                '',
+                'normal',
+                'brand',
+                'certificate',
+            ],
+            [$this->t('Notes that stay', 'Bilješke koje ostaju'), '', 'pencil.jpg', 'normal', 'accent', ''],
+        ])];
         $blocks[] = ['continue_learning', ['title' => $this->t('Continue where you stopped', 'Nastavite gdje ste stali')]];
         $blocks[] = ['course_starts', [
             'title' => $this->t('Starting soon', 'Uskoro počinje'),
