@@ -73,7 +73,8 @@ $educa-end: mix(#000012, $primary, 12%);
 }
 
 // Links in running text are underlined: their colour alone is too close to that of the text. The rule is weak on purpose.
-:where(p, dd, .logininfo, .footer-section, .no-overflow, .text_to_html, .summary, .coursecat, .teachers, .customfields-container) a:where(:not(.btn, .nav-link, .aalink)) {
+:where(p, dd, .logininfo, .footer-section, .no-overflow, .text_to_html) a:where(:not(.btn, .nav-link, .aalink)),
+:where(.summary, .coursecat, .teachers, .customfields-container) a:where(:not(.btn, .nav-link, .aalink)) {
     text-decoration: underline;
     text-underline-offset: 0.15em;
 }
