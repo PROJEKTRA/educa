@@ -473,4 +473,27 @@ final class all_blocks_test extends \advanced_testcase {
         }
         return $problems;
     }
+
+    /**
+     * Colours are chosen for the light mode: a block with a colour of its own keeps that mode, any other follows the page.
+     */
+    public function test_own_colours_keep_the_light_mode(): void {
+        $this->resetAfterTest();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $cases = [
+            ['educa_boxes', [], false],
+            ['educa_boxes', ['color_bg' => 'no colour'], false],
+            ['educa_boxes', ['color_bg' => '#fff3cd'], true],
+            ['educa_tablets', [], false],
+            ['educa_tablets', ['color1' => '#fff3cd'], true],
+        ];
+        foreach ($cases as [$name, $colours, $expected]) {
+            $config = (object) (['title' => 'Hello', 'items' => 1, 'title1' => 'First'] + $colours);
+            $record = $this->getDataGenerator()->create_block($name, ['configdata' => base64_encode(serialize($config))]);
+            $html = block_instance($name, $record, $page)->get_content()->text;
+            $this->assertStringContainsString('First', $html);
+            $this->assertSame($expected, strpos($html, 'data-bs-theme="light"') !== false, $name . json_encode($colours));
+        }
+    }
 }
