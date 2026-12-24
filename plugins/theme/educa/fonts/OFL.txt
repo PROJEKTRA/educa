@@ -4,6 +4,7 @@ Copyright 2011 The Dosis Project Authors (https://github.com/googlefonts/dosis-v
 Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato".
+Copyright (c) 2011-2015 by tyPoland Lukasz Dziedzic (http://www.typoland.com/) with Reserved Font Name "Lato".
 Copyright 2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)
 Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora"
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
