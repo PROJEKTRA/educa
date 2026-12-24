@@ -79,7 +79,7 @@ abstract class page {
     }
 
     /**
-     * Settings of the items of a block, numbered as the blocks store them.
+     * Settings of the items of a block, numbered as the blocks store them. An empty value is a field without a setting.
      *
      * @param array $fields Field names.
      * @param array $rows A list of values for each item, in the order of the fields.
@@ -89,7 +89,9 @@ abstract class page {
         $settings = [];
         foreach (array_values($rows) as $i => $row) {
             foreach (array_combine($fields, $row) as $field => $value) {
-                $settings[$field . ($i + 1)] = $value;
+                if ($value !== '') {
+                    $settings[$field . ($i + 1)] = $value;
+                }
             }
         }
         return $settings;
