@@ -88,6 +88,28 @@ $educa-middle: mix($educa-start, $educa-end, 34%);
     text-underline-offset: 0.15em;
 }
 
+// Headings in the content of Moodle have the colour of the titles. The rule is weak on purpose: coloured boxes keep their own.
+.pagelayout-frontpage #page-header h1 {
+    color: var(--educa-heading);
+}
+
+:where(#region-main) {
+    h2,
+    h3,
+    h4 {
+        &:where(:not(.alert *, .educa-region *, [class*="bg-"] *, [class*="text-bg"] *)) {
+            color: var(--educa-heading);
+        }
+    }
+}
+
+// The words that were searched for are marked, as with a pen.
+#region-main span.highlight {
+    border-radius: 0.1875rem;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+}
+
 ::selection {
     background: var(--educa-accent);
     color: var(--educa-on-accent);
@@ -223,6 +245,7 @@ h3,
 }
 
 // Rows that scroll sideways. Browsers that know scroll buttons draw arrows; the others keep a slim scrollbar.
+// Up to three cards fill the row or stand in the middle of it; only more of them scroll.
 .educa-courses__track,
 .educa-blog__track,
 .educa-users__track,
@@ -234,13 +257,19 @@ h3,
     grid-auto-flow: column;
     grid-auto-columns: minmax(#{"min(18rem, 84%)"}, 23.5rem);
     grid-template-columns: none;
+    justify-content: safe center;
     gap: 1.75rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
+    margin-inline: -0.25rem;
     padding: 0.25rem 0.25rem 1.75rem;
     scrollbar-width: thin;
     scrollbar-color: var(--educa-line) transparent;
+
+    &:where(:has(> :nth-child(3):last-child)) {
+        grid-auto-columns: minmax(#{"min(18rem, 84%)"}, 1fr);
+    }
 
     > * {
         scroll-snap-align: start;

@@ -237,6 +237,7 @@ Two full-width regions, at the top and the bottom of a page, let block backgroun
 - **Grid:** `repeat(auto-fit, minmax(min(16.5rem, 100%), 1fr))` with a 1.75rem gap. Blocks change the minimum (18rem for course grids), not the method, so columns fall away without a breakpoint.
 - **Rows:** carousels are native horizontal scroll rows with snap points and columns up to 23.5rem. Round arrow buttons come from the script.
 - **Breakpoints:** 576px, 768px and 992px; 1200px only for the text of the contacts in the bar. Below 992px every header becomes one compact bar of 64px.
+- **One edge:** on pages with cards the logo, the title and the content start at the same edge (77.5rem wide); on a phone the margin is 1.25rem on every page. The artwork in the title band is cut at the joints of its tiles.
 - **Reading width:** answers 72ch, single blog entries 52rem, questions 56rem.
 
 Backgrounds alternate between plain ground, mist, aqua, ink and night gradient, so neighbouring sections separate without lines. No more than two neighbours share the same ground. On wide screens the timeline and the learning path stand in two columns: title and the artwork of the theme on the left, the steps on the right. If two aqua bands would meet, the second turns soft aqua.

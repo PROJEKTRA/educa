@@ -46,4 +46,25 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_course_categories');
         $this->assertIsString(block_instance('educa_course_categories', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * The number of courses says what it counts.
+     */
+    public function test_number_of_courses_has_a_label(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $category = $this->getDataGenerator()->create_category(['name' => 'Design']);
+        $this->getDataGenerator()->create_course(['category' => $category->id]);
+        $this->getDataGenerator()->create_course(['category' => $category->id]);
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $record = $this->getDataGenerator()->create_block('educa_course_categories', [
+            'parentcontextid' => \context_system::instance()->id,
+            'configdata' => base64_encode(serialize((object) ['categories' => [$category->id], 'body' => '1'])),
+        ]);
+        $html = block_instance('educa_course_categories', $record, $page)->get_content()->text;
+        $this->assertStringContainsString('Design', $html);
+        $this->assertStringContainsString('Courses: 2', $html);
+    }
 }

@@ -509,6 +509,10 @@
 
 .educa-price_tables_dark .educa-dark__item {
     background: var(--educa-ink-2);
+
+    > div {
+        margin-bottom: 1.25rem;
+    }
 }
 
 .educa-price_tables__price {

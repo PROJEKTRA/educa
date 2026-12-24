@@ -78,6 +78,12 @@ Stanje: 25.12.2026., commit `50e8e95`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 58 | Na Moodleu 5.3 glavni meni i prekidač za uređivanje nisu koristili izabrani font | niska | font Moodleovih novih komponenti prati temu | `settings.feature` provjerava font menija; nad snimljenom stranicom pada sa starim stilovima (Noto Sans) i prolazi s novim | zatvoren |
 | 59 | Pločice na kontrolnoj tabli dodirivale su karticu ispod i nisu bile poravnate s njom | niska | razmak i poravnanje | pregled na snimkama | popravljen |
 | 60 | Provjera fontova je padala zbog skripte MathJax, koju sam Moodle učitava s cdn.jsdelivr.net | niska (test) | provjera gleda fontove i stilove, ne skripte | `settings.feature` (pao na 4.5) | zatvoren |
+| 61 | Kartice kurseva na naslovnici: Moodleovo pravilo je davalo 8 umjesto 24 px razmaka, tekst je bio uz ivicu, a slika odrezana | srednja | tema vraća svoj razmak | provjera rasporeda u Behatu (`course card without room`); pada na snimljenoj stranici sa starim stilovima | popravljen, čeka CI |
+| 62 | Naslov i sadržaj kataloga, pretrage i bloga počinjali su 23 px desno od logotipa; na telefonu je razmak bio 8, 20 ili 28 px, zavisno od stranice | niska | jedna ivica na računaru, 20 px na telefonu | `title beside the logo`, `margin of the content`; padaju sa starim stilovima | popravljen, čeka CI |
+| 63 | Redovi s tri kartice (utisci) završavali su 48 px prije desne ivice | niska | do tri kartice popunjavaju red ili stoje po sredini | `row not in the middle`; pada sa starim stilovima | popravljen, čeka CI |
+| 64 | Označene riječi u rezultatima pretrage slabo su se čitale u tamnom načinu (tamnotirkizna na tamnoplavoj) | srednja | oznaka u boji teme s tamnim tekstom | pregled na snimkama | popravljen |
+| 65 | Broj kurseva u kategorijama stajao je bez riječi (samo „2”) | niska | „Courses: 2”, „Kursevi: 2” | PHPUnit `test_number_of_courses_has_a_label` | popravljen, čeka CI |
+| 66 | Sitnice u izgledu: opis je dodirivao dugme u tamnim cijenama, uvod aktivnosti stajao je po sredini široke stranice, šara u zaglavlju bila je presječena, naslovi sadržaja bili su sivi, profil je na širem telefonu imao dvije uske kolone | niska | po jedno ciljano pravilo | mjerenje i pregled na snimkama 4.5 i 5.3 | popravljen |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
