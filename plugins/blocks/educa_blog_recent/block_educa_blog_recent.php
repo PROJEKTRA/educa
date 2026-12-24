@@ -42,6 +42,7 @@ class block_educa_blog_recent extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'posts_number' => ['type' => 'select', 'options' => $this->number_options(), 'default' => '4'],
+                'chosen_posts' => ['type' => 'posts'],
                 'subtitle' => ['type' => 'text'],
                 'footer_text' => ['type' => 'text'],
                 'button_text' => ['type' => 'text'],

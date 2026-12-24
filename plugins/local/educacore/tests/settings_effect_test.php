@@ -343,6 +343,10 @@ final class settings_effect_test extends \advanced_testcase {
                 return $this->data['user'];
             case 'users':
                 return [$this->data['user']];
+            case 'events':
+            case 'posts':
+                // Two of three, so that both the choice and the number make a difference.
+                return $this->data[$def['type']];
             case 'target':
                 return '_blank';
         }
@@ -557,15 +561,31 @@ final class settings_effect_test extends \advanced_testcase {
             'created' => time(),
             'lastmodified' => time(),
         ]);
-        // Two of them, so that their number makes a difference.
-        foreach ([1, 2] as $day) {
-            \calendar_event::create((object) [
-                'name' => 'Sample event',
+        $DB->insert_record('post', (object) [
+            'module' => 'blog',
+            'userid' => $admin,
+            'subject' => 'Oldest entry',
+            'summary' => '<p>Oldest entry text</p>',
+            'summaryformat' => FORMAT_HTML,
+            'publishstate' => 'site',
+            'created' => time() - WEEKSECS,
+            'lastmodified' => time() - WEEKSECS,
+        ]);
+        $posts = $DB->get_fieldset_select('post', 'id', "module = 'blog' AND subject <> ?", ['Sample entry']);
+        $this->data['posts'] = array_map('intval', $posts);
+        // Three of them, so that their number and a choice make a difference.
+        $this->data['events'] = [];
+        foreach ([1, 2, 3] as $day) {
+            $event = \calendar_event::create((object) [
+                'name' => 'Sample event ' . $day,
                 'eventtype' => 'site',
                 'courseid' => SITEID,
                 'userid' => $admin,
                 'timestart' => time() + $day * DAYSECS,
             ], false);
+            if ($day > 1) {
+                $this->data['events'][] = (int) $event->id;
+            }
         }
         $forum = forum_get_course_forum(SITEID, 'news');
         $generator->get_plugin_generator('mod_forum')->create_discussion([

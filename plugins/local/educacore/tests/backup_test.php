@@ -146,10 +146,16 @@ final class backup_test extends \advanced_testcase {
 
         $course = $this->getDataGenerator()->create_course();
         $coursecontext = \context_course::instance($course->id);
-        $choices = ['educa_course_instructor' => 'user', 'educa_course_grid' => 'courses', 'educa_form' => 'form'];
+        $choices = [
+            'educa_course_instructor' => 'user',
+            'educa_course_grid' => 'courses',
+            'educa_form' => 'form',
+            'educa_event_list' => 'chosen_events',
+            'educa_blog_recent' => 'chosen_posts',
+        ];
         foreach ($choices as $name => $field) {
             $record = $this->getDataGenerator()->create_block($name, ['parentcontextid' => $coursecontext->id]);
-            $config = (object) ['title' => 'Kept', $field => $field === 'courses' ? [$course->id] : 2];
+            $config = (object) ['title' => 'Kept', $field => in_array($field, ['user', 'form']) ? 2 : [$course->id]];
             $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
         }
 

@@ -42,6 +42,7 @@ class block_educa_event_list extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'events_number' => ['type' => 'select', 'options' => $this->number_options(), 'default' => '5'],
+                'chosen_events' => ['type' => 'events'],
                 'subtitle' => ['type' => 'text'],
                 'button_text' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],

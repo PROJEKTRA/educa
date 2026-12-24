@@ -67,7 +67,7 @@ class block_educa_course_finder extends \local_educacore\block\courses_block {
     }
 
     /**
-     * Adds the categories of the courses.
+     * Adds the filters: the categories of the courses, their prices and their ratings.
      *
      * @return array
      */
@@ -83,6 +83,17 @@ class block_educa_course_finder extends \local_educacore\block\courses_block {
             }
         }
         $data['hascategories'] = count($data['categories']) > 1;
+        // A filter is offered when it can tell the courses apart.
+        $prices = array_filter(array_column($data['cards'], 'price'));
+        $data['hasprices'] = $prices && count(array_unique(array_column($data['cards'], 'paid'))) > 1;
+        $data['ratings'] = [];
+        $averages = array_filter(array_column($data['cards'], 'average'));
+        foreach ([4, 3] as $stars) {
+            if (array_filter($averages, fn($average) => (float) $average >= $stars)) {
+                $data['ratings'][] = ['stars' => $stars, 'label' => get_string('ratingfrom', 'block_educa_course_finder', $stars)];
+            }
+        }
+        $data['hasratings'] = !empty($data['ratings']);
         return $data;
     }
 }

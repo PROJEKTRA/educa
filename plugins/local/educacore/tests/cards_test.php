@@ -108,6 +108,52 @@ final class cards_test extends \advanced_testcase {
     }
 
     /**
+     * Chosen events and blog entries are shown alone, but never one the visitor may not see.
+     */
+    public function test_chosen_events_and_entries(): void {
+        global $CFG, $DB;
+
+        require_once($CFG->dirroot . '/calendar/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('enableblogs', 1);
+        $events = [];
+        $posts = [];
+        foreach (['First', 'Second', 'Hidden'] as $i => $name) {
+            $events[] = (int) \calendar_event::create((object) [
+                'name' => $name . ' event',
+                'eventtype' => 'site',
+                'courseid' => SITEID,
+                'userid' => get_admin()->id,
+                'timestart' => time() + ($i + 1) * DAYSECS,
+                'visible' => $name === 'Hidden' ? 0 : 1,
+            ], false)->id;
+            $posts[] = (int) $DB->insert_record('post', (object) [
+                'module' => 'blog',
+                'userid' => get_admin()->id,
+                'subject' => $name . ' entry',
+                'summary' => '<p>Text</p>',
+                'summaryformat' => FORMAT_HTML,
+                'publishstate' => $name === 'Hidden' ? 'draft' : 'site',
+                'created' => time() - $i,
+                'lastmodified' => time(),
+            ]);
+        }
+
+        $cases = ['educa_event_list' => ['chosen_events', $events], 'educa_blog_recent' => ['chosen_posts', $posts]];
+        foreach ($cases as $name => [$field, $ids]) {
+            $html = $this->render($name, []);
+            $this->assertStringContainsString('First', $html, $name);
+            $this->assertStringContainsString('Second', $html, $name);
+
+            $html = $this->render($name, [$field => [$ids[1], $ids[2]]]);
+            $this->assertStringNotContainsString('First', $html, $name);
+            $this->assertStringContainsString('Second', $html, $name);
+            $this->assertStringNotContainsString('Hidden', $html, $name);
+        }
+    }
+
+    /**
      * A block with a form shows it in place of its button, and the button again when the form is gone.
      */
     public function test_form_takes_the_place_of_the_button(): void {

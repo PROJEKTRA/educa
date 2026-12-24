@@ -17,7 +17,7 @@
 {{!
     @template block_educa_course_finder/content
 
-    Course cards that can be searched and filtered by category without loading the page again.
+    Course cards that can be searched and filtered by category, price and rating without loading the page again.
 
     Context variables: see local_educacore\block\courses_block::template_data() and block_educa_course_finder::template_data().
 
@@ -45,15 +45,28 @@
         <label class="accesshide" for="{{uniqid}}">{{#str}}searchcourses, core{{/str}}</label>
         <input type="search" class="form-control" id="{{uniqid}}" placeholder="{{#str}}searchcourses, core{{/str}}" autocomplete="off">
         {{#hascategories}}
-            <div class="educa-finder__categories">
+            <div class="educa-finder__categories" role="group" aria-label="{{#str}}categories, core{{/str}}">
                 <button type="button" aria-pressed="true" data-educa-category="">{{#str}}all, core{{/str}}</button>
                 {{#categories}}<button type="button" aria-pressed="false" data-educa-category="{{id}}">{{{name}}}</button>{{/categories}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/hascategories}}
+        {{#hasprices}}
+            <div class="educa-finder__categories" role="group" aria-label="{{#str}}price, block_educa_course_finder{{/str}}">
+                <button type="button" aria-pressed="true" data-educa-price="">{{#str}}anyprice, block_educa_course_finder{{/str}}</button>
+                <button type="button" aria-pressed="false" data-educa-price="free">{{#str}}free, block_educa_course_finder{{/str}}</button>
+                <button type="button" aria-pressed="false" data-educa-price="paid">{{#str}}paid, block_educa_course_finder{{/str}}</button>
+            </div>
+        {{/hasprices}}
+        {{#hasratings}}
+            <div class="educa-finder__categories" role="group" aria-label="{{#str}}rating, block_educa_course_finder{{/str}}">
+                <button type="button" aria-pressed="true" data-educa-rating="">{{#str}}anyrating, block_educa_course_finder{{/str}}</button>
+                {{#ratings}}<button type="button" aria-pressed="false" data-educa-rating="{{stars}}">{{label}}</button>{{/ratings}}
+            </div>
+        {{/hasratings}}
         <p class="educa-finder__count" role="status">{{#str}}shown, block_educa_course_finder{{/str}} <strong></strong></p>
     </div>
     <div class="educa-grid">
-        {{#cards}}<div class="educa-finder__card" data-educa-category="{{categoryid}}">{{> local_educacore/course_card }}</div>{{/cards}}
+        {{#cards}}<div class="educa-finder__card" data-educa-category="{{categoryid}}" data-educa-price="{{#paid}}paid{{/paid}}{{^paid}}free{{/paid}}" data-educa-rating="{{average}}">{{> local_educacore/course_card }}</div>{{/cards}}
     </div>
 </section>
 {{/hascards}}

@@ -461,6 +461,23 @@ JS;
     }
 
     /**
+     * Gives a course a price and a rating by the administrator.
+     *
+     * @Given /^the Educa course "(?P<shortname>[^"]*)" costs "(?P<cost>\d+)" and is rated "(?P<rating>[1-5])"$/
+     * @param string $shortname Short name of the course.
+     * @param string $cost Price in euros, 0 for a free course.
+     * @param string $rating Stars from 1 to 5.
+     */
+    public function the_educa_course_costs_and_is_rated(string $shortname, string $cost, string $rating): void {
+        global $DB;
+        $courseid = (int) $DB->get_field('course', 'id', ['shortname' => $shortname], MUST_EXIST);
+        $manual = ['courseid' => $courseid, 'enrol' => 'manual'];
+        $DB->set_field('enrol', 'cost', $cost, $manual);
+        $DB->set_field('enrol', 'currency', 'EUR', $manual);
+        \block_educa_course_rating\rating::save($courseid, (int) get_admin()->id, (int) $rating);
+    }
+
+    /**
      * Fails when the picture of the first course card does not stand above its text.
      *
      * @Then /^the Educa course picture stands above its text$/

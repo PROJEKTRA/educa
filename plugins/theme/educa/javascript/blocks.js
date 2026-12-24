@@ -75,7 +75,7 @@
         const count = tools.querySelector('.educa-finder__count strong');
         const cards = Array.from(finder.querySelectorAll('.educa-finder__card'));
         const buttons = Array.from(tools.querySelectorAll('button'));
-        let category = '';
+        const chosen = {educaCategory: '', educaPrice: '', educaRating: ''};
         // Letters are found with and without their accents.
         const plain = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
         const texts = cards.map((card) => plain(card.textContent));
@@ -84,7 +84,9 @@
             const words = plain(input.value).split(/\s+/).filter(Boolean);
             let shown = 0;
             cards.forEach((card, index) => {
-                const fits = (!category || card.dataset.educaCategory === category)
+                const fits = (!chosen.educaCategory || card.dataset.educaCategory === chosen.educaCategory)
+                    && (!chosen.educaPrice || card.dataset.educaPrice === chosen.educaPrice)
+                    && Number(card.dataset.educaRating) >= Number(chosen.educaRating)
                     && words.every((word) => texts[index].includes(word));
                 card.hidden = !fits;
                 shown += fits ? 1 : 0;
@@ -94,8 +96,11 @@
 
         input.addEventListener('input', filter);
         buttons.forEach((button) => button.addEventListener('click', () => {
-            category = button.dataset.educaCategory;
-            buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+            // Every group of buttons is a filter of its own.
+            const group = Array.from(button.parentNode.querySelectorAll('button'));
+            const name = Object.keys(chosen).find((key) => key in button.dataset);
+            chosen[name] = button.dataset[name];
+            group.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
             filter();
         }));
         tools.hidden = false;

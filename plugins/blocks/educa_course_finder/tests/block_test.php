@@ -75,4 +75,32 @@ final class block_test extends \advanced_testcase {
         $this->assertStringNotContainsString('Second course', $html);
         $this->assertStringNotContainsString('</button>', $html);
     }
+
+    /**
+     * Price and rating are offered as filters only when they tell the courses apart.
+     */
+    public function test_price_and_rating(): void {
+        global $DB;
+
+        $generator = $this->getDataGenerator();
+        $paid = $generator->create_course(['fullname' => 'Paid course']);
+        $free = $generator->create_course(['fullname' => 'Free course']);
+        $html = $this->render_block([]);
+        $this->assertStringNotContainsString('</button>', $html);
+
+        $manual = ['courseid' => $paid->id, 'enrol' => 'manual'];
+        $DB->set_field('enrol', 'cost', '25', $manual);
+        $DB->set_field('enrol', 'currency', 'EUR', $manual);
+        \block_educa_course_rating\rating::save($free->id, get_admin()->id, 3);
+        $html = $this->render_block([]);
+        $this->assertStringContainsString('data-educa-price="paid" data-educa-rating=""', $html);
+        $this->assertStringContainsString('data-educa-price="free" data-educa-rating="3"', $html);
+        $this->assertStringContainsString('>With a price</button>', $html);
+        $this->assertStringContainsString('>3 stars and more</button>', $html);
+        $this->assertStringNotContainsString('>4 stars and more</button>', $html);
+
+        // Facts the settings hide on the cards are no filters either.
+        $html = $this->render_block(['price' => '0', 'card_rating' => '0']);
+        $this->assertStringNotContainsString('</button>', $html);
+    }
 }
