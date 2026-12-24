@@ -131,3 +131,7 @@ $string['taughtcourses'] = 'Teaches';
 $string['tiletext'] = 'Dashboard tile {$a}: text';
 $string['tiletitle'] = 'Dashboard tile {$a}: title';
 $string['tileurl'] = 'Dashboard tile {$a}: address';
+$string['tracknext'] = 'Show the next entries';
+$string['trackpause'] = 'Stop the automatic movement';
+$string['trackplay'] = 'Start the automatic movement';
+$string['trackprevious'] = 'Show the previous entries';

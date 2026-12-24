@@ -40,14 +40,20 @@ final class safe {
     }
 
     /**
-     * A CSS colour written as #rgb, #rrggbb or #rrggbbaa.
+     * A CSS colour written as #rgb, #rrggbb, #rrggbbaa, rgb(1, 2, 3) or rgba(1, 2, 3, 0.4).
      *
      * @param mixed $value Typed value.
      * @return string The colour, or an empty string.
      */
     public static function colour($value): string {
         $value = trim((string) $value);
-        return preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value) === 1 ? $value : '';
+        if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value) === 1) {
+            return $value;
+        }
+        $number = '\s*(25[0-5]|2[0-4]\d|1?\d?\d)\s*';
+        $alpha = '\s*(0|1|0?\.\d{1,3})\s*';
+        $pattern = "/^(rgb\({$number},{$number},{$number}\)|rgba\({$number},{$number},{$number},{$alpha}\))$/i";
+        return preg_match($pattern, $value) === 1 ? $value : '';
     }
 
     /**
@@ -60,6 +66,14 @@ final class safe {
             'graduation-cap', 'book', 'users', 'user', 'trophy', 'star', 'heart', 'globe', 'envelope', 'phone',
             'map-marker', 'calendar', 'comments', 'certificate', 'check', 'cog', 'video-camera', 'laptop', 'bell',
             'bookmark', 'briefcase', 'camera', 'pencil', 'search', 'shield', 'thumbs-up', 'tags', 'home',
+            'award', 'medal', 'lightbulb', 'rocket', 'code', 'database', 'chart-line', 'chart-pie', 'chart-simple',
+            'palette', 'music', 'flask', 'microscope', 'atom', 'calculator', 'language', 'school', 'building-columns',
+            'chalkboard', 'chalkboard-user', 'address-card', 'clock', 'hourglass-half', 'infinity', 'gift', 'handshake',
+            'headphones', 'microphone', 'mobile-screen', 'desktop', 'wifi', 'cloud', 'lock', 'key', 'leaf', 'seedling',
+            'heart-pulse', 'stethoscope', 'scale-balanced', 'gavel', 'truck', 'utensils', 'person-running', 'futbol',
+            'dumbbell', 'car', 'plane', 'ship', 'hammer', 'wrench', 'gears', 'puzzle-piece', 'brain', 'robot',
+            'file-lines', 'clipboard-check', 'list-check', 'credit-card', 'coins', 'percent', 'headset',
+            'circle-question', 'circle-info', 'circle-play', 'newspaper', 'quote-left',
         ];
         $icons = [];
         foreach ($names as $name) {

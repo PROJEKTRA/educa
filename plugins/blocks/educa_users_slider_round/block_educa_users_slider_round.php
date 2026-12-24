@@ -39,6 +39,7 @@ class block_educa_users_slider_round extends \local_educacore\block\items_block 
         return [
             'max' => 0,
             'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],

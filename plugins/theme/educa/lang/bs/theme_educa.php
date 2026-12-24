@@ -131,3 +131,7 @@ $string['taughtcourses'] = 'Predaje';
 $string['tiletext'] = 'Pločica {$a}: tekst';
 $string['tiletitle'] = 'Pločica {$a}: naslov';
 $string['tileurl'] = 'Pločica {$a}: adresa';
+$string['tracknext'] = 'Prikaži sljedeće';
+$string['trackpause'] = 'Zaustavi automatsko pomjeranje';
+$string['trackplay'] = 'Pokreni automatsko pomjeranje';
+$string['trackprevious'] = 'Prikaži prethodne';

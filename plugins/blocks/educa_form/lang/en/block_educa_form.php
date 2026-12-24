@@ -28,6 +28,5 @@ $string['defaulttitle'] = 'Form';
 $string['educa_form:addinstance'] = 'Add a new Educa Form block';
 $string['educa_form:myaddinstance'] = 'Add a new Educa Form block to the Dashboard';
 $string['form'] = 'Form';
-$string['noform'] = 'No form is chosen.';
 $string['pluginname'] = '[Educa] Form';
 $string['privacy:metadata'] = 'The Educa Form block does not store any personal data.';

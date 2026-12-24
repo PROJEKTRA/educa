@@ -39,6 +39,7 @@ class block_educa_gallery_slider extends \local_educacore\block\items_block {
         return [
             'max' => 0,
             'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
                 'image' => ['type' => 'images'],

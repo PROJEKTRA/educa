@@ -1,0 +1,57 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_educacore/form
+
+    A form of the form builder inside a block. The label of the button is the one of the block or, without it, "Submit".
+
+    Example context (json):
+    {
+        "uniqid": "educa1",
+        "actionurl": "https://example.org/local/projektra_formbuilder/submit.php",
+        "sesskey": "abc",
+        "formid": 1,
+        "returnurl": "/",
+        "short": true,
+        "fields": [{"name": "email", "label": "Email", "required": true, "isemail": true}]
+    }
+}}
+<form class="educa-form__form{{#short}} educa-form__form--short{{/short}}" action="{{actionurl}}" method="post">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="formid" value="{{formid}}">
+    <input type="hidden" name="returnurl" value="{{returnurl}}">
+    <div class="educa-form__trap accesshide" aria-hidden="true">
+        <label for="educa-form-website-{{uniqid}}">Website</label>
+        <input id="educa-form-website-{{uniqid}}" type="text" name="website" value="" tabindex="-1" autocomplete="off">
+    </div>
+    {{#fields}}
+    <div class="educa-form__field{{#ischeckbox}} educa-form__field--check{{/ischeckbox}}" data-educa-item>
+        <label for="educa-form-{{uniqid}}-{{name}}">{{label}}{{#required}} *{{/required}}</label>
+        {{#istext}}<input class="form-control" id="educa-form-{{uniqid}}-{{name}}" type="text" name="f_{{name}}" maxlength="2000" {{#required}}required{{/required}}>{{/istext}}
+        {{#isemail}}<input class="form-control" id="educa-form-{{uniqid}}-{{name}}" type="email" name="f_{{name}}" maxlength="254" {{#required}}required{{/required}}>{{/isemail}}
+        {{#istextarea}}<textarea class="form-control" id="educa-form-{{uniqid}}-{{name}}" name="f_{{name}}" rows="5" maxlength="2000" {{#required}}required{{/required}}></textarea>{{/istextarea}}
+        {{#isselect}}
+        <select class="form-select custom-select" id="educa-form-{{uniqid}}-{{name}}" name="f_{{name}}" {{#required}}required{{/required}}>
+            <option value=""></option>
+            {{#options}}<option value="{{.}}">{{.}}</option>{{/options}}
+        </select>
+        {{/isselect}}
+        {{#ischeckbox}}<input id="educa-form-{{uniqid}}-{{name}}" type="checkbox" name="f_{{name}}" value="1" {{#required}}required{{/required}}>{{/ischeckbox}}
+    </div>
+    {{/fields}}
+    <button type="submit" class="btn btn-primary">{{submittext}}</button>
+</form>

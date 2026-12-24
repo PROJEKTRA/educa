@@ -41,6 +41,7 @@ class block_educa_tstmnls extends \local_educacore\block\items_block {
             'count' => 'slidesnumber',
             'defaultcount' => 3,
             'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
                 'style' => ['type' => 'select', 'options' => $this->style_options()],

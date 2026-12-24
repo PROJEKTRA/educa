@@ -40,7 +40,9 @@ class block_educa_featured_posts extends \local_educacore\block\items_block {
             'max' => 0,
             'posts' => 8,
             'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
+                'posts_number' => ['type' => 'select', 'options' => $this->number_options(), 'default' => '8'],
             ],
         ];
     }

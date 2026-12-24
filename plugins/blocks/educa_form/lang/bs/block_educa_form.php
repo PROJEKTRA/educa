@@ -28,6 +28,5 @@ $string['defaulttitle'] = 'Forma';
 $string['educa_form:addinstance'] = 'Dodaj novi Educa blok: Forma';
 $string['educa_form:myaddinstance'] = 'Dodaj novi Educa blok: Forma na Nadzornu ploču';
 $string['form'] = 'Form';
-$string['noform'] = 'Forma nije odabrana.';
 $string['pluginname'] = '[Educa] Forma';
 $string['privacy:metadata'] = 'Educa blok „Forma“ ne pohranjuje lične podatke.';

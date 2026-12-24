@@ -41,6 +41,7 @@ class block_educa_blog_recent_list extends \local_educacore\block\items_block {
             'posts' => 5,
             'block' => [
                 'title' => ['type' => 'text'],
+                'posts_number' => ['type' => 'select', 'options' => $this->number_options(), 'default' => '5'],
             ],
         ];
     }

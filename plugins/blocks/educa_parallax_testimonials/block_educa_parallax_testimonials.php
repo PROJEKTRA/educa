@@ -41,6 +41,7 @@ class block_educa_parallax_testimonials extends \local_educacore\block\items_blo
             'count' => 'slidesnumber',
             'defaultcount' => 3,
             'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
                 'image' => ['type' => 'image'],

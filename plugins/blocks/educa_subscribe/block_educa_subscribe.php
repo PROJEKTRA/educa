@@ -41,6 +41,7 @@ class block_educa_subscribe extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'form' => $this->form_field(),
                 'button_text' => ['type' => 'text'],
                 'button_url' => ['type' => 'url'],
                 'image' => ['type' => 'image'],

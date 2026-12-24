@@ -32,7 +32,7 @@
 }}
 {{#hasitems}}
 <section class="educa-slider educa-slider--1 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    <div class="educa-slider__track" tabindex="0">
+    <div class="educa-slider__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}>
         {{#items}}
             <div class="educa-slider__slide" {{#file_slide}}style="background-image: url('{{file_slide}}');"{{/file_slide}} data-educa-item>
                 {{#slide_title}}<h2>{{{slide_title}}}</h2>{{/slide_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
@@ -41,5 +41,19 @@
             </div>
         {{/items}}
     </div>
+    <ul class="educa-slider__row list-unstyled">
+        {{#link_1_url}}{{#link_1_title}}
+            <li><a href="{{link_1_url}}">{{#link_1_icon}}<span class="{{link_1_icon}}" aria-hidden="true"></span>{{/link_1_icon}} {{{link_1_title}}}</a></li> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{/link_1_title}}{{/link_1_url}}
+        {{#link_2_url}}{{#link_2_title}}
+            <li><a href="{{link_2_url}}">{{#link_2_icon}}<span class="{{link_2_icon}}" aria-hidden="true"></span>{{/link_2_icon}} {{{link_2_title}}}</a></li> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{/link_2_title}}{{/link_2_url}}
+        {{#link_3_url}}{{#link_3_title}}
+            <li><a href="{{link_3_url}}">{{#link_3_icon}}<span class="{{link_3_icon}}" aria-hidden="true"></span>{{/link_3_icon}} {{{link_3_title}}}</a></li> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{/link_3_title}}{{/link_3_url}}
+        {{#link_4_url}}{{#link_4_title}}
+            <li><a href="{{link_4_url}}">{{#link_4_icon}}<span class="{{link_4_icon}}" aria-hidden="true"></span>{{/link_4_icon}} {{{link_4_title}}}</a></li> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{/link_4_title}}{{/link_4_url}}
+    </ul>
 </section>
 {{/hasitems}}

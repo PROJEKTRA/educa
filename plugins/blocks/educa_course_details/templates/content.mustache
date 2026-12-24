@@ -33,8 +33,9 @@
 {{#hascourse}}
 <section class="educa-section educa-course-panel educa-course-details {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    <p class="educa-course-details__price">{{price}}</p>
+    <p class="educa-course-details__price">{{price}}{{#full_price}} <del>{{{full_price}}}</del>{{/full_price}}</p> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#enrolurl}}<a class="btn btn-primary" href="{{enrolurl}}">{{#button_text}}{{{button_text}}}{{/button_text}}{{^button_text}}{{#str}}enrolme, core_enrol{{/str}}{{/button_text}}</a>{{/enrolurl}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#add_to_cart_link}}{{#add_to_cart_text}}<a class="btn btn-outline-primary" href="{{add_to_cart_link}}">{{{add_to_cart_text}}}</a>{{/add_to_cart_text}}{{/add_to_cart_link}} {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasitems}}
     <ul class="educa-course-details__list">
         {{#items}}<li data-educa-item>{{#item_icon}}<span class="{{item_icon}}" aria-hidden="true"></span>{{/item_icon}} {{{item_title}}}</li>{{/items}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

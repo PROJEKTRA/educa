@@ -34,6 +34,9 @@ abstract class items_block extends base {
     /** @var array Uploaded pictures of the block by file area and item number, read once per rendering. */
     private $pictures = [];
 
+    /** @var array|null Forms that can be chosen, read once per block. */
+    private $formoptions = null;
+
     /** @var array Courses chosen in course fields by id, read once per rendering. */
     private $chosencourses = [];
 
@@ -97,6 +100,76 @@ abstract class items_block extends base {
     }
 
     /**
+     * A field to choose a form of the form builder, which the block then shows.
+     *
+     * @return array Field definition; the field has to be called "form".
+     */
+    protected function form_field(): array {
+        global $DB;
+
+        if ($this->formoptions === null) {
+            $this->formoptions = ['' => get_string('field_noform', 'local_educacore')];
+            foreach ($DB->get_records('local_projektra_forms', null, 'name ASC', 'id, name') as $form) {
+                $this->formoptions[(string) $form->id] = format_string($form->name);
+            }
+        }
+        return ['type' => 'select', 'options' => $this->formoptions, 'form' => true];
+    }
+
+    /**
+     * Fields of the chosen form and the address that receives it, for the template local_educacore/form.
+     *
+     * @return array Empty when no form is chosen or the form was deleted.
+     */
+    private function form_data(): array {
+        global $DB;
+
+        $formid = (int) ($this->config->form ?? 0);
+        $form = $formid ? $DB->get_record('local_projektra_forms', ['id' => $formid]) : false;
+        $fields = [];
+        $long = false;
+        foreach ($form ? \local_projektra_formbuilder\definition::parse($form->definition) : [] as $field) {
+            $fields[] = [
+                'name' => $field['name'],
+                'label' => $field['label'],
+                'required' => $field['required'],
+                'options' => $field['options'],
+                'istext' => $field['type'] === 'text',
+                'isemail' => $field['type'] === 'email',
+                'istextarea' => $field['type'] === 'textarea',
+                'isselect' => $field['type'] === 'select',
+                'ischeckbox' => $field['type'] === 'checkbox',
+            ];
+            $long = $long || in_array($field['type'], ['textarea', 'checkbox']);
+        }
+        if (!$fields) {
+            return [];
+        }
+        // The template escapes this text itself.
+        $options = ['context' => $this->context, 'escape' => false];
+        $text = trim(format_string((string) ($this->config->button_text ?? ''), true, $options));
+        return [
+            'fields' => $fields,
+            // A field or two stand in one line with the button.
+            'short' => !$long && count($fields) <= 2,
+            'formid' => (int) $form->id,
+            'actionurl' => (new \moodle_url('/local/projektra_formbuilder/submit.php'))->out(false),
+            'sesskey' => sesskey(),
+            'returnurl' => $this->page->url->out_as_local_url(false),
+            'submittext' => $text === '' ? get_string('submit', 'local_projektra_formbuilder') : $text,
+        ];
+    }
+
+    /**
+     * Numbers from 1 to 12.
+     *
+     * @return array
+     */
+    protected function number_options(): array {
+        return array_combine(range(1, 12), range(1, 12));
+    }
+
+    /**
      * Highest number of items.
      *
      * @return int
@@ -115,7 +188,7 @@ abstract class items_block extends base {
         $schema = $this->schema();
         $fields = [];
         foreach ($schema['block'] ?? [] as $name => $def) {
-            if (in_array($def['type'], $types)) {
+            if (in_array($def['type'], $types) || !empty($def['form'])) {
                 $fields[] = $name;
             }
         }
@@ -438,12 +511,16 @@ abstract class items_block extends base {
         $data['items'] = $items;
         $data['hasitems'] = !empty($items);
         $data['hasusers'] = !empty($data['users']);
+        if (!empty($schema['block']['form']['form'])) {
+            $data['form'] = $this->form_data();
+            $data['hasform'] = !empty($data['form']);
+        }
         if (!empty($schema['posts'])) {
-            $data['posts'] = $this->blog_posts((int) $schema['posts']);
+            $data['posts'] = $this->blog_posts((int) ($this->config->posts_number ?? $schema['posts']));
             $data['hasposts'] = !empty($data['posts']);
         }
         if (!empty($schema['events'])) {
-            $data['events'] = $this->site_events((int) $schema['events']);
+            $data['events'] = $this->site_events((int) ($this->config->events_number ?? $schema['events']));
             $data['hasevents'] = !empty($data['events']);
         }
         if (!empty($schema['news'])) {
@@ -477,7 +554,8 @@ abstract class items_block extends base {
 
         $select = "eventtype = :type AND visible = 1 AND timestart + timeduration >= :now";
         $params = ['type' => 'site', 'now' => time()];
-        $rows = $DB->get_records_select('event', $select, $params, 'timestart ASC', 'id, name, timestart', 0, min(12, $limit));
+        $limit = max(1, min(12, $limit));
+        $rows = $DB->get_records_select('event', $select, $params, 'timestart ASC', 'id, name, timestart', 0, $limit);
         $context = \context_system::instance();
         $events = [];
         foreach ($rows as $row) {
@@ -555,7 +633,8 @@ abstract class items_block extends base {
         [$insql, $params] = $DB->get_in_or_equal($states, SQL_PARAMS_NAMED);
         $fields = 'id, subject, summary, summaryformat, created';
         $select = "module = 'blog' AND publishstate $insql";
-        $rows = $DB->get_records_select('post', $select, $params, 'created DESC', $fields, 0, min(12, $limit));
+        $rows = $DB->get_records_select('post', $select, $params, 'created DESC, id DESC', $fields, 0, max(1, min(12, $limit)));
+        $images = self::blog_images(array_keys($rows));
         $posts = [];
         foreach ($rows as $row) {
             $summary = format_text($row->summary, $row->summaryformat, ['context' => $systemcontext]);
@@ -564,9 +643,31 @@ abstract class items_block extends base {
                 'summary' => shorten_text(html_to_text($summary, 0, false), 160),
                 'url' => (new \moodle_url('/blog/index.php', ['entryid' => $row->id]))->out(false),
                 'date' => userdate($row->created, get_string('strftimedaydate', 'langconfig')),
+                'image' => $images[$row->id] ?? '',
             ];
         }
         return $posts;
+    }
+
+    /**
+     * The first picture attached to each blog entry, read with one query for all entries.
+     *
+     * @param int[] $ids Ids of the entries.
+     * @return string[] Picture addresses by entry id.
+     */
+    private static function blog_images(array $ids): array {
+        $contextid = \context_system::instance()->id;
+        $files = $ids ? get_file_storage()->get_area_files($contextid, 'blog', 'attachment', $ids, 'itemid, filename', false) : [];
+        $images = [];
+        foreach ($files as $file) {
+            $id = $file->get_itemid();
+            if (!isset($images[$id]) && $file->is_valid_image()) {
+                $path = $file->get_filepath();
+                $url = \moodle_url::make_pluginfile_url($contextid, 'blog', 'attachment', $id, $path, $file->get_filename());
+                $images[$id] = $url->out(false);
+            }
+        }
+        return $images;
     }
 
     /**
@@ -685,7 +786,12 @@ abstract class items_block extends base {
         $data = $this->template_data();
         $this->content = new \stdClass();
         $this->content->footer = '';
-        $this->content->text = $OUTPUT->render_from_template($this->component() . '/content', $data);
+        // Without the trim an empty block would count as filled and leave an empty frame on the page.
+        $this->content->text = trim($OUTPUT->render_from_template($this->component() . '/content', $data));
+        if ($this->content->text === '' && $this->page->user_is_editing()) {
+            $this->content->text = \html_writer::div(get_string('emptyblock', 'local_educacore'), 'alert alert-info m-3');
+            return $this->content;
+        }
         if ($this->content->text !== '' && $this->has_own_colours($data)) {
             // Colours are chosen while looking at the light mode, so the block keeps that mode on a dark page.
             $attributes = ['data-bs-theme' => 'light'];

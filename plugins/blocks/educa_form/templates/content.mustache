@@ -33,30 +33,6 @@
 {{#hasform}}
 <section class="educa-section educa-form {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    <form action="{{actionurl}}" method="post">
-        <input type="hidden" name="sesskey" value="{{sesskey}}">
-        <input type="hidden" name="formid" value="{{formid}}">
-        <input type="hidden" name="returnurl" value="{{returnurl}}">
-        <div class="educa-form__trap" aria-hidden="true">
-            <label for="educa-form-website-{{uniqid}}">Website</label>
-            <input id="educa-form-website-{{uniqid}}" type="text" name="website" value="" tabindex="-1" autocomplete="off">
-        </div>
-        {{#fields}}
-        <div class="educa-form__field" data-educa-item>
-            <label for="educa-form-{{uniqid}}-{{name}}">{{label}}{{#required}} *{{/required}}</label>
-            {{#istext}}<input class="form-control" id="educa-form-{{uniqid}}-{{name}}" type="text" name="f_{{name}}" maxlength="2000" {{#required}}required{{/required}}>{{/istext}}
-            {{#isemail}}<input class="form-control" id="educa-form-{{uniqid}}-{{name}}" type="email" name="f_{{name}}" maxlength="254" {{#required}}required{{/required}}>{{/isemail}}
-            {{#istextarea}}<textarea class="form-control" id="educa-form-{{uniqid}}-{{name}}" name="f_{{name}}" rows="5" maxlength="2000" {{#required}}required{{/required}}></textarea>{{/istextarea}}
-            {{#isselect}}
-            <select class="form-select custom-select" id="educa-form-{{uniqid}}-{{name}}" name="f_{{name}}" {{#required}}required{{/required}}>
-                <option value=""></option>
-                {{#options}}<option value="{{.}}">{{.}}</option>{{/options}}
-            </select>
-            {{/isselect}}
-            {{#ischeckbox}}<input id="educa-form-{{uniqid}}-{{name}}" type="checkbox" name="f_{{name}}" value="1" {{#required}}required{{/required}}>{{/ischeckbox}}
-        </div>
-        {{/fields}}
-        <button type="submit" class="btn btn-primary">{{#str}}submit, local_projektra_formbuilder{{/str}}</button>
-    </form>
+    {{#form}}{{> local_educacore/form }}{{/form}}
 </section>
 {{/hasform}}
