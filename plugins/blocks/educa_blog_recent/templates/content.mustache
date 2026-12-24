@@ -37,6 +37,7 @@
     <div class="educa-blog__posts">
         {{#posts}}
             <article class="educa-blog__post" data-educa-item>
+                {{#image}}<div class="educa-blog__image"><img src="{{image}}" alt="" loading="lazy"></div>{{/image}}
                 <h3 class="h5"><a href="{{url}}">{{{subject}}}</a></h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <p class="educa-blog__date">{{date}}</p>
                 <p>{{summary}}</p>

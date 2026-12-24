@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['add_to_cart_link'] = 'Adresa poveznice u prodavnicu';
+$string['add_to_cart_text'] = 'Tekst poveznice u prodavnicu';
 $string['button_text'] = 'Dugme tekst';
 $string['defaulttitle'] = 'Upis na kurs';
 $string['educa_course_details:addinstance'] = 'Dodaj novi Educa blok: Upis na kurs';

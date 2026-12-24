@@ -32,7 +32,7 @@
 }}
 {{#hasitems}}
 <section class="educa-slider educa-slider--4 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    <div class="educa-slider__track" tabindex="0">
+    <div class="educa-slider__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}>
         {{#items}}
             <div class="educa-slider__slide" {{#image}}style="background-image: url('{{image}}'); {{inlinestyle}}"{{/image}}{{^image}}{{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}{{/image}} data-educa-item>
                 {{#slide_title}}<h2>{{{slide_title}}}{{#slide_line_break}}<br>{{/slide_line_break}} <span class="educa-slider__title-2">{{{slide_title_2}}}</span></h2>{{/slide_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

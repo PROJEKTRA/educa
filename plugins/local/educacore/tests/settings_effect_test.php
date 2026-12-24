@@ -468,6 +468,7 @@ final class settings_effect_test extends \advanced_testcase {
             $courseid = (int) $generator->create_course($record)->id;
             $this->data['courses'][] = $courseid;
             $this->add_file(\context_course::instance($courseid)->id, 'course', 'overviewfiles', 0);
+            $generator->create_module('page', ['course' => $courseid]);
             $generator->enrol_user($admin, $courseid);
             $generator->enrol_user($this->data['user'], $courseid, 'editingteacher');
             \block_educa_course_rating\rating::save($courseid, $admin, 4);
@@ -499,6 +500,16 @@ final class settings_effect_test extends \advanced_testcase {
 
         set_config('enableglobalsearch', 1);
         set_config('enableblogs', 1);
+        $DB->insert_record('post', (object) [
+            'module' => 'blog',
+            'userid' => $admin,
+            'subject' => 'Older entry',
+            'summary' => '<p>Older entry text</p>',
+            'summaryformat' => FORMAT_HTML,
+            'publishstate' => 'site',
+            'created' => time() - DAYSECS,
+            'lastmodified' => time() - DAYSECS,
+        ]);
         $DB->insert_record('post', (object) [
             'module' => 'blog',
             'userid' => $admin,

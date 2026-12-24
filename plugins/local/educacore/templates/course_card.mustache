@@ -28,7 +28,13 @@
         "price": "Free",
         "enroltext": "Enrol",
         "hover_text": "Preview course",
-        "hover_accent": "Top seller"
+        "hover_accent": "Top seller",
+        "teacher": "Ana Example",
+        "hasfacts": true,
+        "rating": "4.7 (12)",
+        "ratingtext": "Rated 4.7 out of 5 by 12 people",
+        "participants": "240 participants",
+        "activities": "18 activities"
     }
 }}
 <article class="educa-course" data-educa-item>
@@ -42,7 +48,21 @@
     {{/image}}
     <div class="educa-course__body">
         <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#teacher}}<p class="educa-course__teacher">{{teacher}}</p>{{/teacher}}
         {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#hasfacts}}
+            <ul class="educa-course__facts list-unstyled">
+                {{#rating}}
+                    <li class="educa-course__rating">
+                        <span class="fa fa-star" aria-hidden="true"></span>
+                        <span aria-hidden="true">{{rating}}</span>
+                        <span class="accesshide">{{ratingtext}}</span>
+                    </li>
+                {{/rating}}
+                {{#participants}}<li><span class="fa fa-user" aria-hidden="true"></span> {{participants}}</li>{{/participants}}
+                {{#activities}}<li><span class="fa fa-book" aria-hidden="true"></span> {{activities}}</li>{{/activities}}
+            </ul>
+        {{/hasfacts}}
         {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{enroltext}}}</a>{{/enroltext}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </div>

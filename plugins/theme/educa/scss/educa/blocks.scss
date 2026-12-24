@@ -1199,6 +1199,32 @@
     }
 }
 
+.educa-featured-posts .educa-blog__post {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.educa-featured-posts .educa-blog__image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    margin: 0;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(3, 9, 30, 0.97) 18%, rgba(3, 9, 30, 0.74) 55%, rgba(3, 9, 30, 0.12));
+    }
+
+    img {
+        height: 100%;
+        aspect-ratio: auto;
+        border-radius: 0;
+    }
+}
+
 .educa-blog__list,
 .educa-mynews__list {
     li {

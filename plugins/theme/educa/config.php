@@ -31,6 +31,7 @@ $THEME->parents = ['boost'];
 $THEME->sheets = [];
 $THEME->editor_sheets = [];
 $THEME->usefallback = true;
+$THEME->javascripts_footer = ['tracks'];
 // The SCSS callbacks of Boost run through the parent chain; the ones named here only add to them.
 $THEME->scss = function ($theme) {
     return theme_educa_get_main_scss_content($theme);

@@ -982,3 +982,12 @@ function theme_educa_social_links($theme): string {
     }
     return $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
 }
+
+/**
+ * Called for every page that uses the theme: the texts of the script with the arrows.
+ *
+ * @param moodle_page $page The page.
+ */
+function theme_educa_page_init(moodle_page $page): void {
+    $page->requires->strings_for_js(['trackprevious', 'tracknext', 'trackpause', 'trackplay'], 'theme_educa');
+}

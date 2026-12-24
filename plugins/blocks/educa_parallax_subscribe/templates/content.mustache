@@ -34,5 +34,8 @@
     {{#image}}<img class="educa-subscribe__image" src="{{image}}" alt="" loading="lazy">{{/image}}
     {{#title}}<h2 class="educa-subscribe__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-subscribe__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#button_url}}{{#button_text}}<a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a>{{/button_text}}{{/button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
+    {{^hasform}}
+        {{#button_url}}{{#button_text}}<a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a>{{/button_text}}{{/button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{/hasform}}
 </section>

@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['add_to_cart_link'] = 'Shop link address';
+$string['add_to_cart_text'] = 'Shop link text';
 $string['button_text'] = 'Button text';
 $string['defaulttitle'] = 'Course enrolment';
 $string['educa_course_details:addinstance'] = 'Add a new Educa Course enrolment block';

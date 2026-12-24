@@ -43,6 +43,10 @@ abstract class courses_block extends items_block {
             'price' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
             'enrol_btn' => ['type' => 'select', 'options' => $this->yesno_options()],
             'enrol_btn_text' => ['type' => 'text'],
+            'card_rating' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
+            'card_participants' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
+            'card_activities' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
+            'card_teacher' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
         ];
     }
 
@@ -134,6 +138,7 @@ abstract class courses_block extends items_block {
                 }
             }
         }
+        $facts = $this->course_facts($courses);
         foreach ($ids as $id) {
             $course = $courses[$id] ?? null;
             if (!$course || $course->id == SITEID || !\core_course_category::can_view_course_info($course)) {
@@ -147,7 +152,7 @@ abstract class courses_block extends items_block {
                 'description' => '',
                 'price' => $showprice ? self::price_of($instances[$course->id] ?? []) : '',
                 'enroltext' => '',
-            ];
+            ] + $facts[$course->id];
             if ($showimage) {
                 $listed = new \core_course_list_element($course);
                 foreach ($listed->get_course_overviewfiles() as $file) {
@@ -177,6 +182,82 @@ abstract class courses_block extends items_block {
             $cards[] = $card;
         }
         return $cards;
+    }
+
+    /**
+     * Rating, participants, activities and teachers of the courses, as chosen in the settings.
+     *
+     * Each fact is read with one query for all courses. A fact without a value is left empty and not shown.
+     *
+     * @param \stdClass[] $courses Course records by id.
+     * @return array[] Card data by course id.
+     */
+    private function course_facts(array $courses): array {
+        global $DB;
+
+        $empty = array_fill_keys(['rating', 'ratingtext', 'participants', 'activities', 'teacher', 'hasfacts'], '');
+        $facts = array_fill_keys(array_keys($courses), $empty);
+        if (!$courses) {
+            return $facts;
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_keys($courses), SQL_PARAMS_NAMED);
+        if ($this->shows('card_rating') && $DB->get_manager()->table_exists('block_educa_course_rating')) {
+            $sql = "SELECT r.courseid, AVG(r.rating) AS average, COUNT(1) AS total
+                      FROM {block_educa_course_rating} r
+                     WHERE r.courseid $insql
+                  GROUP BY r.courseid";
+            foreach ($DB->get_records_sql($sql, $params) as $row) {
+                $average = format_float((float) $row->average, 1);
+                $facts[$row->courseid]['rating'] = $average . ' (' . (int) $row->total . ')';
+                $about = (object) ['average' => $average, 'count' => (int) $row->total];
+                $facts[$row->courseid]['ratingtext'] = get_string('card_ratingtext', 'local_educacore', $about);
+            }
+        }
+        if ($this->shows('card_participants')) {
+            $sql = "SELECT e.courseid, COUNT(DISTINCT ue.userid) AS total
+                      FROM {enrol} e
+                      JOIN {user_enrolments} ue ON ue.enrolid = e.id AND ue.status = :active
+                     WHERE e.status = :enabled AND e.courseid $insql
+                  GROUP BY e.courseid";
+            $states = ['active' => ENROL_USER_ACTIVE, 'enabled' => ENROL_INSTANCE_ENABLED];
+            foreach ($DB->get_records_sql($sql, $params + $states) as $row) {
+                $facts[$row->courseid]['participants'] = get_string('card_participants', 'local_educacore', (int) $row->total);
+            }
+        }
+        if ($this->shows('card_activities')) {
+            // Labels only structure the course page and are not counted.
+            $sql = "SELECT cm.course AS courseid, COUNT(1) AS total
+                      FROM {course_modules} cm
+                      JOIN {modules} m ON m.id = cm.module AND m.visible = 1 AND m.name <> 'label'
+                      JOIN {course_sections} cs ON cs.id = cm.section AND cs.visible = 1
+                     WHERE cm.visible = 1 AND cm.deletioninprogress = 0 AND cm.course $insql
+                  GROUP BY cm.course";
+            foreach ($DB->get_records_sql($sql, $params) as $row) {
+                $facts[$row->courseid]['activities'] = get_string('card_activities', 'local_educacore', (int) $row->total);
+            }
+        }
+        if ($this->shows('card_teacher')) {
+            \core_course_category::preload_course_contacts($courses);
+            foreach ($courses as $course) {
+                $contacts = (new \core_course_list_element($course))->get_course_contacts();
+                $names = array_slice(array_unique(array_column($contacts, 'username')), 0, 2);
+                $facts[$course->id]['teacher'] = implode(', ', $names);
+            }
+        }
+        foreach ($facts as $id => $fact) {
+            $facts[$id]['hasfacts'] = $fact['rating'] . $fact['participants'] . $fact['activities'] !== '';
+        }
+        return $facts;
+    }
+
+    /**
+     * Whether a yes or no setting of the cards, on by default, is on.
+     *
+     * @param string $setting Name of the setting.
+     * @return bool
+     */
+    private function shows(string $setting): bool {
+        return (string) ($this->config->$setting ?? '1') === '1';
     }
 
     /**

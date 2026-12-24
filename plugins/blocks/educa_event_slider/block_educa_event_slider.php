@@ -41,6 +41,7 @@ class block_educa_event_slider extends \local_educacore\block\items_block {
             'count' => 'items',
             'defaultcount' => 3,
             'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
             ],

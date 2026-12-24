@@ -42,7 +42,10 @@ class block_educa_course_details extends \local_educacore\block\courses_block {
             'defaultcount' => 4,
             'block' => [
                 'title' => ['type' => 'text'],
+                'full_price' => ['type' => 'text'],
                 'button_text' => ['type' => 'text'],
+                'add_to_cart_text' => ['type' => 'text'],
+                'add_to_cart_link' => ['type' => 'url'],
             ],
             'item' => [
                 'item_title' => ['type' => 'text'],

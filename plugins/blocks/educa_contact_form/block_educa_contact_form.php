@@ -41,7 +41,12 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'form' => $this->form_field(),
                 'button_text' => ['type' => 'text'],
+                'address' => ['type' => 'textarea'],
+                'map_url' => ['type' => 'url'],
+                'phone' => ['type' => 'text'],
+                'email' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
             ],
@@ -49,7 +54,7 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
     }
 
     /**
-     * Adds the address of the support page, empty when support is switched off.
+     * Adds the links of the contact data and the address of the support page, empty when support is switched off.
      *
      * @return array
      */
@@ -59,6 +64,11 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
         $data = parent::template_data();
         $support = $CFG->supportavailability ?? CONTACT_SUPPORT_DISABLED;
         $data['contacturl'] = '';
+        $number = preg_replace('/[^0-9+]/', '', (string) ($this->config->phone ?? ''));
+        $data['phoneurl'] = $number === '' ? '' : 'tel:' . $number;
+        $email = trim((string) ($this->config->email ?? ''));
+        $data['emailurl'] = validate_email($email) ? 'mailto:' . $email : '';
+        $data['hasways'] = trim($data['address'] . $data['phone'] . $data['email']) !== '';
         if ($support != CONTACT_SUPPORT_DISABLED) {
             // The support page sends a visitor it does not accept to the front page without a word.
             $login = $support == CONTACT_SUPPORT_AUTHENTICATED && (!isloggedin() || isguestuser());

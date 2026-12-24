@@ -979,3 +979,239 @@
 .block_educa_action_panels + .block_educa_subscribe .educa-subscribe {
     background: var(--educa-color-bg, var(--educa-accent-soft));
 }
+
+// Arrows of the rows that scroll sideways, see javascript/tracks.js.
+.educa-arrows {
+    display: flex;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.educa-arrows__button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+    font-size: 1rem;
+    transition: background-color 0.25s, color 0.25s;
+
+    &:hover {
+        background: var(--educa-heading);
+        color: var(--educa-surface);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--educa-brand-text);
+        outline-offset: 3px;
+    }
+}
+
+.educa-slider > .educa-arrows {
+    position: relative;
+    z-index: 2;
+    justify-content: flex-end;
+    height: 3rem;
+    margin: -4.5rem 0 1.5rem;
+    padding-inline: #{"max(var(--educa-gutter, 0rem), 1.5rem)"};
+    pointer-events: none;
+
+    .educa-arrows__button {
+        pointer-events: auto;
+
+        &:hover {
+            background: #fff;
+            color: #06122b;
+        }
+
+        &:focus-visible {
+            outline-color: #fff;
+        }
+    }
+}
+
+.educa-slider--3 > .educa-arrows,
+.educa-slider--8 > .educa-arrows {
+    position: absolute;
+    right: 0;
+    bottom: 6.5rem;
+    left: 0;
+    margin: 0;
+}
+
+.educa-slider--8 > .educa-arrows {
+    bottom: 11.5rem;
+}
+
+.educa-slider--7 > .educa-arrows {
+    padding-inline: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .educa-slider--8 {
+        background: var(--educa-ink);
+
+        .educa-slider__slide {
+            padding-bottom: 6rem;
+        }
+
+        > .educa-grid {
+            position: static;
+            padding: 1rem 1.5rem 2rem;
+        }
+    }
+
+    .educa-slider > .educa-arrows {
+        justify-content: center;
+    }
+
+    .educa-slider--8 > .educa-arrows {
+        display: none;
+    }
+}
+
+// Links under the first two sliders.
+.educa-slider__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(14rem, 100%)"}, 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0.75rem #{"max(var(--educa-gutter, 0rem), 1.5rem)"};
+    background: var(--educa-accent);
+
+    &:not(:has(li)) {
+        display: none;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 1.125rem 0;
+        color: var(--educa-on-accent);
+        font-size: 1.125rem;
+        font-weight: 800;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    [class*="fa-"] {
+        font-size: 1.5rem;
+    }
+}
+
+// Forms inside blocks. One or two short fields stand in a line with the button.
+.educa-form__field--check {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.625rem;
+}
+
+.educa-subscribe .educa-form__form,
+.educa-hero-4 .educa-form__form,
+.educa-contact .educa-form__form {
+    width: 100%;
+    max-width: 36rem;
+    margin: 2rem auto 0;
+    text-align: start;
+
+    .form-control {
+        min-height: 3.25rem;
+        border-color: transparent;
+        border-radius: 0.875rem;
+    }
+}
+
+.educa-form__form--short {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+
+    .educa-form__field {
+        flex: 1 1 13rem;
+        margin: 0;
+    }
+
+    .btn,
+    .educa-contact & .btn,
+    .educa-subscribe & .btn {
+        min-height: 3.25rem;
+        margin: 0;
+        padding-inline: 1.75rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .block_educa_parallax_subscribe_2 .educa-subscribe:has(.educa-form__form) {
+        grid-template-columns: 1fr minmax(20rem, 32rem);
+
+        .educa-form__form {
+            grid-row: 1 / span 2;
+            grid-column: 2;
+            margin: 0;
+        }
+    }
+}
+
+.educa-contact__ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(14rem, 100%)"}, 1fr));
+    gap: 1.25rem 2rem;
+    max-width: 60rem;
+    margin: 2.25rem auto 0;
+    text-align: start;
+
+    li {
+        display: flex;
+        gap: 0.875rem;
+    }
+
+    [class*="fa-"] {
+        flex: 0 0 2.75rem;
+        display: grid;
+        place-items: center;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
+    }
+
+    li > a,
+    li > div {
+        align-self: center;
+    }
+
+    a {
+        color: var(--educa-heading);
+        font-weight: 700;
+    }
+
+    div > a {
+        display: block;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.educa-course-details__price del {
+    color: var(--educa-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}

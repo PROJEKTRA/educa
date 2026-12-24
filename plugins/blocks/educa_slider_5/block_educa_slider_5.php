@@ -40,7 +40,9 @@ class block_educa_slider_5 extends \local_educacore\block\items_block {
             'max' => 8,
             'count' => 'slidesnumber',
             'defaultcount' => 3,
-            'block' => [],
+            'block' => [
+                'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
+            ],
             'item' => [
                 'slide_title' => ['type' => 'text'],
                 'slide_title_2' => ['type' => 'text'],
