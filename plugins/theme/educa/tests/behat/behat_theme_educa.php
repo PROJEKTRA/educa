@@ -555,6 +555,12 @@ return (function() {
         });
         found.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + (limit - 1));
     }
+    // The box of a comparison may scroll, but on a phone nobody would find the hidden columns.
+    document.querySelectorAll('.educa-compare__scroll').forEach(function(box) {
+        if (box.scrollWidth > box.clientWidth + 1) {
+            found.push('comparison cut off: ' + box.scrollWidth + ' > ' + box.clientWidth);
+        }
+    });
     document.querySelectorAll('.block img[src]').forEach(function(image) {
         // Ask the server: a picture that waits for scrolling, or is still on its way, says nothing by itself.
         var status = 200;
