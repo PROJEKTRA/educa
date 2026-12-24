@@ -28,3 +28,15 @@ Feature: Educa blocks in the dark colour mode
       | 55   | 72  |
       | 73   | 90  |
       | 91   | 108 |
+
+  Scenario Outline: Blocks <from> to <to> keep the colours an editor chose
+    Given the front page shows Educa blocks "<from>" to "<to>" with chosen colours
+    When I am on site homepage
+    Then the Educa page is dark where Moodle has a dark mode
+    And the Educa blocks with chosen colours look the same in both colour modes
+
+    Examples:
+      | from | to  |
+      | 1    | 36  |
+      | 37   | 72  |
+      | 73   | 108 |

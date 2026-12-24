@@ -28,6 +28,12 @@
     background: var(--educa-color-bg, transparent);
 }
 
+// A block with colours of its own keeps the light mode inside a dark page, see items_block::get_content().
+[data-bs-theme="dark"] .educa-own-colours {
+    color: var(--bs-body-color);
+    background-color: var(--bs-body-bg);
+}
+
 .educa-section__title {
     color: var(--educa-color-title, inherit);
 }

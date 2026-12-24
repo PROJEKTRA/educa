@@ -281,6 +281,7 @@ function theme_educa_header_scss(string $colour): string {
     #usernavigation .nav-link:not(.dropdown-item),
     .usermenu > .login a,
     .usermenu .dropdown-toggle,
+    .editmode-switch-form label,
     .educa-contacts__link,
     .divider {
         color: {$text} !important;

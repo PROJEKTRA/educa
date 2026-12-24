@@ -39,12 +39,13 @@ class behat_theme_educa extends behat_base {
     /**
      * Fills the front page with a group of Educa blocks, in alphabetical order, each with sample content.
      *
-     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with sample content$/
+     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with (?P<content>sample content|chosen colours)$/
      *
      * @param string $from First block, counted from 1.
      * @param string $to Last block.
+     * @param string $content With chosen colours every colour setting gets a value too.
      */
-    public function the_front_page_shows_educa_blocks(string $from, string $to): void {
+    public function the_front_page_shows_educa_blocks(string $from, string $to, string $content): void {
         global $CFG;
         require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
 
@@ -63,7 +64,7 @@ class behat_theme_educa extends behat_base {
                 'defaultregion' => 'fullwidth-top',
                 'defaultweight' => $weight++,
             ]);
-            $this->configure_block($name, $record, $sample);
+            $this->configure_block($name, $record, $sample, $content === 'chosen colours');
         }
     }
 
@@ -283,6 +284,50 @@ JS;
         if ($mode !== 'dark') {
             $message = "The colour mode of the page is \"{$mode}\".";
             throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
+     * Fails when a block with colours of its own looks different in the dark mode than in the light mode.
+     *
+     * @Then /^the Educa blocks with chosen colours look the same in both colour modes$/
+     */
+    public function chosen_colours_look_the_same_in_both_modes(): void {
+        global $CFG;
+        if ((int) $CFG->branch < 503) {
+            return;
+        }
+        $script = <<<'JS'
+return (function() {
+    var still = document.createElement('style');
+    still.textContent = '* { transition: none !important; animation: none !important; }';
+    document.head.appendChild(still);
+    var root = document.documentElement.hasAttribute('data-bs-theme') ? document.documentElement : document.body;
+    var elements = document.querySelectorAll('.educa-own-colours, .educa-own-colours *');
+    var look = function() {
+        return Array.prototype.map.call(elements, function(element) {
+            var style = window.getComputedStyle(element);
+            // The outermost element has a background of its own in the dark mode only.
+            var background = element.matches('.educa-own-colours') ? '' : style.backgroundColor;
+            return ['color ' + style.color, 'background ' + background, 'border ' + style.borderColor].join(', ');
+        });
+    };
+    var dark = look();
+    root.setAttribute('data-bs-theme', 'light');
+    var light = look();
+    root.setAttribute('data-bs-theme', 'dark');
+    if (!elements.length) {
+        return 'No block has colours of its own.';
+    }
+    return dark.map(function(value, index) {
+        return value === light[index] ? '' : elements[index].closest('.block').getAttribute('data-block') + ': ' +
+            elements[index].outerHTML.substring(0, 120) + ' dark: ' + value + ' light: ' + light[index];
+    }).filter(Boolean).slice(0, 30).join('\n');
+})();
+JS;
+        $problems = $this->getSession()->evaluateScript($script);
+        if ($problems) {
+            throw new \Behat\Mink\Exception\ExpectationException($problems, $this->getSession());
         }
     }
 
@@ -604,7 +649,7 @@ JS;
      * @param \stdClass $record Block instance record.
      * @param array $sample Ids of the sample site.
      */
-    private function configure_block(string $name, \stdClass $record, array $sample): void {
+    private function configure_block(string $name, \stdClass $record, array $sample, bool $colours): void {
         global $DB;
 
         $block = block_instance($name, $record);
@@ -618,6 +663,15 @@ JS;
         foreach ($schema['item'] ?? [] as $field => $def) {
             for ($i = 1; $i <= $items; $i++) {
                 $config[$field . $i] = $this->value($field, $def, $i, $sample);
+            }
+        }
+        foreach ($colours ? array_merge($schema['block'] ?? [], $schema['item'] ?? []) : [] as $field => $def) {
+            if ($def['type'] === 'colour') {
+                $colour = preg_match('/(bg|card|color|overlay)$/', $field) ? '#fff3cd' : '#5c1a1a';
+                $config[$field] = $colour;
+                for ($i = 1; $i <= $items; $i++) {
+                    $config[$field . $i] = $colour;
+                }
             }
         }
         if (!empty($schema['count'])) {

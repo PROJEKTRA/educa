@@ -65,8 +65,8 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | General: `language_menu` | Moodle: jezički meni u korisničkom meniju i na stranicama s `langmenu` |
 | General: `back_to_top` | `backtotop`: veza na vrh u podnožju |
 | General: `blogstyle` | nije preneseno |
-| Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); zasebni logotipi po zaglavlju i podnožju nisu preneseni |
-| Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`; ostale boje (po zaglavljima i podnožjima, gradijenti) preko `Raw SCSS` |
+| Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); logo podnožja: `footerlogo`; zasebni logotipi po varijanti zaglavlja nisu preneseni |
+| Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`, `headercolour`, `footercolour` (boja teksta se računa); ostale boje i gradijenti preko `Raw SCSS` |
 | Pozadine | `backgroundimage`, `loginbackgroundimage` |
 | Fonts | `fontbody`, `fontheading`: vlastite WOFF2 datoteke s ovog sajta. Lista Google fontova nije prenesena (slala bi podatke posjetilaca trećoj strani) |
 | Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici (i na administratorskim i izvještajnim stranicama; ne na prijavi, popup i print stranicama); 9 stilova i `footer_menu` nisu preneseni; `footermenu` (red "Naziv|adresa"), `footercolour` |
