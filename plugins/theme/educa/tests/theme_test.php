@@ -283,6 +283,32 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The title band names the page where Moodle would repeat the name of the site.
+     */
+    public function test_band_title(): void {
+        global $CFG, $SITE;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $title = function (string $layout, string $title, string $heading): string {
+            $page = new \moodle_page();
+            $page->set_context(\context_system::instance());
+            $page->set_url('/blog/index.php');
+            $page->set_pagelayout($layout);
+            $page->set_pagetype('blog-index');
+            $page->force_theme('educa');
+            $page->set_title($title);
+            $page->set_heading($heading);
+            return theme_educa_band_title($page);
+        };
+        $this->assertSame('Site blog', $title('standard', 'Site blog', $SITE->fullname));
+        $this->assertSame('Tools &amp; tips', $title('standard', 'Tools & tips', $SITE->fullname));
+        // A heading of its own stays, a page named like the site keeps it, and without the band nothing changes.
+        $this->assertSame('', $title('standard', 'Blog of Sam', 'Sam Berg'));
+        $this->assertSame('', $title('standard', $SITE->fullname, $SITE->fullname));
+        $this->assertSame('', $title('admin', 'Site blog', $SITE->fullname));
+    }
+
+    /**
      * Title band, blog and course page carry the styles of the settings as classes of the page.
      */
     public function test_page_classes(): void {
@@ -303,6 +329,7 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame(['educa-band', 'educa-band-large', 'educa-coursepage-1'], $classes('course', 'course-view-topics'));
         $this->assertSame(['educa-band', 'educa-band-small'], $classes('incourse', 'mod-page-view'));
         $this->assertSame(['educa-band', 'educa-band-large', 'educa-blog-1'], $classes('standard', 'blog-index'));
+        $this->assertSame(['educa-band', 'educa-band-small'], $classes('mydashboard', 'my-index'));
         $this->assertSame([], $classes('admin', 'admin-index'));
         $this->assertSame(['educa-login-split'], $classes('login', 'login-index'));
 
@@ -428,6 +455,9 @@ final class theme_test extends \advanced_testcase {
         $expected = '<body>T<div id="topofscroll">x</div>B<footer id="page-footer"></footer></body>';
         $this->assertSame($expected, theme_educa_insert_regions($html, 'T', 'B'));
         $this->assertSame($html, theme_educa_insert_regions($html, '', ''));
+        $page = '<div id="topofscroll"><header></header><div id="page-content"></div></div>';
+        $expected = '<div id="topofscroll"><header></header>C<div id="page-content"></div></div>';
+        $this->assertSame($expected, theme_educa_insert_regions($page, '', '', 'C'));
         $this->assertSame('<body>T</body>', theme_educa_insert_regions('<body></body>', 'T', ''));
         $this->assertDebuggingCalled();
     }

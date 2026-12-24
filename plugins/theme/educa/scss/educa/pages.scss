@@ -51,6 +51,14 @@
         color: #fff;
         font-size: 1.125rem;
         text-align: start;
+
+        h1,
+        h2,
+        h3 {
+            color: inherit;
+            font-size: 1.75rem;
+            font-weight: 900;
+        }
     }
 
     .login-layout-right {
@@ -205,6 +213,11 @@
 
 // Title band: the top of the pages, from edge to edge although the content keeps its column.
 .educa-band {
+    // The menus at the sides move the content, but the band still starts at the edge of the window.
+    --educa-band-shift: 0rem;
+
+    &,
+    #page-wrapper,
     #page {
         overflow-x: clip;
     }
@@ -230,18 +243,20 @@
             z-index: -1;
             top: 0;
             bottom: 0;
-            left: calc(50% - 50vw);
+            left: calc(50% - 50vw - var(--educa-band-shift));
             width: 100vw;
             content: "";
         }
 
         &::before {
+            left: calc(50% - 52vw - var(--educa-band-shift));
+            width: 104vw;
             background: var(--educa-accent);
         }
 
         &::after {
             left: auto;
-            right: calc(50% - 50vw);
+            right: calc(50% - 50vw + var(--educa-band-shift));
             width: 38vw;
             background: var(--educa-art) center / 56rem;
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 85%);
@@ -277,9 +292,29 @@
     }
 }
 
+@media (min-width: 992px) {
+    .educa-band:has(#page.show-drawer-left) {
+        --educa-band-shift: 7.6rem;
+    }
+
+    .educa-band:has(#page.show-drawer-right) {
+        --educa-band-shift: -8.5rem;
+    }
+
+    .educa-band:has(#page.show-drawer-left.show-drawer-right) {
+        --educa-band-shift: -0.9rem;
+    }
+}
+
 @media (max-width: 767.98px) {
     .educa-band #page-header > div {
         padding-inline: 0.75rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .educa-band #page-header > div {
+        padding-inline: 15px;
     }
 }
 
@@ -329,6 +364,18 @@
     }
 }
 
+@media (min-width: 768px) {
+    .educa-coursepage-2.educa-band-pictured {
+        #page-header h1 {
+            max-width: calc(8vw + 24rem);
+        }
+
+        &:has(#page.show-drawer-left) #page-header h1 {
+            max-width: calc(8vw + 16rem);
+        }
+    }
+}
+
 @media (max-width: 767.98px) {
     .educa-band #page-header::after {
         width: 60vw;
@@ -351,7 +398,8 @@
 }
 
 // Pages with cards need more room than the reading width of Moodle.
-body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic) {
+body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic),
+body#page-course-search {
     #page.drawers #topofscroll {
         max-width: #{"min(77.5rem, calc(100% - 2.5rem))"};
     }
@@ -925,5 +973,396 @@ body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic) {
 
     .content .category {
         border-top: 1px solid var(--educa-line);
+    }
+}
+
+// The menus at the sides: a light card with the same edge as the other cards.
+.drawer.drawer-left,
+.drawer.drawer-right {
+    background: var(--educa-surface);
+}
+
+.pagelayout-standard,
+.limitedwidth,
+.pagelayout-mydashboard {
+    .drawer.drawer-left.show,
+    .drawer.drawer-right.show {
+        box-shadow: var(--educa-lift);
+    }
+}
+
+.courseindex {
+    .courseindex-section-title {
+        font-weight: 800;
+    }
+
+    .courseindex-item {
+        border-radius: 0.625rem;
+    }
+}
+
+// Course page. Sections and activities; the three styles differ in how they are set.
+.course-content {
+    .course-section {
+        margin-top: 1.5rem;
+    }
+
+    .sectionname a {
+        color: var(--educa-heading);
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+    }
+
+    .section-item {
+        border-color: var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+    }
+
+    .course-section-header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .section-item .course-content-item-content .section-content-inner {
+        padding: 0 1.25rem 1.25rem;
+        border-top: 0;
+        background: none;
+
+        &:not(:has(.activity, .section-summary-activities, .cm_action_bar, button)) {
+            padding: 0;
+        }
+    }
+
+    .activity-item {
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--educa-line);
+        border-radius: 0.875rem;
+        background: var(--educa-color-card, var(--bs-body-bg));
+        transition: border-color 0.3s, box-shadow 0.45s var(--educa-ease);
+
+        &:hover:not(:has(.delegated-section)) {
+            border-color: var(--educa-accent);
+            background: var(--educa-surface);
+            box-shadow: var(--educa-lift);
+        }
+    }
+
+    .activity:not(:last-child) {
+        margin-bottom: 0.75rem;
+    }
+
+    .activityname a,
+    .instancename {
+        color: var(--educa-heading);
+        font-weight: 700;
+    }
+}
+
+body:not(.editing).educa-coursepage-2 .course-content {
+    .course-section {
+        margin-top: 3rem;
+    }
+
+    .section-item {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .course-section-header {
+        padding: 0 0 1rem;
+    }
+
+    .sectionname a {
+        font-size: 1.75rem;
+        font-weight: 900;
+    }
+
+    .section-item .course-content-item-content .section-content-inner {
+        padding: 0;
+
+        > ul {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(#{"min(17rem, 100%)"}, 1fr));
+            gap: 1rem;
+        }
+    }
+
+    .activity.activity {
+        display: grid;
+        margin: 0;
+    }
+
+    .activity-item {
+        padding: 1.5rem;
+        background: var(--educa-surface);
+    }
+}
+
+body:not(.editing).educa-coursepage-3 .course-content {
+    .course-section {
+        margin-top: 0;
+        border-bottom: 1px solid var(--educa-line);
+    }
+
+    .section-item {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .course-section-header {
+        padding: 1.25rem 0;
+    }
+
+    .sectionname a {
+        font-size: 1.25rem;
+    }
+
+    .section-item .course-content-item-content .section-content-inner {
+        padding: 0 0 1.25rem;
+    }
+
+    .activity.activity {
+        margin: 0;
+    }
+
+    .activity-item {
+        padding: 0.75rem 0.75rem;
+        border-width: 1px 0 0;
+        border-radius: 0;
+        background: none;
+
+        &:hover:not(:has(.delegated-section)) {
+            border-color: var(--educa-line);
+            background: var(--educa-mist);
+            box-shadow: none;
+        }
+    }
+}
+
+// Activities: tables and summaries as calm cards.
+.pagelayout-incourse {
+    .submissionsummarytable,
+    .quizattemptsummary,
+    .quizreviewsummary {
+        overflow: hidden;
+        border-color: var(--educa-line);
+        border-radius: var(--educa-radius);
+    }
+
+    .submissionsummarytable {
+        padding: 0 !important;
+        border: 1px solid var(--educa-line);
+
+        .generaltable {
+            margin: 0;
+
+            th,
+            td {
+                padding: 1rem 1.25rem;
+                border-width: 0 0 1px;
+            }
+
+            tr:last-child > * {
+                border-bottom: 0;
+            }
+        }
+    }
+
+    .activity-description,
+    .activity-information {
+        font-size: 1.0625rem;
+    }
+
+    .discussion-list {
+        th,
+        td {
+            padding-block: 1rem;
+        }
+    }
+
+    .forumpost,
+    .forum-post-container .forum-post-core {
+        border-radius: var(--educa-radius);
+    }
+}
+
+// Enrolment: the course as one large card.
+#page-enrol-index .generalbox.info {
+    padding: 0 !important;
+
+    .coursebox {
+        padding: 1.75rem;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+
+        .coursename {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+
+            a {
+                color: var(--educa-heading);
+                text-decoration: none;
+            }
+        }
+
+        .summary {
+            margin: 0;
+            font-size: 1.0625rem;
+        }
+    }
+}
+
+#page-enrol-index {
+    .courseimage {
+        flex: 0 0 auto;
+        margin: 0 1.5rem 0 0;
+
+        img {
+            width: 18rem;
+            max-width: 100%;
+            max-height: none;
+            aspect-ratio: 16 / 10;
+            border-radius: 0.875rem;
+            object-fit: cover;
+        }
+    }
+
+    .continuebutton {
+        text-align: start;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #page-enrol-index .coursebox .content > .d-flex {
+        flex-direction: column;
+    }
+
+    #page-enrol-index .courseimage {
+        margin: 0 0 1.25rem;
+
+        img {
+            width: 100%;
+        }
+    }
+}
+
+// Profile.
+.userprofile {
+    > .description {
+        max-width: 46rem;
+        margin: 0 0 2rem;
+        font-size: 1.1875rem;
+        line-height: 1.6;
+    }
+
+    .profile_tree {
+        column-gap: 1.75rem;
+    }
+
+    .node_category.card {
+        margin-bottom: 1.75rem !important;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+
+        .card-body {
+            padding: 1.75rem;
+        }
+
+        h3.lead {
+            margin-bottom: 1rem;
+            color: var(--educa-heading);
+            font-size: 1.3125rem;
+            font-weight: 800;
+        }
+
+        dt {
+            font-size: 0.875rem;
+        }
+
+        dd {
+            margin-bottom: 0.75rem;
+            color: var(--educa-heading);
+        }
+
+        li {
+            margin-top: 0.5rem;
+        }
+    }
+}
+
+.pagelayout-mypublic #page-header {
+    .page-header-image img,
+    .page-header-image .userinitials {
+        border: 0.25rem solid #fff;
+    }
+}
+
+// Dashboard and course overview.
+.pagelayout-mydashboard,
+.pagelayout-mycourses {
+    .block.card {
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+
+        > .card-body {
+            padding: 1.5rem !important;
+        }
+
+        .card-title {
+            color: var(--educa-heading);
+            font-size: 1.3125rem;
+            font-weight: 800;
+        }
+    }
+
+    .course-card,
+    .dashboard-card {
+        overflow: hidden;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+        transition: transform 0.45s var(--educa-ease), box-shadow 0.45s var(--educa-ease);
+
+        &:hover {
+            transform: translateY(-0.25rem);
+            box-shadow: var(--educa-lift);
+        }
+
+        .card-img-top {
+            height: auto;
+            aspect-ratio: 16 / 10;
+        }
+
+        .card-footer {
+            background: none;
+        }
+
+        .coursename {
+            color: var(--educa-heading);
+            font-size: 1.0625rem;
+            font-weight: 800;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .progress {
+        height: 0.5rem;
+        border-radius: 1rem;
+        background: var(--educa-mist);
+
+        .progress-bar {
+            background: var(--educa-accent-deep);
+        }
     }
 }
