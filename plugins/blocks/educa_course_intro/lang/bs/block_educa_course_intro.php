@@ -33,4 +33,4 @@ $string['privacy:metadata'] = 'Educa blok „Uvod u kurs“ ne pohranjuje lične
 $string['show_teacher'] = 'Prikaži predavača';
 $string['teacher'] = 'Predavač';
 $string['user'] = 'Korisnik';
-$string['video_url'] = 'Video adresa';
+$string['video_url'] = 'Adresa videa';

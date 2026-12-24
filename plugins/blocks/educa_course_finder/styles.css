@@ -1,0 +1,10 @@
+.educa-finder__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.educa-finder__card[hidden] {
+    display: none;
+}

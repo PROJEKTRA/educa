@@ -1,0 +1,53 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_live_counters/content
+
+    Numbers that Moodle counts itself: participants, courses, teachers, activities and completed courses.
+
+    Context variables: see local_educacore\block\items_block::template_data() and block_educa_live_counters::template_data().
+
+    Example context (json):
+    {
+        "title": "Our academy in numbers",
+        "hascounters": true,
+        "counters": [
+            {
+                "icon": "fa fa-users",
+                "number": "1,240",
+                "label": "Participants"
+            }
+        ],
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+{{#hascounters}}
+<section class="educa-section educa-live{{#cssclass}} {{cssclass}}{{/cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    <ul class="educa-live__list list-unstyled">
+        {{#counters}}
+            <li class="educa-live__item" data-educa-item>
+                <span class="educa-live__icon {{icon}}" aria-hidden="true"></span>
+                <strong class="educa-live__number">{{number}}</strong>
+                <span class="educa-live__label">{{label}}</span>
+            </li>
+        {{/counters}}
+    </ul>
+</section>
+{{/hascounters}}

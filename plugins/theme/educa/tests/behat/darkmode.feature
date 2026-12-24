@@ -28,6 +28,7 @@ Feature: Educa blocks in the dark colour mode
       | 55   | 72  |
       | 73   | 90  |
       | 91   | 108 |
+      | 109  | 120 |
 
   Scenario Outline: Blocks <from> to <to> keep the colours an editor chose
     Given the front page shows Educa blocks "<from>" to "<to>" with chosen colours
@@ -40,3 +41,4 @@ Feature: Educa blocks in the dark colour mode
       | 1    | 36  |
       | 37   | 72  |
       | 73   | 108 |
+      | 109  | 120 |

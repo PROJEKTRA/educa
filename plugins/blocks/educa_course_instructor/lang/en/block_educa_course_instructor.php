@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['bio'] = 'Bio';
+$string['bio'] = 'About the person';
 $string['defaulttitle'] = 'Instructor';
 $string['display_name'] = 'Display name';
 $string['educa_course_instructor:addinstance'] = 'Add a new Educa Course instructor block';

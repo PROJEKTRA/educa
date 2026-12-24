@@ -26,11 +26,11 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Button text';
 $string['category'] = 'Category';
-$string['color'] = 'Color';
-$string['color_bg'] = 'Color background';
-$string['color_button_text'] = 'Color button text';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color'] = 'Colour';
+$string['color_bg'] = 'Background colour';
+$string['color_button_text'] = 'Button text colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Browse by category';
 $string['educa_course_categories_4:addinstance'] = 'Add a new Educa Course categories 4 block';
 $string['educa_course_categories_4:myaddinstance'] = 'Add a new Educa Course categories 4 block to the Dashboard';

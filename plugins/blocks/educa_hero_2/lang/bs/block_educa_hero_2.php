@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['defaulttitle'] = 'Dobrodošli';
 $string['educa_hero_2:addinstance'] = 'Dodaj novi Educa blok: Hero 2';
 $string['educa_hero_2:myaddinstance'] = 'Dodaj novi Educa blok: Hero 2 na Nadzornu ploču';

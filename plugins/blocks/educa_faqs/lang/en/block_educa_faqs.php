@@ -24,17 +24,17 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_panel_bg'] = 'Color panel background';
-$string['color_panel_body'] = 'Color panel body';
-$string['color_panel_subtitle'] = 'Color panel subtitle';
-$string['color_panel_title'] = 'Color panel title';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_panel_bg'] = 'Panel background colour';
+$string['color_panel_body'] = 'Panel text colour';
+$string['color_panel_subtitle'] = 'Panel subtitle colour';
+$string['color_panel_title'] = 'Panel title colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Frequently asked questions';
 $string['educa_faqs:addinstance'] = 'Add a new Educa FAQs block';
 $string['educa_faqs:myaddinstance'] = 'Add a new Educa FAQs block to the Dashboard';
-$string['faq_html'] = 'Question html';
-$string['faq_subtitle'] = 'Question subtitle';
-$string['faq_title'] = 'Question title';
+$string['faq_html'] = 'Answer';
+$string['faq_subtitle'] = 'Subtitle of the question';
+$string['faq_title'] = 'Question';
 $string['pluginname'] = '[Educa] FAQs';
 $string['privacy:metadata'] = 'The Educa FAQs block does not store any personal data.';

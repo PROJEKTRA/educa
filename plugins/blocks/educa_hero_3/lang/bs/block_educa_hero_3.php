@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $string['defaulttitle'] = 'Pronađi svoj kurs';
 $string['educa_hero_3:addinstance'] = 'Dodaj novi Educa blok: Hero 3 (s pretragom)';
 $string['educa_hero_3:myaddinstance'] = 'Dodaj novi Educa blok: Hero 3 (s pretragom) na Nadzornu ploču';
-$string['file_slide'] = 'Datoteka slajd';
+$string['file_slide'] = 'Slika';
 $string['pluginname'] = '[Educa] Hero 3 (s pretragom)';
 $string['privacy:metadata'] = 'Educa blok „Hero 3 (s pretragom)“ ne pohranjuje lične podatke.';

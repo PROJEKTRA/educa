@@ -24,17 +24,17 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_panel_bg'] = 'Boja panel pozadina';
-$string['color_panel_body'] = 'Boja panel tekst';
-$string['color_panel_subtitle'] = 'Boja panel podnaslov';
-$string['color_panel_title'] = 'Boja panel naslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_panel_bg'] = 'Boja pozadine panela';
+$string['color_panel_body'] = 'Boja teksta panela';
+$string['color_panel_subtitle'] = 'Boja podnaslova panela';
+$string['color_panel_title'] = 'Boja naslova panela';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Često postavljana pitanja';
 $string['educa_faqs:addinstance'] = 'Dodaj novi Educa blok: Česta pitanja';
 $string['educa_faqs:myaddinstance'] = 'Dodaj novi Educa blok: Česta pitanja na Nadzornu ploču';
-$string['faq_html'] = 'Pitanje HTML';
-$string['faq_subtitle'] = 'Pitanje podnaslov';
-$string['faq_title'] = 'Pitanje naslov';
+$string['faq_html'] = 'Odgovor';
+$string['faq_subtitle'] = 'Podnaslov pitanja';
+$string['faq_title'] = 'Pitanje';
 $string['pluginname'] = '[Educa] Česta pitanja';
 $string['privacy:metadata'] = 'Educa blok „Česta pitanja“ ne pohranjuje lične podatke.';

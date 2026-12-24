@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_hover'] = 'Color hover';
-$string['color_icon'] = 'Color icon';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_hover'] = 'Colour under the mouse';
+$string['color_icon'] = 'Icon colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Join us';
 $string['educa_parallax_features:addinstance'] = 'Add a new Educa Parallax features block';
 $string['educa_parallax_features:myaddinstance'] = 'Add a new Educa Parallax features block to the Dashboard';

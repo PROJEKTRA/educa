@@ -1,0 +1,11 @@
+.educa-starts__item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.educa-starts__date {
+    flex: none;
+    width: 4rem;
+    text-align: center;
+}

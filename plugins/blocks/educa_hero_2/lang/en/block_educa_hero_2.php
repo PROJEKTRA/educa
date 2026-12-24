@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
 $string['defaulttitle'] = 'Welcome';
 $string['educa_hero_2:addinstance'] = 'Add a new Educa Hero 2 block';

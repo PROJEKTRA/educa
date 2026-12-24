@@ -1,0 +1,21 @@
+.educa-countdown {
+    text-align: center;
+}
+
+.educa-countdown__units {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.educa-countdown__units strong {
+    display: block;
+    font-size: 2.5rem;
+    line-height: 1.1;
+}
+
+.educa-countdown__image {
+    max-width: 100%;
+    height: auto;
+}

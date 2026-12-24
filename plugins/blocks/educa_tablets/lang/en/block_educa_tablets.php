@@ -24,16 +24,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
-$string['color'] = 'Color';
-$string['color_body'] = 'Color body';
-$string['color_body_hover'] = 'Color body hover';
-$string['color_hover'] = 'Color hover';
-$string['color_icon'] = 'Color icon';
-$string['color_icon_hover'] = 'Color icon hover';
-$string['color_title'] = 'Color title';
-$string['color_title_hover'] = 'Color title hover';
+$string['color'] = 'Colour';
+$string['color_body'] = 'Text colour';
+$string['color_body_hover'] = 'Text colour under the mouse';
+$string['color_hover'] = 'Colour under the mouse';
+$string['color_icon'] = 'Icon colour';
+$string['color_icon_hover'] = 'Icon colour under the mouse';
+$string['color_title'] = 'Title colour';
+$string['color_title_hover'] = 'Title colour under the mouse';
 $string['defaulttitle'] = 'Tablets';
 $string['educa_tablets:addinstance'] = 'Add a new Educa Tablets block';
 $string['educa_tablets:myaddinstance'] = 'Add a new Educa Tablets block to the Dashboard';

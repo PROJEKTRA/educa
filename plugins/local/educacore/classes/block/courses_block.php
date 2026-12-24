@@ -146,6 +146,7 @@ abstract class courses_block extends items_block {
             }
             $context = \context_course::instance($course->id);
             $card = [
+                'categoryid' => (int) $course->category,
                 'name' => format_string($course->fullname, true, ['context' => $context]),
                 'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
                 'image' => '',

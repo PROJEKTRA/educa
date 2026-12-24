@@ -350,6 +350,7 @@ abstract class items_block extends base {
                 }
                 $context = \context_course::instance($course->id);
                 return [
+                    'id' => (int) $course->id,
                     'name' => format_string($course->fullname, true, ['context' => $context]),
                     'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
                 ];
@@ -474,6 +475,39 @@ abstract class items_block extends base {
             }
         }
         return $courses;
+    }
+
+    /**
+     * How much of some courses the current user has completed, read with one query for all courses.
+     *
+     * @param int[] $courseids Ids of the courses.
+     * @return int[] Per cent by course id; a course without anything to complete is left out.
+     */
+    protected static function course_progress(array $courseids): array {
+        global $CFG, $DB, $USER;
+
+        if (!$courseids || empty($CFG->enablecompletion) || !isloggedin() || isguestuser()) {
+            return [];
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_unique($courseids), SQL_PARAMS_NAMED);
+        $sql = "SELECT c.id, COUNT(cm.id) AS total, MAX(cc.timecompleted) AS completed,
+                       SUM(CASE WHEN cmc.completionstate IN (1, 2) THEN 1 ELSE 0 END) AS done
+                  FROM {course} c
+             LEFT JOIN {course_modules} cm ON cm.course = c.id AND cm.completion > 0 AND cm.visible = 1
+                       AND cm.deletioninprogress = 0
+             LEFT JOIN {course_modules_completion} cmc ON cmc.coursemoduleid = cm.id AND cmc.userid = :user1
+             LEFT JOIN {course_completions} cc ON cc.course = c.id AND cc.userid = :user2
+                 WHERE c.enablecompletion = 1 AND c.id $insql
+              GROUP BY c.id";
+        $progress = [];
+        foreach ($DB->get_records_sql($sql, $params + ['user1' => $USER->id, 'user2' => $USER->id]) as $row) {
+            if ($row->completed) {
+                $progress[(int) $row->id] = 100;
+            } else if ($row->total) {
+                $progress[(int) $row->id] = (int) floor(100 * $row->done / $row->total);
+            }
+        }
+        return $progress;
     }
 
     /**

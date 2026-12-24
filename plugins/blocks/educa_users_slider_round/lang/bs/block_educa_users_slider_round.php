@@ -24,9 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Naši ljudi';
 $string['educa_users_slider_round:addinstance'] = 'Dodaj novi Educa blok: Okrugli klizač korisnika';
 $string['educa_users_slider_round:myaddinstance'] = 'Dodaj novi Educa blok: Okrugli klizač korisnika na Nadzornu ploču';

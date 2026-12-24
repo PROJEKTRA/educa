@@ -24,10 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_text'] = 'Dugme tekst';
-$string['button_url'] = 'Dugme adresa';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['button_text'] = 'Tekst dugmeta';
+$string['button_url'] = 'Adresa dugmeta';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Hero 4';
 $string['educa_hero_4:addinstance'] = 'Dodaj novi Educa blok: Hero 4 (s pozivom na akciju)';
 $string['educa_hero_4:myaddinstance'] = 'Dodaj novi Educa blok: Hero 4 (s pozivom na akciju) na Nadzornu ploču';

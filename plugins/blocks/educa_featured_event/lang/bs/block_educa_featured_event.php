@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['date'] = 'Datum';
 $string['defaulttitle'] = 'Događaj';
 $string['educa_featured_event:addinstance'] = 'Dodaj novi Educa blok: Istaknuti događaj';

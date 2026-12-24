@@ -1,0 +1,14 @@
+.educa-live__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.educa-live__number,
+.educa-live__label {
+    display: block;
+}
+
+.educa-live__number {
+    font-size: 2.5rem;
+}

@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['child_categories'] = 'Child categories';
+$string['child_categories'] = 'Sub-categories';
 $string['defaulttitle'] = 'Categories';
 $string['educa_course_list:addinstance'] = 'Add a new Educa Course categories list block';
 $string['educa_course_list:myaddinstance'] = 'Add a new Educa Course categories list block to the Dashboard';

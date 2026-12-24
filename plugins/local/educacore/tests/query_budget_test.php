@@ -152,6 +152,8 @@ final class query_budget_test extends \advanced_testcase {
                 'fullname' => "Course number {$i}",
                 'category' => $category->id,
                 'summary' => '<p>Summary</p>',
+                'startdate' => time() + $i * DAYSECS,
+                'enablecompletion' => 1,
             ])->id;
             $this->courses[] = $course;
             $generator->enrol_user($viewer, $course, 'student');
@@ -318,6 +320,10 @@ final class query_budget_test extends \advanced_testcase {
         if (in_array('users', $types)) {
             $expected['User'] = $size;
         }
+        if ($block->name() === 'educa_course_starts') {
+            // The block shows four courses unless another number is chosen.
+            $expected = ['Course' => min($size, 4), 'Category' => min($size, 4)];
+        }
         foreach (['posts' => 'Entry', 'events' => 'Event', 'news' => 'News'] as $key => $word) {
             if (!empty($schema[$key])) {
                 $expected[$word] = min($size, $schema[$key]);
@@ -381,6 +387,10 @@ final class query_budget_test extends \advanced_testcase {
             $config['description'] = '1';
             $config['enrol_btn'] = '1';
             $config['enrol_btn_text'] = 'Sample text';
+        }
+        if (isset($schema['block']['show_until'])) {
+            // A notice is only shown until its date.
+            $config['show_until'] = 4000000000;
         }
         if (isset($schema['block']['form'])) {
             $config['form'] = (string) $this->form;

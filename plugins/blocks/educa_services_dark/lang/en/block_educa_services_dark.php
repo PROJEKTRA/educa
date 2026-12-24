@@ -24,13 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_item_body'] = 'Color item body';
-$string['color_item_icon'] = 'Color item icon';
-$string['color_item_icon_hover'] = 'Color item icon hover';
-$string['color_item_title'] = 'Color item title';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_item_body'] = 'Item text colour';
+$string['color_item_icon'] = 'Item icon colour';
+$string['color_item_icon_hover'] = 'Item icon colour under the mouse';
+$string['color_item_title'] = 'Item title colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Our services';
 $string['educa_services_dark:addinstance'] = 'Add a new Educa Services (dark) block';
 $string['educa_services_dark:myaddinstance'] = 'Add a new Educa Services (dark) block to the Dashboard';

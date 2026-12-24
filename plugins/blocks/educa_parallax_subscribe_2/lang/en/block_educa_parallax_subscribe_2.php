@@ -26,9 +26,9 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Button text';
 $string['button_url'] = 'Button address';
-$string['color_bg'] = 'Color background';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Parallax subscribe 2';
 $string['educa_parallax_subscribe_2:addinstance'] = 'Add a new Educa Parallax subscribe 2 block';
 $string['educa_parallax_subscribe_2:myaddinstance'] = 'Add a new Educa Parallax subscribe 2 block to the Dashboard';

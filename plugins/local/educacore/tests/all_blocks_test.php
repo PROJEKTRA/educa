@@ -202,6 +202,10 @@ final class all_blocks_test extends \advanced_testcase {
         if ($block instanceof items_block) {
             $this->add_files($block);
         }
+        if (isset($schema['block']['show_until'])) {
+            // A notice is only shown until its date.
+            $config['show_until'] = 4000000000;
+        }
         if (isset($schema['block']['form'])) {
             $config['form'] = (string) $this->data['form'];
         }
@@ -244,6 +248,7 @@ final class all_blocks_test extends \advanced_testcase {
 
         require_once($CFG->dirroot . '/mod/forum/lib.php');
         require_once($CFG->dirroot . '/calendar/lib.php');
+        require_once($CFG->libdir . '/badgeslib.php');
         $this->setAdminUser();
         $generator = $this->getDataGenerator();
         $admin = (int) get_admin()->id;
@@ -268,6 +273,13 @@ final class all_blocks_test extends \advanced_testcase {
             'timecreated' => time(),
             'timemodified' => time(),
         ]);
+
+        $generator->create_course([
+            'category' => $this->data['category'],
+            'fullname' => 'Coming <script>alert(5)</script>course',
+            'startdate' => time() + 10 * DAYSECS,
+        ]);
+        $generator->get_plugin_generator('core_badges')->create_badge(['name' => 'Sample <script>alert(6)</script>badge']);
 
         set_config('enableglobalsearch', 1);
         set_config('enableblogs', 1);

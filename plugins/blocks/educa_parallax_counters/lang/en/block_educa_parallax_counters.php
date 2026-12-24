@@ -24,21 +24,21 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
-$string['counter_1'] = 'Counter 1';
-$string['counter_1_icon'] = 'Counter 1 icon';
-$string['counter_1_text'] = 'Counter 1 text';
-$string['counter_2'] = 'Counter 2';
-$string['counter_2_icon'] = 'Counter 2 icon';
-$string['counter_2_text'] = 'Counter 2 text';
-$string['counter_3'] = 'Counter 3';
-$string['counter_3_icon'] = 'Counter 3 icon';
-$string['counter_3_text'] = 'Counter 3 text';
-$string['counter_4'] = 'Counter 4';
-$string['counter_4_icon'] = 'Counter 4 icon';
-$string['counter_4_text'] = 'Counter 4 text';
+$string['color_bg'] = 'Background colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
+$string['counter_1'] = 'Number 1';
+$string['counter_1_icon'] = 'Number 1: icon';
+$string['counter_1_text'] = 'Number 1: text';
+$string['counter_2'] = 'Number 2';
+$string['counter_2_icon'] = 'Number 2: icon';
+$string['counter_2_text'] = 'Number 2: text';
+$string['counter_3'] = 'Number 3';
+$string['counter_3_icon'] = 'Number 3: icon';
+$string['counter_3_text'] = 'Number 3: text';
+$string['counter_4'] = 'Number 4';
+$string['counter_4_icon'] = 'Number 4: icon';
+$string['counter_4_text'] = 'Number 4: text';
 $string['defaulttitle'] = 'Join us';
 $string['educa_parallax_counters:addinstance'] = 'Add a new Educa Parallax counters block';
 $string['educa_parallax_counters:myaddinstance'] = 'Add a new Educa Parallax counters block to the Dashboard';

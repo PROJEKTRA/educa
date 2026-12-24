@@ -24,9 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Naši partneri';
 $string['educa_partners:addinstance'] = 'Dodaj novi Educa blok: Partneri';
 $string['educa_partners:myaddinstance'] = 'Dodaj novi Educa blok: Partneri na Nadzornu ploču';

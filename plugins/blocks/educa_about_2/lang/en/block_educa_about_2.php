@@ -24,10 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['col_1_body'] = 'Column 1 body';
-$string['col_1_title'] = 'Column 1 title';
-$string['col_2_body'] = 'Column 2 body';
-$string['col_2_title'] = 'Column 2 title';
+$string['col_1_body'] = 'Column 1: text';
+$string['col_1_title'] = 'Column 1: title';
+$string['col_2_body'] = 'Column 2: text';
+$string['col_2_title'] = 'Column 2: title';
 $string['defaulttitle'] = 'About us';
 $string['educa_about_2:addinstance'] = 'Add a new Educa About (two columns) block';
 $string['educa_about_2:myaddinstance'] = 'Add a new Educa About (two columns) block to the Dashboard';

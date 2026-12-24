@@ -24,22 +24,22 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['counter_1'] = 'Brojač 1';
-$string['counter_1_after'] = 'Brojač 1 iza broja';
-$string['counter_1_icon'] = 'Brojač 1 ikona';
-$string['counter_1_text'] = 'Brojač 1 tekst';
-$string['counter_2'] = 'Brojač 2';
-$string['counter_2_after'] = 'Brojač 2 iza broja';
-$string['counter_2_icon'] = 'Brojač 2 ikona';
-$string['counter_2_text'] = 'Brojač 2 tekst';
-$string['counter_3'] = 'Brojač 3';
-$string['counter_3_after'] = 'Brojač 3 iza broja';
-$string['counter_3_icon'] = 'Brojač 3 ikona';
-$string['counter_3_text'] = 'Brojač 3 tekst';
-$string['counter_4'] = 'Brojač 4';
-$string['counter_4_after'] = 'Brojač 4 iza broja';
-$string['counter_4_icon'] = 'Brojač 4 ikona';
-$string['counter_4_text'] = 'Brojač 4 tekst';
+$string['counter_1'] = 'Broj 1';
+$string['counter_1_after'] = 'Broj 1: znak iza broja';
+$string['counter_1_icon'] = 'Broj 1: ikona';
+$string['counter_1_text'] = 'Broj 1: tekst';
+$string['counter_2'] = 'Broj 2';
+$string['counter_2_after'] = 'Broj 2: znak iza broja';
+$string['counter_2_icon'] = 'Broj 2: ikona';
+$string['counter_2_text'] = 'Broj 2: tekst';
+$string['counter_3'] = 'Broj 3';
+$string['counter_3_after'] = 'Broj 3: znak iza broja';
+$string['counter_3_icon'] = 'Broj 3: ikona';
+$string['counter_3_text'] = 'Broj 3: tekst';
+$string['counter_4'] = 'Broj 4';
+$string['counter_4_after'] = 'Broj 4: znak iza broja';
+$string['counter_4_icon'] = 'Broj 4: ikona';
+$string['counter_4_text'] = 'Broj 4: tekst';
 $string['defaulttitle'] = 'U brojkama';
 $string['educa_simple_counters:addinstance'] = 'Dodaj novi Educa blok: Jednostavni brojači';
 $string['educa_simple_counters:myaddinstance'] = 'Dodaj novi Educa blok: Jednostavni brojači na Nadzornu ploču';

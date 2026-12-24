@@ -24,16 +24,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_link_2'] = 'Dugme poveznica 2';
-$string['button_text'] = 'Dugme tekst';
-$string['button_text_2'] = 'Dugme tekst 2';
-$string['color_btn_1'] = 'Boja dugme 1';
-$string['color_btn_1_hover'] = 'Boja dugme 1 pri prelasku mišem';
-$string['color_btn_2'] = 'Boja dugme 2';
-$string['color_btn_2_hover'] = 'Boja dugme 2 pri prelasku mišem';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_link_2'] = 'Drugo dugme: adresa';
+$string['button_text'] = 'Tekst dugmeta';
+$string['button_text_2'] = 'Drugo dugme: tekst';
+$string['color_btn_1'] = 'Boja prvog dugmeta';
+$string['color_btn_1_hover'] = 'Boja prvog dugmeta pri prelasku mišem';
+$string['color_btn_2'] = 'Boja drugog dugmeta';
+$string['color_btn_2_hover'] = 'Boja drugog dugmeta pri prelasku mišem';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Dobrodošli';
 $string['educa_hero_6:addinstance'] = 'Dodaj novi Educa blok: Hero 6';
 $string['educa_hero_6:myaddinstance'] = 'Dodaj novi Educa blok: Hero 6 na Nadzornu ploču';

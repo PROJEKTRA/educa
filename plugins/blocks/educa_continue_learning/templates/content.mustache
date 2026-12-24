@@ -1,0 +1,67 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_continue_learning/content
+
+    The last opened unfinished courses of the user, with the progress and a link to the next open activity.
+
+    Context variables: see local_educacore\block\items_block::template_data() and block_educa_continue_learning::template_data().
+
+    Example context (json):
+    {
+        "title": "Continue learning",
+        "hascontent": true,
+        "courses": [
+            {
+                "name": "Web design basics",
+                "url": "https://example.org/mod/page/view.php?id=5",
+                "hasprogress": true,
+                "percent": 40,
+                "nextname": "Colours"
+            }
+        ],
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+{{#hascontent}}
+<section class="educa-section educa-continue{{#cssclass}} {{cssclass}}{{/cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#loginurl}}
+        <p class="educa-continue__login">{{#str}}loginfirst, block_educa_continue_learning{{/str}}</p>
+        <a class="btn btn-primary" href="{{loginurl}}">{{#str}}login, core{{/str}}</a>
+    {{/loginurl}}
+    <ul class="educa-continue__list list-unstyled">
+        {{#courses}}
+            <li class="educa-continue__item" data-educa-item>
+                <h3 class="h5">{{{name}}}</h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#hasprogress}}
+                    <p class="educa-continue__percent">{{#str}}progress, block_educa_continue_learning, {{percent}}{{/str}}</p>
+                    <div class="educa-continue__bar" aria-hidden="true"><span style="width: {{percent}}%"></span></div>
+                {{/hasprogress}}
+                {{#nextname}}<p class="educa-continue__next">{{#str}}next, block_educa_continue_learning{{/str}} <strong>{{{nextname}}}</strong></p>{{/nextname}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <a class="btn btn-primary" href="{{url}}">
+                    {{#button_text}}{{{button_text}}}{{/button_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                    {{^button_text}}{{#str}}continue, core{{/str}}{{/button_text}}
+                    <span class="accesshide">{{{name}}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                </a>
+            </li>
+        {{/courses}}
+    </ul>
+</section>
+{{/hascontent}}

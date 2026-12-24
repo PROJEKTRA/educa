@@ -36,6 +36,8 @@ Feature: Looking at the Educa blocks
       | 91   | 96  | 3600   |
       | 97   | 102 | 3600   |
       | 103  | 108 | 3600   |
+      | 109  | 114 | 3600   |
+      | 115  | 120 | 3600   |
 
   Scenario: Blocks on a phone
     Given the following config values are set as admin:

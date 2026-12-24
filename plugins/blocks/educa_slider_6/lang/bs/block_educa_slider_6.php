@@ -24,13 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
-$string['button_type'] = 'Dugme type';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
+$string['button_type'] = 'Vrsta dugmeta';
 $string['defaulttitle'] = 'Slider';
 $string['educa_slider_6:addinstance'] = 'Dodaj novi Educa blok: Slider stil 6';
 $string['educa_slider_6:myaddinstance'] = 'Dodaj novi Educa blok: Slider stil 6 na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Slider stil 6';
 $string['privacy:metadata'] = 'Educa blok „Slider stil 6“ ne pohranjuje lične podatke.';
-$string['title_2'] = 'Naslov 2';
+$string['title_2'] = 'Drugi naslov';
 $string['video'] = 'Video';

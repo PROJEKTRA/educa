@@ -24,13 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
-$string['color_gradient_end'] = 'Color gradient end';
-$string['color_gradient_start'] = 'Color gradient start';
+$string['color_gradient_end'] = 'Gradient end colour';
+$string['color_gradient_start'] = 'Gradient start colour';
 $string['defaulttitle'] = 'Welcome';
 $string['educa_hero_1:addinstance'] = 'Add a new Educa Hero 1 block';
 $string['educa_hero_1:myaddinstance'] = 'Add a new Educa Hero 1 block to the Dashboard';
 $string['pluginname'] = '[Educa] Hero 1';
 $string['privacy:metadata'] = 'The Educa Hero 1 block does not store any personal data.';
-$string['video_url'] = 'Video address';
+$string['video_url'] = 'Address of the video';

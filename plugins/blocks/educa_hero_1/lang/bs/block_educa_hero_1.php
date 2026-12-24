@@ -24,13 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
-$string['color_gradient_end'] = 'Boja gradient end';
-$string['color_gradient_start'] = 'Boja gradient start';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
+$string['color_gradient_end'] = 'Boja kraja preliva';
+$string['color_gradient_start'] = 'Boja početka preliva';
 $string['defaulttitle'] = 'Dobrodošli';
 $string['educa_hero_1:addinstance'] = 'Dodaj novi Educa blok: Hero 1';
 $string['educa_hero_1:myaddinstance'] = 'Dodaj novi Educa blok: Hero 1 na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Hero 1';
 $string['privacy:metadata'] = 'Educa blok „Hero 1“ ne pohranjuje lične podatke.';
-$string['video_url'] = 'Video adresa';
+$string['video_url'] = 'Adresa videa';

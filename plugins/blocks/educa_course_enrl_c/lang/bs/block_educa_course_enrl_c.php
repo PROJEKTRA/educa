@@ -24,17 +24,17 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['add_to_cart_link'] = 'Add to cart poveznica';
-$string['add_to_cart_text'] = 'Add to cart tekst';
-$string['buy_now_link'] = 'Buy now poveznica';
-$string['buy_now_text'] = 'Buy now tekst';
+$string['add_to_cart_link'] = 'Adresa poveznice u prodavnicu';
+$string['add_to_cart_text'] = 'Tekst poveznice u prodavnicu';
+$string['buy_now_link'] = 'Adresa dugmeta za kupovinu';
+$string['buy_now_text'] = 'Tekst dugmeta za kupovinu';
 $string['defaulttitle'] = 'Kurs';
 $string['educa_course_enrl_c:addinstance'] = 'Dodaj novi Educa blok: Upis na kurs (ručno)';
 $string['educa_course_enrl_c:myaddinstance'] = 'Dodaj novi Educa blok: Upis na kurs (ručno) na Nadzornu ploču';
-$string['full_price'] = 'Full cijena';
-$string['includes_title'] = 'Includes naslov';
-$string['item_icon'] = 'Stavka ikona';
-$string['item_title'] = 'Stavka naslov';
+$string['full_price'] = 'Cijena prije popusta';
+$string['includes_title'] = 'Naslov iznad liste';
+$string['item_icon'] = 'Ikona stavke';
+$string['item_title'] = 'Naslov stavke';
 $string['pluginname'] = '[Educa] Upis na kurs (ručno)';
-$string['price_title'] = 'Cijena naslov';
+$string['price_title'] = 'Naslov iznad cijene';
 $string['privacy:metadata'] = 'Educa blok „Upis na kurs (ručno)“ ne pohranjuje lične podatke.';

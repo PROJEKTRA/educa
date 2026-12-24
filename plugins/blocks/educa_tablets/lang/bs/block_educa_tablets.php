@@ -24,16 +24,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['color'] = 'Boja';
-$string['color_body'] = 'Boja tekst';
-$string['color_body_hover'] = 'Boja tekst pri prelasku mišem';
+$string['color_body'] = 'Boja teksta';
+$string['color_body_hover'] = 'Boja teksta pri prelasku mišem';
 $string['color_hover'] = 'Boja pri prelasku mišem';
-$string['color_icon'] = 'Boja ikona';
-$string['color_icon_hover'] = 'Boja ikona pri prelasku mišem';
-$string['color_title'] = 'Boja naslov';
-$string['color_title_hover'] = 'Boja naslov pri prelasku mišem';
+$string['color_icon'] = 'Boja ikone';
+$string['color_icon_hover'] = 'Boja ikone pri prelasku mišem';
+$string['color_title'] = 'Boja naslova';
+$string['color_title_hover'] = 'Boja naslova pri prelasku mišem';
 $string['defaulttitle'] = 'Pločice';
 $string['educa_tablets:addinstance'] = 'Dodaj novi Educa blok: Pločice';
 $string['educa_tablets:myaddinstance'] = 'Dodaj novi Educa blok: Pločice na Nadzornu ploču';

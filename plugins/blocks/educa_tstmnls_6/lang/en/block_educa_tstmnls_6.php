@@ -24,15 +24,15 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'What students say';
 $string['educa_tstmnls_6:addinstance'] = 'Add a new Educa Testimonials 6 block';
 $string['educa_tstmnls_6:myaddinstance'] = 'Add a new Educa Testimonials 6 block to the Dashboard';
-$string['file_slide'] = 'File slide';
+$string['file_slide'] = 'Picture';
 $string['pluginname'] = '[Educa] Testimonials 6';
 $string['privacy:metadata'] = 'The Educa Testimonials 6 block does not store any personal data.';
-$string['slide_subtitle'] = 'Slide subtitle';
-$string['slide_text'] = 'Slide text';
-$string['slide_title'] = 'Slide title';
+$string['slide_subtitle'] = 'Slide: subtitle';
+$string['slide_text'] = 'Slide: text';
+$string['slide_title'] = 'Slide: title';

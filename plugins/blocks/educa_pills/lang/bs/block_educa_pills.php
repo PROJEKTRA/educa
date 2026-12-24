@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_target'] = 'Dugme otvaranje';
+$string['button_target'] = 'Nakon klika na dugme';
 $string['defaulttitle'] = 'Odaberite svoj put';
 $string['educa_pills:addinstance'] = 'Dodaj novi Educa blok: Kolone sa slikom';
 $string['educa_pills:myaddinstance'] = 'Dodaj novi Educa blok: Kolone sa slikom na Nadzornu ploču';
-$string['file_slide'] = 'Datoteka slajd';
+$string['file_slide'] = 'Slika';
 $string['pluginname'] = '[Educa] Kolone sa slikom';
 $string['privacy:metadata'] = 'Educa blok „Kolone sa slikom“ ne pohranjuje lične podatke.';
-$string['slide_btn_link'] = 'Slajd dugme poveznica';
-$string['slide_btn_text'] = 'Slajd dugme tekst';
-$string['slide_subtitle'] = 'Slajd podnaslov';
-$string['slide_title'] = 'Slajd naslov';
+$string['slide_btn_link'] = 'Slajd: adresa dugmeta';
+$string['slide_btn_text'] = 'Slajd: tekst dugmeta';
+$string['slide_subtitle'] = 'Slajd: podnaslov';
+$string['slide_title'] = 'Slajd: naslov';

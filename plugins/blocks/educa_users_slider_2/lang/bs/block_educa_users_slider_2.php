@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_item_body'] = 'Boja stavka tekst';
-$string['color_item_title'] = 'Boja stavka naslov';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_item_body'] = 'Boja teksta stavke';
+$string['color_item_title'] = 'Boja naslova stavke';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Naši ljudi';
 $string['educa_users_slider_2:addinstance'] = 'Dodaj novi Educa blok: Veliki klizač korisnika';
 $string['educa_users_slider_2:myaddinstance'] = 'Dodaj novi Educa blok: Veliki klizač korisnika na Nadzornu ploču';

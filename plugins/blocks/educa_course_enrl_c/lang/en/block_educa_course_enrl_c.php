@@ -24,17 +24,17 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['add_to_cart_link'] = 'Add to cart link';
-$string['add_to_cart_text'] = 'Add to cart text';
-$string['buy_now_link'] = 'Buy now link';
-$string['buy_now_text'] = 'Buy now text';
+$string['add_to_cart_link'] = 'Shop link address';
+$string['add_to_cart_text'] = 'Shop link text';
+$string['buy_now_link'] = 'Purchase button address';
+$string['buy_now_text'] = 'Purchase button text';
 $string['defaulttitle'] = 'Course';
 $string['educa_course_enrl_c:addinstance'] = 'Add a new Educa Course enrolment (custom) block';
 $string['educa_course_enrl_c:myaddinstance'] = 'Add a new Educa Course enrolment (custom) block to the Dashboard';
-$string['full_price'] = 'Full price';
-$string['includes_title'] = 'Includes title';
-$string['item_icon'] = 'Item icon';
-$string['item_title'] = 'Item title';
+$string['full_price'] = 'Price before the discount';
+$string['includes_title'] = 'Heading above the list';
+$string['item_icon'] = 'Icon of the item';
+$string['item_title'] = 'Title of the item';
 $string['pluginname'] = '[Educa] Course enrolment (custom)';
-$string['price_title'] = 'Price title';
+$string['price_title'] = 'Heading above the price';
 $string['privacy:metadata'] = 'The Educa Course enrolment (custom) block does not store any personal data.';

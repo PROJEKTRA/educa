@@ -24,9 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Recent blog posts';
 $string['educa_blog_recent_slider:addinstance'] = 'Add a new Educa Recent blog posts slider block';
 $string['educa_blog_recent_slider:myaddinstance'] = 'Add a new Educa Recent blog posts slider block to the Dashboard';

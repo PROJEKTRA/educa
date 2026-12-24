@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['defaulttitle'] = 'Pridružite nam se';
 $string['educa_parallax:addinstance'] = 'Dodaj novi Educa blok: Parallax';
 $string['educa_parallax:myaddinstance'] = 'Dodaj novi Educa blok: Parallax na Nadzornu ploču';

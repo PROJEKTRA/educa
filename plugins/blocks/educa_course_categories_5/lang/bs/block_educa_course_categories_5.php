@@ -24,10 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_text'] = 'Dugme tekst';
+$string['button_text'] = 'Tekst dugmeta';
 $string['category'] = 'Kategorija';
-$string['color_bfbg'] = 'Boja bfbg';
-$string['color_bfbg_hover'] = 'Boja bfbg pri prelasku mišem';
+$string['color_bfbg'] = 'Boja pozadine pločice';
+$string['color_bfbg_hover'] = 'Boja pozadine pločice pri prelasku mišem';
 $string['defaulttitle'] = 'Pregled po kategorijama';
 $string['educa_course_categories_5:addinstance'] = 'Dodaj novi Educa blok: Kategorije kurseva 5';
 $string['educa_course_categories_5:myaddinstance'] = 'Dodaj novi Educa blok: Kategorije kurseva 5 na Nadzornu ploču';

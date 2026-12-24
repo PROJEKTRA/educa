@@ -24,15 +24,15 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_button'] = 'Boja dugme';
-$string['color_course_card'] = 'Boja course card';
-$string['color_course_price'] = 'Boja course cijena';
-$string['color_course_title'] = 'Boja course naslov';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_button'] = 'Boja dugmeta';
+$string['color_course_card'] = 'Boja kartice kursa';
+$string['color_course_price'] = 'Boja cijene kursa';
+$string['color_course_title'] = 'Boja naslova kursa';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Kursevi';
 $string['educa_course_grid_4:addinstance'] = 'Dodaj novi Educa blok: Istaknuti kursevi 4';
 $string['educa_course_grid_4:myaddinstance'] = 'Dodaj novi Educa blok: Istaknuti kursevi 4 na Nadzornu ploču';

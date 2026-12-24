@@ -25,18 +25,18 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['color'] = 'Boja';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_body'] = 'Boja tekst';
-$string['color_body_hover'] = 'Boja tekst pri prelasku mišem';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_body'] = 'Boja teksta';
+$string['color_body_hover'] = 'Boja teksta pri prelasku mišem';
 $string['color_hover'] = 'Boja pri prelasku mišem';
-$string['color_icon'] = 'Boja ikona';
-$string['color_icon_hover'] = 'Boja ikona pri prelasku mišem';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
-$string['color_title_hover'] = 'Boja naslov pri prelasku mišem';
+$string['color_icon'] = 'Boja ikone';
+$string['color_icon_hover'] = 'Boja ikone pri prelasku mišem';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
+$string['color_title_hover'] = 'Boja naslova pri prelasku mišem';
 $string['defaulttitle'] = 'Istražite';
 $string['educa_boxes:addinstance'] = 'Dodaj novi Educa blok: Kutije';
 $string['educa_boxes:myaddinstance'] = 'Dodaj novi Educa blok: Kutije na Nadzornu ploču';
-$string['link_target'] = 'Poveznica otvaranje';
+$string['link_target'] = 'Nakon klika na poveznicu';
 $string['pluginname'] = '[Educa] Kutije';
 $string['privacy:metadata'] = 'Educa blok „Kutije“ ne pohranjuje lične podatke.';

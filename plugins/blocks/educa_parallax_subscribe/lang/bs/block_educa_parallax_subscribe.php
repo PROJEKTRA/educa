@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_text'] = 'Dugme tekst';
-$string['button_url'] = 'Dugme adresa';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['button_text'] = 'Tekst dugmeta';
+$string['button_url'] = 'Adresa dugmeta';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Parallax pretplata';
 $string['educa_parallax_subscribe:addinstance'] = 'Dodaj novi Educa blok: Parallax pretplata';
 $string['educa_parallax_subscribe:myaddinstance'] = 'Dodaj novi Educa blok: Parallax pretplata na Nadzornu ploču';

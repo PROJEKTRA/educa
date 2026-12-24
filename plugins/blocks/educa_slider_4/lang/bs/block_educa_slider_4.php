@@ -24,20 +24,20 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_body'] = 'Boja tekst';
-$string['color_btn'] = 'Boja dugme';
-$string['color_btn_hover'] = 'Boja dugme pri prelasku mišem';
-$string['color_title'] = 'Boja naslov';
-$string['color_title_2'] = 'Boja naslov 2';
+$string['color_body'] = 'Boja teksta';
+$string['color_btn'] = 'Boja dugmeta';
+$string['color_btn_hover'] = 'Boja dugmeta pri prelasku mišem';
+$string['color_title'] = 'Boja naslova';
+$string['color_title_2'] = 'Boja drugog naslova';
 $string['defaulttitle'] = 'Slider';
 $string['educa_slider_4:addinstance'] = 'Dodaj novi Educa blok: Slider stil 4';
 $string['educa_slider_4:myaddinstance'] = 'Dodaj novi Educa blok: Slider stil 4 na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Slider stil 4';
 $string['privacy:metadata'] = 'Educa blok „Slider stil 4“ ne pohranjuje lične podatke.';
-$string['slide_btn_target'] = 'Slajd dugme otvaranje';
-$string['slide_btn_text'] = 'Slajd dugme tekst';
-$string['slide_btn_url'] = 'Slajd dugme adresa';
-$string['slide_line_break'] = 'Slajd line break';
-$string['slide_subtitle'] = 'Slajd podnaslov';
-$string['slide_title'] = 'Slajd naslov';
-$string['slide_title_2'] = 'Slajd naslov 2';
+$string['slide_btn_target'] = 'Slajd: nakon klika na dugme';
+$string['slide_btn_text'] = 'Slajd: tekst dugmeta';
+$string['slide_btn_url'] = 'Slajd: adresa dugmeta';
+$string['slide_line_break'] = 'Slajd: drugi naslov u novom redu';
+$string['slide_subtitle'] = 'Slajd: podnaslov';
+$string['slide_title'] = 'Slajd: naslov';
+$string['slide_title_2'] = 'Slajd: drugi naslov';

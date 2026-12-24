@@ -1,0 +1,13 @@
+.educa-compare__scroll {
+    overflow-x: auto;
+}
+
+.educa-compare__table {
+    width: 100%;
+}
+
+.educa-compare__table th,
+.educa-compare__table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}

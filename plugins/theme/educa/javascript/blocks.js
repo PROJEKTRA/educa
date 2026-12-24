@@ -1,0 +1,115 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+/**
+ * The countdown, the notice that can be closed and the course finder.
+ *
+ * Without this script the countdown shows the days, the notice stays and the finder shows all its courses.
+ *
+ * @copyright  2026 PROJEKTRA
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+(function() {
+    'use strict';
+
+    const startCountdown = (list) => {
+        const end = Number(list.dataset.educaCountdown);
+        const units = [['days', 86400], ['hours', 3600], ['minutes', 60], ['seconds', 1]];
+        let timer = null;
+        const show = () => {
+            let left = Math.max(0, end - Math.floor(Date.now() / 1000));
+            if (left === 0) {
+                window.clearInterval(timer);
+            }
+            units.forEach(([name, size]) => {
+                const field = list.querySelector('[data-educa-unit="' + name + '"]');
+                field.textContent = Math.floor(left / size);
+                field.parentNode.hidden = false;
+                left %= size;
+            });
+        };
+        timer = window.setInterval(show, 1000);
+        show();
+    };
+
+    const startNotice = (notice) => {
+        const key = notice.dataset.educaNotice;
+        const button = notice.querySelector('.educa-notice__close');
+        const hide = () => {
+            (notice.closest('.block') || notice).hidden = true;
+        };
+        const editing = document.body.classList.contains('editing');
+        try {
+            if (window.localStorage.getItem(key) && !editing) {
+                hide();
+            }
+        } catch (error) {
+            // A browser may refuse to remember anything: then the notice comes back on the next page.
+        }
+        button.hidden = editing;
+        button.addEventListener('click', () => {
+            hide();
+            try {
+                window.localStorage.setItem(key, '1');
+            } catch (error) {
+                // See above.
+            }
+        });
+    };
+
+    const startFinder = (finder) => {
+        const tools = finder.querySelector('.educa-finder__tools');
+        const input = tools.querySelector('input');
+        const count = tools.querySelector('.educa-finder__count strong');
+        const cards = Array.from(finder.querySelectorAll('.educa-finder__card'));
+        const buttons = Array.from(tools.querySelectorAll('button'));
+        let category = '';
+        // Letters are found with and without their accents.
+        const plain = (text) => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+        const texts = cards.map((card) => plain(card.textContent));
+
+        const filter = () => {
+            const words = plain(input.value).split(/\s+/).filter(Boolean);
+            let shown = 0;
+            cards.forEach((card, index) => {
+                const fits = (!category || card.dataset.educaCategory === category)
+                    && words.every((word) => texts[index].includes(word));
+                card.hidden = !fits;
+                shown += fits ? 1 : 0;
+            });
+            count.textContent = shown;
+        };
+
+        input.addEventListener('input', filter);
+        buttons.forEach((button) => button.addEventListener('click', () => {
+            category = button.dataset.educaCategory;
+            buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+            filter();
+        }));
+        tools.hidden = false;
+        filter();
+    };
+
+    const start = () => {
+        document.querySelectorAll('[data-educa-countdown]').forEach(startCountdown);
+        document.querySelectorAll('[data-educa-notice]').forEach(startNotice);
+        document.querySelectorAll('[data-educa-finder]').forEach(startFinder);
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();

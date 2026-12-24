@@ -24,19 +24,19 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color'] = 'Color';
-$string['color_bg'] = 'Color background';
-$string['color_body'] = 'Color body';
-$string['color_body_hover'] = 'Color body hover';
-$string['color_hover'] = 'Color hover';
-$string['color_icon'] = 'Color icon';
-$string['color_icon_hover'] = 'Color icon hover';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
-$string['color_title_hover'] = 'Color title hover';
+$string['color'] = 'Colour';
+$string['color_bg'] = 'Background colour';
+$string['color_body'] = 'Text colour';
+$string['color_body_hover'] = 'Text colour under the mouse';
+$string['color_hover'] = 'Colour under the mouse';
+$string['color_icon'] = 'Icon colour';
+$string['color_icon_hover'] = 'Icon colour under the mouse';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
+$string['color_title_hover'] = 'Title colour under the mouse';
 $string['defaulttitle'] = 'Explore';
 $string['educa_boxes:addinstance'] = 'Add a new Educa Boxes block';
 $string['educa_boxes:myaddinstance'] = 'Add a new Educa Boxes block to the Dashboard';
-$string['link_target'] = 'Link target';
+$string['link_target'] = 'When the link is clicked';
 $string['pluginname'] = '[Educa] Boxes';
 $string['privacy:metadata'] = 'The Educa Boxes block does not store any personal data.';

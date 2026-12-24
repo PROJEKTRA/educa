@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
+$string['color_bg'] = 'Boja pozadine';
 $string['color_hover'] = 'Boja pri prelasku mišem';
-$string['color_icon'] = 'Boja ikona';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_icon'] = 'Boja ikone';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Pridružite nam se';
 $string['educa_parallax_features:addinstance'] = 'Dodaj novi Educa blok: Parallax karakteristike';
 $string['educa_parallax_features:myaddinstance'] = 'Dodaj novi Educa blok: Parallax karakteristike na Nadzornu ploču';
