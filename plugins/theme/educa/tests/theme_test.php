@@ -177,12 +177,20 @@ final class theme_test extends \advanced_testcase {
         require_once($CFG->libdir . '/adminlib.php');
         $this->resetAfterTest();
         $this->setAdminUser();
-        $setting = admin_get_root(true, true)->locate('themesettingeduca')->settings->footercolour;
+        $field = null;
+        foreach (admin_get_root(true, true)->locate('themesettingeduca')->settings as $setting) {
+            $field = $setting->name === 'footercolour' ? $setting : $field;
+        }
+        $this->assertNotNull($field);
+
+        // Saving answers with an empty text, or with what is wrong.
         foreach (['', '#fff', '#102030'] as $value) {
-            $this->assertTrue($setting->validate($value), $value);
+            $this->assertSame('', $field->write_setting($value), $value);
+            $this->assertSame($value, get_config('theme_educa', 'footercolour'));
         }
         foreach (['red', 'rgb(1, 2, 3)', '#12345', '#fff; }'] as $value) {
-            $this->assertNotTrue($setting->validate($value), $value);
+            $this->assertNotSame('', $field->write_setting($value), $value);
+            $this->assertSame('#102030', get_config('theme_educa', 'footercolour'));
         }
     }
 
