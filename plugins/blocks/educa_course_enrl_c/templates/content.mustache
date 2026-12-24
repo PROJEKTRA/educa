@@ -31,15 +31,15 @@
     }
 }}
 <section class="educa-section educa-course-panel educa-course-enrl-c {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#price_title}}<h3 class="h5">{{{price_title}}}</h3>{{/price_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#price}}<p class="educa-course-panel__price">{{{price}}}</p>{{/price}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#full_price}}<p class="educa-course-panel__full-price">{{{full_price}}}</p>{{/full_price}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#add_to_cart_link}}{{#add_to_cart_text}}<a class="btn btn-primary" href="{{add_to_cart_link}}">{{{add_to_cart_text}}}</a>{{/add_to_cart_text}}{{/add_to_cart_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#buy_now_link}}{{#buy_now_text}}<a class="btn btn-outline-primary" href="{{buy_now_link}}">{{{buy_now_text}}}</a>{{/buy_now_text}}{{/buy_now_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#price_title}}<h3 class="h5">{{{price_title}}}</h3>{{/price_title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#price}}<p class="educa-course-panel__price">{{{price}}}</p>{{/price}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#full_price}}<p class="educa-course-panel__full-price">{{{full_price}}}</p>{{/full_price}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#add_to_cart_link}}{{#add_to_cart_text}}<a class="btn btn-primary" href="{{add_to_cart_link}}">{{{add_to_cart_text}}}</a>{{/add_to_cart_text}}{{/add_to_cart_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#buy_now_link}}{{#buy_now_text}}<a class="btn btn-outline-primary" href="{{buy_now_link}}">{{{buy_now_text}}}</a>{{/buy_now_text}}{{/buy_now_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasitems}}
-    {{#includes_title}}<h4 class="h6">{{{includes_title}}}</h4>{{/includes_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#includes_title}}<h4 class="h6">{{{includes_title}}}</h4>{{/includes_title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <ul class="educa-course-panel__list">
-        {{#items}}<li data-educa-item>{{#item_icon}}<span class="{{item_icon}}" aria-hidden="true"></span>{{/item_icon}}<span>{{{item_title}}}</span></li>{{/items}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#items}}<li data-educa-item>{{#item_icon}}<span class="{{item_icon}}" aria-hidden="true"></span>{{/item_icon}}<span>{{{item_title}}}</span></li>{{/items}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </ul>
     {{/hasitems}}
 </section>

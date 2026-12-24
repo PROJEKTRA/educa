@@ -33,9 +33,9 @@
 <section class="educa-hero educa-hero--1 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     <div class="educa-hero__inner">
         <div>
-            {{#title}}<h1>{{{title}}}</h1>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-            {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-            {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#title}}<h1>{{{title}}}</h1>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#subtitle}}<p class="lead">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             {{#video_url}}<a class="btn btn-link" href="{{video_url}}" target="_blank" rel="noopener noreferrer">{{#str}}watchvideo, local_educacore{{/str}}</a>{{/video_url}}
         </div>
         {{#image}}<div><img src="{{image}}" alt=""></div>{{/image}}

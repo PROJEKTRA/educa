@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['course'] = 'Course';
+$string['course'] = 'Kurs';
 $string['defaulttitle'] = 'Klizač';
 $string['educa_slider_5:addinstance'] = 'Dodaj novi Educa blok: Klizač stil 5';
 $string['educa_slider_5:myaddinstance'] = 'Dodaj novi Educa blok: Klizač stil 5 na Nadzornu ploču';

@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Dugme tekst';
-$string['category'] = 'Category';
+$string['category'] = 'Kategorija';
 $string['color_bfbg'] = 'Boja bfbg';
 $string['color_bfbg_hover'] = 'Boja bfbg pri prelasku mišem';
 $string['defaulttitle'] = 'Pregled po kategorijama';

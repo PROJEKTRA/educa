@@ -32,18 +32,18 @@
 }}
 <section class="educa-section educa-hero-4 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#image}}<img class="educa-hero-4__image" src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
-    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
     {{^hasform}}
-        {{#button_url}}{{#button_text}}<p class="educa-hero-4__cta"><a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a></p>{{/button_text}}{{/button_url}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#button_url}}{{#button_text}}<p class="educa-hero-4__cta"><a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a></p>{{/button_text}}{{/button_url}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{/hasform}}
     {{#hasitems}}
     <div class="educa-hero-4__items">
         {{#items}}
             <div data-educa-item>
                 {{#icon}}<span class="{{icon}}" aria-hidden="true"></span>{{/icon}}
-                <span>{{{title}}}</span> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <span>{{{title}}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

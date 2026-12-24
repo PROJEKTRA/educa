@@ -32,7 +32,7 @@
 }}
 {{#hascourse}}
 <section class="educa-section educa-course-panel educa-rating {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#hasratings}}
     <p class="educa-rating__average">{{average}} <small>{{#str}}ratingcount, block_educa_course_rating, {{count}}{{/str}}</small></p>
     <ul class="educa-rating__bars">

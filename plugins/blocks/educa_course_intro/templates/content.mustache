@@ -41,11 +41,11 @@
         {{^video_url}}</div>{{/video_url}}
     {{/image}}
     {{^image}}{{#video_url}}<a class="btn btn-primary" href="{{video_url}}" target="_blank" rel="noopener noreferrer">{{#str}}watchvideo, local_educacore{{/str}}</a>{{/video_url}}{{/image}}
-    {{#accent}}<p class="educa-course-intro__accent">{{{accent}}}</p>{{/accent}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#accent}}<p class="educa-course-intro__accent">{{{accent}}}</p>{{/accent}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#show_teacher}}
     <div class="educa-course-intro__teacher" data-educa-item>
         {{#user}}<img src="{{picture}}" alt="" loading="lazy">{{/user}}
-        <span>{{#teacher}}{{{teacher}}}{{/teacher}}{{^teacher}}{{#user}}{{name}}{{/user}}{{/teacher}}</span> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        <span>{{#teacher}}{{{teacher}}}{{/teacher}}{{^teacher}}{{#user}}{{name}}{{/user}}{{/teacher}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </div>
     {{/show_teacher}}
 </section>

@@ -24,13 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['accent'] = 'Accent';
+$string['accent'] = 'Istaknuti tekst';
 $string['defaulttitle'] = 'Uvod u kurs';
 $string['educa_course_intro:addinstance'] = 'Dodaj novi Educa blok: Uvod u kurs';
 $string['educa_course_intro:myaddinstance'] = 'Dodaj novi Educa blok: Uvod u kurs na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Uvod u kurs';
 $string['privacy:metadata'] = 'Educa blok „Uvod u kurs“ ne pohranjuje lične podatke.';
-$string['show_teacher'] = 'Show teacher';
-$string['teacher'] = 'Teacher';
-$string['user'] = 'User';
+$string['show_teacher'] = 'Prikaži predavača';
+$string['teacher'] = 'Predavač';
+$string['user'] = 'Korisnik';
 $string['video_url'] = 'Video adresa';

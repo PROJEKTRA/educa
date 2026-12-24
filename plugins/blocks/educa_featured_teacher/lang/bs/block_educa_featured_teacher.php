@@ -37,4 +37,4 @@ $string['educa_featured_teacher:addinstance'] = 'Dodaj novi Educa blok: Istaknut
 $string['educa_featured_teacher:myaddinstance'] = 'Dodaj novi Educa blok: Istaknuti predavač na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Istaknuti predavač';
 $string['privacy:metadata'] = 'Educa blok „Istaknuti predavač“ ne pohranjuje lične podatke.';
-$string['user'] = 'User';
+$string['user'] = 'Korisnik';

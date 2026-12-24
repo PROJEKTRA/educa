@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Dugme tekst';
-$string['category'] = 'Category';
+$string['category'] = 'Kategorija';
 $string['color'] = 'Boja';
 $string['defaulttitle'] = 'Pregled po kategorijama';
 $string['educa_course_categories_3:addinstance'] = 'Dodaj novi Educa blok: Kategorije kurseva 3';

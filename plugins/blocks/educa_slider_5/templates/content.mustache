@@ -35,11 +35,11 @@
     <div class="educa-slider__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}>
         {{#items}}
             <div class="educa-slider__slide" {{#file_slide}}style="background-image: url('{{file_slide}}');"{{/file_slide}} data-educa-item>
-                {{#slide_accent}}<p>{{{slide_accent}}}</p>{{/slide_accent}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#slide_title}}<h2>{{{slide_title}}} {{#slide_title_2}}<span>{{{slide_title_2}}}</span>{{/slide_title_2}}</h2>{{/slide_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{^slide_title}}{{#slide_title_2}}<h2><span>{{{slide_title_2}}}</span></h2>{{/slide_title_2}}{{/slide_title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                <p class="lead">{{{slide_subtitle}}}</p> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#course}}<a class="btn btn-primary" href="{{url}}">{{{name}}}</a>{{/course}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#slide_accent}}<p>{{{slide_accent}}}</p>{{/slide_accent}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#slide_title}}<h2>{{{slide_title}}} {{#slide_title_2}}<span>{{{slide_title_2}}}</span>{{/slide_title_2}}</h2>{{/slide_title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{^slide_title}}{{#slide_title_2}}<h2><span>{{{slide_title_2}}}</span></h2>{{/slide_title_2}}{{/slide_title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <p class="lead">{{{slide_subtitle}}}</p> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                {{#course}}<a class="btn btn-primary" href="{{url}}">{{{name}}}</a>{{/course}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </div>
         {{/items}}
     </div>

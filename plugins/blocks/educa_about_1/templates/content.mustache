@@ -41,8 +41,8 @@
 }}
 <div class="educa-about {{#imageurl}}educa-about--image{{/imageurl}} {{#imageleft}}educa-about--image-left{{/imageleft}} {{cssclass}}" {{#style}}style="{{style}}"{{/style}}>
     <div class="educa-about__text">
-        {{#title}}<h3>{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-        {{{body}}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#title}}<h3>{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{{body}}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </div>
     {{#imageurl}}
         <div class="educa-about__media">

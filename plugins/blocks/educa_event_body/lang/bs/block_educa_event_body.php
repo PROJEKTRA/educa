@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['date'] = 'Date';
+$string['date'] = 'Datum';
 $string['defaulttitle'] = 'Događaj';
 $string['educa_event_body:addinstance'] = 'Dodaj novi Educa blok: Tijelo događaja';
 $string['educa_event_body:myaddinstance'] = 'Dodaj novi Educa blok: Tijelo događaja na Nadzornu ploču';

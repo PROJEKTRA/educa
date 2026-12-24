@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['date'] = 'Date';
+$string['date'] = 'Datum';
 $string['defaulttitle'] = 'Događaj';
 $string['educa_event_details:addinstance'] = 'Dodaj novi Educa blok: Detalji događaja';
 $string['educa_event_details:myaddinstance'] = 'Dodaj novi Educa blok: Detalji događaja na Nadzornu ploču';
-$string['location'] = 'Location';
+$string['location'] = 'Lokacija';
 $string['pluginname'] = '[Educa] Detalji događaja';
 $string['privacy:metadata'] = 'Educa blok „Detalji događaja“ ne pohranjuje lične podatke.';
-$string['time'] = 'Time';
+$string['time'] = 'Vrijeme';

@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['child_categories'] = 'Child categories';
+$string['child_categories'] = 'Potkategorije';
 $string['defaulttitle'] = 'Kategorije';
 $string['educa_course_list:addinstance'] = 'Dodaj novi Educa blok: Popis kategorija kurseva';
 $string['educa_course_list:myaddinstance'] = 'Dodaj novi Educa blok: Popis kategorija kurseva na Nadzornu ploču';

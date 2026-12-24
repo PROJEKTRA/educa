@@ -42,14 +42,14 @@
         <a class="educa-course__media" href="{{url}}">
             <img src="{{image}}" alt="" loading="lazy">
             <span class="accesshide">{{{name}}}</span> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-            {{#hover_accent}}<span class="educa-course__accent">{{{hover_accent}}}</span>{{/hover_accent}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-            {{#hover_text}}<span class="educa-course__hover">{{{hover_text}}}</span>{{/hover_text}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#hover_accent}}<span class="educa-course__accent">{{{hover_accent}}}</span>{{/hover_accent}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#hover_text}}<span class="educa-course__hover">{{{hover_text}}}</span>{{/hover_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         </a>
     {{/image}}
     <div class="educa-course__body">
-        <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3> {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         {{#teacher}}<p class="educa-course__teacher">{{teacher}}</p>{{/teacher}}
-        {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         {{#hasfacts}}
             <ul class="educa-course__facts list-unstyled">
                 {{#rating}}
@@ -63,7 +63,7 @@
                 {{#activities}}<li><span class="fa fa-book" aria-hidden="true"></span> {{activities}}</li>{{/activities}}
             </ul>
         {{/hasfacts}}
-        {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-        {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{enroltext}}}</a>{{/enroltext}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{enroltext}}}</a>{{/enroltext}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </div>
 </article>

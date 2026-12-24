@@ -31,10 +31,10 @@
     }
 }}
 <section class="educa-section educa-event educa-event-details {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#title}}<h3 class="h5">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <ul class="educa-event__meta">
         {{#date}}<li data-educa-item><span class="fa fa-calendar" aria-hidden="true"></span> {{date}}</li>{{/date}}
-        {{#time}}<li data-educa-item><span class="fa fa-clock-o" aria-hidden="true"></span> {{{time}}}</li>{{/time}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-        {{#location}}<li data-educa-item><span class="fa fa-map-marker" aria-hidden="true"></span> {{{location}}}</li>{{/location}} {{! Wert ist in PHP mit format_string oder format_text bereinigt; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#time}}<li data-educa-item><span class="fa fa-clock-o" aria-hidden="true"></span> {{{time}}}</li>{{/time}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#location}}<li data-educa-item><span class="fa fa-map-marker" aria-hidden="true"></span> {{{location}}}</li>{{/location}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </ul>
 </section>

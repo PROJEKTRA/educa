@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Dugme tekst';
-$string['category'] = 'Category';
+$string['category'] = 'Kategorija';
 $string['color'] = 'Boja';
 $string['color_bg'] = 'Boja pozadina';
 $string['color_button_text'] = 'Boja dugme tekst';

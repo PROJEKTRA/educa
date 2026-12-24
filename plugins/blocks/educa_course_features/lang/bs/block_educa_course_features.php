@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['assessments'] = 'Assessments';
+$string['assessments'] = 'Provjere znanja';
 $string['defaulttitle'] = 'Kurs';
-$string['duration'] = 'Duration';
+$string['duration'] = 'Trajanje';
 $string['educa_course_features:addinstance'] = 'Dodaj novi Educa blok: Značajke kursa';
 $string['educa_course_features:myaddinstance'] = 'Dodaj novi Educa blok: Značajke kursa na Nadzornu ploču';
-$string['language'] = 'Language';
-$string['lectures'] = 'Lectures';
+$string['language'] = 'Jezik';
+$string['lectures'] = 'Predavanja';
 $string['pluginname'] = '[Educa] Značajke kursa';
 $string['privacy:metadata'] = 'Educa blok „Značajke kursa“ ne pohranjuje lične podatke.';
-$string['quizzes'] = 'Quizzes';
-$string['skill_level'] = 'Skill level';
+$string['quizzes'] = 'Testovi';
+$string['skill_level'] = 'Nivo znanja';
