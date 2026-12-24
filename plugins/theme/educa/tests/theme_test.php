@@ -164,10 +164,19 @@ final class theme_test extends \advanced_testcase {
         foreach ($page->settings as $setting) {
             $names[] = $setting->name;
         }
-        $expected = ['brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4'];
+        $expected = [
+            'brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4',
+            'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4',
+        ];
         foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);
         }
+        // Every setting stands on exactly one tab.
+        $this->assertDebuggingNotCalled();
+        $this->assertSame(array_unique($names), $names);
+        $this->assertCount(8, $page->get_tabs());
+        $tabs = theme_educa_setting_tabs();
+        $this->assertCount(count($names), array_merge(...array_values($tabs)));
     }
 
     /**
@@ -761,5 +770,140 @@ final class theme_test extends \advanced_testcase {
             $head = $page->requires->get_head_code($page, $page->get_renderer('core'));
             $this->assertSame((bool) $allowed, strpos($head, 'fonts.googleapis.com') !== false);
         }
+    }
+
+    /**
+     * The gradients take the colours of the settings, dark enough for white text.
+     */
+    public function test_gradient_colours(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $pre = theme_educa_get_pre_scss((object) ['settings' => (object) [
+            'gradientstart' => '#3a0a52',
+            'gradientend' => '#ffcc00',
+        ]]);
+        $this->assertStringContainsString('$educa-start: #3a0a52;', $pre);
+        $this->assertStringNotContainsString('#ffcc00', $pre);
+        preg_match('/\$educa-end: (#[0-9a-f]{6});/', $pre, $match);
+        $this->assertSame('#ffffff', theme_educa_text_on($match[1]));
+        $this->assertGreaterThanOrEqual(4.5, 1.05 / (theme_educa_luminance($match[1]) + 0.05));
+
+        $wrong = (object) ['settings' => (object) ['gradientstart' => 'red; } body {']];
+        $this->assertStringNotContainsString('$educa-start', theme_educa_get_pre_scss($wrong));
+    }
+
+    /**
+     * The light logo is used where the bar is dark, and the height only within its limits.
+     */
+    public function test_logo_of_a_dark_bar(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $theme = \theme_config::load('educa');
+        $this->assertSame('', theme_educa_logo_scss($theme, '#000012'));
+
+        set_config('logolight', '/light.png', 'theme_educa');
+        set_config('logoheight', '44', 'theme_educa');
+        $theme = \theme_config::load('educa');
+        $always = '/^\.navbar\.fixed-top \.logo \{ content: url\("[^"]*light\.png"\)/m';
+        $this->assertMatchesRegularExpression($always, theme_educa_logo_scss($theme, '#000012'));
+        $this->assertDoesNotMatchRegularExpression($always, theme_educa_logo_scss($theme, '#ffe08a'));
+        $this->assertDoesNotMatchRegularExpression($always, theme_educa_logo_scss($theme, ''));
+        $this->assertStringContainsString('[data-bs-theme="dark"] .navbar.fixed-top', theme_educa_logo_scss($theme, ''));
+        $this->assertStringContainsString('height: 44px', theme_educa_logo_scss($theme, ''));
+
+        set_config('logoheight', '900', 'theme_educa');
+        $this->assertStringNotContainsString('900', theme_educa_logo_scss(\theme_config::load('educa'), ''));
+    }
+
+    /**
+     * A tile shows its icon and has the text colour that goes with its colour.
+     */
+    public function test_tile_icon_and_colour(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        foreach ([1 => ['book', '#102030'], 2 => ['x" onclick="y', 'red; }']] as $i => [$icon, $colour]) {
+            set_config('tiletitle' . $i, 'Tile ' . $i, 'theme_educa');
+            set_config('tileicon' . $i, $icon, 'theme_educa');
+            set_config('tilecolour' . $i, $colour, 'theme_educa');
+        }
+        $theme = \theme_config::load('educa');
+        $html = theme_educa_dashboard_tiles($theme);
+        $this->assertStringContainsString('fa fa-book', $html);
+        $this->assertStringNotContainsString('onclick', $html);
+        $scss = theme_educa_get_setting_scss($theme);
+        $this->assertStringContainsString('.educa-tile--1 { --educa-tile: #102030; --educa-tile-text: #ffffff; }', $scss);
+        $this->assertStringNotContainsString('educa-tile--2', $scss);
+    }
+
+    /**
+     * An activity is quiet for those chosen in the settings, and never while the page is edited or on other pages.
+     */
+    public function test_quiet_activities(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $generator = $this->getDataGenerator();
+        $course = $generator->create_course();
+        $student = $generator->create_and_enrol($course, 'student');
+        $teacher = $generator->create_and_enrol($course, 'editingteacher');
+        $quiet = function (\stdClass $user, string $layout = 'incourse') use ($course): bool {
+            $this->setUser($user);
+            $page = new \moodle_page();
+            $page->set_url('/mod/page/view.php');
+            $page->set_course($course);
+            $page->set_pagelayout($layout);
+            $page->force_theme('educa');
+            return theme_educa_is_quiet($page);
+        };
+        $this->assertFalse($quiet($student));
+        set_config('quietactivities', 'learners', 'theme_educa');
+        theme_reset_all_caches();
+        $this->assertTrue($quiet($student));
+        $this->assertFalse($quiet($teacher));
+        $this->assertFalse($quiet($student, 'course'));
+        set_config('quietactivities', 'all', 'theme_educa');
+        theme_reset_all_caches();
+        $this->assertTrue($quiet($teacher));
+    }
+
+    /**
+     * The catalogue shows the chosen facts on every course, and nothing while none is chosen.
+     */
+    public function test_facts_in_the_catalogue(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_category();
+        for ($i = 0; $i < 6; $i++) {
+            $course = $generator->create_course(['category' => $category->id, 'summary' => 'About the course']);
+            $generator->create_and_enrol($course, 'student');
+        }
+        $DB->set_field('enrol', 'cost', '49.00', ['courseid' => $course->id, 'enrol' => 'manual']);
+        $DB->set_field('enrol', 'currency', 'EUR', ['courseid' => $course->id, 'enrol' => 'manual']);
+        $catalogue = function () use ($category): string {
+            $page = new \moodle_page();
+            $page->set_url('/course/index.php', ['categoryid' => $category->id]);
+            $page->set_context(\context_coursecat::instance($category->id));
+            $page->force_theme('educa');
+            return $page->get_renderer('core', 'course')->course_category($category->id);
+        };
+        $html = $catalogue();
+        $this->assertStringContainsString('About the course', $html);
+        $this->assertStringNotContainsString('educa-cardfacts', $html);
+
+        set_config('cardprice', 1, 'theme_educa');
+        set_config('cardparticipants', 1, 'theme_educa');
+        set_config('cardupdated', 1, 'theme_educa');
+        theme_reset_all_caches();
+        $html = $catalogue();
+        $this->assertSame(6, substr_count($html, 'educa-cardfacts__price'));
+        $this->assertSame(6, substr_count($html, 'educa-cardfacts__participants'));
+        $this->assertSame(6, substr_count($html, 'educa-cardfacts__updated'));
+        $this->assertStringContainsString('49', $html);
+        $this->assertStringNotContainsString('educa-cardfacts__rating', $html);
     }
 }

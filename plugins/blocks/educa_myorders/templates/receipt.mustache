@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_myorders/receipt
+
+    Receipt of one payment.
+
+    Example context (json):
+    {
+        "number": 12,
+        "date": "24 December 2026",
+        "buyer": "Ana Example",
+        "email": "ana@example.com",
+        "name": "Web design basics",
+        "amount": "120.00 EUR",
+        "logo": "",
+        "site": "Academy",
+        "seller": ["Academy", "1 Sample Street", "71000 Sarajevo"],
+        "note": ["This receipt is not a tax invoice."]
+    }
+}}
+<article class="educa-receipt">
+    <header class="educa-receipt__head">
+        <div>
+            {{#logo}}<img src="{{logo}}" alt="">{{/logo}}
+            <strong>{{{site}}}</strong> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        </div>
+        <address>{{#seller}}{{.}}<br>{{/seller}}</address>
+    </header>
+    <h2>{{#str}}receipt, block_educa_myorders{{/str}}</h2>
+    <dl>
+        <dt>{{#str}}receiptnumber, block_educa_myorders{{/str}}</dt><dd>{{number}}</dd>
+        <dt>{{#str}}date{{/str}}</dt><dd>{{date}}</dd>
+        <dt>{{#str}}buyer, block_educa_myorders{{/str}}</dt><dd>{{buyer}}<br>{{email}}</dd>
+    </dl>
+    <table class="table">
+        <thead>
+            <tr><th scope="col">{{#str}}item, block_educa_myorders{{/str}}</th><th scope="col">{{#str}}amount, block_educa_myorders{{/str}}</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{{name}}}</td> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <td>{{amount}}</td>
+            </tr>
+        </tbody>
+    </table>
+    {{#note}}<p>{{.}}</p>{{/note}}
+    <p class="educa-receipt__print"><button type="button" class="btn btn-primary" data-educa-print>{{#str}}print, block_educa_myorders{{/str}}</button></p>
+</article>

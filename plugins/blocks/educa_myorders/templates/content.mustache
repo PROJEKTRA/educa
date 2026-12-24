@@ -36,7 +36,7 @@
     {{#hasorders}}
     <table class="table educa-orders">
         <thead class="accesshide">
-            <tr><th scope="col">{{#str}}date{{/str}}</th><th scope="col">{{#str}}name{{/str}}</th><th scope="col">{{#str}}amount, block_educa_myorders{{/str}}</th></tr>
+            <tr><th scope="col">{{#str}}date{{/str}}</th><th scope="col">{{#str}}name{{/str}}</th><th scope="col">{{#str}}amount, block_educa_myorders{{/str}}</th><th scope="col">{{#str}}receipt, block_educa_myorders{{/str}}</th></tr>
         </thead>
         <tbody>
             {{#orders}}
@@ -44,6 +44,7 @@
                 <td>{{date}}</td>
                 <td>{{#url}}<a href="{{url}}">{{{name}}}</a>{{/url}}{{^url}}{{{name}}}{{/url}}</td> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <td>{{amount}}</td>
+                <td><a href="{{receipt}}">{{#str}}receipt, block_educa_myorders{{/str}}<span class="accesshide"> {{date}}</span></a></td>
             </tr>
             {{/orders}}
         </tbody>

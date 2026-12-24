@@ -49,7 +49,7 @@ Isto kao kod about_1 (margine, css klasa, zadane slike). Ime ključa iz original
 | Filter po cijeni (`cf_paid`) | lista kartica kurseva: plaćeni ili besplatni, prema cijeni uključenih načina upisa; nije filter kataloga na stranici kurseva |
 | Filter po ocjeni (`cf_rating`) | lista najbolje ocijenjenih kurseva iz tablice bloka `course_rating` (zavisnost); nije filter kataloga |
 
-| Moje narudžbe (`myorders`) | zadnjih 12 uplata prijavljenog korisnika iz Moodleove tablice `payments`; za `enrol_fee` s imenom i vezom na kurs (ako ga smije vidjeti) |
+| Moje narudžbe (`myorders`) | zadnjih 12 uplata prijavljenog korisnika iz Moodleove tablice `payments`, svaka s potvrdom za štampu; za `enrol_fee` s imenom i vezom na kurs (ako ga smije vidjeti) |
 
 | Pregledi profila (`myviews`) | stupci za zadnjih 7 dana iz standardnog loga (događaj `user_profile_viewed`), samo za vlastiti profil; prazan ako je log isključen |
 
@@ -64,17 +64,16 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | General: `favicon` | Moodle: Izgled > Logotipi > Favicon |
 | General: `language_menu` | Moodle: jezički meni u korisničkom meniju i na stranicama s `langmenu` |
 | General: `back_to_top` | `backtotop`: veza na vrh u podnožju |
-| General: `blogstyle` | nije preneseno |
-| Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); logo podnožja: `footerlogo`; zasebni logotipi po varijanti zaglavlja nisu preneseni |
-| Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`, `headercolour`, `footercolour` (boja teksta se računa); ostale boje i gradijenti preko `Raw SCSS` |
+| Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); `logolight` (svijetli logo za tamnu traku i tamni način), `logoheight`, logo podnožja `footerlogo`; zasebni logotipi po varijanti zaglavlja nisu potrebni |
+| Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`, `headercolour`, `footercolour` (boja teksta se računa); `color_gradient_start`, `color_gradient_end` su `gradientstart`, `gradientend`; ostale boje preko `Raw SCSS` |
 | Pozadine | `backgroundimage`, `loginbackgroundimage` |
 | Fonts | `textfont`, `headingfont`: 20 Google fontova isporučenih s temom (svih 12 iz originala i 8 novih), poslužuje ih ovaj sajt. `fontbody`, `fontheading`: vlastite WOFF2 datoteke. `googlefonts`, `googletextfont`, `googleheadingfont`: bilo koji drugi font direktno s Googlea, isključeno dok administrator ne dozvoli. Zadani font je Figtree |
-| Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici (i na administratorskim i izvještajnim stranicama; ne na prijavi, popup i print stranicama); 9 stilova i `footer_menu` nisu preneseni; `footermenu` (red "Naziv|adresa"), `footercolour` |
+| Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici (i na administratorskim i izvještajnim stranicama; ne na prijavi, popup i print stranicama); `footermenu` (red "Naziv|adresa"), `footercolour` |
 | Social | sve mreže (`social_*`); samo `https://` adrese |
 | Advanced: `custom_css` | `Raw SCSS` |
 | Advanced: `custom_js`, `meta_*` | Moodle: Izgled > Dodatni HTML |
 | Advanced: `dev_expose_blocks` | `exposeblocks` |
-| Breadcrumb | `hidebreadcrumb`, `breadcrumbcaps`, `headingimage`; ostali stilovi nisu preneseni |
+| Breadcrumb | `hidebreadcrumb`, `breadcrumbcaps`, `headingimage`, `titleband` (visina naslovne trake) |
 | Header: `header_main_menu`, `disable_primary_nav` | `primarymenu`: svi / samo prijavljeni / sakriven |
 | Header: `email_address`, `phone`, `cta_text`, `cta_link` | `headeremail`, `headerphone`, `headerctatext`, `headerctaurl`: u gornjoj traci, na uskim ekranima kontakt i dugme su u podnožju; ikona dugmeta nije prenesena |
 | User: `login_layout` (4 stila) | `loginposition`: 4 rasporeda (slika lijevo ili desno, kartica u sredini ili desno na slici) |
@@ -87,8 +86,13 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | Header: `library_list` | `categorymenu`: kategorije u glavnom meniju |
 | Navigacija aktivnosti | `activitynavigation` |
 | Korisnički profil: kursevi koje predaje, brojač pregleda | `profilecourses`, `profileviews` (brojač kreće od nule, IP adrese se ne čuvaju) |
-| Dashboard: 4 pločice | `tiletitle1-4`, `tiletext1-4`, `tileurl1-4` |
-| Ostale postavke za Course, Dashboard, User (ikone), Layout, Optimization | nisu prenesene: koristi se ponašanje Moodlea; računi i ikone navigacije nemaju zamjenu |
+| Dashboard: 4 pločice | `tiletitle1-4`, `tiletext1-4`, `tileurl1-4`, `tileicon1-4`, `tilecolour1-4` |
+| Course: `coursecat_prices`, `course_ratings`, `coursecat_enrolments`, `coursecat_modified` | `cardprice`, `cardrating`, `cardparticipants`, `cardupdated`: u katalogu, pretrazi i na naslovnici |
+| Layout: raspored Focus | `quietactivities`: za polaznike ili za sve |
+| Advanced: `blog_post_author`, `blog_post_date` | `blogbyline` (oboje zajedno, jer su u Moodleu jedan red) |
+| User: `order_receipt_*` | blok Moje narudžbe: potvrda o uplati za štampu ili PDF; prodavac i napomena su u postavkama bloka |
+| Namjerno izostavljeno | preloader (usporava prikaz), prijava u skočnom prozoru (zaštita i menadžeri lozinki rade na stranici prijave), 14 formata cijene (Moodle piše cijenu prema jeziku), zvjezdice bez stvarnih ocjena, Live Customizer (Moodleovo uređivanje) |
+| Ostale postavke za Course, Dashboard, User (ikone), Layout, Optimization | koristi se ponašanje Moodlea |
 
 ## New blocks without a counterpart in Edumy
 

@@ -81,5 +81,21 @@ final class block_test extends \advanced_testcase {
         $this->assertStringContainsString('Paid', $html);
         $this->assertStringNotContainsString('777', $html);
         $this->assertStringNotContainsString('<script', $html);
+
+        // The receipt names the seller of the settings; the one of somebody else cannot be opened.
+        set_config('seller', "Academy Ltd\n\n1 <b>Sample</b> Street", 'block_educa_myorders');
+        $payment = $DB->get_field('payments', 'id', ['userid' => $mine->id]);
+        $this->assertStringContainsString('receipt.php?id=' . $payment, $html);
+        $data = \block_educa_myorders::receipt_data((int) $payment);
+        $this->assertSame(['Academy Ltd', '1 <b>Sample</b> Street'], $data['seller']);
+        $receipt = $page->get_renderer('core')->render_from_template('block_educa_myorders/receipt', $data);
+        $this->assertStringContainsString('123', $receipt);
+        $this->assertStringContainsString(fullname($mine), $receipt);
+        $this->assertStringNotContainsString('<b>Sample', $receipt);
+        $this->assertStringNotContainsString('<script', $receipt);
+        $foreign = (int) $DB->get_field('payments', 'id', ['userid' => $other->id]);
+        $this->expectException(\moodle_exception::class);
+        $this->expectExceptionMessage(get_string('noreceipt', 'block_educa_myorders'));
+        \block_educa_myorders::receipt_data($foreign);
     }
 }

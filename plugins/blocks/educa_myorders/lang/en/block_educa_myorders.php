@@ -25,9 +25,19 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['amount'] = 'Amount';
+$string['buyer'] = 'Paid by';
 $string['defaulttitle'] = 'My orders';
 $string['educa_myorders:addinstance'] = 'Add a new Educa My orders block';
 $string['educa_myorders:myaddinstance'] = 'Add a new Educa My orders block to the Dashboard';
+$string['item'] = 'Paid for';
 $string['noorders'] = 'You have no payments yet.';
+$string['noreceipt'] = 'There is no such payment in your account.';
 $string['pluginname'] = '[Educa] My orders';
+$string['print'] = 'Print or save as PDF';
 $string['privacy:metadata'] = 'The Educa My orders block does not store any personal data.';
+$string['receipt'] = 'Receipt';
+$string['receiptnote'] = 'Note on the receipts';
+$string['receiptnote_desc'] = 'Shown below the amount, for example that the receipt is not a tax invoice. One line per paragraph.';
+$string['receiptnumber'] = 'Number';
+$string['seller'] = 'Seller';
+$string['seller_desc'] = 'Name, address and contact of the seller at the top of every receipt, line by line.';

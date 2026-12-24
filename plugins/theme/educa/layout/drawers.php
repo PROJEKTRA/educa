@@ -29,11 +29,12 @@ if (!empty($PAGE->theme->settings->categorymenu)) {
     $CFG->custommenuitems = trim(($CFG->custommenuitems ?? '') . "\n" . theme_educa_category_menu());
 }
 
-$fullwidthtop = theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-top');
+$quiet = theme_educa_is_quiet($PAGE);
+$fullwidthtop = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-top');
 $tiles = $PAGE->pagetype === 'my-index' ? theme_educa_dashboard_tiles($PAGE->theme) : '';
 // The footer of the settings follows the blocks. Boost's own footer is a popover behind the help button.
-$fullwidthbottom = theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom') . theme_educa_footer_html($PAGE->theme)
-    . theme_educa_tabbar_html($PAGE->theme);
+$fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom')
+    . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
 // While the page is edited, the tools of the blocks need the place at the top.
 $OUTPUT->educa_header_over($PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_editing() && theme_educa_opens_dark($fullwidthtop));
 

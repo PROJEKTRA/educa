@@ -478,6 +478,41 @@ JS;
     }
 
     /**
+     * Records a payment of the administrator for a course.
+     *
+     * @Given /^the administrator has paid "(?P<amount>\d+)" for the Educa course "(?P<shortname>[^"]*)"$/
+     * @param string $amount Price in euros.
+     * @param string $shortname Short name of the course.
+     */
+    public function the_administrator_has_paid(string $amount, string $shortname): void {
+        global $DB;
+        $courseid = $DB->get_field('course', 'id', ['shortname' => $shortname], MUST_EXIST);
+        $DB->insert_record('payments', (object) [
+            'component' => 'enrol_fee',
+            'paymentarea' => 'fee',
+            'itemid' => $DB->get_field('enrol', 'id', ['courseid' => $courseid, 'enrol' => 'manual'], MUST_EXIST),
+            'userid' => get_admin()->id,
+            'amount' => $amount,
+            'currency' => 'EUR',
+            'accountid' => 0,
+            'gateway' => 'paypal',
+            'timecreated' => time(),
+            'timemodified' => time(),
+        ]);
+    }
+
+    /**
+     * Opens the receipt of the newest payment.
+     *
+     * @When /^I open the receipt of the last Educa payment$/
+     */
+    public function i_open_the_receipt(): void {
+        global $DB;
+        $id = (int) $DB->get_field_sql('SELECT MAX(id) FROM {payments}');
+        $this->execute('behat_general::i_visit', ['/blocks/educa_myorders/receipt.php?id=' . $id]);
+    }
+
+    /**
      * Fails when the picture of the first course card does not stand above its text.
      *
      * @Then /^the Educa course picture stands above its text$/
