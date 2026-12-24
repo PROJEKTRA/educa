@@ -39,8 +39,9 @@ function theme_educa_get_main_scss_content($theme) {
  */
 function theme_educa_get_styles(): string {
     $scss = '';
-    foreach (['post', 'educa/design', 'educa/courses', 'educa/showcase', 'educa/blocks', 'educa/extras', 'educa/frame'] as $file) {
-        $scss .= file_get_contents(__DIR__ . "/scss/{$file}.scss") . "\n";
+    foreach (['post', 'design', 'courses', 'showcase', 'blocks', 'extras', 'pages', 'frame'] as $file) {
+        $folder = $file === 'post' ? 'scss' : 'scss/educa';
+        $scss .= file_get_contents(__DIR__ . "/{$folder}/{$file}.scss") . "\n";
     }
     return $scss;
 }
@@ -255,7 +256,8 @@ function theme_educa_footer_html($theme): string {
     $backtotop = !empty($theme->settings->backtotop);
     $contacts = theme_educa_contacts_html($theme, 'footer');
     $logo = theme_educa_footer_logo($theme);
-    if ($logo === '' && $text === '' && $links === '' && $columns === '' && $menu === '' && $contacts === '' && !$backtotop) {
+    $call = theme_educa_footer_call($theme);
+    if ($call . $logo . $text . $links . $columns . $menu . $contacts === '' && !$backtotop) {
         return '';
     }
     $brand = $logo . $contacts . $links;
@@ -265,8 +267,8 @@ function theme_educa_footer_html($theme): string {
         // The anchor is the element of Boost that marks the top of the scrolling area.
         $bar .= html_writer::link('#topofscroll', get_string('backtotop', 'theme_educa'), ['class' => 'educa-footer__top']);
     }
-    $only = $brand . $columns . $bar === $contacts;
-    $html = $only ? '' : theme_educa_footer_call($theme);
+    $only = $call . $brand . $columns . $bar === $contacts;
+    $html = $call;
     $brand = $brand === '' ? '' : html_writer::div($brand, 'educa-footer__brand');
     $html .= $brand . $columns === '' ? '' : html_writer::div($brand . $columns, 'educa-footer__main');
     $html .= $bar === '' ? '' : html_writer::div($bar, 'educa-footer__bar');
@@ -383,28 +385,26 @@ function theme_educa_contact_link(string $href, string $icon, string $text, stri
 }
 
 /**
- * The position of the login form. Moodle up to 5.1 centres a box, from 5.2 it has a panel on the left and the form
- * on the right: both markups are styled.
+ * The picture of the login page: the one of the settings, or the artwork of the theme.
  *
- * @param string $position "left", "center", "right" or empty for the arrangement of Moodle.
+ * @param theme_config $theme The theme.
  * @return string
  */
-function theme_educa_login_scss(string $position): string {
-    $wrapper = '.pagelayout-login .login-wrapper';
-    if ($position === 'left') {
-        return "{$wrapper} { justify-content: flex-start; }\n"
-            . ".pagelayout-login .login-layout-right { order: -1; }\n";
-    }
-    if ($position === 'right') {
-        return "{$wrapper} { justify-content: flex-end; }\n";
-    }
-    if ($position === 'center') {
-        return ".pagelayout-login .login-layout-left { display: none !important; }\n"
-            . ".pagelayout-login .login-layout-right { flex: 0 0 100%; max-width: 100%; }\n"
-            // From 5.2 the instructions of the site stand in that panel on wide screens; show those of the form instead.
-            . ".pagelayout-login .loginform .d-lg-none { display: block !important; }\n";
-    }
-    return '';
+function theme_educa_login_scss($theme): string {
+    $image = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
+    $image = empty($image) ? '[[pix:theme|login]]' : $image;
+    return ".pagelayout-login { --educa-login-picture: url(\"{$image}\"); }\n";
+}
+
+/**
+ * Class of the page that carries the arrangement of the login form.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_login_class($theme): string {
+    $position = (string) ($theme->settings->loginposition ?? '');
+    return 'educa-login-' . (in_array($position, ['left', 'center', 'right'], true) ? $position : 'split');
 }
 
 /**
@@ -600,7 +600,7 @@ function theme_educa_get_setting_scss($theme): string {
         // A colour of the settings replaces the gradient of the style.
         $scss .= ".navbar.fixed-top { background-image: none !important; }\n";
     }
-    $scss .= theme_educa_login_scss((string) ($theme->settings->loginposition ?? ''));
+    $scss .= theme_educa_login_scss($theme);
     $scss .= empty($theme->settings->coursegrid) ? '' : theme_educa_course_grid_scss();
     if (!empty($theme->settings->breadcrumbcaps)) {
         $scss .= ".breadcrumb { text-transform: uppercase; }\n";

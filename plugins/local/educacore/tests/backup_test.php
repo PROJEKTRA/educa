@@ -47,7 +47,14 @@ final class backup_test extends \advanced_testcase {
             if (!$block->file_areas() && !$ids) {
                 continue;
             }
-            $folder = \core_component::get_component_directory('block_' . $name) . '/backup/moodle2';
+            $folder = \core_component::get_component_directory('block_' . $name);
+            $serves = $block->file_areas() ? file_get_contents("{$folder}/lib.php") : '';
+            foreach ($block->file_areas() as $area) {
+                // Moodle asks this function for every picture; an area it does not name is not shown.
+                $this->assertStringContainsString("function block_{$name}_pluginfile(", $serves);
+                $this->assertStringContainsString("'{$area}'", $serves, $name);
+            }
+            $folder .= '/backup/moodle2';
             $this->assertFileExists("{$folder}/backup_{$name}_block_task.class.php");
             $this->assertFileExists("{$folder}/restore_{$name}_block_task.class.php");
             $checked++;

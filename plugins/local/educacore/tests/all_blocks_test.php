@@ -97,7 +97,11 @@ final class all_blocks_test extends \advanced_testcase {
             }
         }
 
-        $good = $this->config($first, $schema, 0, false);
+        // The first choice of a list may switch a part off, so the first arrangement that shows something counts.
+        $variant = 0;
+        do {
+            $good = $this->config($first, $schema, $variant, false);
+        } while (trim($this->render($first, $good)) === '' && ++$variant < $variants);
         if (trim($this->render($first, $good)) === '') {
             // A block that shows nothing has not been checked at all.
             $problems[] = 'renders nothing';
