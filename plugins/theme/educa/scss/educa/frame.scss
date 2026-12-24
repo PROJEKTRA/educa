@@ -107,11 +107,16 @@
 }
 
 // The full width regions and the footer reach the edges of the window; the content keeps its distance.
+// Moodle 5.3 gives pages of limited width a padding of their own, with a stronger rule.
 @media (min-width: 768px) {
+    .pagelayout-standard #page.drawers,
+    body.limitedwidth #page.drawers,
     #page.drawers {
         padding-right: 0;
         padding-left: 0;
+    }
 
+    #page.drawers {
         > .main-inner {
             width: calc(100% - 6rem);
             margin-inline: auto;

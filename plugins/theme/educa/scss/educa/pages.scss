@@ -1384,6 +1384,19 @@ body:not(.editing).educa-coursepage-3 .course-content {
 }
 
 // The tiles of the dashboard.
+.educa-tiles.container-fluid {
+    width: auto;
+    margin: 0 calc(var(--bs-gutter-x, 30px) * -0.5) 1.5rem;
+    padding-inline: 0;
+}
+
+// Moodle keeps its content 15 pixels from the edge on wider screens.
+@media (min-width: 768px) {
+    .educa-tiles.container-fluid {
+        margin-inline: calc(15px - var(--bs-gutter-x, 30px) * 0.5);
+    }
+}
+
 .educa-tile {
     display: flex;
     flex-direction: column;

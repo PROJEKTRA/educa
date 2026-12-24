@@ -478,6 +478,25 @@ JS;
     }
 
     /**
+     * Fails when the controls for editing the first block touch the right edge, where a scroll bar may cover them.
+     *
+     * @Then /^the controls of the Educa block keep clear of the edge of the window$/
+     */
+    public function the_controls_keep_clear_of_the_edge(): void {
+        $script = <<<'JS'
+return (function() {
+    var controls = document.querySelector('.educa-region .block .block-controls, .educa-region .block .action-menu');
+    return controls ? document.documentElement.clientWidth - controls.getBoundingClientRect().right : -1;
+})();
+JS;
+        $space = (float) $this->getSession()->evaluateScript($script);
+        if ($space < 12) {
+            $message = "The controls of the block end {$space} pixels before the edge of the window.";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
      * Records a payment of the administrator for a course.
      *
      * @Given /^the administrator has paid "(?P<amount>\d+)" for the Educa course "(?P<shortname>[^"]*)"$/
@@ -572,7 +591,9 @@ JS;
     }
 
     /**
-     * Fails when the browser has not loaded a font and used it, or when anything came from another server.
+     * Fails when the browser has not loaded a font and used it, or when a font or a stylesheet came from another server.
+     *
+     * Scripts are left out: Moodle itself loads MathJax from a content delivery network.
      *
      * @Then /^the Educa fonts are "(?P<text>[^"]*)" and "(?P<heading>[^"]*)", loaded from this site$/
      *
@@ -599,8 +620,13 @@ return (function(expected) {
             problems.push(expected[index] + ' is not loaded');
         }
     });
+    var menu = document.querySelector('.primary-navigation .mds-nav-pill__label, .primary-navigation .nav-link');
+    if (menu && clean(window.getComputedStyle(menu).fontFamily) !== expected[0]) {
+        problems.push('the main menu uses ' + clean(window.getComputedStyle(menu).fontFamily));
+    }
     performance.getEntriesByType('resource').forEach(function(entry) {
-        if (/^https?:/.test(entry.name) && new URL(entry.name).host !== window.location.host) {
+        var outside = /^https?:/.test(entry.name) && new URL(entry.name).host !== window.location.host;
+        if (outside && entry.initiatorType !== 'script') {
             problems.push('loaded from outside: ' + entry.name);
         }
     });
@@ -632,6 +658,12 @@ return (function() {
         });
         found.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + (limit - 1));
     }
+    document.querySelectorAll('#page .educa-region[class*="--fullwidth"], #page .educa-footer').forEach(function(element) {
+        var width = element.getBoundingClientRect().width;
+        if (width && width < document.getElementById('page').clientWidth - 1) {
+            found.push('not as wide as the page: ' + element.className);
+        }
+    });
     // The box of a comparison may scroll, but on a phone nobody would find the hidden columns.
     document.querySelectorAll('.educa-compare__scroll').forEach(function(box) {
         if (box.scrollWidth > box.clientWidth + 1) {

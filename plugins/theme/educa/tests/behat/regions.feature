@@ -31,7 +31,8 @@ Feature: Educa block regions
     And I am on site homepage
     And I keep block drawer closed
     And I turn editing mode on
-    When I configure the "[Educa] About (text with image)" block
+    Then the controls of the Educa block keep clear of the edge of the window
+    And I configure the "[Educa] About (text with image)" block
     And I set the field "Title" to "Welcome to Educa"
     And I press "Save changes"
     Then I should see "Welcome to Educa" in the ".educa-region--fullwidth-top" "css_element"
