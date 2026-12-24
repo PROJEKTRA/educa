@@ -40,7 +40,7 @@
 .block_educa_course_categories .educa-categories__card {
     background-image:
         radial-gradient(circle at 100% 0, rgba(255, 255, 255, 0.16) 5.5rem, transparent 5.6rem),
-        radial-gradient(circle at 100% 0, transparent 7.5rem, rgba(#fff, 0.09) 7.6rem 10rem, transparent 10.1rem) !important;
+        radial-gradient(circle at 100% 0, transparent 7.5rem, #ffffff17 7.6rem 10rem, transparent 10.1rem) !important;
 
     &:nth-child(4n+2) {
         background: var(--educa-color, var(--educa-accent));

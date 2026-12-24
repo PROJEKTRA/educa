@@ -922,7 +922,8 @@ function theme_educa_insert_header(string $html, string $strip, string $tools): 
  */
 function theme_educa_categories(): array {
     $list = [];
-    foreach (array_slice(core_course_category::get(0)->get_children(), 0, 20) as $category) {
+    // The top is asked for directly: get(0) stops the page for visitors who may not browse the courses.
+    foreach (array_slice(core_course_category::top()->get_children(), 0, 20) as $category) {
         $url = new moodle_url('/course/index.php', ['categoryid' => $category->id]);
         $list[] = [$category->get_formatted_name(), $url->out(false)];
     }
