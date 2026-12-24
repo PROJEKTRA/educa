@@ -23,6 +23,7 @@ $educa-end: mix(#000012, $primary, 12%);
 :root,
 [data-bs-theme="light"] {
     --bs-primary: #{$primary};
+    --bs-secondary-color: #56617a;
     --educa-brand: #{$primary};
     --educa-brand-deep: #{mix(#000012, $primary, 58%)};
     --educa-brand-text: #{$primary};
@@ -62,6 +63,12 @@ $educa-end: mix(#000012, $primary, 12%);
     --educa-surface: #0f1a38;
     --educa-go: #85ced1;
     --educa-lift: 0 1.75rem 3rem -1.5rem #000;
+}
+
+// Links in running text are underlined: their colour alone is too close to that of the text. The rule is weak on purpose.
+:where(p, .logininfo, .footer-section, .no-overflow, .text_to_html, .summary) a:where(:not(.btn, .nav-link, .aalink, .dropdown-item)) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 ::selection {

@@ -201,6 +201,8 @@
 }
 
 .educa-slider--8 {
+    background: var(--educa-ink);
+
     .educa-slider__slide {
         padding-bottom: 14rem;
     }
@@ -1057,9 +1059,11 @@
 }
 
 @media (max-width: 767.98px) {
-    .educa-slider--8 {
-        background: var(--educa-ink);
+    .educa-slider__slide {
+        padding-bottom: 7.5rem;
+    }
 
+    .educa-slider--8 {
         .educa-slider__slide {
             padding-bottom: 6rem;
         }
