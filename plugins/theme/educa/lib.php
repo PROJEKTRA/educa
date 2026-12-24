@@ -172,15 +172,17 @@ function theme_educa_region_html($output, $page, string $region): string {
  * Places the full width regions into the page built by Boost.
  *
  * The Boost templates differ between Moodle versions, so they are not copied.
- * The two elements used as anchors exist in all supported versions.
+ * The elements used as anchors exist in all supported versions.
  *
  * @param string $html Page HTML.
  * @param string $top Region shown above the page content.
  * @param string $bottom Region shown above the footer.
+ * @param string $content Shown between the title band and the page content.
  * @return string
  */
-function theme_educa_insert_regions(string $html, string $top, string $bottom): string {
-    foreach (['<div id="topofscroll"' => $top, '<footer id="page-footer"' => $bottom] as $anchor => $region) {
+function theme_educa_insert_regions(string $html, string $top, string $bottom, string $content = ''): string {
+    $places = ['<div id="topofscroll"' => $top, '<div id="page-content"' => $content, '<footer id="page-footer"' => $bottom];
+    foreach ($places as $anchor => $region) {
         if ($region === '') {
             continue;
         }
@@ -433,11 +435,11 @@ function theme_educa_page_classes($page): array {
     }
     $classes = [];
     $band = (string) ($theme->settings->titleband ?? 'large');
-    // The front page, the dashboard and the administration have a heading of their own or need the room.
-    $layouts = ['standard', 'course', 'coursecategory', 'incourse', 'mypublic', 'mycourses'];
+    // The front page and the administration have a heading of their own or need the room.
+    $layouts = ['standard', 'course', 'coursecategory', 'incourse', 'mypublic', 'mycourses', 'mydashboard'];
     if (in_array($band, ['large', 'small'], true) && in_array($page->pagelayout, $layouts, true)) {
-        // Inside an activity the work comes first, so the band is always small there.
-        $band = $page->pagelayout === 'incourse' ? 'small' : $band;
+        // In an activity and on the dashboard the work comes first, so the band is always small there.
+        $band = in_array($page->pagelayout, ['incourse', 'mydashboard'], true) ? 'small' : $band;
         $classes = ['educa-band', 'educa-band-' . $band];
         $plain = $page->pagelayout === 'course' && theme_educa_style_number($theme, 'coursestyle', 3) === 3;
         $picture = theme_educa_course_picture($page) !== '' || $theme->setting_file_url('headingimage', 'headingimage');
@@ -453,6 +455,24 @@ function theme_educa_page_classes($page): array {
         $classes[] = 'educa-coursepage-' . theme_educa_style_number($theme, 'coursestyle', 3);
     }
     return $classes;
+}
+
+/**
+ * The name of the page for the title band, where Moodle would show the name of the site.
+ *
+ * @param moodle_page $page The page.
+ * @return string HTML, empty when the heading of Moodle stays.
+ */
+function theme_educa_band_title($page): string {
+    global $SITE;
+
+    $site = format_string($SITE->fullname, true, ['context' => context_system::instance()]);
+    if (!in_array('educa-band', theme_educa_page_classes($page), true) || (string) $page->heading !== $site) {
+        return '';
+    }
+    $title = trim(explode(moodle_page::TITLE_SEPARATOR, (string) $page->title)[0]);
+    $names = [$site, format_string($SITE->shortname, true, ['context' => context_system::instance()])];
+    return in_array($title, $names, true) ? '' : format_string($title);
 }
 
 /**

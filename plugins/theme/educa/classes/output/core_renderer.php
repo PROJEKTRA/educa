@@ -60,6 +60,21 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The heading of the page: catalogue, search and blog get their own name instead of the name of the site.
+     *
+     * @param array|null $headerinfo Heading, user and context, as Boost takes them.
+     * @param int $headinglevel Level of the heading.
+     * @return string
+     */
+    public function context_header($headerinfo = null, $headinglevel = 1): string {
+        $title = isset($headerinfo['heading']) ? '' : theme_educa_band_title($this->page);
+        if ($title !== '') {
+            $headerinfo = ['heading' => $title] + (array) $headerinfo;
+        }
+        return parent::context_header($headerinfo, $headinglevel);
+    }
+
+    /**
      * Course content header preceded by the "above content" region.
      *
      * @param bool $onlyifnotcalledbefore Output only on the first call.

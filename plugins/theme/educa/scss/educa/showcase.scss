@@ -514,10 +514,19 @@
     border: 1px solid var(--educa-line);
     border-radius: 50rem;
     background: var(--educa-surface);
-
+    // The field itself shows the focus, clearly and in both modes.
     &:focus-within {
         border-color: var(--educa-brand-text);
-        box-shadow: 0 0 0 0.1875rem var(--educa-brand-soft);
+    }
+
+    input[type="search"],
+    .form-control {
+        &:focus {
+            border-radius: 50rem;
+            outline: 0.125rem solid var(--educa-brand-text);
+            outline-offset: 0;
+            box-shadow: none;
+        }
     }
 
     input[type="search"] {
