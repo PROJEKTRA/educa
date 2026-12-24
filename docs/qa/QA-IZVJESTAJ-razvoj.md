@@ -7,8 +7,8 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 216 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 49 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| Unit i integracijski testovi (PHPUnit) | 219 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| End-to-end (Behat) | 54 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
 | Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 137 do 237 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
@@ -62,6 +62,8 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 42 | U mreži kurseva slika je stajala pored teksta i stiskala ga | niska | slika je iznad teksta | Behat | zatvoren |
 | 43 | Dva uzastopna vraćanja iste kopije s drugog sajta u isti kurs udvajala su blokove s izborima | niska | vraćeni blok pamti iz čega je nastao | `backup_test.php` | zatvoren |
 | 44 | Uz uključen tamni način Moodlea 5.3 tekst u karticama blokova bio je nečitljiv (svijetao tekst na bijeloj pozadini, kontrast 1,3) | visoka | pozadine kartica prate boju teme; u svijetlom načinu ostaju kao prije | `darkmode.feature` (svi blokovi, axe; pao na 5.3 prije popravke) | zatvoren |
+| 45 | Blok s vlastitom svijetlom podlogom imao je u tamnom načinu Moodlea 5.3 svijetao tekst na njoj | visoka | blok s izabranim bojama zadržava svijetli prikaz | `darkmode.feature`, `all_blocks_test.php` | zatvoren |
+| 46 | Natpis prekidača „Edit mode“ taman na tamnom obojenom zaglavlju (nova postavka, samo 5.3) | srednja | boja natpisa prati zaglavlje | `settings.feature` | zatvoren |
 
 ## Napomena o povjerenom sadržaju
 
@@ -69,7 +71,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51570629022` na commitu `d652f3f` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Commiti poslije `d652f3f` mijenjaju samo dokumentaciju. Instalacijski paket je napravljen iz `edddd8d` (`full` run `51478219155`, takođe zelen); razlika do `d652f3f` je jedan PHPUnit test i dokumentacija.
+`full` run `51623491240` na commitu `7a8bf91` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Posljednji instalacijski paket je napravljen iz starijeg commita `edddd8d` i ne sadrži nalaze 45 i 46.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
@@ -79,6 +81,7 @@ Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 | `51434686515` | test za nalaz 38 | pao |
 | `51465126813` | testovi za nalaze 39 do 43 | pala 2 PHPUnit testa i 3 scenarija; boju dugmeta (40) tu potvrđuje samo PHPUnit provjera pravila |
 | `51570628848` | test za nalaz 15 uz ranije polje za boju (samo Moodle 5.3) | pao |
+| `51623465310` | testovi za nalaz 45 na kodu bez popravke | pao 1 PHPUnit test i 3 scenarija; provjera vidljivog fokusa pri tome **nije** pala iako je fokus bio sakriven, pa je test popravljen i ponovo se provjerava |
 | `51465493231` | test za nalaz 44 (samo Moodle 5.3) | palo svih 6 stranica |
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
@@ -87,8 +90,7 @@ Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod ni
 
 ## Nije testirano
 
-- Vlastite boje pozadine iz postavki u tamnom načinu (tekst tada ostaje svijetao).
-- Izgled: snimke ekrana iz CI-ja niko nije pregledao; tipkovnica i čitač ekrana nisu provjereni.
+- Izgled: snimke su pregledane 24.12.2026. i ocijenjene kao nedovoljne (jednolični blokovi, neuredni razmaci, goli Moodle izgled); dizajn se radi iznova. čitač ekrana nije provjeren. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; vidljiv fokus još nije dokazan, a ostatak stranice nije provjeren.
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
 - Učitavanje vlastitih slika pozadine i fontova kroz preglednik (font je provjeren samo u stylesheetu).

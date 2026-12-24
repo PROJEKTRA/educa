@@ -341,8 +341,11 @@ JS;
 return (function() {
     var look = function(element) {
         var style = window.getComputedStyle(element);
-        return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.boxShadow, style.backgroundColor,
-            style.borderColor, style.textDecorationLine].join('|');
+        // The colours of an outline or a border that is not drawn follow the text and say nothing about the focus.
+        var outline = style.outlineStyle === 'none' || style.outlineWidth === '0px' ? '' :
+            [style.outlineStyle, style.outlineWidth, style.outlineColor].join(' ');
+        var border = style.borderStyle === 'none' || style.borderWidth === '0px' ? '' : style.borderColor;
+        return [outline, border, style.boxShadow, style.backgroundColor, style.textDecorationLine].join('|');
     };
     var radios = {};
     var selector = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]';
