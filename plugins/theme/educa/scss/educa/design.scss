@@ -16,7 +16,7 @@
     src: url("[[font:theme|nunito-latin.woff2]]") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
 }
-$educa-glow: rgba($educa-accent, 0.72);
+$educa-glow: rgba($educa-accent, 0.9);
 $educa-middle: mix(#000012, $primary, 42%);
 $educa-end: mix(#000012, $primary, 12%);
 
@@ -29,18 +29,21 @@ $educa-end: mix(#000012, $primary, 12%);
     --educa-brand-soft: #{mix(#fff, $primary, 91%)};
     --educa-accent: #{$educa-accent};
     --educa-accent-deep: #{$educa-accent-deep};
+    --educa-on-accent: #{$educa-on-accent};
+    --educa-accent-soft: #{mix(#fff, $educa-accent, 68%)};
+    --educa-accent-ink: #{$educa-accent-deep};
     --educa-ink: #050b1f;
     --educa-ink-2: #11204a;
     --educa-heading: #06122b;
     --educa-text: #414c61;
     --educa-line: #dde4ed;
-    --educa-mist: #f3f7f9;
+    --educa-mist: #{mix(#fff, $educa-accent, 86%)};
     --educa-surface: #fff;
     --educa-go: #0a6b60;
     --educa-radius: 0.875rem;
     --educa-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --educa-lift: 0 1.75rem 3rem -1.5rem rgba(3, 9, 30, 0.42);
-    --educa-glow: radial-gradient(46rem 26rem at 100% 108%, #{$educa-glow}, transparent 72%);
+    --educa-glow: radial-gradient(62rem 38rem at 100% 112%, #{$educa-glow}, transparent 74%);
     --educa-hero-paint:
         var(--educa-glow),
         linear-gradient(108deg, rgba(0, 0, 18, 0.95), #{rgba($educa-middle, 0.88)} 52%, #{rgba($educa-end, 0.8)});
@@ -48,6 +51,8 @@ $educa-end: mix(#000012, $primary, 12%);
 }
 
 [data-bs-theme="dark"] {
+    --educa-accent-soft: #{rgba($educa-accent, 0.2)};
+    --educa-accent-ink: #{mix(#fff, $educa-accent, 30%)};
     --educa-brand-text: #{mix(#fff, $primary, 52%)};
     --educa-brand-soft: rgba(255, 255, 255, 0.09);
     --educa-heading: #f3f7fd;
@@ -60,8 +65,8 @@ $educa-end: mix(#000012, $primary, 12%);
 }
 
 ::selection {
-    background: var(--educa-brand);
-    color: #fff;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
 }
 
 h1,
@@ -79,6 +84,7 @@ h3,
 
 // Regions. Full width regions let the backgrounds of the blocks reach the edges and keep their content in one column.
 .educa-region {
+    /* stylelint-disable-next-line length-zero-no-unit */
     --educa-gutter: 0rem;
     --educa-space: 2.5rem;
     --educa-title: 1.75rem;
@@ -87,7 +93,7 @@ h3,
 .educa-region--fullwidth-top,
 .educa-region--fullwidth-bottom {
     --educa-gutter: max(1.25rem, calc((100% - 77.5rem) / 2));
-    --educa-space: clamp(3.5rem, 2rem + 5vw, 6.5rem);
+    --educa-space: clamp(3rem, 2rem + 3.4vw, 5rem);
     --educa-title: clamp(1.875rem, 1.25rem + 2.2vw, 2.875rem);
     padding: 0;
 

@@ -1,3 +1,5 @@
+/* stylelint-disable declaration-no-important */
+
 // Header. The parts of a style are classes of the page, see theme_educa_header_styles().
 :root {
     --educa-bar: #{$navbar-height};
@@ -70,6 +72,29 @@
     }
 }
 
+.navbar.fixed-top .educa-contacts__button,
+.educa-footer:not(.educa-footer--3, .educa-footer--4, .educa-footer--7, .educa-footer--9) .btn-primary {
+    border-color: var(--educa-accent);
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+
+    &:hover,
+    &:focus {
+        border-color: #fff;
+        background: #fff;
+        color: #06122b;
+    }
+}
+
+.navbar.fixed-top .educa-contacts__button {
+    &:hover,
+    &:focus {
+        border-color: #06122b;
+        background: #06122b;
+        color: #fff;
+    }
+}
+
 // The full width regions and the footer reach the edges of the window; the content keeps its distance.
 @media (min-width: 768px) {
     #page.drawers {
@@ -102,7 +127,7 @@
         padding: 0 1.125rem;
         border-radius: 50rem;
         list-style: none;
-        background: var(--educa-brand-soft);
+        background: var(--educa-accent-soft);
         color: var(--educa-heading);
         font-weight: 800;
         cursor: pointer;
@@ -176,8 +201,8 @@
         width: 2.375rem;
         height: 2.375rem;
         padding: 0;
-        background: var(--educa-brand);
-        color: #fff;
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
     }
 }
 
@@ -224,13 +249,13 @@
         .educa-find {
             width: 3rem;
             height: 3rem;
-            background: var(--educa-brand);
-            color: #fff;
+            background: var(--educa-accent);
+            color: var(--educa-on-accent);
 
             &:hover,
             &:focus {
-                background: var(--educa-brand-deep);
-                color: #fff;
+                background: #fff;
+                color: #06122b;
             }
         }
     }
@@ -273,6 +298,7 @@
         .navbar.fixed-top {
             flex-direction: column;
             align-items: stretch;
+            padding-inline: 0;
 
             > .container-fluid {
                 flex: 0 0 auto;
@@ -283,13 +309,13 @@
         .educa-strip {
             display: block;
             flex: 0 0 42px;
-            background: var(--educa-ink);
-            color: #fff;
+            background: var(--educa-accent);
+            color: var(--educa-on-accent);
             font-size: 0.9375rem;
-            font-weight: 600;
+            font-weight: 700;
 
             a {
-                color: #fff;
+                color: inherit;
             }
         }
 
@@ -310,6 +336,7 @@
     }
 
     .educa-bar-strippaint .educa-strip {
+        color: #fff;
         background: linear-gradient(90deg, #{mix(#000012, $primary, 72%)}, var(--educa-brand));
     }
     // The menu in a row of its own.
@@ -462,8 +489,8 @@
     }
 
     .educa-cats summary {
-        background: rgba(255, 255, 255, 0.16);
-        color: #fff;
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
     }
 }
 
@@ -792,17 +819,22 @@
     .educa-footer__call {
         margin: calc(-1 * #{"clamp(3rem, 6vw, 5rem)"}) calc(50% - 50vw) #{"clamp(2.5rem, 5vw, 4rem)"};
         padding: 2.75rem #{"max(1.25rem, calc((100vw - 82rem) / 2))"};
-        background: linear-gradient(100deg, var(--educa-brand-deep), var(--educa-brand));
+        background: var(--educa-accent);
+
+        .educa-footer__call-text {
+            color: var(--educa-on-accent);
+        }
 
         .btn {
-            border-color: #fff;
-            background: #fff;
-            color: #06122b;
+            border-color: var(--educa-on-accent);
+            background: var(--educa-on-accent);
+            color: var(--educa-accent);
 
             &:hover,
             &:focus {
-                background: #06122b;
-                color: #fff;
+                border-color: #fff;
+                background: #fff;
+                color: #06122b;
             }
         }
     }
@@ -815,11 +847,12 @@
 .educa-footer--9 {
     --educa-heading: #06122b;
     --educa-line: #d5deea;
-    background-color: #f3f7f9;
-    color: #414c61;
+    background-color: #{mix(#fff, $educa-accent, 80%)};
+    color: #3a465c;
 
     .educa-footer__social a {
-        background: #e1e9f2;
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
     }
 }
 
@@ -882,12 +915,6 @@
 
     .educa-footer__social a {
         background: rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-primary {
-        border-color: #fff;
-        background: #fff;
-        color: #06122b;
     }
 }
 
@@ -998,7 +1025,7 @@
 .educa-footer--10 {
     background-color: #000012;
     background-image:
-        radial-gradient(60rem 26rem at 50% 118%, #{rgba($educa-accent, 0.62)}, transparent 70%),
+        radial-gradient(70rem 34rem at 50% 118%, #{rgba($educa-accent, 0.95)}, transparent 72%),
         radial-gradient(80rem 40rem at 50% 128%, var(--educa-brand), transparent 72%);
 
     .educa-footer__call {

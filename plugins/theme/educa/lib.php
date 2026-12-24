@@ -80,9 +80,10 @@ function theme_educa_get_pre_scss($theme): string {
     if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
         // The second colour also leads the gradients of the design.
         $scss .= '$secondary: ' . $colour . ";\n" . '$educa-accent: ' . $colour . ";\n"
-            . '$educa-accent-deep: mix(#000012, ' . $colour . ", 40%);\n";
+            . '$educa-accent-deep: mix(#000012, ' . $colour . ", 58%);\n"
+            . '$educa-on-accent: ' . (theme_educa_text_colour($colour) === '#ffffff' ? '#ffffff' : '#06122b') . ";\n";
     } else {
-        $scss .= '$educa-accent: #85ced1; $educa-accent-deep: #0a5866;' . "\n";
+        $scss .= '$educa-accent: #85ced1; $educa-accent-deep: #0a5866; $educa-on-accent: #06122b;' . "\n";
     }
     $scss .= '$navbar-height: ' . theme_educa_header_height($theme) . "px !default;\n";
     $fallback = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -622,7 +623,8 @@ function theme_educa_get_setting_scss($theme): string {
  */
 function theme_educa_category_menu(): string {
     $lines = '';
-    foreach (array_slice(core_course_category::get(0)->get_children(), 0, 20) as $category) {
+    // The top is asked for directly: get(0) stops the page for visitors who may not browse the courses.
+    foreach (array_slice(core_course_category::top()->get_children(), 0, 20) as $category) {
         // In a custom menu line "|" separates the parts and leading hyphens give the depth.
         $name = trim(str_replace(['|', "\r", "\n"], ' ', $category->name), ' -');
         if ($name !== '') {

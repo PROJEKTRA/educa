@@ -44,8 +44,8 @@
     z-index: 1;
     padding: 0.3125rem 0.875rem;
     border-radius: 50rem;
-    background: #fff;
-    color: #06122b;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
     font-size: 0.875rem;
     font-weight: 800;
 }
@@ -597,8 +597,8 @@
     height: 5.5rem;
     margin: -2.75rem 0 0 -2.75rem;
     border-radius: 50%;
-    background: #fff;
-    color: #06122b;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
     font-size: 1.5rem;
     transition: transform 0.4s var(--educa-ease);
 }
