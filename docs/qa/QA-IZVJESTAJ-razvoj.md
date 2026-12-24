@@ -66,7 +66,7 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 46 | Natpis prekidača „Edit mode“ taman na tamnom obojenom zaglavlju (nova postavka, samo 5.3) | srednja | boja natpisa prati zaglavlje | `settings.feature` | zatvoren |
 | 47 | Svijetla glavna boja (npr. žuta) davala je bijeli tekst na svijetloj podlozi i nečitljive linkove; na nekim srednjim tonovima druge boje tamni tekst je imao kontrast ispod 4,5 | srednja | tema računa boju teksta i čitljiv oblik glavne boje | `theme_test::test_text_on_own_colours`; uz to 20.000 nasumičnih boja, bez vrijednosti ispod 4,5 | popravljen, čeka CI |
 | 48 | Bijeli tekst na tirkiznom kraju prelaza (brojači, podnožje 5, prednosti u uvodnoj slici) imao je slab kontrast | srednja | mirniji prelaz iza teksta, tamniji donji dio slike | nema automatskog testa: axe ne mjeri kontrast na prelazima; pregledano na snimkama | popravljen |
-| 49 | Tabela poređenja je na telefonu bila odsječena na preporučenoj koloni | srednja | naziv reda stoji iznad vrijednosti, sve kolone stanu na ekran | snimka na 390 px; provjera rasporeda demo stranica u `demo.feature` | popravljen, čeka CI |
+| 49 | Tabela poređenja je na telefonu bila odsječena na preporučenoj koloni | srednja | naziv reda stoji iznad vrijednosti, sve kolone stanu na ekran | provjera rasporeda u Behatu javlja odsječenu tabelu (`comparison cut off`) | popravljen, čeka CI |
 | 50 | Slika objave je na listi bloga pokrivala link na komentare | niska | link stoji na kraju kartice | `pages.feature` snima stranicu | popravljen, čeka CI |
 
 ## Napomena o povjerenom sadržaju
