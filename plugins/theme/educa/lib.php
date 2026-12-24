@@ -94,7 +94,7 @@ function theme_educa_get_extra_scss($theme): string {
  * @return bool
  */
 function theme_educa_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
-    $images = ['backgroundimage', 'loginbackgroundimage', 'headingimage'];
+    $images = ['backgroundimage', 'loginbackgroundimage', 'headingimage', 'footerlogo'];
     $areas = array_merge($images, array_keys(theme_educa_font_families()));
     if ($context->contextlevel != CONTEXT_SYSTEM || !in_array($filearea, $areas, true)) {
         send_file_not_found();
@@ -224,10 +224,11 @@ function theme_educa_footer_html($theme): string {
     $menu = theme_educa_footer_menu($theme);
     $backtotop = !empty($theme->settings->backtotop);
     $contacts = theme_educa_contacts_html($theme, 'footer');
-    if ($text === '' && $links === '' && $columns === '' && $menu === '' && $contacts === '' && !$backtotop) {
+    $logo = theme_educa_footer_logo($theme);
+    if ($logo === '' && $text === '' && $links === '' && $columns === '' && $menu === '' && $contacts === '' && !$backtotop) {
         return '';
     }
-    $html = $columns . $menu . $contacts;
+    $html = $logo . $columns . $menu . $contacts;
     $html .= $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
     $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
     if ($backtotop) {
@@ -236,6 +237,68 @@ function theme_educa_footer_html($theme): string {
     }
     $class = 'educa-footer container-fluid' . ($html === $contacts ? ' educa-footer--contacts-only' : '');
     return html_writer::div($html, $class);
+}
+
+/**
+ * The logo of the footer, named after the site.
+ *
+ * @param theme_config $theme The theme.
+ * @return string HTML, empty when no logo is uploaded.
+ */
+function theme_educa_footer_logo($theme): string {
+    global $SITE;
+
+    $url = $theme->setting_file_url('footerlogo', 'footerlogo');
+    if (empty($url)) {
+        return '';
+    }
+    $name = format_string($SITE->fullname, true, ['context' => context_system::instance()]);
+    $attributes = ['src' => $url, 'alt' => html_entity_decode($name, ENT_QUOTES), 'class' => 'educa-footer__logo'];
+    return html_writer::empty_tag('img', $attributes);
+}
+
+/**
+ * The styles of a coloured top bar. The text colour is computed, and the menus that open from the bar keep their own.
+ *
+ * @param string $colour Colour chosen by the administrator.
+ * @return string Empty when it is not a hex colour.
+ */
+function theme_educa_header_scss(string $colour): string {
+    if (!preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
+        return '';
+    }
+    $text = theme_educa_text_colour($colour);
+    $stroke = rawurlencode($text);
+    $icon = "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='{$stroke}' "
+        . "stroke-linecap='round' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e";
+    return <<<SCSS
+.navbar.fixed-top {
+    background-color: {$colour} !important;
+    color: {$text};
+    .navbar-brand,
+    .primary-navigation .nav-link:not(.dropdown-item),
+    .primary-navigation .mds-nav-pill:not(.dropdown-item),
+    #usernavigation .nav-link:not(.dropdown-item),
+    .usermenu > .login a,
+    .usermenu .dropdown-toggle,
+    .educa-contacts__link,
+    .divider {
+        color: {$text} !important;
+    }
+    .primary-navigation .nav-link:not(.dropdown-item),
+    .primary-navigation .mds-nav-pill:not(.dropdown-item),
+    #usernavigation .nav-link:not(.dropdown-item) {
+        background-color: transparent !important;
+        &:hover { text-decoration: underline; }
+        &:focus-visible { outline: 2px solid {$text}; outline-offset: -2px; box-shadow: none; }
+        &.active, &[aria-current] { border-bottom-color: {$text}; text-decoration: underline; }
+    }
+    .navbar-toggler-icon { background-image: url("{$icon}"); }
+    .educa-contacts__button { border-color: {$text}; }
+    .dropdown-menu, .popover-region-container { color: var(--bs-body-color, #{\$body-color}); }
+}
+
+SCSS;
 }
 
 /**
@@ -490,6 +553,7 @@ function theme_educa_get_setting_scss($theme): string {
             . "rgba(0, 0, 0, 0.55)), url(\"{$image}\") center / cover; }\n";
         $scss .= "#page-header h1, #page-header a:not(.dropdown-item), #page-header .breadcrumb-item { color: #fff; }\n";
     }
+    $scss .= theme_educa_header_scss(trim((string) ($theme->settings->headercolour ?? '')));
     $scss .= theme_educa_login_scss((string) ($theme->settings->loginposition ?? ''));
     $scss .= empty($theme->settings->coursegrid) ? '' : theme_educa_course_grid_scss();
     if (!empty($theme->settings->breadcrumbcaps)) {

@@ -455,4 +455,45 @@ final class theme_test extends \advanced_testcase {
         // The whole stylesheet still compiles with them.
         $this->assertStringContainsString('min(18rem, 100%)', \theme_config::load('educa')->get_css_content());
     }
+
+    /**
+     * The colour of the top bar brings a readable text colour, and nothing but a hex colour gets into the styles.
+     */
+    public function test_header_colour(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertSame('', theme_educa_header_scss(''));
+        $this->assertSame('', theme_educa_header_scss('red; } body {'));
+        $this->assertStringContainsString('color: #ffffff', theme_educa_header_scss('#102030'));
+        $this->assertStringContainsString('color: #000000', theme_educa_header_scss('#ffe08a'));
+
+        set_config('headercolour', '#102030', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+        $this->assertMatchesRegularExpression('/\.navbar\.fixed-top\s*\{\s*background-color:\s*#102030\s*!important/', $css);
+    }
+
+    /**
+     * The uploaded logo stands in the footer, named after the site.
+     */
+    public function test_footer_logo(): void {
+        global $CFG, $SITE;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertSame('', theme_educa_footer_logo(\theme_config::load('educa')));
+
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_system::instance()->id,
+            'component' => 'theme_educa',
+            'filearea' => 'footerlogo',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'logo.png',
+        ], 'logo');
+        set_config('footerlogo', '/logo.png', 'theme_educa');
+        $html = theme_educa_footer_html(\theme_config::load('educa'));
+        $this->assertStringContainsString('/theme_educa/footerlogo/', $html);
+        $this->assertStringContainsString('alt="' . s($SITE->fullname) . '"', $html);
+    }
 }

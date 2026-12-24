@@ -61,3 +61,20 @@ Feature: Layout settings of Educa
     And the Educa courses are side by side
     And I visit "/course/search.php?search=Short"
     And the Educa courses are side by side
+
+  Scenario Outline: The colour of the top bar keeps everything on it readable
+    Given the following config values are set as admin:
+      | headercolour  | <colour>          | theme_educa |
+      | headeremail   | info@example.com  | theme_educa |
+      | headerctatext | All courses       | theme_educa |
+      | headerctaurl  | /course/index.php | theme_educa |
+    And the Educa theme caches are reset
+    When I log in as "admin"
+    Then the Educa top bar has the background "<background>"
+    And the Educa main menu shows "Home"
+    And the Educa theme page has no layout or accessibility defects
+
+    Examples:
+      | colour  | background         |
+      | #102030 | rgb(16, 32, 48)    |
+      | #ffe08a | rgb(255, 224, 138) |

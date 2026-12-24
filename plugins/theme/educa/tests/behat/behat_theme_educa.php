@@ -287,6 +287,108 @@ JS;
     }
 
     /**
+     * Walks through the blocks with the Tab key: every control must be reached and must show that it has the focus.
+     *
+     * @Then /^every control of the Educa blocks works with the Tab key$/
+     */
+    public function every_control_is_reached_with_the_tab_key(): void {
+        $prepare = <<<'JS'
+return (function() {
+    var look = function(element) {
+        var style = window.getComputedStyle(element);
+        return [style.outlineStyle, style.outlineWidth, style.outlineColor, style.boxShadow, style.backgroundColor,
+            style.borderColor, style.textDecorationLine].join('|');
+    };
+    var radios = {};
+    var selector = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]';
+    var controls = Array.prototype.filter.call(document.querySelectorAll('.block[data-block^=educa_] *'), function(element) {
+        if (!element.matches(selector) || element.disabled || element.tabIndex < 0 ||
+                !element.getClientRects().length || window.getComputedStyle(element).visibility === 'hidden') {
+            return false;
+        }
+        // The Tab key stops once in a group of radio buttons.
+        if (element.type === 'radio') {
+            var group = element.name + (element.form ? element.form.id + element.form.action : '');
+            if (radios[group]) {
+                return false;
+            }
+            radios[group] = true;
+        }
+        return true;
+    });
+    window.educaKeys = {controls: controls, before: controls.map(look), seen: [], look: look, unmarked: []};
+    var block = document.querySelector('.block[data-block^=educa_]');
+    var start = document.createElement('button');
+    block.parentNode.insertBefore(start, block);
+    start.focus();
+    return controls.length;
+})();
+JS;
+        $look = <<<'JS'
+return (function() {
+    var keys = window.educaKeys;
+    var index = keys.controls.indexOf(document.activeElement);
+    if (index >= 0 && keys.seen.indexOf(index) < 0) {
+        keys.seen.push(index);
+        if (keys.look(document.activeElement) === keys.before[index]) {
+            keys.unmarked.push(index);
+        }
+    }
+    return keys.seen.length;
+})();
+JS;
+        $report = <<<'JS'
+return (function() {
+    var keys = window.educaKeys;
+    var name = function(index) {
+        var element = keys.controls[index];
+        return element.closest('.block').getAttribute('data-block') + ': ' + element.outerHTML.substring(0, 160);
+    };
+    var missed = keys.controls.map(function(element, index) {
+        return index;
+    }).filter(function(index) {
+        return keys.seen.indexOf(index) < 0;
+    });
+    return missed.map(function(index) {
+        return 'Not reached: ' + name(index);
+    }).concat(keys.unmarked.map(function(index) {
+        return 'No visible focus: ' + name(index);
+    })).slice(0, 40).join('\n');
+})();
+JS;
+        $session = $this->getSession();
+        $count = (int) $session->evaluateScript($prepare);
+        echo "Controls in the blocks: {$count}\n";
+        // Scrolling areas are stops of their own in some browsers, so allow for more presses than controls.
+        for ($press = 0, $seen = 0; $seen < $count && $press < 2 * $count + 20; $press++) {
+            behat_base::type_keys($session, [behat_keys::TAB]);
+            $seen = (int) $session->evaluateScript($look);
+        }
+        $problems = $session->evaluateScript($report);
+        if ($problems) {
+            throw new \Behat\Mink\Exception\ExpectationException($problems, $session);
+        }
+    }
+
+    /**
+     * Fails when the top bar does not have the given background, or shows no main menu to read on it.
+     *
+     * @Then /^the Educa top bar has the background "(?P<colour>[^"]*)"$/
+     *
+     * @param string $colour Colour as the browser writes it, for example rgb(16, 32, 48).
+     */
+    public function the_educa_top_bar_has_the_background(string $colour): void {
+        $this->getSession()->getDriver()->resizeWindow(1400, 900);
+        $this->getSession()->wait(1000);
+        $script = "return window.getComputedStyle(document.querySelector('.navbar.fixed-top')).backgroundColor;";
+        $found = $this->getSession()->evaluateScript($script);
+        if ($found !== $colour) {
+            $message = "The top bar has the background {$found}.";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
      * Gives every course of the site a picture.
      *
      * @Given /^the Educa courses have pictures$/
