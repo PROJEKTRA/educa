@@ -664,6 +664,37 @@ return (function() {
             found.push('not as wide as the page: ' + element.className);
         }
     });
+    // The logo, the title and the content share one edge; on a phone the margin is 20 pixels.
+    var left = function(selector) {
+        var element = document.querySelector(selector);
+        return element && element.getBoundingClientRect().width > 1 ? element.getBoundingClientRect().left : null;
+    };
+    var wide = ['.path-blog', '.pagelayout-coursecategory', '#page-course-search'].map(function(page) {
+        return 'body.educa-header-1' + page;
+    }).join(', ');
+    if (window.innerWidth > 1200 && document.querySelector(wide) && Math.abs(left('.navbar-brand') - left('#page-header h1')) > 2) {
+        found.push('title beside the logo: ' + left('#page-header h1') + ' and ' + left('.navbar-brand'));
+    }
+    if (window.innerWidth < 768 && document.querySelector('body.educa-band') && Math.abs(left('#region-main') - 20) > 2) {
+        found.push('margin of the content: ' + left('#region-main'));
+    }
+    document.querySelectorAll('.coursebox:not(.collapsed) .coursename').forEach(function(name) {
+        var room = name.getBoundingClientRect().left - name.closest('.coursebox').getBoundingClientRect().left;
+        if (room < 16) {
+            found.push('course card without room: ' + room);
+        }
+    });
+    // A row that does not scroll fills its place or stands in the middle of it.
+    document.querySelectorAll('.educa-region--fullwidth-top [class*="__track"]:not(.educa-users__track)').forEach(function(track) {
+        if (track.children.length && track.scrollWidth <= track.clientWidth + 1) {
+            var box = track.getBoundingClientRect();
+            var before = track.firstElementChild.getBoundingClientRect().left - box.left;
+            var after = box.right - track.lastElementChild.getBoundingClientRect().right;
+            if (Math.abs(before - after) > 10) {
+                found.push('row not in the middle: ' + track.className + ' ' + before + ' and ' + after);
+            }
+        }
+    });
     // The box of a comparison may scroll, but on a phone nobody would find the hidden columns.
     document.querySelectorAll('.educa-compare__scroll').forEach(function(box) {
         if (box.scrollWidth > box.clientWidth + 1) {

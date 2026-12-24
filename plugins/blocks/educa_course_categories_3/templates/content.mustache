@@ -39,7 +39,7 @@
             <a class="educa-categories__card" href="{{url}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>
                 {{#icon}}<span class="educa-categories__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
                 <h3 class="h5">{{{name}}}</h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#body}}<span>{{count}}</span>{{/body}}
+                {{#body}}<span>{{#str}}card_courses, local_educacore, {{count}}{{/str}}</span>{{/body}}
             </a>
         {{/category}}{{/items}}
     </div>

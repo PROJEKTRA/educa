@@ -258,7 +258,7 @@
             left: auto;
             right: calc(50% - 50vw + var(--educa-band-shift));
             width: 38vw;
-            background: var(--educa-art) center / 56rem;
+            background: var(--educa-art) right 0 top 0 / auto 300%;
             -webkit-mask-image: linear-gradient(90deg, transparent, #000 85%);
             mask-image: linear-gradient(90deg, transparent, #000 85%);
             opacity: 0.9;
@@ -306,9 +306,19 @@
     }
 }
 
+// The tiles of the artwork are cut at their joints: two rows in the large band, one in the small one.
+.educa-band-small #page-header::after {
+    background-size: auto 600%;
+}
+
+// On a phone the title and the content share one margin.
 @media (max-width: 767.98px) {
+    #page.drawers #topofscroll.main-inner {
+        padding-inline: 1.25rem;
+    }
+
     .educa-band #page-header > div {
-        padding-inline: 0.75rem;
+        padding-inline: 0;
     }
 }
 
@@ -398,10 +408,12 @@
 }
 
 // Pages with cards need more room than the reading width of Moodle.
-body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic),
+body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic, .pagelayout-frontpage),
 body#page-course-search {
+    // 46 pixels are the padding of Moodle on both sides: the content starts below the logo.
     #page.drawers #topofscroll {
-        max-width: #{"min(77.5rem, calc(100% - 2.5rem))"};
+        width: 100%;
+        max-width: calc(77.5rem + 46px);
     }
 
     .drawer.drawer-right,
@@ -1190,6 +1202,39 @@ body:not(.editing).educa-coursepage-3 .course-content {
     }
 }
 
+// The introduction stands at the edge of the content, not in the middle of a wide page.
+.path-mod #page.drawers .activity-header {
+    margin-inline: 0 !important;
+}
+
+// Moodle addresses the lists of the front page with an id and gives their cards too little room.
+#page :is(#frontpage-available-course-list, #frontpage-course-list) .coursebox {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    border-color: var(--educa-line);
+    border-radius: var(--educa-radius);
+}
+
+#page .simplesearchform.mform {
+    padding-inline: 0;
+}
+
+// Titles of lists keep their distance from the field above and the cards below.
+#page-course-search #region-main h2 {
+    margin-block: 1.75rem 1rem;
+}
+
+#frontpage-available-course-list > h2,
+#frontpage-course-list > h2,
+#page-enrol-index #region-main h2 {
+    margin-bottom: 1rem;
+}
+
+// A row of actions starts where the content starts. Rows of columns bring a margin of their own.
+#region-main .tertiary-navigation.container-fluid:not(.full-width-bottom-border):not(:has(> .row)) {
+    padding-inline: 0;
+}
+
 // Enrolment: the course as one large card.
 #page-enrol-index .generalbox.info {
     padding: 0 !important;
@@ -1301,6 +1346,26 @@ body:not(.editing).educa-coursepage-3 .course-content {
     .page-header-image img,
     .page-header-image .userinitials {
         border: 0.25rem solid #fff;
+    }
+}
+
+// Text and buttons in the title band follow its colours.
+.educa-band #page-header {
+    .btn:not([class*="btn-secondary"]),
+    .header-button-group a {
+        color: inherit;
+    }
+
+    .btn-secondary {
+        border-color: transparent;
+        background: var(--educa-surface);
+        color: var(--educa-heading);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .userprofile .profile_tree {
+        column-count: 1;
     }
 }
 

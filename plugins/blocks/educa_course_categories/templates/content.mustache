@@ -37,7 +37,7 @@
         {{#categories}}
             <a class="educa-categories__card" href="{{url}}" {{#color_overlay}}style="--educa-color: {{color_overlay}};"{{/color_overlay}} data-educa-item>
                 <h3 class="h5">{{{name}}}</h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-                {{#body}}<span>{{count}}</span>{{/body}}
+                {{#body}}<span>{{#str}}card_courses, local_educacore, {{count}}{{/str}}</span>{{/body}}
             </a>
         {{/categories}}
     </div>

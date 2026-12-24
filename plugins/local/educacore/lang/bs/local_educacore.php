@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['appearance'] = 'Izgled';
 $string['card_activities'] = 'Aktivnosti: {$a}';
+$string['card_courses'] = 'Kursevi: {$a}';
 $string['card_participants'] = 'Polaznici: {$a}';
 $string['card_ratingtext'] = 'Ocjena {$a->average} od 5, broj ocjena: {$a->count}';
 $string['cssclass'] = 'Vlastita CSS klasa';

@@ -679,7 +679,7 @@ function theme_educa_course_grid_scss(): string {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(#{"min(18rem, 100%)"}, 1fr));
     gap: 1.75rem;
-    > .coursebox { margin: 0; }
+    > .coursebox { margin: 0 !important; }
     // The picture stands on top of the card; a course without a picture gets a part of the artwork.
     > .coursebox:not(.collapsed) {
         overflow: hidden;
