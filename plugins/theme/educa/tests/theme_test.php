@@ -170,6 +170,23 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The footer colour is refused when the text colour could not be computed from it.
+     */
+    public function test_footer_colour_takes_hex_only(): void {
+        global $CFG;
+        require_once($CFG->libdir . '/adminlib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $setting = admin_get_root(true, true)->locate('themesettingeduca')->settings->footercolour;
+        foreach (['', '#fff', '#102030'] as $value) {
+            $this->assertTrue($setting->validate($value), $value);
+        }
+        foreach (['red', 'rgb(1, 2, 3)', '#12345', '#fff; }'] as $value) {
+            $this->assertNotTrue($setting->validate($value), $value);
+        }
+    }
+
+    /**
      * The link to the top and the hidden breadcrumb appear only when they are switched on.
      */
     public function test_back_to_top_and_breadcrumb(): void {

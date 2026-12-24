@@ -1,16 +1,16 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 23.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 212 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 38 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
-| Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera | prolazi |
-| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; na Moodleu 5.3 s PostgreSQL p95 = 134 ms, 0 grešaka |
+| Unit i integracijski testovi (PHPUnit) | 215 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| End-to-end (Behat) | 49 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
+| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 137 do 237 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
 | Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
@@ -32,7 +32,7 @@ Stanje: 23.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 12 | Nepotpuna adresa u meniju podnožja ili na pločici (npr. `https://`) rušila je svaku stranicu s podnožjem, i administraciju | visoka | adresa koju Moodle ne može pročitati se preskače | `test_footer_menu_and_tiles` | zatvoren |
 | 13 | Pločice Dashboarda pojavljivale su se i na stranici Poruka | srednja | prikazuju se samo na `my-index` | Behat | zatvoren |
 | 14 | Uz sliku zaglavlja stavke padajućih menija u zaglavlju bile su bijele na bijelom | srednja | pravilo ne obuhvata `.dropdown-item` | `test_setting_styles` | zatvoren |
-| 15 | Boja podnožja zadana imenom snimala se, a nije djelovala | niska | polje prima samo hex zapis | nema zasebnog testa | zatvoren pregledom koda |
+| 15 | Boja podnožja zadana imenom snimala se, a nije djelovala | niska | polje prima samo hex zapis | `theme_test.php` (dodan naknadno) | zatvoren |
 | 16 | Blokovi: bijeli tekst na bijelom (tamni blokovi), tekst preko slika bez kontrasta, veze i kontrole bez imena, slike šire od telefona, prazni naslovi | srednja | ispravke u šablonima i CSS-u; tekst preko slika dobio je tamni veo | axe i provjera širine u Behatu, test svih blokova | zatvoren |
 | 17 | Upiti nad bazom rasli su s brojem kurseva, korisnika, kategorija i slika | srednja | podaci se čitaju skupno | `query_budget_test.php` | zatvoren |
 | 18 | Stil teme za `.educa-section` poništavao je bijele kartice i razmake pojedinih blokova | niska | pravilo teme ima nulti prioritet (`:where`) | vizualno nije provjereno | zatvoren |
@@ -61,7 +61,7 @@ Stanje: 23.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 41 | Kad su upisani samo kontakti, na širokom ekranu ostajao je prazan pojas podnožja | niska | takvo podnožje se na širokom ekranu ne prikazuje | Behat, `theme_test.php` | zatvoren |
 | 42 | U mreži kurseva slika je stajala pored teksta i stiskala ga | niska | slika je iznad teksta | Behat | zatvoren |
 | 43 | Dva uzastopna vraćanja iste kopije s drugog sajta u isti kurs udvajala su blokove s izborima | niska | vraćeni blok pamti iz čega je nastao | `backup_test.php` | zatvoren |
-| 44 | Uz uključen tamni način Moodlea 5.3 tekst u karticama blokova bio je nečitljiv (svijetao tekst na bijeloj pozadini, kontrast 1,3) | visoka | pozadine kartica prate boju teme; u svijetlom načinu ostaju kao prije | `darkmode.feature` (svi blokovi, axe; pao na 5.3 prije popravke) | čeka CI |
+| 44 | Uz uključen tamni način Moodlea 5.3 tekst u karticama blokova bio je nečitljiv (svijetao tekst na bijeloj pozadini, kontrast 1,3) | visoka | pozadine kartica prate boju teme; u svijetlom načinu ostaju kao prije | `darkmode.feature` (svi blokovi, axe; pao na 5.3 prije popravke) | zatvoren |
 
 ## Napomena o povjerenom sadržaju
 
@@ -69,13 +69,20 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51429337154` na commitu `39b3842` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. Poslije toga su dodane tri postavke (kontakt u zaglavlju, položaj prijave, mreža kurseva); njihov `full` run još nije završen.
+`full` run `51478219155` na commitu `edddd8d` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Commiti poslije `edddd8d` mijenjaju samo dokumentaciju.
 
-Testovi su provjereni i obrnuto: run `51427971174` pokrenuo je testove iz `5b72fa1` protiv koda od prije popravki. Palo je svih 13 novih PHPUnit testova (jedan od njih samo na Moodleu 4.5, kako je i očekivano), a u Behatu scenarij s nastavnikom i 17 provjera stranica sa svim blokovima.
+Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
+
+| Run | Šta je pokrenuto | Rezultat |
+|---|---|---|
+| `51427971174` | testovi za nalaze 19 do 37 na kodu prije popravki | palo 13 PHPUnit testova, scenarij s nastavnikom i 17 stranica s blokovima |
+| `51434686515` | test za nalaz 38 | pao |
+| `51465126813` | testovi za nalaze 39 do 43 | pala 2 PHPUnit testa i 3 scenarija; boju dugmeta (40) tu potvrđuje samo PHPUnit provjera pravila |
+| `51465493231` | test za nalaz 44 (samo Moodle 5.3) | palo svih 6 stranica |
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Nalaz 44 je popravljen i čeka `full` run. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
