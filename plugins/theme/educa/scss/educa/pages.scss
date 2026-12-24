@@ -202,3 +202,724 @@
         }
     }
 }
+
+// Title band: the top of the pages, from edge to edge although the content keeps its column.
+.educa-band {
+    #page {
+        overflow-x: clip;
+    }
+
+    #page.drawers #topofscroll.main-inner {
+        margin-top: 0;
+        padding-top: 0;
+        background: none;
+    }
+
+    #page-header {
+        position: relative;
+        isolation: isolate;
+        max-width: none;
+        margin-bottom: 2rem;
+        padding: 1.75rem 0;
+        color: var(--educa-on-accent);
+        --bs-secondary-color: var(--educa-on-accent);
+
+        &::before,
+        &::after {
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            bottom: 0;
+            left: calc(50% - 50vw);
+            width: 100vw;
+            content: "";
+        }
+
+        &::before {
+            background: var(--educa-accent);
+        }
+
+        &::after {
+            left: auto;
+            right: calc(50% - 50vw);
+            width: 38vw;
+            background: var(--educa-art) center / 56rem;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 85%);
+            mask-image: linear-gradient(90deg, transparent, #000 85%);
+            opacity: 0.9;
+        }
+
+        h1 {
+            max-width: 22ch;
+            margin: 0;
+            color: inherit;
+            font-weight: 900;
+            font-size: #{"clamp(1.625rem, 1.3rem + 1vw, 2.125rem)"};
+            line-height: 1.12;
+            letter-spacing: -0.022em;
+        }
+
+        .breadcrumb {
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .breadcrumb-item,
+        .breadcrumb-item a,
+        .breadcrumb-item::before {
+            color: inherit;
+        }
+    }
+
+    .page-context-header {
+        padding: 0;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .educa-band #page-header > div {
+        padding-inline: 0.75rem;
+    }
+}
+
+.educa-band-large #page-header {
+    padding: #{"clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem)"} 0;
+
+    h1 {
+        font-size: #{"clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem)"};
+    }
+}
+
+// With a picture the text is white on a dark layer.
+.educa-band-pictured #page-header {
+    color: #fff;
+    --bs-secondary-color: #d5deed;
+
+    &::before {
+        background: linear-gradient(90deg, rgba(5, 11, 31, 0.92), rgba(5, 11, 31, 0.55)), var(--educa-band-picture) center / cover;
+    }
+
+    &::after {
+        content: none;
+    }
+}
+
+.educa-band-pictured.educa-band-large #page-header {
+    padding-block: #{"clamp(3.5rem, 2rem + 5vw, 7rem)"};
+}
+
+// Course page 2: the picture stands on the right as a picture of its own.
+.educa-coursepage-2.educa-band-pictured #page-header {
+    color: var(--educa-on-accent);
+    --bs-secondary-color: var(--educa-on-accent);
+
+    &::before {
+        background: var(--educa-accent);
+    }
+
+    &::after {
+        width: 42vw;
+        background: var(--educa-band-picture) center / cover;
+        -webkit-mask-image: none;
+        mask-image: none;
+        clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+        opacity: 1;
+        content: "";
+    }
+}
+
+@media (max-width: 767.98px) {
+    .educa-band #page-header::after {
+        width: 60vw;
+        opacity: 0.35;
+    }
+
+    .educa-coursepage-2.educa-band-pictured #page-header {
+        padding-top: calc(50vw + 1.5rem);
+
+        &::after {
+            top: 0;
+            right: calc(50% - 50vw);
+            bottom: auto;
+            width: 100vw;
+            height: 50vw;
+            clip-path: none;
+            opacity: 1;
+        }
+    }
+}
+
+// Pages with cards need more room than the reading width of Moodle.
+body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic) {
+    #page.drawers #topofscroll {
+        max-width: #{"min(77.5rem, calc(100% - 2.5rem))"};
+    }
+
+    .drawer.drawer-right,
+    .drawer.drawer-right.show {
+        left: auto !important;
+        right: 1rem;
+    }
+}
+
+// Blog. Every entry becomes one card: the boxes Moodle nests inside it are dissolved.
+.path-blog .blog_entry {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 1.75rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-surface);
+    color: var(--educa-text);
+    overflow: hidden;
+
+    .maincontent,
+    .maincontent > .content {
+        display: contents;
+    }
+
+    .side.options {
+        display: none;
+    }
+
+    > .header {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.875rem;
+        order: 2;
+        margin: 0 0 1rem;
+    }
+
+    > .header > * {
+        padding: 0;
+    }
+
+    .left.picture {
+        flex: none;
+        width: auto;
+        margin: 0;
+    }
+
+    .picture img,
+    .picture .userinitials {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .topic {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .subject {
+        font-size: 1.375rem;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+
+        a {
+            color: var(--educa-heading);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .author {
+        margin-top: 0.375rem;
+        font-size: 0.875rem;
+
+        a {
+            color: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+    }
+
+    .attachedimages {
+        order: 1;
+        margin: -1.75rem -1.75rem 1.5rem;
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+    }
+
+    .no-overflow {
+        order: 3;
+    }
+
+    .tag_list,
+    .tags {
+        order: 4;
+        margin-top: 1rem;
+    }
+
+    .commands {
+        order: 5;
+        margin-top: auto;
+        padding-top: 1.25rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+
+        a {
+            color: var(--educa-brand-text);
+        }
+    }
+
+    .audience {
+        order: 6;
+        margin-top: 0.5rem;
+        padding: 0;
+        font-size: 0.8125rem;
+        text-align: start;
+    }
+
+    .maincontent .content > div:not([class]) {
+        order: 7;
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
+    }
+
+    .comment-ctrl,
+    .comment-link {
+        order: 8;
+    }
+}
+
+.path-blog .addbloglink {
+    text-align: start;
+
+    a {
+        display: inline-block;
+        padding: 0.625rem 1.5rem;
+        border-radius: 2rem;
+        background: var(--educa-brand);
+        color: #fff;
+        font-weight: 800;
+        text-decoration: none;
+
+        &:hover {
+            background: var(--educa-brand-deep);
+        }
+    }
+}
+
+.educa-blog-1,
+.educa-blog-2,
+.educa-blog-3,
+.educa-blog-4,
+.educa-blog-5,
+.educa-blog-6 {
+    #region-main [role="main"] {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(19rem, 100%)"}, 1fr));
+        gap: 1.75rem;
+
+        > :not(.blog_entry) {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        > br {
+            display: none;
+        }
+    }
+    // An entry without a picture gets a part of the artwork, each a different one.
+    .blog_entry:not(:has(.attachedimages))::before {
+        order: 1;
+        flex: none;
+        margin: -1.75rem -1.75rem 1.5rem;
+        aspect-ratio: 16 / 9;
+        background: var(--educa-art) 0 0 / 60rem;
+        content: "";
+    }
+
+    .blog_entry:nth-of-type(3n + 1)::before {
+        background-position: -13.7rem -8.6rem !important;
+    }
+
+    .blog_entry:nth-of-type(3n + 2)::before {
+        background-position: -27.4rem -17.2rem !important;
+    }
+
+    .blog_entry .no-overflow .no-overflow,
+    .blog_entry .no-overflow:not(:has(.no-overflow)) {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+
+        &:focus-within {
+            display: block;
+        }
+    }
+}
+
+.educa-blog-2 {
+    #region-main [role="main"] {
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(26rem, 100%)"}, 1fr));
+        gap: 2.25rem;
+    }
+
+    .blog_entry {
+        border: 0;
+        border-radius: 0;
+        background: none;
+        padding: 0;
+
+        .subject {
+            font-size: 1.75rem;
+            font-weight: 900;
+        }
+
+        .attachedimages {
+            margin: 0 0 1.5rem;
+
+            img {
+                aspect-ratio: 4 / 3;
+                border-radius: 1.5rem;
+            }
+        }
+
+        &:not(:has(.attachedimages))::before {
+            margin: 0 0 1.5rem;
+            aspect-ratio: 4 / 3;
+            border-radius: 1.5rem;
+        }
+    }
+}
+
+.educa-blog-4 {
+    #region-main [role="main"] {
+        grid-template-columns: minmax(0, 52rem);
+        justify-content: center;
+        gap: 3rem;
+    }
+
+    .blog_entry {
+        padding: 2.5rem;
+
+        .subject {
+            font-size: #{"clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)"};
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .attachedimages {
+            margin: -2.5rem -2.5rem 2rem;
+
+            img {
+                aspect-ratio: 21 / 9;
+            }
+        }
+
+        .no-overflow {
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        &:not(:has(.attachedimages))::before {
+            margin: -2.5rem -2.5rem 2rem;
+            aspect-ratio: 21 / 9;
+        }
+    }
+}
+
+.educa-blog-5 {
+    #region-main [role="main"] {
+        grid-template-columns: 1fr;
+        gap: 0;
+
+        > .addbloglink {
+            margin-bottom: 1.5rem;
+        }
+    }
+
+    .blog_entry {
+        padding: 1.5rem 0;
+        border-width: 0 0 1px;
+        border-radius: 0;
+        background: none;
+
+        .attachedimages {
+            display: none;
+        }
+
+        > .header {
+            margin-bottom: 0.5rem;
+        }
+
+        .no-overflow,
+        .commands,
+        .tag_list,
+        .audience {
+            margin-inline-start: 3.625rem;
+        }
+
+        .commands {
+            padding-top: 0.75rem;
+        }
+
+        &::before {
+            content: none !important;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .educa-blog-3 {
+        #region-main [role="main"] {
+            grid-template-columns: 1fr;
+        }
+
+        .blog_entry {
+            display: grid;
+            grid-template-columns: 38% 1fr;
+            grid-template-rows: auto auto auto 1fr;
+            column-gap: 2rem;
+            align-items: start;
+            min-height: 18rem;
+
+            > * {
+                grid-column: 2;
+            }
+
+            .no-overflow,
+            .tag_list,
+            .commands,
+            .audience {
+                grid-column: 2;
+            }
+
+            .attachedimages,
+            &:not(:has(.attachedimages))::before {
+                grid-column: 1;
+                grid-row: 1 / span 8;
+                align-self: stretch;
+                aspect-ratio: auto;
+                height: calc(100% + 3.5rem);
+                margin: -1.75rem 0 -1.75rem -1.75rem;
+            }
+
+            .attachedimages img {
+                height: 100%;
+                aspect-ratio: auto;
+            }
+        }
+    }
+
+    .educa-blog-6 .blog_entry:first-of-type,
+    .educa-blog-6 .addbloglink + .blog_entry {
+        grid-column: 1 / -1;
+        padding: 3rem;
+        justify-content: flex-end;
+        min-height: 30rem;
+        background: var(--educa-ink);
+        color: #dfe7f5;
+        isolation: isolate;
+        position: relative;
+
+        .subject {
+            font-size: #{"clamp(2rem, 1.4rem + 2.4vw, 3.25rem)"};
+            font-weight: 900;
+            line-height: 1.08;
+            max-width: 24ch;
+
+            a {
+                color: #fff;
+            }
+        }
+
+        .commands {
+            margin-top: 0;
+
+            a {
+                color: var(--educa-accent);
+            }
+        }
+
+        .attachedimages,
+        &:not(:has(.attachedimages))::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            margin: 0;
+            aspect-ratio: auto;
+        }
+
+        .attachedimages img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+        }
+
+        &::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(rgba(5, 11, 31, 0.35), rgba(5, 11, 31, 0.94));
+            content: "";
+        }
+    }
+}
+
+.educa-blog-single .blog_entry {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 2.5rem;
+
+    .subject {
+        font-size: #{"clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)"};
+        font-weight: 900;
+        line-height: 1.1;
+    }
+
+    .attachedimages {
+        margin: -2.5rem -2.5rem 2rem;
+
+        img {
+            aspect-ratio: auto;
+            max-height: 34rem;
+        }
+    }
+
+    .no-overflow {
+        font-size: 1.125rem;
+        line-height: 1.75;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .path-blog .blog_entry {
+        padding: 1.25rem !important;
+
+        .attachedimages,
+        &:not(:has(.attachedimages))::before {
+            margin: -1.25rem -1.25rem 1.25rem !important;
+        }
+    }
+
+    .educa-blog-2,
+    .educa-blog-5 {
+        .blog_entry {
+            padding-inline: 0 !important;
+        }
+    }
+
+    .educa-blog-2 .blog_entry {
+        .attachedimages,
+        &:not(:has(.attachedimages))::before {
+            margin: 0 0 1.25rem !important;
+        }
+    }
+}
+
+// Catalogue, search and the course lists of the front page.
+.courses:is(.category-browse, .frontpage-course-list-all, .frontpage-course-list-enrolled, .course-search-result),
+.course_category_tree .courses {
+    .coursebox {
+        margin: 0 0 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+        transition: box-shadow 0.45s var(--educa-ease);
+
+        &:hover {
+            box-shadow: var(--educa-lift);
+        }
+
+        > .info {
+            gap: 0.5rem;
+        }
+
+        .coursename {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.3;
+
+            a {
+                color: var(--educa-heading);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .content > .d-flex {
+            gap: 1.5rem;
+        }
+
+        .summary,
+        .teachers,
+        .coursecat,
+        .customfields-container {
+            margin: 0.625rem 0 0;
+        }
+
+        .teachers {
+            padding: 0;
+            font-size: 0.9375rem;
+        }
+
+        .coursecat {
+            font-size: 0.875rem;
+        }
+
+        .courseimage {
+            flex: none;
+            margin: 0.75rem 0 0;
+        }
+
+        .courseimage img {
+            width: 13rem;
+            max-width: none;
+            max-height: none;
+            aspect-ratio: 16 / 10;
+            border-radius: 0.625rem;
+            object-fit: cover;
+        }
+    }
+}
+
+.course_category_tree {
+    .category > .info > .categoryname {
+        margin: 0;
+        padding: 0.75rem 0 0.75rem 1.75rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+
+        a {
+            color: var(--educa-heading);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .numberofcourse {
+        font-weight: 400;
+    }
+
+    .content .category {
+        border-top: 1px solid var(--educa-line);
+    }
+}

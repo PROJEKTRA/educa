@@ -41,6 +41,7 @@ $educa-end: mix(#000012, $primary, 12%);
     --educa-mist: #{mix(#fff, $educa-accent, 86%)};
     --educa-surface: #fff;
     --educa-go: #0a6b60;
+    --educa-art: url("[[pix:theme|login]]");
     --educa-radius: 0.875rem;
     --educa-ease: cubic-bezier(0.16, 1, 0.3, 1);
     --educa-lift: 0 1.75rem 3rem -1.5rem rgba(3, 9, 30, 0.42);
@@ -52,6 +53,11 @@ $educa-end: mix(#000012, $primary, 12%);
 }
 
 [data-bs-theme="dark"] {
+    --bs-body-bg: #0a1229;
+    --bs-body-bg-rgb: 10, 18, 41;
+    --bs-secondary-bg: #18254c;
+    --bs-tertiary-bg: #121d3e;
+    --bs-border-color: rgba(255, 255, 255, 0.17);
     --bs-secondary-color: #a9b5c9;
     --educa-accent-soft: #{rgba($educa-accent, 0.2)};
     --educa-accent-ink: #{mix(#fff, $educa-accent, 30%)};

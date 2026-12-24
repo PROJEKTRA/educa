@@ -408,6 +408,68 @@ function theme_educa_login_class($theme): string {
 }
 
 /**
+ * Number of a style chosen in the settings.
+ *
+ * @param theme_config $theme The theme.
+ * @param string $name Setting name.
+ * @param int $count How many styles there are.
+ * @return int
+ */
+function theme_educa_style_number($theme, string $name, int $count): int {
+    $number = (int) ($theme->settings->$name ?? 1);
+    return $number >= 1 && $number <= $count ? $number : 1;
+}
+
+/**
+ * The classes of the page that carry the styles of the login page, the title band, the blog and the course page.
+ *
+ * @param moodle_page $page The page.
+ * @return string[]
+ */
+function theme_educa_page_classes($page): array {
+    $theme = $page->theme;
+    if ($page->pagelayout === 'login') {
+        return [theme_educa_login_class($theme)];
+    }
+    $classes = [];
+    $band = (string) ($theme->settings->titleband ?? 'large');
+    // The front page, the dashboard and the administration have a heading of their own or need the room.
+    $layouts = ['standard', 'course', 'coursecategory', 'incourse', 'mypublic', 'mycourses'];
+    if (in_array($band, ['large', 'small'], true) && in_array($page->pagelayout, $layouts, true)) {
+        // Inside an activity the work comes first, so the band is always small there.
+        $band = $page->pagelayout === 'incourse' ? 'small' : $band;
+        $classes = ['educa-band', 'educa-band-' . $band];
+        $plain = $page->pagelayout === 'course' && theme_educa_style_number($theme, 'coursestyle', 3) === 3;
+        $picture = theme_educa_course_picture($page) !== '' || $theme->setting_file_url('headingimage', 'headingimage');
+        if ($picture && !$plain) {
+            $classes[] = 'educa-band-pictured';
+        }
+    }
+    if (strpos((string) $page->pagetype, 'blog-') === 0) {
+        $single = optional_param('entryid', 0, PARAM_INT) || $page->pagetype !== 'blog-index';
+        $classes[] = $single ? 'educa-blog-single' : 'educa-blog-' . theme_educa_style_number($theme, 'blogstyle', 6);
+    }
+    if ($page->pagelayout === 'course' && $page->course->id != SITEID) {
+        $classes[] = 'educa-coursepage-' . theme_educa_style_number($theme, 'coursestyle', 3);
+    }
+    return $classes;
+}
+
+/**
+ * Address of the picture of the course for the title band of the course page.
+ *
+ * @param moodle_page $page The page.
+ * @return string Empty on other pages and for courses without a picture.
+ */
+function theme_educa_course_picture($page): string {
+    if ($page->pagelayout !== 'course' || $page->course->id == SITEID) {
+        return '';
+    }
+    $picture = \core_course\external\course_summary_exporter::get_course_image($page->course);
+    return $picture ? str_replace(["'", '\\'], ['%27', '%5C'], (string) $picture) : '';
+}
+
+/**
  * The courses of the catalogue as cards side by side.
  *
  * @return string
@@ -588,10 +650,8 @@ function theme_educa_get_setting_scss($theme): string {
     }
     $image = $theme->setting_file_url('headingimage', 'headingimage');
     if (!empty($image)) {
-        // The dark layer keeps white text readable on any picture.
-        $scss .= "#page-header { padding: 2rem 1rem; color: #fff; background: linear-gradient(rgba(0, 0, 0, 0.55), "
-            . "rgba(0, 0, 0, 0.55)), url(\"{$image}\") center / cover; }\n";
-        $scss .= "#page-header h1, #page-header a:not(.dropdown-item), #page-header .breadcrumb-item { color: #fff; }\n";
+        // Read by the title band, which lays a dark layer over it. Pages without a band stay as they are.
+        $scss .= "body { --educa-band-picture: url(\"{$image}\"); }\n";
     }
     $colour = trim((string) ($theme->settings->headercolour ?? ''));
     $style = theme_educa_header_style($theme);

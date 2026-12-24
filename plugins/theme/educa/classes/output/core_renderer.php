@@ -50,10 +50,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $additionalclasses = explode(' ', $additionalclasses);
         }
         $classes = theme_educa_header_classes($this->page->theme, $this->educaover);
-        if ($this->page->pagelayout === 'login') {
-            $classes[] = theme_educa_login_class($this->page->theme);
+        $attributes = parent::body_attributes(array_merge($additionalclasses, $classes, theme_educa_page_classes($this->page)));
+        $picture = theme_educa_course_picture($this->page);
+        if ($picture !== '') {
+            // Moodle writes the id and the class only; the picture of the course belongs to this page alone.
+            $attributes .= ' style="' . s("--educa-band-picture: url('{$picture}');") . '"';
         }
-        return parent::body_attributes(array_merge($additionalclasses, $classes));
+        return $attributes;
     }
 
     /**
