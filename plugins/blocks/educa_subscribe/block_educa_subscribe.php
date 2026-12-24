@@ -48,6 +48,8 @@ class block_educa_subscribe extends \local_educacore\block\items_block {
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
                 'color_subtitle' => ['type' => 'colour'],
+                'color_btn' => ['type' => 'colour'],
+                'color_btn_hover' => ['type' => 'colour'],
             ],
         ];
     }

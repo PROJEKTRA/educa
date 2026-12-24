@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 $string['button_text'] = 'Button text';
 $string['button_url'] = 'Button address';
 $string['color_bg'] = 'Background colour';
+$string['color_btn'] = 'Button colour';
+$string['color_btn_hover'] = 'Button colour under the mouse';
 $string['color_subtitle'] = 'Subtitle colour';
 $string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Subscribe';

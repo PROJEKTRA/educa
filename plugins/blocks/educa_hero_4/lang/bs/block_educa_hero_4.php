@@ -26,6 +26,9 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Tekst dugmeta';
 $string['button_url'] = 'Adresa dugmeta';
+$string['color_btn'] = 'Boja dugmeta';
+$string['color_btn_hover'] = 'Boja dugmeta pri prelasku mišem';
+$string['color_features'] = 'Boja istaknutih stavki';
 $string['color_subtitle'] = 'Boja podnaslova';
 $string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Hero 4';
