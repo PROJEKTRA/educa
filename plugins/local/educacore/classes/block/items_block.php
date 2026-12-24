@@ -686,29 +686,6 @@ abstract class items_block extends base {
         $this->content = new \stdClass();
         $this->content->footer = '';
         $this->content->text = $OUTPUT->render_from_template($this->component() . '/content', $data);
-        if ($this->content->text !== '' && $this->has_own_colours($data)) {
-            // Colours are chosen while looking at the light mode, so the block keeps that mode on a dark page.
-            $attributes = ['data-bs-theme' => 'light'];
-            $this->content->text = \html_writer::div($this->content->text, 'educa-own-colours', $attributes);
-        }
         return $this->content;
-    }
-
-    /**
-     * Whether the editor chose a colour for the block or for one of its entries.
-     *
-     * @param array $data Data of the template.
-     * @return bool
-     */
-    private function has_own_colours(array $data): bool {
-        $schema = $this->schema();
-        foreach (['block' => [$data], 'item' => $data['items'] ?? []] as $part => $records) {
-            foreach ($schema[$part] ?? [] as $name => $def) {
-                if ($def['type'] === 'colour' && array_filter(array_column($records, $name))) {
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 }
