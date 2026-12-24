@@ -68,16 +68,21 @@ class installer {
                 $state['blocks'][] = self::add_block('educa_' . $block, $config, $weight);
             }
         }
+        $new = [];
+        if (get_config('core', 'enablemyhome') === '0') {
+            // Moodle 5 comes with its front page switched off: nobody would see the blocks.
+            $new['enablemyhome'] = ['', '1'];
+        }
         if ($settings) {
-            $new = ['frontpage' => ['', ''], 'frontpageloggedin' => ['', '']];
+            $new += ['frontpage' => ['', ''], 'frontpageloggedin' => ['', '']];
             foreach ($page->theme() as $setting => $value) {
                 $new[$setting] = ['theme_educa', $value];
             }
-            foreach ($new as $setting => [$plugin, $value]) {
-                $before = get_config($plugin === '' ? 'core' : $plugin, $setting);
-                $state['settings'][] = [$plugin, $setting, $before === false ? null : $before];
-                set_config($setting, $value, $plugin === '' ? null : $plugin);
-            }
+        }
+        foreach ($new as $setting => [$plugin, $value]) {
+            $before = get_config($plugin === '' ? 'core' : $plugin, $setting);
+            $state['settings'][] = [$plugin, $setting, $before === false ? null : $before];
+            set_config($setting, $value, $plugin === '' ? null : $plugin);
         }
         set_config('demo', json_encode($state), 'local_educacore');
         if ($settings) {

@@ -164,7 +164,8 @@ final class theme_test extends \advanced_testcase {
         foreach ($page->settings as $setting) {
             $names[] = $setting->name;
         }
-        foreach (['brandcolor', 'fontbody', 'loginbackgroundimage', 'footerbody4', 'social_github'] as $name) {
+        $expected = ['brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4'];
+        foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);
         }
     }
@@ -672,5 +673,93 @@ final class theme_test extends \advanced_testcase {
         $scss = theme_educa_get_pre_scss((object) ['settings' => (object) []]);
         $this->assertStringContainsString('$educa-on-brand: #ffffff; $educa-brand-readable: #005eff;', $scss);
         $this->assertStringNotContainsString('$link-color', $scss);
+    }
+
+    /**
+     * Every font of the list is there with its files, is loaded from this site and used where it was chosen.
+     */
+    public function test_fonts_of_the_theme(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertGreaterThan(12, count(theme_educa_fonts()));
+        foreach (theme_educa_fonts() as $files => [$family, $weights]) {
+            $theme = (object) ['settings' => (object) ['headingfont' => $files]];
+            $this->assertSame(['theme', $family, $files], theme_educa_chosen_font($theme, 'heading'));
+            $this->assertSame(['', '', ''], theme_educa_chosen_font($theme, 'text'));
+            $pre = theme_educa_get_pre_scss($theme);
+            $this->assertStringContainsString('$headings-font-family: "' . $family . '"', $pre);
+            $scss = theme_educa_get_font_scss($theme) . theme_educa_get_styles();
+            $this->assertStringContainsString('font-family: "' . $family . '"', $scss);
+            preg_match_all('/\[\[font:theme\|([^\]]+)\]\]/', $scss, $found);
+            $this->assertNotEmpty(preg_grep('/^' . $files . '-latin/', $found[1]), $files);
+            foreach ($found[1] as $file) {
+                $content = file_get_contents($CFG->dirroot . '/theme/educa/fonts/' . $file);
+                $this->assertSame('wOF2', substr($content, 0, 4), $file);
+                if (strpos($file, $files . '-') === 0) {
+                    $this->assertSame(!is_array($weights), theme_educa_is_variable_font($content), $file);
+                }
+            }
+        }
+        $this->assertFalse(theme_educa_is_variable_font('font'));
+        $this->assertFalse(theme_educa_is_variable_font('wOF2' . str_repeat("\xff", 60)));
+
+        // The stylesheet Moodle delivers names the font and the address of its file on this site.
+        set_config('textfont', 'lexend', 'theme_educa');
+        theme_reset_all_caches();
+        $css = \theme_config::load('educa')->get_css_content();
+        $this->assertStringContainsString('lexend-latin.woff2', $css);
+        $this->assertStringNotContainsString('[[font:', $css);
+        $this->assertStringNotContainsString('fonts.g', $css);
+    }
+
+    /**
+     * Google is contacted only when the administrator allows it, and only for names that can be fonts.
+     */
+    public function test_fonts_from_google(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $theme = function (array $settings): \stdClass {
+            return (object) ['settings' => (object) $settings];
+        };
+        $names = ['googletextfont' => 'Work Sans', 'googleheadingfont' => 'Bricolage Grotesque'];
+        $this->assertNull(theme_educa_google_fonts_url($theme([])));
+        $this->assertNull(theme_educa_google_fonts_url($theme($names)));
+        $this->assertNull(theme_educa_google_fonts_url($theme(['googlefonts' => 1])));
+        $this->assertNull(theme_educa_google_fonts_url($theme(['googlefonts' => 1, 'googletextfont' => 'X"; } body { x'])));
+
+        $allowed = $theme($names + ['googlefonts' => 1, 'textfont' => 'lexend']);
+        $url = theme_educa_google_fonts_url($allowed);
+        $this->assertSame('fonts.googleapis.com', $url->get_host());
+        $this->assertStringContainsString('Work Sans:400', $url->get_param('family'));
+        $this->assertStringContainsString('|Bricolage Grotesque:400', $url->get_param('family'));
+        $pre = theme_educa_get_pre_scss($allowed);
+        $this->assertStringContainsString('$font-family-sans-serif: "Work Sans"', $pre);
+        $this->assertStringContainsString('$headings-font-family: "Bricolage Grotesque"', $pre);
+
+        // An own file wins, and nothing is loaded from Google for it.
+        $own = $theme(['googlefonts' => 1, 'googletextfont' => 'Work Sans', 'fontbody' => '/sample.woff2']);
+        $this->assertNull(theme_educa_google_fonts_url($own));
+        $this->assertSame('own', theme_educa_chosen_font($own, 'text')[0]);
+    }
+
+    /**
+     * The address of the fonts at Google reaches the head of a page only when it is allowed.
+     */
+    public function test_google_fonts_in_the_page(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        set_config('googletextfont', 'Work Sans', 'theme_educa');
+        foreach ([0, 1] as $allowed) {
+            set_config('googlefonts', $allowed, 'theme_educa');
+            $page = new \moodle_page();
+            $page->set_url('/');
+            $page->set_context(\context_system::instance());
+            $page->force_theme('educa');
+            theme_educa_page_init($page);
+            $head = $page->requires->get_head_code($page, $page->get_renderer('core'));
+            $this->assertSame((bool) $allowed, strpos($head, 'fonts.googleapis.com') !== false);
+        }
     }
 }

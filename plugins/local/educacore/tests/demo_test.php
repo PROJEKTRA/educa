@@ -195,10 +195,13 @@ final class demo_test extends \advanced_testcase {
         $this->assertSame('9', get_config('theme_educa', 'headerstyle'));
         $this->assertFalse(get_config('theme_educa', 'footercall'));
 
-        // Without the choice the settings stay as they are.
+        // Without the choice the settings stay as they are; only a front page that is switched off has to be opened.
+        set_config('enablemyhome', '0');
         installer::install('school', 'en', false);
         $this->assertSame('9', get_config('theme_educa', 'headerstyle'));
+        $this->assertSame('1', get_config('core', 'enablemyhome'));
         installer::remove();
+        $this->assertSame('0', get_config('core', 'enablemyhome'));
         $this->assertSame('9', get_config('theme_educa', 'headerstyle'));
     }
 

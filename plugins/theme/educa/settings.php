@@ -45,6 +45,48 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
+    // Fonts: delivered with the theme, or from Google when the administrator allows it. An own file below wins.
+    $fonts = array_map(fn($font) => $font[0], theme_educa_fonts());
+    $googlename = '/^[A-Za-z0-9 ]{0,60}$/';
+    $fields = [
+        new admin_setting_configselect(
+            'theme_educa/textfont',
+            $s('textfont'),
+            $s('textfont_desc'),
+            '',
+            ['' => $s('textfont_standard')] + $fonts
+        ),
+        new admin_setting_configselect(
+            'theme_educa/headingfont',
+            $s('headingfont'),
+            $s('headingfont_desc'),
+            '',
+            ['' => $s('headingfont_same')] + $fonts
+        ),
+        new admin_setting_configcheckbox('theme_educa/googlefonts', $s('googlefonts'), $s('googlefonts_desc'), 0),
+        new admin_setting_configtext(
+            'theme_educa/googletextfont',
+            $s('googletextfont'),
+            $s('googletextfont_desc'),
+            '',
+            $googlename
+        ),
+        new admin_setting_configtext(
+            'theme_educa/googleheadingfont',
+            $s('googleheadingfont'),
+            $s('googleheadingfont_desc'),
+            '',
+            $googlename
+        ),
+    ];
+    foreach ($fields as $field) {
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
+    }
+    foreach (['googletextfont', 'googleheadingfont'] as $name) {
+        $settings->hide_if('theme_educa/' . $name, 'theme_educa/googlefonts');
+    }
+
     // Files: page background, login background and own fonts. The titles of the pictures are those of Boost.
     $files = [];
     foreach (['backgroundimage', 'loginbackgroundimage'] as $name) {

@@ -68,6 +68,8 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | 48 | Bijeli tekst na tirkiznom kraju prelaza (brojači, podnožje 5, prednosti u uvodnoj slici) imao je slab kontrast | srednja | mirniji prelaz iza teksta, tamniji donji dio slike | nema automatskog testa: axe ne mjeri kontrast na prelazima; pregledano na snimkama | popravljen |
 | 49 | Tabela poređenja je na telefonu bila odsječena na preporučenoj koloni | srednja | naziv reda stoji iznad vrijednosti, sve kolone stanu na ekran | provjera rasporeda u Behatu javlja odsječenu tabelu (`comparison cut off`) | popravljen, čeka CI |
 | 50 | Slika objave je na listi bloga pokrivala link na komentare | niska | link stoji na kraju kartice | `pages.feature` snima stranicu | popravljen, čeka CI |
+| 51 | Na Moodleu 5 naslovnica je zadano isključena, pa se postavljena demo stranica nije mogla vidjeti | srednja | postavljanje demo stranice uključuje naslovnicu, uklanjanje vraća staro stanje | `demo.feature` (pao u runu `51664294656`), `demo_test.php` | popravljen, čeka CI |
+| 52 | Vlastiti varijabilni font se učitavao bez raspona debljina, pa su naslovi bili umjetno podebljani | niska | tema prepoznaje varijabilni font i navodi raspon | `theme_test::test_fonts_of_the_theme` provjerava prepoznavanje na svim isporučenim fontovima | popravljen, čeka CI |
 
 ## Napomena o povjerenom sadržaju
 
@@ -98,7 +100,8 @@ Nema otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod ni
 - Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Čitač ekrana nije provjeren. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`); ostatak stranice nije provjeren.
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
-- Učitavanje vlastitih slika pozadine i fontova kroz preglednik (font je provjeren samo u stylesheetu).
+- Učitavanje vlastitih slika pozadine i vlastitih fontova kroz preglednik (vlastiti font je provjeren samo u stylesheetu; fontovi teme se provjeravaju i u pregledniku).
+- Fontovi direktno s Googlea u stvarnom pregledniku: provjereno je da se adresa pojavljuje na stranici samo uz dozvolu i da Google na nju odgovara.
 - Migracija sa starih instalacija (nije u opsegu).
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.

@@ -24,38 +24,38 @@ colors:
   night-aqua-ink: "#aadddf"
 typography:
   display:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(2.375rem, 1.3rem + 3.8vw, 4.75rem)"
     fontWeight: 900
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(1.875rem, 1.25rem + 2.2vw, 2.875rem)"
     fontWeight: 900
     lineHeight: 1.12
     letterSpacing: "-0.022em"
   title:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 800
     lineHeight: 1.28
     letterSpacing: "-0.015em"
   figure:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem)"
     fontWeight: 900
     lineHeight: 1
     letterSpacing: "-0.035em"
   subtitle:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "1.125rem"
     lineHeight: 1.6
   body:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "1rem"
   label:
-    fontFamily: "Nunito, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 800
 rounded:
@@ -156,7 +156,7 @@ Educa is a theme, so a site makes it its own. An administrator can replace both 
 **Key Characteristics:**
 
 - Aqua leads as a filled surface with navy text on it.
-- One variable family, Nunito, with headings at weights 800 and 900.
+- One variable family, Figtree, with headings at weights 800 and 900.
 - Full-width bands of colour, with the content in one column of 77.5rem.
 - Flat cards with a hairline; a deep, soft lift on hover only.
 - Pill buttons, gently curved cards, rounder pictures.
@@ -209,9 +209,9 @@ A clear aqua over deep navy, with one saturated blue for action. The values abov
 
 ## Typography
 
-**Display, Body and Label Font:** Nunito, with system-ui, -apple-system, Segoe UI, Roboto and sans-serif behind it.
+**Display, Body and Label Font:** Figtree, with system-ui, -apple-system, Segoe UI, Roboto and sans-serif behind it.
 
-One variable font (weights 200 to 1000) does everything. It is delivered with the theme in two files, Latin and Latin Extended, so the letters of Bosnian are covered and no font service is called. A site may upload a text font and a heading font of its own as woff2.
+One variable font (weights 300 to 900) does everything. It is delivered with the theme in two files, Latin and Latin Extended, so the letters of Bosnian are covered and no font service is called. A site may choose another text font and heading font among 20 open Google fonts delivered with the theme, or upload its own as woff2. Fonts from Google itself are possible too, but only after an administrator allows it.
 
 ### Hierarchy
 
@@ -358,6 +358,6 @@ Moodle pages open with an aqua band from edge to edge, with the breadcrumb and t
 - **Don't** put white text on aqua (1.79:1), or use Aqua Splash for text on light ground.
 - **Don't** give resting cards a shadow. Use the 1px line and keep `--educa-lift` for hover and open layers.
 - **Don't** add a second font family to the theme. Other fonts are the choice of the site.
-- **Don't** load fonts, icons or styles from an outside service.
+- **Don't** load fonts, icons or styles from an outside service. The only exception is a font from Google that the administrator of a site has allowed in the settings; it is off by default.
 - **Don't** use a colour as the only sign of a state; selected and finished items also carry text or an ARIA state.
 - **Don't** take CSS, images or icon fonts from Edumy.
