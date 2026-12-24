@@ -898,6 +898,10 @@ body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic) {
     }
 }
 
+.course_category_tree + .courses {
+    margin-top: 2rem;
+}
+
 .course_category_tree {
     .category > .info > .categoryname {
         margin: 0;

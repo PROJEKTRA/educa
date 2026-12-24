@@ -474,6 +474,8 @@ final class theme_test extends \advanced_testcase {
         global $CFG;
         require_once($CFG->dirroot . '/theme/educa/lib.php');
         $this->resetAfterTest();
+        set_config('coursegrid', 0, 'theme_educa');
+        theme_reset_all_caches();
         $theme = \theme_config::load('educa');
         $scss = theme_educa_get_setting_scss($theme);
         // Without a picture in the settings the artwork of the theme is used, not the one of Moodle.

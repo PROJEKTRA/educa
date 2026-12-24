@@ -480,13 +480,21 @@ function theme_educa_course_grid_scss(): string {
 {$list} {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(#{"min(18rem, 100%)"}, 1fr));
-    gap: 1rem;
-    > .coursebox {
-        margin: 0;
-        padding: 1rem;
-        border: 1px solid \$border-color;
-        border-radius: \$border-radius;
-        .content > .d-flex { flex-direction: column; }
+    gap: 1.75rem;
+    > .coursebox { margin: 0; }
+    // The picture stands on top of the card; a course without a picture gets a part of the artwork.
+    > .coursebox:not(.collapsed) {
+        overflow: hidden;
+        > .content, > .content > .d-flex { display: contents !important; }
+        .courseimage, &:not(:has(.courseimage))::before { order: 1; margin: -1.5rem -1.5rem 1.25rem; }
+        .courseimage img { display: block; width: 100%; border-radius: 0; }
+        .courseimage ~ .courseimage { display: none; }
+        &:not(:has(.courseimage))::before { flex: none; aspect-ratio: 16 / 10; background: var(--educa-art) 0 0 / 60rem; content: ""; }
+        &:nth-of-type(3n + 1)::before { background-position: -13.7rem -8.6rem; }
+        &:nth-of-type(3n + 2)::before { background-position: -27.4rem -17.2rem; }
+        > .info { order: 2; align-items: flex-start; justify-content: space-between; }
+        .coursefile { order: 3; }
+        .content .flex-grow-1 { order: 4; flex-grow: 1; }
     }
     > :not(.coursebox) { grid-column: 1 / -1; }
 }
