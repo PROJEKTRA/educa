@@ -2,7 +2,7 @@
 .educa-html--shadow {
     padding: 1.5rem;
     border-radius: 0.5rem;
-    background: #fff;
+    background: var(--bs-body-bg, #fff);
 }
 
 .educa-html--border {

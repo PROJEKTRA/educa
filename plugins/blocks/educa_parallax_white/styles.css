@@ -16,7 +16,7 @@
     }
 }
 .educa-parallax.educa-parallax--white {
-    background-color: #fff;
+    background-color: var(--bs-body-bg, #fff);
     color: var(--educa-color-title, inherit);
     box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, 0.85);
 }

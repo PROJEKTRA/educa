@@ -268,6 +268,25 @@ JS;
     }
 
     /**
+     * Fails when Moodle offers a dark mode and the page is not in it: the checks that follow would prove nothing.
+     *
+     * @Then /^the Educa page is dark where Moodle has a dark mode$/
+     */
+    public function the_educa_page_is_dark(): void {
+        global $CFG;
+        if ((int) $CFG->branch < 503) {
+            return;
+        }
+        $script = "return document.documentElement.getAttribute('data-bs-theme') || " .
+            "document.body.getAttribute('data-bs-theme') || '';";
+        $mode = $this->getSession()->evaluateScript($script);
+        if ($mode !== 'dark') {
+            $message = "The colour mode of the page is \"{$mode}\".";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
      * Gives every course of the site a picture.
      *
      * @Given /^the Educa courses have pictures$/
