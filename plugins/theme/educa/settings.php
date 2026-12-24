@@ -71,13 +71,7 @@ if ($ADMIN->fulltree) {
     $looks = [
         $picture,
         // Not the colour picker: it also accepts colour names, which the text colour cannot be computed from.
-        new admin_setting_configtext(
-            'theme_educa/footercolour',
-            $s('footercolour'),
-            $s('footercolour_desc'),
-            '',
-            '/^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$/'
-        ),
+        new admin_setting_configcolourpicker('theme_educa/footercolour', $s('footercolour'), $s('footercolour_desc'), ''),
         new admin_setting_configselect('theme_educa/primarymenu', $s('primarymenu'), $s('primarymenu_desc'), 'all', $menus),
         new admin_setting_configcheckbox('theme_educa/breadcrumbcaps', $s('breadcrumbcaps'), '', 0),
     ];
