@@ -7,7 +7,7 @@ Stanje: 24.12.2026. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 215 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| Unit i integracijski testovi (PHPUnit) | 216 testova za sve dodatke; među njima renderovanje svih 108 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
 | End-to-end (Behat) | 49 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, podnožje, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
 | Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 137 do 237 ms na pet verzija, bez grešaka |
@@ -69,7 +69,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51478219155` na commitu `edddd8d` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Commiti poslije `edddd8d` mijenjaju samo dokumentaciju.
+`full` run `51570629022` na commitu `d652f3f` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit, Behat, test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Commiti poslije `d652f3f` mijenjaju samo dokumentaciju. Instalacijski paket je napravljen iz `edddd8d` (`full` run `51478219155`, takođe zelen); razlika do `d652f3f` je jedan PHPUnit test i dokumentacija.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
@@ -78,6 +78,7 @@ Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 | `51427971174` | testovi za nalaze 19 do 37 na kodu prije popravki | palo 13 PHPUnit testova, scenarij s nastavnikom i 17 stranica s blokovima |
 | `51434686515` | test za nalaz 38 | pao |
 | `51465126813` | testovi za nalaze 39 do 43 | pala 2 PHPUnit testa i 3 scenarija; boju dugmeta (40) tu potvrđuje samo PHPUnit provjera pravila |
+| `51570628848` | test za nalaz 15 uz ranije polje za boju (samo Moodle 5.3) | pao |
 | `51465493231` | test za nalaz 44 (samo Moodle 5.3) | palo svih 6 stranica |
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
