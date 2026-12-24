@@ -14,6 +14,7 @@ Feature: Looking at the Educa blocks
     When I am on site homepage
     Then I save an Educa screenshot "blocks_<from>" of "1400" by "<height>" pixels
     And the Educa page has no layout or accessibility defects
+    And every control of the Educa blocks works with the Tab key
 
     Examples:
       | from | to  | height |

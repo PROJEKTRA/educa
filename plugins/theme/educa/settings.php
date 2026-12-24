@@ -67,10 +67,26 @@ if ($ADMIN->fulltree) {
         $s('headingimage_desc'),
         'headingimage'
     );
+    $footerlogo = new admin_setting_configstoredfile(
+        'theme_educa/footerlogo',
+        $s('footerlogo'),
+        $s('footerlogo_desc'),
+        'footerlogo',
+        0,
+        ['maxfiles' => 1, 'accepted_types' => ['.jpg', '.png', '.svg', '.webp']]
+    );
     $menus = ['all' => $s('primarymenu_all'), 'loggedin' => $s('primarymenu_loggedin'), 'none' => $s('primarymenu_none')];
     $looks = [
         $picture,
+        $footerlogo,
         // Not the colour picker: it also accepts colour names, which the text colour cannot be computed from.
+        new admin_setting_configtext(
+            'theme_educa/headercolour',
+            $s('headercolour'),
+            $s('headercolour_desc'),
+            '',
+            '/^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$/'
+        ),
         new admin_setting_configtext(
             'theme_educa/footercolour',
             $s('footercolour'),
