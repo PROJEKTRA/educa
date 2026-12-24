@@ -648,6 +648,7 @@ JS;
      * @param string $name Block name without prefix.
      * @param \stdClass $record Block instance record.
      * @param array $sample Ids of the sample site.
+     * @param bool $colours Whether every colour setting gets a value too.
      */
     private function configure_block(string $name, \stdClass $record, array $sample, bool $colours): void {
         global $DB;
