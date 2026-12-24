@@ -403,7 +403,10 @@ return (function() {
 JS;
         $session = $this->getSession();
         $count = (int) $session->evaluateScript($prepare);
-        echo "Controls in the blocks: {$count}\n";
+        if ($count === 0) {
+            // Every group of sample blocks has links, so nothing found means that nothing was checked.
+            throw new \Behat\Mink\Exception\ExpectationException('No control found in the blocks.', $session);
+        }
         // Scrolling areas are stops of their own in some browsers, so allow for more presses than controls.
         for ($press = 0, $seen = 0; $seen < $count && $press < 2 * $count + 20; $press++) {
             behat_base::type_keys($session, [behat_keys::TAB]);
