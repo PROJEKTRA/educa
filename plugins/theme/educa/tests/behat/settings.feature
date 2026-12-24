@@ -78,3 +78,18 @@ Feature: Layout settings of Educa
       | colour  | background         |
       | #102030 | rgb(16, 32, 48)    |
       | #ffe08a | rgb(255, 224, 138) |
+
+  Scenario Outline: Fonts of the theme are loaded from this site
+    Given the following config values are set as admin:
+      | textfont    | <text>    | theme_educa |
+      | headingfont | <heading> | theme_educa |
+    And the Educa theme caches are reset
+    When I log in as "admin"
+    And I am on site homepage
+    Then the Educa fonts are "<textname>" and "<headingname>", loaded from this site
+    And the Educa theme page has no layout or accessibility defects
+
+    Examples:
+      | text   | heading | textname | headingname |
+      |        |         | Figtree  | Figtree     |
+      | lexend | poppins | Lexend   | Poppins     |

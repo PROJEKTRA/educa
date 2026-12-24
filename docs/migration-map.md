@@ -68,7 +68,7 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | Logo (10+ varijanti) | Moodle: Izgled > Logotipi (logo i kompaktni logo); logo podnožja: `footerlogo`; zasebni logotipi po varijanti zaglavlja nisu preneseni |
 | Color: `color_primary`, `color_secondary` | `brandcolor`, `secondarycolor`, `headercolour`, `footercolour` (boja teksta se računa); ostale boje i gradijenti preko `Raw SCSS` |
 | Pozadine | `backgroundimage`, `loginbackgroundimage` |
-| Fonts | `fontbody`, `fontheading`: vlastite WOFF2 datoteke s ovog sajta. Lista Google fontova nije prenesena (slala bi podatke posjetilaca trećoj strani) |
+| Fonts | `textfont`, `headingfont`: 20 Google fontova isporučenih s temom (svih 12 iz originala i 8 novih), poslužuje ih ovaj sajt. `fontbody`, `fontheading`: vlastite WOFF2 datoteke. `googlefonts`, `googletextfont`, `googleheadingfont`: bilo koji drugi font direktno s Googlea, isključeno dok administrator ne dozvoli. Zadani font je Figtree |
 | Footer: `cocoon_copyright`, `footer_col_*` | `footertext` i do 4 stupca (`footertitle1-4`, `footerbody1-4`), vidljivo na stranici (i na administratorskim i izvještajnim stranicama; ne na prijavi, popup i print stranicama); 9 stilova i `footer_menu` nisu preneseni; `footermenu` (red "Naziv|adresa"), `footercolour` |
 | Social | sve mreže (`social_*`); samo `https://` adrese |
 | Advanced: `custom_css` | `Raw SCSS` |

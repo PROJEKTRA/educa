@@ -537,6 +537,48 @@ JS;
     }
 
     /**
+     * Fails when the browser has not loaded a font and used it, or when anything came from another server.
+     *
+     * @Then /^the Educa fonts are "(?P<text>[^"]*)" and "(?P<heading>[^"]*)", loaded from this site$/
+     *
+     * @param string $text Font of the texts.
+     * @param string $heading Font of the headings.
+     */
+    public function the_educa_fonts_are_loaded(string $text, string $heading): void {
+        $this->getSession()->wait(10000, "document.fonts.status === 'loaded'");
+        $script = <<<'JS'
+return (function(expected) {
+    var clean = function(name) {
+        return name.split(',')[0].replace(/["']/g, '').trim();
+    };
+    var problems = [];
+    [document.body, document.querySelector('h1, h2, h3')].forEach(function(element, index) {
+        var used = element ? clean(window.getComputedStyle(element).fontFamily) : 'nothing';
+        if (used !== expected[index]) {
+            problems.push(used + ' is used in place of ' + expected[index]);
+        }
+        var loaded = Array.from(document.fonts).some(function(font) {
+            return clean(font.family) === expected[index] && font.status === 'loaded';
+        });
+        if (!loaded) {
+            problems.push(expected[index] + ' is not loaded');
+        }
+    });
+    performance.getEntriesByType('resource').forEach(function(entry) {
+        if (/^https?:/.test(entry.name) && new URL(entry.name).host !== window.location.host) {
+            problems.push('loaded from outside: ' + entry.name);
+        }
+    });
+    return problems.join('; ');
+})
+JS;
+        $problems = $this->getSession()->evaluateScript($script . '(' . json_encode([$text, $heading]) . ');');
+        if ($problems) {
+            throw new \Behat\Mink\Exception\ExpectationException($problems, $this->getSession());
+        }
+    }
+
+    /**
      * Checks the page at two widths and with axe, and fails with everything found.
      *
      * @param array $defects Defects already known.

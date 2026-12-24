@@ -55,7 +55,7 @@ function theme_educa_get_default_scss(): string {
     return <<<'SCSS'
 $primary: #005eff !default;
 $body-color: #414c61 !default;
-$font-family-sans-serif: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
+$font-family-sans-serif: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
 $font-size-base: 1rem !default;
 $headings-font-weight: 800 !default;
 $border-radius: 0.625rem !default;
@@ -93,11 +93,10 @@ function theme_educa_get_pre_scss($theme): string {
     // A light main colour would give links nobody can read.
     $scss .= $readable === $brand ? '' : '$link-color: ' . $readable . ";\n";
     $scss .= '$navbar-height: ' . theme_educa_header_height($theme) . "px !default;\n";
-    $fallback = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    foreach (['fontbody' => '$font-family-sans-serif', 'fontheading' => '$headings-font-family'] as $setting => $variable) {
-        if (!empty($theme->settings->$setting)) {
-            $scss .= $variable . ': "' . theme_educa_font_families()[$setting] . '", ' . $fallback . ";\n";
-        }
+    $fallback = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+    foreach (['text' => '$font-family-sans-serif', 'heading' => '$headings-font-family'] as $place => $variable) {
+        $family = theme_educa_chosen_font($theme, $place)[1];
+        $scss .= $family === '' ? '' : $variable . ': "' . $family . '", ' . $fallback . ";\n";
     }
     return $scss . theme_educa_get_default_scss();
 }
@@ -112,6 +111,144 @@ function theme_educa_font_families(): array {
 }
 
 /**
+ * The fonts delivered with the theme: name of the files => family and weights, as a range or as single files.
+ *
+ * @return array[]
+ */
+function theme_educa_fonts(): array {
+    return [
+        'atkinson-hyperlegible-next' => ['Atkinson Hyperlegible Next', '200 800'],
+        'dm-sans' => ['DM Sans', '100 1000'],
+        'dosis' => ['Dosis', '200 800'],
+        'figtree' => ['Figtree', '300 900'],
+        'inter' => ['Inter', '100 900'],
+        'lato' => ['Lato', [400, 700, 900]],
+        'lexend' => ['Lexend', '100 900'],
+        'lora' => ['Lora', '400 700'],
+        'manrope' => ['Manrope', '200 800'],
+        'maven-pro' => ['Maven Pro', '400 900'],
+        'montserrat' => ['Montserrat', '100 900'],
+        'nunito' => ['Nunito', '200 1000'],
+        'onest' => ['Onest', '100 900'],
+        'open-sans' => ['Open Sans', '300 800'],
+        'oxygen' => ['Oxygen', [400, 700]],
+        'playfair-display' => ['Playfair Display', '400 900'],
+        'plus-jakarta-sans' => ['Plus Jakarta Sans', '200 800'],
+        'poppins' => ['Poppins', [400, 700, 900]],
+        'raleway' => ['Raleway', '100 900'],
+        'roboto' => ['Roboto', '100 900'],
+    ];
+}
+
+/**
+ * The font an administrator has chosen: an uploaded file, then a font from Google, then one of the theme.
+ *
+ * @param theme_config|stdClass $theme The theme.
+ * @param string $place Either text or heading.
+ * @return string[] Source (own, google, theme or empty for the standard font), family, and name of the files.
+ */
+function theme_educa_chosen_font($theme, string $place): array {
+    $settings = $theme->settings;
+    if (!empty($settings->{'font' . ($place === 'text' ? 'body' : 'heading')})) {
+        return ['own', theme_educa_font_families()['font' . ($place === 'text' ? 'body' : 'heading')], ''];
+    }
+    $google = trim((string) ($settings->{'google' . $place . 'font'} ?? ''));
+    if (!empty($settings->googlefonts) && preg_match('/^[a-z0-9 ]{2,60}$/i', $google)) {
+        return ['google', $google, ''];
+    }
+    $files = (string) ($settings->{$place . 'font'} ?? '');
+    $font = theme_educa_fonts()[$files] ?? null;
+    return $font ? ['theme', $font[0], $files] : ['', '', ''];
+}
+
+/**
+ * Address of the stylesheet with the chosen fonts at Google, or null when nothing may be loaded from there.
+ *
+ * @param theme_config|stdClass $theme The theme.
+ * @return moodle_url|null
+ */
+function theme_educa_google_fonts_url($theme): ?moodle_url {
+    $families = [];
+    foreach (['text', 'heading'] as $place) {
+        [$source, $family] = theme_educa_chosen_font($theme, $place);
+        if ($source === 'google') {
+            // This version of the service leaves out weights a font does not have, the newer one answers with an error.
+            $families[$family] = $family . ':400,400i,600,700,800,900';
+        }
+    }
+    if (!$families) {
+        return null;
+    }
+    return new moodle_url('https://fonts.googleapis.com/css', ['family' => implode('|', $families), 'display' => 'swap']);
+}
+
+/**
+ * Rules that load the chosen fonts of the theme from this site.
+ *
+ * @param theme_config|stdClass $theme The theme.
+ * @return string
+ */
+function theme_educa_get_font_scss($theme): string {
+    $ranges = [
+        'latin-ext' => 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4',
+        'latin' => 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212',
+    ];
+    $chosen = [];
+    foreach (['text', 'heading'] as $place) {
+        [$source, , $files] = theme_educa_chosen_font($theme, $place);
+        // The standard font is part of the design.
+        if ($source === 'theme' && $files !== 'figtree') {
+            $chosen[$files] = theme_educa_fonts()[$files];
+        }
+    }
+    $scss = '';
+    foreach ($chosen as $files => [$family, $weights]) {
+        foreach ((array) $weights as $weight) {
+            foreach ($ranges as $subset => $range) {
+                $file = $files . '-' . $subset . (is_array($weights) ? '-' . $weight : '') . '.woff2';
+                $scss .= '@font-face { font-family: "' . $family . '"; font-weight: ' . $weight . '; font-display: swap; '
+                    . 'src: url("[[font:theme|' . $file . ']]") format("woff2"); unicode-range: ' . $range . "; }\n";
+            }
+        }
+    }
+    return $scss;
+}
+
+/**
+ * Whether a WOFF2 file holds a variable font, one file with all weights. Its list of tables then names "fvar".
+ *
+ * @param string $content Content of the file.
+ * @return bool
+ */
+function theme_educa_is_variable_font(string $content): bool {
+    if (strlen($content) < 48 || substr($content, 0, 4) !== 'wOF2') {
+        return false;
+    }
+    $tables = unpack('n', $content, 12)[1];
+    $position = 48;
+    $number = function () use ($content, &$position): void {
+        // A length takes one to five bytes, the highest bit says that another one follows.
+        do {
+            $byte = ord($content[$position++] ?? "\0");
+        } while ($byte & 0x80);
+    };
+    for ($i = 0; $i < $tables && $position < strlen($content); $i++) {
+        $flags = ord($content[$position++]);
+        $tag = $flags & 0x3f;
+        if ($tag === 47) {
+            return true;
+        }
+        $position += $tag === 63 ? 4 : 0;
+        $number();
+        // The outlines (10 and 11) are packed unless marked with 3, all other tables only when marked at all.
+        if (in_array($tag, [10, 11]) ? $flags >> 6 !== 3 : $flags >> 6 !== 0) {
+            $number();
+        }
+    }
+    return false;
+}
+
+/**
  * Hides the breadcrumb when set, and loads the uploaded fonts from this site, so no data goes to a font provider.
  *
  * @param theme_config $theme The theme.
@@ -123,11 +260,22 @@ function theme_educa_get_extra_scss($theme): string {
     foreach (theme_educa_font_families() as $setting => $family) {
         $url = $theme->setting_file_url($setting, $setting);
         if (!empty($url)) {
-            $scss .= '@font-face { font-family: "' . $family . '"; src: url("' . $url . '") format("woff2"); '
+            $files = get_file_storage()->get_area_files(
+                context_system::instance()->id,
+                'theme_educa',
+                $setting,
+                0,
+                'itemid, filename',
+                false
+            );
+            $file = reset($files);
+            // Without the range a browser would only thicken the normal weight of a variable font.
+            $weights = $file && theme_educa_is_variable_font($file->get_content()) ? 'font-weight: 100 1000; ' : '';
+            $scss .= '@font-face { font-family: "' . $family . '"; ' . $weights . 'src: url("' . $url . '") format("woff2"); '
                 . "font-display: swap; }\n";
         }
     }
-    return $scss;
+    return $scss . theme_educa_get_font_scss($theme);
 }
 
 /**
@@ -1130,4 +1278,8 @@ function theme_educa_social_links($theme): string {
  */
 function theme_educa_page_init(moodle_page $page): void {
     $page->requires->strings_for_js(['trackprevious', 'tracknext', 'trackpause', 'trackplay'], 'theme_educa');
+    $fonts = theme_educa_google_fonts_url($page->theme);
+    if ($fonts && !$page->requires->is_head_done()) {
+        $page->requires->css($fonts);
+    }
 }

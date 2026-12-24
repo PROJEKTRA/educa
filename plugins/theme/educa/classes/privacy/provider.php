@@ -37,6 +37,9 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_user_preference('theme_educa_profileviews', 'privacy:metadata:preference:profileviews');
+        $collection->add_external_location_link('googlefonts', [
+            'ip' => 'privacy:metadata:googlefonts:ip',
+        ], 'privacy:metadata:googlefonts');
         return $collection;
     }
 

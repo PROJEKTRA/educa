@@ -162,6 +162,8 @@ jQuery UI se u `blocks/cocoon_form` učitava i sa `code.jquery.com`; Google Font
 
 Blokovi u bazi čuvaju nazive klasa ikonica (`flaticon-*`, `la-*`, `fa-*`). Za migraciju postojećih sajtova treba **tabela preslikavanja** na novi set.
 
+Fontovi teme Educa (Figtree kao zadani i još 19) nisu uzeti iz originala, nego iz paketa Fontsource, nepromijenjeni, pod licencom SIL OFL 1.1. Nosioci prava i verzije: `plugins/theme/educa/thirdpartylibs.xml`, tekst licence: `plugins/theme/educa/fonts/OFL.txt`.
+
 ## 8. Slike i grafika
 
 | Grupa | Dokaz | Presuda |
