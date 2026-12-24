@@ -108,6 +108,12 @@ abstract class items_edit_form extends edit_form {
                 $mform->addElement('course', $element, $label, ['multiple' => true, 'includefrontpage' => false]);
                 $mform->setType($element, PARAM_INT);
                 break;
+            case 'events':
+            case 'posts':
+                $choices = $def['type'] === 'events' ? $this->event_choices() : $this->post_choices();
+                $mform->addElement('autocomplete', $element, $label, $choices, ['multiple' => true]);
+                $mform->setType($element, PARAM_INT);
+                break;
             case 'target':
                 $targets = [
                     '_self' => get_string('field_targetself', 'local_educacore'),
@@ -141,6 +147,40 @@ abstract class items_edit_form extends edit_form {
         if (isset($def['default']) && !in_array($def['type'], ['editor', 'image', 'images'])) {
             $mform->setDefault($element, $def['default']);
         }
+    }
+
+    /**
+     * The site events to come, for a choice.
+     *
+     * @return string[] Date and name by event id.
+     */
+    private function event_choices(): array {
+        global $DB;
+
+        $select = "eventtype = 'site' AND visible = 1 AND timestart + timeduration >= :now";
+        $rows = $DB->get_records_select('event', $select, ['now' => time()], 'timestart ASC', 'id, name, timestart', 0, 200);
+        $choices = [];
+        foreach ($rows as $row) {
+            $date = userdate($row->timestart, get_string('strftimedatefullshort', 'langconfig'));
+            $choices[$row->id] = $date . ' ' . format_string($row->name);
+        }
+        return $choices;
+    }
+
+    /**
+     * The newest blog entries published to the site or to the world, for a choice.
+     *
+     * @return string[] Subject by entry id.
+     */
+    private function post_choices(): array {
+        global $CFG, $DB;
+
+        if (empty($CFG->enableblogs) || !has_capability('moodle/blog:view', \context_system::instance())) {
+            return [];
+        }
+        $select = "module = 'blog' AND publishstate IN ('site', 'public')";
+        $rows = $DB->get_records_select_menu('post', $select, [], 'created DESC, id DESC', 'id, subject', 0, 200);
+        return array_map('format_string', $rows);
     }
 
     /**

@@ -106,3 +106,36 @@ Feature: Educa block regions
     And the Educa main menu shows "Course categories"
     And I follow "Profile" in the user menu
     And I should see "Profile views"
+
+  @javascript
+  Scenario: Courses are found by text, category, price and rating
+    Given the following "categories" exist:
+      | name     | category | idnumber |
+      | Design   | 0        | DES      |
+      | Business | 0        | BUS      |
+    And the following "courses" exist:
+      | fullname         | shortname | category |
+      | Web design       | C1        | DES      |
+      | Drawing          | C2        | DES      |
+      | Business English | C3        | BUS      |
+    And the Educa course "C1" costs "25" and is rated "5"
+    And the Educa course "C2" costs "0" and is rated "3"
+    And the Educa course "C3" costs "0" and is rated "4"
+    And the following "blocks" exist:
+      | blockname           | contextlevel | reference | pagetypepattern | defaultregion |
+      | educa_course_finder | System       |           | site-index      | fullwidth-top |
+    And I log in as "admin"
+    When I am on site homepage
+    And I click on "Design" "button" in the ".educa-finder" "css_element"
+    Then I should see "Web design" in the ".educa-finder" "css_element"
+    And I should see "Drawing" in the ".educa-finder" "css_element"
+    And I should not see "Business English" in the ".educa-finder .educa-grid" "css_element"
+    And I click on "Free" "button" in the ".educa-finder" "css_element"
+    And I should not see "Web design" in the ".educa-finder .educa-grid" "css_element"
+    And I should see "Drawing" in the ".educa-finder .educa-grid" "css_element"
+    And I click on "4 stars and more" "button" in the ".educa-finder" "css_element"
+    And I should not see "Drawing" in the ".educa-finder .educa-grid" "css_element"
+    And I click on "All" "button" in the ".educa-finder" "css_element"
+    And I should see "Business English" in the ".educa-finder .educa-grid" "css_element"
+    And I should not see "Drawing" in the ".educa-finder .educa-grid" "css_element"
+    And I should see "Courses shown: 1" in the ".educa-finder" "css_element"

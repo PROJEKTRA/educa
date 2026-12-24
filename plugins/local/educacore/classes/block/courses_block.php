@@ -145,13 +145,15 @@ abstract class courses_block extends items_block {
                 continue;
             }
             $context = \context_course::instance($course->id);
+            $price = $showprice ? self::price_of($instances[$course->id] ?? []) : '';
             $card = [
                 'categoryid' => (int) $course->category,
                 'name' => format_string($course->fullname, true, ['context' => $context]),
                 'url' => (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
                 'image' => '',
                 'description' => '',
-                'price' => $showprice ? self::price_of($instances[$course->id] ?? []) : '',
+                'price' => $price,
+                'paid' => $price !== '' && $price !== get_string('free', 'local_educacore'),
                 'enroltext' => '',
             ] + $facts[$course->id];
             if ($showimage) {
@@ -196,7 +198,7 @@ abstract class courses_block extends items_block {
     private function course_facts(array $courses): array {
         global $DB;
 
-        $empty = array_fill_keys(['rating', 'ratingtext', 'participants', 'activities', 'teacher', 'hasfacts'], '');
+        $empty = array_fill_keys(['average', 'rating', 'ratingtext', 'participants', 'activities', 'teacher', 'hasfacts'], '');
         $facts = array_fill_keys(array_keys($courses), $empty);
         if (!$courses) {
             return $facts;
@@ -209,6 +211,7 @@ abstract class courses_block extends items_block {
                   GROUP BY r.courseid";
             foreach ($DB->get_records_sql($sql, $params) as $row) {
                 $average = format_float((float) $row->average, 1);
+                $facts[$row->courseid]['average'] = (string) round((float) $row->average, 1);
                 $facts[$row->courseid]['rating'] = $average . ' (' . (int) $row->total . ')';
                 $about = (object) ['average' => $average, 'count' => (int) $row->total];
                 $facts[$row->courseid]['ratingtext'] = get_string('card_ratingtext', 'local_educacore', $about);

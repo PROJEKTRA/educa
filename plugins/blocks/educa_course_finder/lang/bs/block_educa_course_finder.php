@@ -24,12 +24,19 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['anyprice'] = 'Sve cijene';
+$string['anyrating'] = 'Sve ocjene';
 $string['color_bg'] = 'Boja pozadine';
 $string['color_subtitle'] = 'Boja podnaslova';
 $string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Tražilica kurseva';
 $string['educa_course_finder:addinstance'] = 'Dodaj novi Educa blok: Tražilica kurseva';
 $string['educa_course_finder:myaddinstance'] = 'Dodaj novi Educa blok: Tražilica kurseva na Nadzornu ploču';
+$string['free'] = 'Besplatno';
+$string['paid'] = 'Uz plaćanje';
 $string['pluginname'] = '[Educa] Tražilica kurseva';
+$string['price'] = 'Cijena';
 $string['privacy:metadata'] = 'Educa blok „Tražilica kurseva“ ne pohranjuje lične podatke.';
+$string['rating'] = 'Ocjena';
+$string['ratingfrom'] = '{$a} i više zvjezdica';
 $string['shown'] = 'Prikazano kurseva:';

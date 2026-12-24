@@ -184,7 +184,7 @@ abstract class items_block extends base {
      * @return array
      */
     public function id_fields(): array {
-        $types = ['user', 'users', 'course', 'courses', 'category', 'categories'];
+        $types = ['user', 'users', 'course', 'courses', 'category', 'categories', 'events', 'posts'];
         $schema = $this->schema();
         $fields = [];
         foreach ($schema['block'] ?? [] as $name => $def) {
@@ -360,6 +360,8 @@ abstract class items_block extends base {
             case 'users':
                 return $this->user_cards(is_array($raw) ? $raw : []);
             case 'courses':
+            case 'events':
+            case 'posts':
                 $ids = is_array($raw) ? $raw : [];
                 return array_values(array_unique(array_filter(array_map('intval', $ids))));
             case 'target':
@@ -550,11 +552,17 @@ abstract class items_block extends base {
             $data['hasform'] = !empty($data['form']);
         }
         if (!empty($schema['posts'])) {
-            $data['posts'] = $this->blog_posts((int) ($this->config->posts_number ?? $schema['posts']));
+            $data['posts'] = $this->blog_posts(
+                (int) ($this->config->posts_number ?? $schema['posts']),
+                $data['chosen_posts'] ?? []
+            );
             $data['hasposts'] = !empty($data['posts']);
         }
         if (!empty($schema['events'])) {
-            $data['events'] = $this->site_events((int) ($this->config->events_number ?? $schema['events']));
+            $data['events'] = $this->site_events(
+                (int) ($this->config->events_number ?? $schema['events']),
+                $data['chosen_events'] ?? []
+            );
             $data['hasevents'] = !empty($data['events']);
         }
         if (!empty($schema['news'])) {
@@ -581,13 +589,19 @@ abstract class items_block extends base {
      * The next visible site events of the calendar.
      *
      * @param int $limit Number of events, at most 12.
+     * @param int[] $chosen Only these events, empty for all.
      * @return array
      */
-    protected function site_events(int $limit): array {
+    protected function site_events(int $limit, array $chosen = []): array {
         global $DB;
 
         $select = "eventtype = :type AND visible = 1 AND timestart + timeduration >= :now";
         $params = ['type' => 'site', 'now' => time()];
+        if ($chosen) {
+            [$insql, $ids] = $DB->get_in_or_equal($chosen, SQL_PARAMS_NAMED);
+            $select .= " AND id $insql";
+            $params += $ids;
+        }
         $limit = max(1, min(12, $limit));
         $rows = $DB->get_records_select('event', $select, $params, 'timestart ASC', 'id, name, timestart', 0, $limit);
         $context = \context_system::instance();
@@ -654,9 +668,10 @@ abstract class items_block extends base {
      * Only entries published to the whole site (to logged in users) or to the world are used.
      *
      * @param int $limit Number of entries, at most 12.
+     * @param int[] $chosen Only these entries, empty for all.
      * @return array
      */
-    protected function blog_posts(int $limit): array {
+    protected function blog_posts(int $limit, array $chosen = []): array {
         global $CFG, $DB;
 
         $systemcontext = \context_system::instance();
@@ -667,6 +682,11 @@ abstract class items_block extends base {
         [$insql, $params] = $DB->get_in_or_equal($states, SQL_PARAMS_NAMED);
         $fields = 'id, subject, summary, summaryformat, created';
         $select = "module = 'blog' AND publishstate $insql";
+        if ($chosen) {
+            [$idsql, $ids] = $DB->get_in_or_equal($chosen, SQL_PARAMS_NAMED, 'id');
+            $select .= " AND id $idsql";
+            $params += $ids;
+        }
         $rows = $DB->get_records_select('post', $select, $params, 'created DESC, id DESC', $fields, 0, max(1, min(12, $limit)));
         $images = self::blog_images(array_keys($rows));
         $posts = [];
