@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+    <library>
+        <location>fonts</location>
+        <name>Nunito</name>
+        <description>Font of the texts and headings, as variable WOFF2 files for Latin and extended Latin.</description>
+        <version>3.602</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/nunito</repository>
+        <copyrights>
+            <copyright>2014 The Nunito Project Authors</copyright>
+        </copyrights>
+    </library>
+</libraries>
