@@ -626,6 +626,7 @@ final class theme_test extends \advanced_testcase {
         $theme = \theme_config::load('educa');
         $this->assertSame('', theme_educa_strip_html($theme));
         // A visitor who may not browse the courses gets the bar without the menu, not an error.
+        set_config('forcelogin', 1);
         $this->assertStringNotContainsString('Languages', theme_educa_header_tools($theme));
         $this->setAdminUser();
         \cache_helper::purge_by_event('changesincoursecat');
