@@ -73,6 +73,18 @@
         </copyrights>
     </library>
     <library>
+        <location>fonts/lato-latin-ext-400.woff2</location>
+        <name>Lato 2</name>
+        <description>Letters the older Lato does not have, such as those of Bosnian, as complete WOFF2 files (from lato-font 3.0.0).</description>
+        <version>2.015</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://www.latofonts.com</repository>
+        <copyrights>
+            <copyright>2011-2015 tyPoland Lukasz Dziedzic, with Reserved Font Name "Lato"</copyright>
+        </copyrights>
+    </library>
+    <library>
         <location>fonts/lexend-latin.woff2</location>
         <name>Lexend</name>
         <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
