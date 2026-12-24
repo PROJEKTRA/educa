@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['bio'] = 'Bio';
+$string['bio'] = 'O osobi';
 $string['defaulttitle'] = 'Predavač';
 $string['display_name'] = 'Ime za prikaz';
 $string['educa_course_instructor:addinstance'] = 'Dodaj novi Educa blok: Predavač kursa';

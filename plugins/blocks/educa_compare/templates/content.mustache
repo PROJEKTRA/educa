@@ -1,0 +1,103 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_compare/content
+
+    A table that compares up to four offers, courses or memberships line by line.
+
+    Context variables: see local_educacore\block\items_block::template_data() and block_educa_compare::template_data().
+
+    Example context (json):
+    {
+        "title": "Compare",
+        "hastable": true,
+        "columns": [
+            {
+                "name": "Basic",
+                "link": ""
+            },
+            {
+                "name": "Premium",
+                "link": "",
+                "highlighted": true
+            }
+        ],
+        "rows": [
+            {
+                "name": "Certificate",
+                "cells": [
+                    {
+                        "no": true
+                    },
+                    {
+                        "yes": true
+                    }
+                ]
+            }
+        ],
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+{{#hastable}}
+<section class="educa-section educa-compare{{#cssclass}} {{cssclass}}{{/cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    <div class="educa-compare__scroll" role="region" tabindex="0" aria-label="{{#str}}table, block_educa_compare{{/str}}">
+        <table class="educa-compare__table">
+            <thead>
+                <tr>
+                    <td></td>
+                    {{#columns}}<th scope="col"{{#highlighted}} class="educa-compare__best"{{/highlighted}}>{{{name}}}</th>{{/columns}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                </tr>
+            </thead>
+            <tbody>
+                {{#rows}}
+                    <tr data-educa-item>
+                        <th scope="row">{{{name}}}</th> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                        {{#cells}}
+                            <td{{#highlighted}} class="educa-compare__best"{{/highlighted}}>
+                                {{#yes}}<span class="fa fa-check" aria-hidden="true"></span><span class="accesshide">{{#str}}yes, core{{/str}}</span>{{/yes}}
+                                {{#no}}<span class="fa fa-minus" aria-hidden="true"></span><span class="accesshide">{{#str}}no, core{{/str}}</span>{{/no}}
+                                {{#hasvalue}}{{{value}}}{{/hasvalue}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                            </td>
+                        {{/cells}}
+                    </tr>
+                {{/rows}}
+            </tbody>
+            {{#haslinks}}
+                <tfoot>
+                    <tr>
+                        <td></td>
+                        {{#columns}}
+                            <td{{#highlighted}} class="educa-compare__best"{{/highlighted}}>
+                                {{#link}}
+                                    <a class="btn btn-primary" href="{{link}}">
+                                        {{#button_text}}{{{button_text}}}{{/button_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                                        {{^button_text}}{{#str}}choose, block_educa_compare{{/str}}{{/button_text}}
+                                        <span class="accesshide">{{{name}}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                                    </a>
+                                {{/link}}
+                            </td>
+                        {{/columns}}
+                    </tr>
+                </tfoot>
+            {{/haslinks}}
+        </table>
+    </div>
+</section>
+{{/hastable}}

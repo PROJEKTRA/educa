@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['defaulttitle'] = 'Nedavne objave';
 $string['educa_blog_recent:addinstance'] = 'Dodaj novi Educa blok: Nedavne objave bloga';
 $string['educa_blog_recent:myaddinstance'] = 'Dodaj novi Educa blok: Nedavne objave bloga na Nadzornu ploču';
-$string['footer_text'] = 'Footer tekst';
+$string['footer_text'] = 'Tekst na dnu';
 $string['pluginname'] = '[Educa] Nedavne objave bloga';
 $string['privacy:metadata'] = 'Educa blok „Nedavne objave bloga“ ne pohranjuje lične podatke.';

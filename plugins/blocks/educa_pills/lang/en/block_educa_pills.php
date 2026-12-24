@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_target'] = 'Button target';
+$string['button_target'] = 'When the button is clicked';
 $string['defaulttitle'] = 'Pick your path';
 $string['educa_pills:addinstance'] = 'Add a new Educa Pills block';
 $string['educa_pills:myaddinstance'] = 'Add a new Educa Pills block to the Dashboard';
-$string['file_slide'] = 'File slide';
+$string['file_slide'] = 'Picture';
 $string['pluginname'] = '[Educa] Pills';
 $string['privacy:metadata'] = 'The Educa Pills block does not store any personal data.';
-$string['slide_btn_link'] = 'Slide button link';
-$string['slide_btn_text'] = 'Slide button text';
-$string['slide_subtitle'] = 'Slide subtitle';
-$string['slide_title'] = 'Slide title';
+$string['slide_btn_link'] = 'Slide: button address';
+$string['slide_btn_text'] = 'Slide: button text';
+$string['slide_subtitle'] = 'Slide: subtitle';
+$string['slide_title'] = 'Slide: title';

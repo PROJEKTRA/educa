@@ -24,13 +24,13 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_button'] = 'Color button';
-$string['color_course_card'] = 'Color course card';
-$string['color_course_price'] = 'Color course price';
-$string['color_course_title'] = 'Color course title';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_button'] = 'Button colour';
+$string['color_course_card'] = 'Course card colour';
+$string['color_course_price'] = 'Course price colour';
+$string['color_course_title'] = 'Course title colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Paid or free courses';
 $string['educa_cf_paid:addinstance'] = 'Add a new Educa Course filter (paid) block';
 $string['educa_cf_paid:myaddinstance'] = 'Add a new Educa Course filter (paid) block to the Dashboard';

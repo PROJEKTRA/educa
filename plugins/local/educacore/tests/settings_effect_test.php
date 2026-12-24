@@ -322,7 +322,8 @@ final class settings_effect_test extends \advanced_testcase {
                 return (string) array_key_first(safe::icons());
             case 'date':
             case 'datetime':
-                return 1790000000;
+                // A notice is only shown until its date, everything else may lie in the past.
+                return $key === 'show_until' ? 4000000000 : 1790000000;
             case 'decimal':
                 return '4.5';
             case 'category':
@@ -452,6 +453,8 @@ final class settings_effect_test extends \advanced_testcase {
 
         require_once($CFG->dirroot . '/mod/forum/lib.php');
         require_once($CFG->dirroot . '/calendar/lib.php');
+        require_once($CFG->libdir . '/badgeslib.php');
+        set_config('enablecompletion', 1);
         $this->setAdminUser();
         $generator = $this->getDataGenerator();
         $admin = (int) get_admin()->id;
@@ -464,11 +467,18 @@ final class settings_effect_test extends \advanced_testcase {
         ];
 
         foreach ([true, true, false] as $number => $paid) {
-            $record = ['category' => $category->id, 'fullname' => 'Sample course ' . $number];
+            $record = ['category' => $category->id, 'fullname' => 'Sample course ' . $number, 'enablecompletion' => 1];
             $courseid = (int) $generator->create_course($record)->id;
             $this->data['courses'][] = $courseid;
             $this->add_file(\context_course::instance($courseid)->id, 'course', 'overviewfiles', 0);
-            $generator->create_module('page', ['course' => $courseid]);
+            $page = $generator->create_module('page', ['course' => $courseid, 'completion' => 1]);
+            $generator->create_module('page', ['course' => $courseid, 'completion' => 1]);
+            $DB->insert_record('course_modules_completion', (object) [
+                'coursemoduleid' => $page->cmid,
+                'userid' => $admin,
+                'completionstate' => 1,
+                'timemodified' => time(),
+            ]);
             $generator->enrol_user($admin, $courseid);
             $generator->enrol_user($this->data['user'], $courseid, 'editingteacher');
             \block_educa_course_rating\rating::save($courseid, $admin, 4);
@@ -485,6 +495,29 @@ final class settings_effect_test extends \advanced_testcase {
         }
         $record = ['category' => $category->id, 'fullname' => 'Sample course without enrolments'];
         $this->data['unenrolled'] = (int) $generator->create_course($record)->id;
+        $DB->insert_record('course_completions', (object) [
+            'userid' => $this->data['user'],
+            'course' => $this->data['courses'][0],
+            'timecompleted' => time(),
+        ]);
+        // Two courses of the category and one of another category start soon.
+        $other = $generator->create_category(['name' => 'Another category']);
+        foreach ([$category->id, $category->id, $other->id] as $number => $categoryid) {
+            $generator->create_course([
+                'category' => $categoryid,
+                'fullname' => 'Coming course ' . $number,
+                'startdate' => time() + (10 + $number) * DAYSECS,
+            ]);
+        }
+        $badges = $generator->get_plugin_generator('core_badges');
+        $badges->create_badge(['name' => 'Another badge']);
+        $DB->insert_record('badge_issued', (object) [
+            'badgeid' => $badges->create_badge(['name' => 'Earned badge'])->id,
+            'userid' => $admin,
+            'uniquehash' => 'sample',
+            'dateissued' => time(),
+            'visible' => 1,
+        ]);
         $DB->insert_record('payments', (object) [
             'component' => 'enrol_fee',
             'paymentarea' => 'fee',

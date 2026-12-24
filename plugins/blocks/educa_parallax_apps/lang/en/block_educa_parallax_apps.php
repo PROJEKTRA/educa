@@ -24,16 +24,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['app_store_btn_link'] = 'App store button link';
-$string['app_store_btn_subtitle'] = 'App store button subtitle';
-$string['app_store_btn_target'] = 'App store button target';
-$string['app_store_btn_title'] = 'App store button title';
+$string['app_store_btn_link'] = 'App Store: address';
+$string['app_store_btn_subtitle'] = 'App Store: subtitle';
+$string['app_store_btn_target'] = 'App Store: when clicked';
+$string['app_store_btn_title'] = 'App Store: title';
 $string['defaulttitle'] = 'Join us';
 $string['educa_parallax_apps:addinstance'] = 'Add a new Educa Parallax apps block';
 $string['educa_parallax_apps:myaddinstance'] = 'Add a new Educa Parallax apps block to the Dashboard';
-$string['play_store_btn_link'] = 'Play store button link';
-$string['play_store_btn_subtitle'] = 'Play store button subtitle';
-$string['play_store_btn_target'] = 'Play store button target';
-$string['play_store_btn_title'] = 'Play store button title';
+$string['play_store_btn_link'] = 'Google Play: address';
+$string['play_store_btn_subtitle'] = 'Google Play: subtitle';
+$string['play_store_btn_target'] = 'Google Play: when clicked';
+$string['play_store_btn_title'] = 'Google Play: title';
 $string['pluginname'] = '[Educa] Parallax apps';
 $string['privacy:metadata'] = 'The Educa Parallax apps block does not store any personal data.';

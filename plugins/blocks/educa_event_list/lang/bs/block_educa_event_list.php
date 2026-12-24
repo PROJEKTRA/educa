@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_text'] = 'Dugme tekst';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_btn'] = 'Boja dugme';
-$string['color_date'] = 'Boja date';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['button_text'] = 'Tekst dugmeta';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_btn'] = 'Boja dugmeta';
+$string['color_date'] = 'Boja datuma';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Nadolazeći događaji';
 $string['educa_event_list:addinstance'] = 'Dodaj novi Educa blok: Popis događaja';
 $string['educa_event_list:myaddinstance'] = 'Dodaj novi Educa blok: Popis događaja na Nadzornu ploču';

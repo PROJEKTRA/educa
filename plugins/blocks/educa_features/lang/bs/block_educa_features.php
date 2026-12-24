@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_item_icon'] = 'Boja stavka ikona';
-$string['color_item_icon_hover'] = 'Boja stavka ikona pri prelasku mišem';
-$string['color_item_title'] = 'Boja stavka naslov';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_item_icon'] = 'Boja ikone stavke';
+$string['color_item_icon_hover'] = 'Boja ikone stavke pri prelasku mišem';
+$string['color_item_title'] = 'Boja naslova stavke';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Karakteristike';
 $string['educa_features:addinstance'] = 'Dodaj novi Educa blok: Karakteristike';
 $string['educa_features:myaddinstance'] = 'Dodaj novi Educa blok: Karakteristike na Nadzornu ploču';

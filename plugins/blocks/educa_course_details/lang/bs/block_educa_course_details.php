@@ -26,11 +26,11 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['add_to_cart_link'] = 'Adresa poveznice u prodavnicu';
 $string['add_to_cart_text'] = 'Tekst poveznice u prodavnicu';
-$string['button_text'] = 'Dugme tekst';
+$string['button_text'] = 'Tekst dugmeta';
 $string['defaulttitle'] = 'Upis na kurs';
 $string['educa_course_details:addinstance'] = 'Dodaj novi Educa blok: Upis na kurs';
 $string['educa_course_details:myaddinstance'] = 'Dodaj novi Educa blok: Upis na kurs na Nadzornu ploču';
-$string['item_icon'] = 'Stavka ikona';
-$string['item_title'] = 'Stavka naslov';
+$string['item_icon'] = 'Ikona stavke';
+$string['item_title'] = 'Naslov stavke';
 $string['pluginname'] = '[Educa] Upis na kurs';
 $string['privacy:metadata'] = 'Educa blok „Upis na kurs“ ne pohranjuje lične podatke.';

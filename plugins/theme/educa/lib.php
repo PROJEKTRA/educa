@@ -39,7 +39,7 @@ function theme_educa_get_main_scss_content($theme) {
  */
 function theme_educa_get_styles(): string {
     $scss = '';
-    foreach (['post', 'educa/design', 'educa/courses', 'educa/showcase', 'educa/blocks', 'educa/frame'] as $file) {
+    foreach (['post', 'educa/design', 'educa/courses', 'educa/showcase', 'educa/blocks', 'educa/extras', 'educa/frame'] as $file) {
         $scss .= file_get_contents(__DIR__ . "/scss/{$file}.scss") . "\n";
     }
     return $scss;

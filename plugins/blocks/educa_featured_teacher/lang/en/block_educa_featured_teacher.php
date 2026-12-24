@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Color background';
-$string['color_button'] = 'Color button';
-$string['color_course_card'] = 'Color course card';
-$string['color_course_price'] = 'Color course price';
-$string['color_course_title'] = 'Color course title';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
-$string['courses_title'] = 'Courses title';
+$string['color_bg'] = 'Background colour';
+$string['color_button'] = 'Button colour';
+$string['color_course_card'] = 'Course card colour';
+$string['color_course_price'] = 'Course price colour';
+$string['color_course_title'] = 'Course title colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
+$string['courses_title'] = 'Heading above the courses';
 $string['defaulttitle'] = 'Featured instructor';
 $string['educa_featured_teacher:addinstance'] = 'Add a new Educa Featured instructor block';
 $string['educa_featured_teacher:myaddinstance'] = 'Add a new Educa Featured instructor block to the Dashboard';

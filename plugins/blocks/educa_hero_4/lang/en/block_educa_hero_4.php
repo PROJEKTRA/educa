@@ -26,8 +26,8 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Button text';
 $string['button_url'] = 'Button address';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Hero 4';
 $string['educa_hero_4:addinstance'] = 'Add a new Educa Hero 4 (with call to action) block';
 $string['educa_hero_4:myaddinstance'] = 'Add a new Educa Hero 4 (with call to action) block to the Dashboard';

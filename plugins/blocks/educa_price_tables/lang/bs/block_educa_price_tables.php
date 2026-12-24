@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['defaulttitle'] = 'Planovi i cijene';
 $string['educa_price_tables:addinstance'] = 'Dodaj novi Educa blok: Cjenovne tabele';
 $string['educa_price_tables:myaddinstance'] = 'Dodaj novi Educa blok: Cjenovne tabele na Nadzornu ploču';
-$string['featured_text'] = 'Istaknuto tekst';
+$string['featured_text'] = 'Istaknuta oznaka';
 $string['features'] = 'Karakteristike';
 $string['pluginname'] = '[Educa] Cjenovne tabele';
 $string['price'] = 'Cijena';

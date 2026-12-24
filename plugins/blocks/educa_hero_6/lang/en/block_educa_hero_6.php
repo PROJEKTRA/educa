@@ -24,16 +24,16 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
-$string['button_link_2'] = 'Button link 2';
+$string['button_link'] = 'Button address';
+$string['button_link_2'] = 'Second button: address';
 $string['button_text'] = 'Button text';
-$string['button_text_2'] = 'Button text 2';
-$string['color_btn_1'] = 'Color button 1';
-$string['color_btn_1_hover'] = 'Color button 1 hover';
-$string['color_btn_2'] = 'Color button 2';
-$string['color_btn_2_hover'] = 'Color button 2 hover';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['button_text_2'] = 'Second button: text';
+$string['color_btn_1'] = 'First button colour';
+$string['color_btn_1_hover'] = 'First button colour under the mouse';
+$string['color_btn_2'] = 'Second button colour';
+$string['color_btn_2_hover'] = 'Second button colour under the mouse';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Welcome';
 $string['educa_hero_6:addinstance'] = 'Add a new Educa Hero 6 block';
 $string['educa_hero_6:myaddinstance'] = 'Add a new Educa Hero 6 block to the Dashboard';

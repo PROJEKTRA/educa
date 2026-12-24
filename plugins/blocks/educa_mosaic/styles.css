@@ -1,0 +1,14 @@
+.educa-mosaic__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.educa-mosaic__tile {
+    padding: 1.5rem;
+}
+
+.educa-mosaic__tile img {
+    max-width: 100%;
+    height: auto;
+}

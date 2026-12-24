@@ -27,6 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $string['defaulttitle'] = 'Find your course';
 $string['educa_hero_3:addinstance'] = 'Add a new Educa Hero 3 (with search) block';
 $string['educa_hero_3:myaddinstance'] = 'Add a new Educa Hero 3 (with search) block to the Dashboard';
-$string['file_slide'] = 'File slide';
+$string['file_slide'] = 'Picture';
 $string['pluginname'] = '[Educa] Hero 3 (with search)';
 $string['privacy:metadata'] = 'The Educa Hero 3 (with search) block does not store any personal data.';

@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
-$string['button_target'] = 'Button target';
+$string['button_link'] = 'Button address';
+$string['button_target'] = 'When the button is clicked';
 $string['button_text'] = 'Button text';
 $string['defaulttitle'] = 'Join us';
 $string['educa_parallax_white:addinstance'] = 'Add a new Educa Parallax white block';

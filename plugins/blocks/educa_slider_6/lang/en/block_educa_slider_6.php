@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
 $string['button_type'] = 'Button type';
 $string['defaulttitle'] = 'Slider';
@@ -32,5 +32,5 @@ $string['educa_slider_6:addinstance'] = 'Add a new Educa Slider style 6 block';
 $string['educa_slider_6:myaddinstance'] = 'Add a new Educa Slider style 6 block to the Dashboard';
 $string['pluginname'] = '[Educa] Slider style 6';
 $string['privacy:metadata'] = 'The Educa Slider style 6 block does not store any personal data.';
-$string['title_2'] = 'Title 2';
+$string['title_2'] = 'Second title';
 $string['video'] = 'Video';

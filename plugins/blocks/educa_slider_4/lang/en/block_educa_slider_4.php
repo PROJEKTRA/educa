@@ -24,20 +24,20 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_body'] = 'Color body';
-$string['color_btn'] = 'Color button';
-$string['color_btn_hover'] = 'Color button hover';
-$string['color_title'] = 'Color title';
-$string['color_title_2'] = 'Color title 2';
+$string['color_body'] = 'Text colour';
+$string['color_btn'] = 'Button colour';
+$string['color_btn_hover'] = 'Button colour under the mouse';
+$string['color_title'] = 'Title colour';
+$string['color_title_2'] = 'Second title colour';
 $string['defaulttitle'] = 'Slider';
 $string['educa_slider_4:addinstance'] = 'Add a new Educa Slider style 4 block';
 $string['educa_slider_4:myaddinstance'] = 'Add a new Educa Slider style 4 block to the Dashboard';
 $string['pluginname'] = '[Educa] Slider style 4';
 $string['privacy:metadata'] = 'The Educa Slider style 4 block does not store any personal data.';
-$string['slide_btn_target'] = 'Slide button target';
-$string['slide_btn_text'] = 'Slide button text';
-$string['slide_btn_url'] = 'Slide button address';
-$string['slide_line_break'] = 'Slide line break';
-$string['slide_subtitle'] = 'Slide subtitle';
-$string['slide_title'] = 'Slide title';
-$string['slide_title_2'] = 'Slide title 2';
+$string['slide_btn_target'] = 'Slide: when the button is clicked';
+$string['slide_btn_text'] = 'Slide: button text';
+$string['slide_btn_url'] = 'Slide: button address';
+$string['slide_line_break'] = 'Slide: second title on a new line';
+$string['slide_subtitle'] = 'Slide: subtitle';
+$string['slide_title'] = 'Slide: title';
+$string['slide_title_2'] = 'Slide: second title';

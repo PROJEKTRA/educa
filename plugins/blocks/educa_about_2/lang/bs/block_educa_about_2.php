@@ -24,10 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['col_1_body'] = 'Kolona 1 tekst';
-$string['col_1_title'] = 'Kolona 1 naslov';
-$string['col_2_body'] = 'Kolona 2 tekst';
-$string['col_2_title'] = 'Kolona 2 naslov';
+$string['col_1_body'] = 'Kolona 1: tekst';
+$string['col_1_title'] = 'Kolona 1: naslov';
+$string['col_2_body'] = 'Kolona 2: tekst';
+$string['col_2_title'] = 'Kolona 2: naslov';
 $string['defaulttitle'] = 'O nama';
 $string['educa_about_2:addinstance'] = 'Dodaj novi Educa blok: O nama (dvije kolone)';
 $string['educa_about_2:myaddinstance'] = 'Dodaj novi Educa blok: O nama (dvije kolone) na Nadzornu ploču';

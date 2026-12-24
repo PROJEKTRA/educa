@@ -25,12 +25,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['avatar'] = 'Slika osobe';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Pretraga';
 $string['educa_parallax_testimonials:addinstance'] = 'Dodaj novi Educa blok: Parallax testimonijali';
 $string['educa_parallax_testimonials:myaddinstance'] = 'Dodaj novi Educa blok: Parallax testimonijali na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Parallax testimonijali';
 $string['privacy:metadata'] = 'Educa blok „Parallax testimonijali“ ne pohranjuje lične podatke.';
-$string['slide_title'] = 'Slajd naslov';
+$string['slide_title'] = 'Slajd: naslov';

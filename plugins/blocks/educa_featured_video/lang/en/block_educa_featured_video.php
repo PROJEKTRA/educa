@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bfbg'] = 'Color bfbg';
-$string['color_overlay'] = 'Color overlay';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bfbg'] = 'Tile background colour';
+$string['color_overlay'] = 'Overlay colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Featured video';
 $string['educa_featured_video:addinstance'] = 'Add a new Educa Featured Video block';
 $string['educa_featured_video:myaddinstance'] = 'Add a new Educa Featured Video block to the Dashboard';
 $string['pluginname'] = '[Educa] Featured Video';
 $string['privacy:metadata'] = 'The Educa Featured Video block does not store any personal data.';
-$string['subtitle_2'] = 'Subtitle 2';
-$string['video_url'] = 'Video address';
+$string['subtitle_2'] = 'Second subtitle';
+$string['video_url'] = 'Address of the video';

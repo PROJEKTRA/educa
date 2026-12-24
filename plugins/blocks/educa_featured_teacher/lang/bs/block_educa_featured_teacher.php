@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_button'] = 'Boja dugme';
-$string['color_course_card'] = 'Boja course card';
-$string['color_course_price'] = 'Boja course cijena';
-$string['color_course_title'] = 'Boja course naslov';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
-$string['courses_title'] = 'Courses naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_button'] = 'Boja dugmeta';
+$string['color_course_card'] = 'Boja kartice kursa';
+$string['color_course_price'] = 'Boja cijene kursa';
+$string['color_course_title'] = 'Boja naslova kursa';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
+$string['courses_title'] = 'Naslov iznad kurseva';
 $string['defaulttitle'] = 'Istaknuti predavač';
 $string['educa_featured_teacher:addinstance'] = 'Dodaj novi Educa blok: Istaknuti predavač';
 $string['educa_featured_teacher:myaddinstance'] = 'Dodaj novi Educa blok: Istaknuti predavač na Nadzornu ploču';

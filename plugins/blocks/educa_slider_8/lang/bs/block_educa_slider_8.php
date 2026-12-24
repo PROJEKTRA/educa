@@ -24,23 +24,23 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Dugme poveznica';
-$string['button_text'] = 'Dugme tekst';
+$string['button_link'] = 'Adresa dugmeta';
+$string['button_text'] = 'Tekst dugmeta';
 $string['defaulttitle'] = 'Slider';
 $string['educa_slider_8:addinstance'] = 'Dodaj novi Educa blok: Slider stil 8';
 $string['educa_slider_8:myaddinstance'] = 'Dodaj novi Educa blok: Slider stil 8 na Nadzornu ploču';
-$string['feature_1_icon'] = 'Karakteristika 1 ikona';
-$string['feature_1_subtitle'] = 'Karakteristika 1 podnaslov';
-$string['feature_1_title'] = 'Karakteristika 1 naslov';
-$string['feature_2_icon'] = 'Karakteristika 2 ikona';
-$string['feature_2_subtitle'] = 'Karakteristika 2 podnaslov';
-$string['feature_2_title'] = 'Karakteristika 2 naslov';
-$string['feature_3_icon'] = 'Karakteristika 3 ikona';
-$string['feature_3_subtitle'] = 'Karakteristika 3 podnaslov';
-$string['feature_3_title'] = 'Karakteristika 3 naslov';
-$string['feature_4_icon'] = 'Karakteristika 4 ikona';
-$string['feature_4_subtitle'] = 'Karakteristika 4 podnaslov';
-$string['feature_4_title'] = 'Karakteristika 4 naslov';
+$string['feature_1_icon'] = 'Prednost 1: ikona';
+$string['feature_1_subtitle'] = 'Prednost 1: tekst';
+$string['feature_1_title'] = 'Prednost 1: naslov';
+$string['feature_2_icon'] = 'Prednost 2: ikona';
+$string['feature_2_subtitle'] = 'Prednost 2: tekst';
+$string['feature_2_title'] = 'Prednost 2: naslov';
+$string['feature_3_icon'] = 'Prednost 3: ikona';
+$string['feature_3_subtitle'] = 'Prednost 3: tekst';
+$string['feature_3_title'] = 'Prednost 3: naslov';
+$string['feature_4_icon'] = 'Prednost 4: ikona';
+$string['feature_4_subtitle'] = 'Prednost 4: tekst';
+$string['feature_4_title'] = 'Prednost 4: naslov';
 $string['pluginname'] = '[Educa] Slider stil 8';
 $string['privacy:metadata'] = 'Educa blok „Slider stil 8“ ne pohranjuje lične podatke.';
-$string['title_2'] = 'Naslov 2';
+$string['title_2'] = 'Drugi naslov';

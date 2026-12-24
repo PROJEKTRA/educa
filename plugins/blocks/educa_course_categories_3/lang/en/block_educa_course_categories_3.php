@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Button text';
 $string['category'] = 'Category';
-$string['color'] = 'Color';
+$string['color'] = 'Colour';
 $string['defaulttitle'] = 'Browse by category';
 $string['educa_course_categories_3:addinstance'] = 'Add a new Educa Course categories 3 block';
 $string['educa_course_categories_3:myaddinstance'] = 'Add a new Educa Course categories 3 block to the Dashboard';

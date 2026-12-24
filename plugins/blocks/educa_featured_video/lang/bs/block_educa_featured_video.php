@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bfbg'] = 'Boja bfbg';
-$string['color_overlay'] = 'Boja overlay';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bfbg'] = 'Boja pozadine pločice';
+$string['color_overlay'] = 'Boja sloja preko slike';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Istaknuti video';
 $string['educa_featured_video:addinstance'] = 'Dodaj novi Educa blok: Istaknuti video';
 $string['educa_featured_video:myaddinstance'] = 'Dodaj novi Educa blok: Istaknuti video na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Istaknuti video';
 $string['privacy:metadata'] = 'Educa blok „Istaknuti video“ ne pohranjuje lične podatke.';
-$string['subtitle_2'] = 'Podnaslov 2';
-$string['video_url'] = 'Video adresa';
+$string['subtitle_2'] = 'Drugi podnaslov';
+$string['video_url'] = 'Adresa videa';

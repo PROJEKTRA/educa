@@ -24,19 +24,19 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
-$string['color_bg'] = 'Color background';
-$string['color_item_body'] = 'Color item body';
-$string['color_item_icon'] = 'Color item icon';
-$string['color_item_icon_hover'] = 'Color item icon hover';
-$string['color_item_title'] = 'Color item title';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_item_body'] = 'Item text colour';
+$string['color_item_icon'] = 'Item icon colour';
+$string['color_item_icon_hover'] = 'Item icon colour under the mouse';
+$string['color_item_title'] = 'Item title colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Plans and prices';
 $string['educa_price_tables_dark:addinstance'] = 'Add a new Educa Price tables (dark) block';
 $string['educa_price_tables_dark:myaddinstance'] = 'Add a new Educa Price tables (dark) block to the Dashboard';
-$string['featured_text'] = 'Featured text';
+$string['featured_text'] = 'Highlight label';
 $string['features'] = 'Features';
 $string['pluginname'] = '[Educa] Price tables (dark)';
 $string['price'] = 'Price';

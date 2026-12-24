@@ -24,11 +24,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
 $string['defaulttitle'] = 'Recent blog posts';
 $string['educa_blog_recent:addinstance'] = 'Add a new Educa Recent blog posts block';
 $string['educa_blog_recent:myaddinstance'] = 'Add a new Educa Recent blog posts block to the Dashboard';
-$string['footer_text'] = 'Footer text';
+$string['footer_text'] = 'Text at the bottom';
 $string['pluginname'] = '[Educa] Recent blog posts';
 $string['privacy:metadata'] = 'The Educa Recent blog posts block does not store any personal data.';

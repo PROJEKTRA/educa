@@ -26,14 +26,14 @@ defined('MOODLE_INTERNAL') || die();
 
 $string['address'] = 'Address';
 $string['button_text'] = 'Button text';
-$string['color_bg'] = 'Color background';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_title'] = 'Title colour';
 $string['contactus'] = 'Contact site support';
 $string['defaulttitle'] = 'Contact us';
 $string['educa_contact_form:addinstance'] = 'Add a new Educa Contact block';
 $string['educa_contact_form:myaddinstance'] = 'Add a new Educa Contact block to the Dashboard';
 $string['email'] = 'Email';
-$string['map_url'] = 'Address of a map';
+$string['map_url'] = 'Address of the map';
 $string['phone'] = 'Phone';
 $string['pluginname'] = '[Educa] Contact';
 $string['privacy:metadata'] = 'The Educa Contact block does not store any personal data.';

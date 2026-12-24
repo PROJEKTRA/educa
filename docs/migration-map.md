@@ -86,3 +86,21 @@ Svi blokovi iz popisa su preneseni ili zamijenjeni (vidi napomene gore).
 | Korisnički profil: kursevi koje predaje, brojač pregleda | `profilecourses`, `profileviews` (brojač kreće od nule, IP adrese se ne čuvaju) |
 | Dashboard: 4 pločice | `tiletitle1-4`, `tiletext1-4`, `tileurl1-4` |
 | Ostale postavke za Course, Dashboard, User (ikone), Layout, Optimization | nisu prenesene: koristi se ponašanje Moodlea; računi i ikone navigacije nemaju zamjenu |
+
+## New blocks without a counterpart in Edumy
+
+| Block | What it shows |
+|---|---|
+| `block_educa_recent_courses` | The courses the user opened most recently. |
+| `block_educa_countdown` (Countdown / Odbrojavanje) | The time that is left until a date: the start of a course, the end of an enrolment. |
+| `block_educa_notice` (Notice / Obavijest) | A short message in a band that ends by itself on a date and that a visitor can close. |
+| `block_educa_timeline` (Timeline / Vremenska linija) | Events in the order in which they happened or will happen: a history, the course of a school year, a plan. |
+| `block_educa_compare` (Comparison / Poređenje) | A table that compares up to four offers, courses or memberships line by line. |
+| `block_educa_learning_path` (Learning path / Put učenja) | Courses in the order in which they are taken, with the progress of the person who looks at them. |
+| `block_educa_course_starts` (Course starts / Počeci kurseva) | The courses that start next, taken from the start dates of the courses. |
+| `block_educa_live_counters` (Live numbers / Brojke uživo) | Numbers that Moodle counts itself: participants, courses, teachers, activities and completed courses. |
+| `block_educa_badges` (Badges / Značke) | The badges of the site, with those the viewer has earned. |
+| `block_educa_continue_learning` (Continue learning / Nastavi učiti) | The last opened unfinished courses of the user, with the progress and a link to the next open activity. |
+| `block_educa_course_finder` (Course finder / Tražilica kurseva) | Course cards that can be searched and filtered by category without loading the page again. |
+| `block_educa_locations` (Locations / Lokacije) | Branches, campuses or offices with address, opening hours and contacts. |
+| `block_educa_mosaic` (Mosaic / Mozaik) | Tiles of different sizes for pictures, texts and links in one closed area. |

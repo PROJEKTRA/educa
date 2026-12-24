@@ -24,12 +24,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_link'] = 'Button link';
+$string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
 $string['defaulttitle'] = 'Plans and prices';
 $string['educa_price_tables:addinstance'] = 'Add a new Educa Price tables block';
 $string['educa_price_tables:myaddinstance'] = 'Add a new Educa Price tables block to the Dashboard';
-$string['featured_text'] = 'Featured text';
+$string['featured_text'] = 'Highlight label';
 $string['features'] = 'Features';
 $string['pluginname'] = '[Educa] Price tables';
 $string['price'] = 'Price';

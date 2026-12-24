@@ -1,0 +1,10 @@
+.educa-badges__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.educa-badges__item {
+    width: 12rem;
+    text-align: center;
+}

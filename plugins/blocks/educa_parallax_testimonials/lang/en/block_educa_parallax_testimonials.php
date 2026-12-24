@@ -25,12 +25,12 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['avatar'] = 'Avatar';
-$string['color_bg'] = 'Color background';
-$string['color_subtitle'] = 'Color subtitle';
-$string['color_title'] = 'Color title';
+$string['color_bg'] = 'Background colour';
+$string['color_subtitle'] = 'Subtitle colour';
+$string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Search';
 $string['educa_parallax_testimonials:addinstance'] = 'Add a new Educa Parallax testimonials block';
 $string['educa_parallax_testimonials:myaddinstance'] = 'Add a new Educa Parallax testimonials block to the Dashboard';
 $string['pluginname'] = '[Educa] Parallax testimonials';
 $string['privacy:metadata'] = 'The Educa Parallax testimonials block does not store any personal data.';
-$string['slide_title'] = 'Slide title';
+$string['slide_title'] = 'Slide: title';

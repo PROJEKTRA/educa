@@ -1,0 +1,863 @@
+/* stylelint-disable declaration-no-important */
+
+// The blocks that Educa adds to those of Edumy.
+// Countdown: large figures on aqua tiles.
+.educa-countdown {
+    text-align: center;
+
+    .btn {
+        margin-top: 2rem;
+    }
+}
+
+.educa-countdown__date {
+    margin: 1rem 0 0;
+    font-weight: 700;
+    color: var(--educa-heading);
+}
+
+.educa-countdown__units {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem 0 0;
+
+    li {
+        flex: 0 1 8.5rem;
+        min-width: 6rem;
+        padding: 1.5rem 0.5rem 1.25rem;
+        border-radius: var(--educa-radius);
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
+        font-weight: 700;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    strong {
+        display: block;
+        font-size: #{"clamp(2.5rem, 1.8rem + 2.4vw, 3.75rem)"};
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        letter-spacing: -0.03em;
+    }
+}
+
+.educa-countdown__end {
+    margin: 1.5rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--educa-heading);
+}
+
+.educa-countdown--image {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    --educa-heading: #fff;
+    --educa-text: #e6eefb;
+    color: #fff;
+    background: var(--educa-ink);
+    padding-block: #{"clamp(4rem, 3rem + 4vw, 7rem)"};
+
+    &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: var(--educa-hero-paint);
+        content: "";
+    }
+
+    .btn-primary {
+        background: var(--educa-accent);
+        border-color: var(--educa-accent);
+        color: var(--educa-on-accent);
+    }
+}
+
+.educa-countdown__image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0 !important;
+    object-fit: cover;
+}
+
+// Notice: one line across the page.
+.educa-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.875rem #{"max(1.25rem, var(--educa-gutter, 0rem))"};
+    background: var(--educa-color-bg, var(--educa-accent));
+    color: var(--educa-on-accent);
+    font-weight: 700;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+}
+
+.educa-notice__text {
+    flex: 0 1 auto;
+    margin: 0;
+}
+
+.educa-notice__icon {
+    font-size: 1.25rem;
+}
+
+.educa-notice__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-inline-start: auto;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &:hover {
+        background: var(--educa-on-accent);
+        color: var(--educa-accent);
+    }
+}
+
+.educa-notice--important {
+    background: var(--educa-color-bg, var(--educa-ink));
+    color: #fff;
+
+    .educa-notice__icon {
+        color: var(--educa-accent);
+    }
+
+    .educa-notice__close:hover {
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
+    }
+}
+
+.educa-region:not(.educa-region--fullwidth-top, .educa-region--fullwidth-bottom) .educa-notice {
+    border-radius: var(--educa-radius);
+}
+
+// Timeline: the years stand on one line, the texts beside them.
+.educa-timeline__list {
+    max-width: 58rem;
+    margin-inline: auto;
+    margin-bottom: 0;
+}
+
+.educa-timeline__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(6rem, 9rem) 1fr;
+    column-gap: #{"clamp(2.5rem, 6vw, 5rem)"};
+    padding: 0 0 2.75rem;
+    border: 0;
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+
+    &::before {
+        position: absolute;
+        top: 0.625rem;
+        bottom: -0.625rem;
+        left: calc(#{"clamp(6rem, 22%, 9rem)"} + #{"clamp(1.25rem, 3vw, 2.5rem)"} - 1px);
+        width: 2px;
+        background: var(--educa-line);
+        content: "";
+    }
+
+    &:last-child::before {
+        display: none;
+    }
+
+    &::after {
+        position: absolute;
+        top: 0.5rem;
+        left: calc(#{"clamp(6rem, 22%, 9rem)"} + #{"clamp(1.25rem, 3vw, 2.5rem)"} - 0.5rem);
+        width: 1rem;
+        height: 1rem;
+        border: 3px solid var(--educa-surface);
+        border-radius: 50%;
+        background: var(--educa-accent);
+        box-shadow: 0 0 0 2px var(--educa-accent);
+        content: "";
+    }
+}
+
+.educa-timeline__item {
+    grid-template-columns: #{"clamp(6rem, 22%, 9rem)"} 1fr;
+}
+
+.educa-timeline__period {
+    margin: 0;
+    color: var(--educa-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.3;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.educa-timeline__body {
+    grid-column: 2;
+
+    h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.375rem;
+    }
+
+    img {
+        width: 100%;
+        max-height: 20rem;
+        margin-top: 1.25rem;
+        border-radius: var(--educa-radius);
+        object-fit: cover;
+    }
+}
+
+// Comparison.
+// Positioned, so that the texts for screen readers scroll with the table and do not widen the page.
+.educa-compare__scroll {
+    position: relative;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-surface);
+}
+
+.educa-compare__table {
+    min-width: 38rem;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: 1.125rem 1.5rem;
+        border: 0;
+        border-top: 1px solid var(--educa-line);
+        text-align: center;
+    }
+
+    thead td,
+    thead th {
+        border-top: 0;
+        color: var(--educa-heading);
+        font-size: 1.25rem;
+        font-weight: 900;
+    }
+
+    tbody th {
+        text-align: start;
+        color: var(--educa-heading);
+        font-weight: 700;
+    }
+
+    .fa-check {
+        color: var(--educa-go);
+        font-size: 1.125rem;
+    }
+
+    .fa-minus {
+        color: var(--educa-text);
+    }
+
+    tfoot td {
+        padding-block: 1.5rem;
+    }
+}
+
+.educa-compare__table .educa-compare__best {
+    background: var(--educa-accent-soft);
+    font-weight: 700;
+    color: var(--educa-heading);
+}
+
+.educa-compare__table thead .educa-compare__best {
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+    font-weight: 900;
+}
+
+// Learning path: numbered steps on one line.
+.educa-path__list {
+    max-width: 50rem;
+    margin-inline: auto;
+    margin-bottom: 0;
+}
+
+.educa-path__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 1.5rem;
+    padding: 0 0 2.25rem;
+
+    &:last-child {
+        padding-bottom: 0;
+    }
+
+    &:not(:last-child)::before {
+        position: absolute;
+        top: 3.5rem;
+        bottom: 0;
+        left: calc(1.75rem - 1px);
+        width: 2px;
+        background: var(--educa-line);
+        content: "";
+    }
+}
+
+.educa-path__number {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px solid var(--educa-accent);
+    border-radius: 50%;
+    color: var(--educa-heading);
+    font-size: 1.375rem;
+    font-weight: 900;
+}
+
+.educa-path__step--done .educa-path__number {
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+}
+
+.educa-path__body {
+    padding-top: 0.75rem;
+
+    h3 {
+        font-size: 1.375rem;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    > * + * {
+        margin-top: 0.5rem;
+    }
+}
+
+.educa-path__course {
+    font-weight: 700;
+}
+
+.educa-path__state {
+    display: table;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    background: var(--educa-accent-soft);
+    color: var(--educa-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+// Course starts.
+.educa-starts__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(26rem, 100%)"}, 1fr));
+    gap: 0 3rem;
+    margin-bottom: 0;
+}
+
+.educa-starts__item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--educa-line);
+
+    h3 {
+        font-size: 1.25rem;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.625rem;
+        margin: 0.25rem 0 0;
+    }
+}
+
+.educa-starts__date {
+    flex: none;
+    width: 5rem;
+    padding: 0.75rem 0;
+    border-radius: var(--educa-radius);
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+    font-weight: 700;
+    line-height: 1.2;
+
+    strong {
+        display: block;
+        font-size: 1.75rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+}
+
+.educa-starts__category {
+    padding: 0.125rem 0.625rem;
+    border-radius: 1rem;
+    background: var(--educa-accent-soft);
+    color: var(--educa-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+// Live numbers: one dark panel.
+.educa-live__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(11rem, 44%)"}, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-bottom: 0;
+    padding: #{"clamp(2rem, 1.5rem + 2vw, 3.5rem)"} 1.5rem;
+    border-radius: 1.5rem;
+    background: var(--educa-hero-solid);
+    color: #fff;
+    text-align: center;
+}
+
+.educa-live__icon {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--educa-accent);
+    font-size: 1.75rem;
+}
+
+.educa-live__number {
+    font-size: #{"clamp(2.5rem, 1.8rem + 2vw, 3.75rem)"};
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.educa-live__label {
+    margin-top: 0.5rem;
+    font-weight: 700;
+}
+
+// Badges.
+.educa-badges__list {
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 0;
+}
+
+.educa-badges__item {
+    width: 13.5rem;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-surface);
+
+    img {
+        width: 6rem;
+        height: 6rem;
+        margin-bottom: 1rem;
+        object-fit: contain;
+    }
+
+    h3 a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    p {
+        margin: 0.5rem 0 0;
+        font-size: 0.9375rem;
+    }
+}
+
+.educa-badges__item--earned {
+    border-color: var(--educa-accent);
+    background: var(--educa-accent-soft);
+}
+
+.educa-badges__earned {
+    color: var(--educa-heading);
+    font-weight: 700;
+}
+
+// Continue learning.
+.educa-continue {
+    text-align: center;
+}
+
+.educa-continue__login {
+    font-size: 1.125rem;
+}
+
+.educa-continue__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(20rem, 100%)"}, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 0;
+    text-align: start;
+}
+
+.educa-continue__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.75rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-surface);
+
+    h3 {
+        margin-bottom: 1rem;
+    }
+
+    .btn {
+        margin-top: auto;
+    }
+}
+
+.educa-continue__percent {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+}
+
+.educa-continue__next {
+    margin: 0 0 1.5rem;
+}
+
+.educa-continue__bar {
+    width: 100%;
+    height: 0.625rem;
+    margin-bottom: 1.25rem;
+    border-radius: 1rem;
+    background: var(--educa-accent-soft);
+    overflow: hidden;
+
+    span {
+        border-radius: 1rem;
+        background: var(--educa-accent);
+    }
+}
+
+// Course finder.
+.educa-finder__tools {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+
+    &[hidden] {
+        display: none;
+    }
+
+    input {
+        max-width: 34rem;
+        min-height: 3.25rem;
+        padding-inline: 1.5rem;
+        border-radius: 2rem;
+    }
+}
+
+.educa-finder__categories {
+    justify-content: center;
+    margin: 0;
+
+    button {
+        min-height: 2.75rem;
+        padding: 0.5rem 1.25rem;
+        border: 1px solid var(--educa-line);
+        border-radius: 2rem;
+        background: var(--educa-surface);
+        color: var(--educa-heading);
+        font-weight: 700;
+
+        &:hover {
+            border-color: var(--educa-accent);
+            background: var(--educa-accent-soft);
+        }
+
+        &[aria-pressed="true"] {
+            border-color: var(--educa-accent);
+            background: var(--educa-accent);
+            color: var(--educa-on-accent);
+        }
+    }
+}
+
+.educa-finder__count {
+    margin: 0;
+}
+
+.educa-finder .educa-grid {
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(16.5rem, 100%)"}, 1fr));
+}
+
+.educa-finder__card > .educa-course {
+    height: 100%;
+}
+
+// Locations.
+.educa-locations__item {
+    overflow: hidden;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-surface);
+
+    > img {
+        display: block;
+        height: 13rem;
+    }
+
+    ul {
+        margin: 1.25rem 0 0;
+    }
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        margin-bottom: 0.875rem;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+
+    a {
+        color: var(--educa-heading);
+        font-weight: 700;
+    }
+
+    [class*="fa-"] {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: var(--educa-accent);
+        color: var(--educa-on-accent);
+    }
+}
+
+.educa-locations__body {
+    padding: 1.75rem;
+
+    h3 {
+        font-size: 1.5rem;
+    }
+}
+
+// Mosaic.
+.educa-mosaic__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(11rem, auto);
+    grid-auto-flow: dense;
+    gap: 1.25rem;
+}
+
+.educa-mosaic__tile {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    overflow: hidden;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+
+    h3 {
+        color: inherit;
+        font-size: 1.375rem;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &::after {
+                position: absolute;
+                inset: 0;
+                content: "";
+            }
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    h3 + div {
+        margin-top: 0.5rem;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.educa-mosaic__body {
+    align-self: flex-end;
+}
+
+.educa-mosaic__icon {
+    display: block;
+    margin-bottom: 1.25rem;
+    font-size: 2rem;
+}
+
+.educa-mosaic__tile--large {
+    h3 {
+        font-size: #{"clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)"};
+        font-weight: 900;
+        line-height: 1.1;
+    }
+}
+
+.educa-mosaic__tile--soft {
+    background: var(--educa-accent-soft);
+    color: var(--educa-heading);
+}
+
+.educa-mosaic__tile--dark {
+    background: var(--educa-ink);
+    color: #fff;
+}
+
+.educa-mosaic__tile--brand {
+    background: var(--educa-brand-deep);
+    color: #fff;
+}
+
+.educa-mosaic__tile--dark,
+.educa-mosaic__tile--brand {
+    .educa-mosaic__icon {
+        color: var(--educa-accent);
+    }
+}
+
+.educa-mosaic__tile--image {
+    background: var(--educa-ink);
+    color: #fff;
+
+    &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(rgba(5, 11, 31, 0.3), rgba(5, 11, 31, 0.9));
+        content: "";
+    }
+
+    > img {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+    }
+}
+
+// The sizes need room: two columns beside other content, four across the page. Narrow columns keep one tile per row.
+@media (min-width: 576px) {
+    .educa-region--fullwidth-top,
+    .educa-region--fullwidth-bottom,
+    .educa-region--above-content,
+    .educa-region--below-content {
+        .educa-mosaic__grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-auto-rows: minmax(13rem, auto);
+        }
+
+        .educa-mosaic__tile--wide {
+            grid-column: span 2;
+        }
+
+        .educa-mosaic__tile--tall {
+            grid-row: span 2;
+        }
+
+        .educa-mosaic__tile--large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+    }
+}
+
+@media (min-width: 992px) {
+    .educa-region--fullwidth-top,
+    .educa-region--fullwidth-bottom {
+        .educa-mosaic__grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .educa-timeline__item {
+        display: block;
+        padding-inline-start: 2rem;
+
+        &::before {
+            left: 0.4375rem;
+        }
+
+        &::after {
+            left: 0;
+        }
+    }
+
+    .educa-timeline__period {
+        text-align: start;
+    }
+
+    .educa-countdown__units li {
+        flex-basis: 40%;
+    }
+
+    .educa-notice {
+        align-items: flex-start;
+    }
+}

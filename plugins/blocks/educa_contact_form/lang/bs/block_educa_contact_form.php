@@ -25,15 +25,15 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['address'] = 'Adresa';
-$string['button_text'] = 'Dugme tekst';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_title'] = 'Boja naslov';
+$string['button_text'] = 'Tekst dugmeta';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_title'] = 'Boja naslova';
 $string['contactus'] = 'Kontaktirajte podršku sajta';
 $string['defaulttitle'] = 'Kontaktirajte nas';
 $string['educa_contact_form:addinstance'] = 'Dodaj novi Educa blok: Kontakt';
 $string['educa_contact_form:myaddinstance'] = 'Dodaj novi Educa blok: Kontakt na Nadzornu ploču';
 $string['email'] = 'E-pošta';
-$string['map_url'] = 'Poveznica na kartu';
+$string['map_url'] = 'Adresa karte';
 $string['phone'] = 'Telefon';
 $string['pluginname'] = '[Educa] Kontakt';
 $string['privacy:metadata'] = 'Educa blok „Kontakt“ ne pohranjuje lične podatke.';

@@ -33,4 +33,4 @@ $string['privacy:metadata'] = 'The Educa Course intro block does not store any p
 $string['show_teacher'] = 'Show teacher';
 $string['teacher'] = 'Teacher';
 $string['user'] = 'User';
-$string['video_url'] = 'Video address';
+$string['video_url'] = 'Address of the video';

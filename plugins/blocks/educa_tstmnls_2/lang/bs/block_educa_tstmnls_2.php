@@ -24,15 +24,15 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['color_bg'] = 'Boja pozadina';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Šta kažu polaznici';
 $string['educa_tstmnls_2:addinstance'] = 'Dodaj novi Educa blok: Utisci polaznika 2';
 $string['educa_tstmnls_2:myaddinstance'] = 'Dodaj novi Educa blok: Utisci polaznika 2 na Nadzornu ploču';
-$string['file_slide'] = 'Datoteka slajd';
+$string['file_slide'] = 'Slika';
 $string['pluginname'] = '[Educa] Utisci polaznika 2';
 $string['privacy:metadata'] = 'Educa blok „Utisci polaznika 2“ ne pohranjuje lične podatke.';
-$string['slide_subtitle'] = 'Slajd podnaslov';
-$string['slide_text'] = 'Slajd tekst';
-$string['slide_title'] = 'Slajd naslov';
+$string['slide_subtitle'] = 'Slajd: podnaslov';
+$string['slide_text'] = 'Slajd: tekst';
+$string['slide_title'] = 'Slajd: naslov';

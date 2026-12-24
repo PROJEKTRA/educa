@@ -24,14 +24,14 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['button_text'] = 'Dugme tekst';
+$string['button_text'] = 'Tekst dugmeta';
 $string['categories'] = 'Kategorije';
-$string['color_bg'] = 'Boja pozadina';
-$string['color_btn'] = 'Boja dugme';
+$string['color_bg'] = 'Boja pozadine';
+$string['color_btn'] = 'Boja dugmeta';
 $string['color_hover'] = 'Boja pri prelasku mišem';
-$string['color_overlay'] = 'Boja overlay';
-$string['color_subtitle'] = 'Boja podnaslov';
-$string['color_title'] = 'Boja naslov';
+$string['color_overlay'] = 'Boja sloja preko slike';
+$string['color_subtitle'] = 'Boja podnaslova';
+$string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Pregled po kategorijama';
 $string['educa_course_categories:addinstance'] = 'Dodaj novi Educa blok: Kategorije kurseva';
 $string['educa_course_categories:myaddinstance'] = 'Dodaj novi Educa blok: Kategorije kurseva na Nadzornu ploču';
