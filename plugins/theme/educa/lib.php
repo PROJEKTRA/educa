@@ -29,7 +29,43 @@
  * @return string
  */
 function theme_educa_get_main_scss_content($theme) {
-    return theme_boost_get_main_scss_content($theme) . file_get_contents(__DIR__ . '/scss/post.scss');
+    return theme_boost_get_main_scss_content($theme) . theme_educa_get_styles();
+}
+
+/**
+ * The styles of Educa. The design comes after the structure, because its rules replace those of the blocks.
+ *
+ * @return string
+ */
+function theme_educa_get_styles(): string {
+    $scss = '';
+    foreach (['post', 'educa/design', 'educa/courses', 'educa/showcase', 'educa/blocks', 'educa/frame'] as $file) {
+        $scss .= file_get_contents(__DIR__ . "/scss/{$file}.scss") . "\n";
+    }
+    return $scss;
+}
+
+/**
+ * The values of the design that Boost builds its own styles from. Settings and own fonts are set before and win.
+ *
+ * @return string
+ */
+function theme_educa_get_default_scss(): string {
+    return <<<'SCSS'
+$primary: #005eff !default;
+$body-color: #414c61 !default;
+$font-family-sans-serif: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
+$font-size-base: 1rem !default;
+$headings-font-weight: 800 !default;
+$border-radius: 0.625rem !default;
+$border-radius-lg: 0.875rem !default;
+$border-radius-sm: 0.5rem !default;
+$btn-border-radius: 50rem !default;
+$btn-border-radius-lg: 50rem !default;
+$btn-border-radius-sm: 50rem !default;
+$btn-font-weight: 700 !default;
+
+SCSS;
 }
 
 /**
@@ -42,15 +78,20 @@ function theme_educa_get_pre_scss($theme): string {
     $scss = '';
     $colour = trim((string) ($theme->settings->secondarycolor ?? ''));
     if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $colour)) {
-        $scss .= '$secondary: ' . $colour . ";\n";
+        // The second colour also leads the gradients of the design.
+        $scss .= '$secondary: ' . $colour . ";\n" . '$educa-accent: ' . $colour . ";\n"
+            . '$educa-accent-deep: mix(#000012, ' . $colour . ", 40%);\n";
+    } else {
+        $scss .= '$educa-accent: #85ced1; $educa-accent-deep: #0a5866;' . "\n";
     }
+    $scss .= '$navbar-height: ' . theme_educa_header_height($theme) . "px !default;\n";
     $fallback = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     foreach (['fontbody' => '$font-family-sans-serif', 'fontheading' => '$headings-font-family'] as $setting => $variable) {
         if (!empty($theme->settings->$setting)) {
             $scss .= $variable . ': "' . theme_educa_font_families()[$setting] . '", ' . $fallback . ";\n";
         }
     }
-    return $scss;
+    return $scss . theme_educa_get_default_scss();
 }
 
 /**
@@ -207,19 +248,7 @@ function theme_educa_social_networks(): array {
  */
 function theme_educa_footer_html($theme): string {
     $text = trim((string) ($theme->settings->footertext ?? ''));
-    $links = '';
-    foreach (theme_educa_social_networks() as $key => [$icon, $name]) {
-        $url = clean_param(trim((string) ($theme->settings->{'social_' . $key} ?? '')), PARAM_URL);
-        if (strpos($url, 'https://') !== 0) {
-            continue;
-        }
-        $label = html_writer::span($name, 'accesshide');
-        $glyph = html_writer::tag('i', '', ['class' => $icon, 'aria-hidden' => 'true']);
-        $links .= html_writer::tag('li', html_writer::link($url, $glyph . $label, [
-            'rel' => 'noopener noreferrer',
-            'target' => '_blank',
-        ]));
-    }
+    $links = theme_educa_social_links($theme);
     $columns = theme_educa_footer_columns($theme);
     $menu = theme_educa_footer_menu($theme);
     $backtotop = !empty($theme->settings->backtotop);
@@ -228,15 +257,20 @@ function theme_educa_footer_html($theme): string {
     if ($logo === '' && $text === '' && $links === '' && $columns === '' && $menu === '' && $contacts === '' && !$backtotop) {
         return '';
     }
-    $html = $logo . $columns . $menu . $contacts;
-    $html .= $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
-    $html .= $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
+    $brand = $logo . $contacts . $links;
+    $bar = $text === '' ? '' : html_writer::tag('p', nl2br(s($text)), ['class' => 'educa-footer__text']);
+    $bar .= $menu;
     if ($backtotop) {
         // The anchor is the element of Boost that marks the top of the scrolling area.
-        $html .= html_writer::link('#topofscroll', get_string('backtotop', 'theme_educa'), ['class' => 'educa-footer__top']);
+        $bar .= html_writer::link('#topofscroll', get_string('backtotop', 'theme_educa'), ['class' => 'educa-footer__top']);
     }
-    $class = 'educa-footer container-fluid' . ($html === $contacts ? ' educa-footer--contacts-only' : '');
-    return html_writer::div($html, $class);
+    $only = $brand . $columns . $bar === $contacts;
+    $html = $only ? '' : theme_educa_footer_call($theme);
+    $brand = $brand === '' ? '' : html_writer::div($brand, 'educa-footer__brand');
+    $html .= $brand . $columns === '' ? '' : html_writer::div($brand . $columns, 'educa-footer__main');
+    $html .= $bar === '' ? '' : html_writer::div($bar, 'educa-footer__bar');
+    $class = 'educa-footer educa-footer--' . theme_educa_footer_style($theme) . ' container-fluid';
+    return html_writer::div($html, $class . ($only ? ' educa-footer--contacts-only' : ''));
 }
 
 /**
@@ -307,23 +341,25 @@ SCSS;
  * The contact links and the button of the top bar, as set by the administrator.
  *
  * @param theme_config $theme The theme.
- * @param string $place "header" or "footer": the footer repeats them for screens too narrow for the top bar.
+ * @param string $place "header", "strip" (the links alone) or "footer" (repeats them for screens too narrow for the top bar).
  * @return string HTML, empty when nothing usable is set.
  */
 function theme_educa_contacts_html($theme, string $place): string {
     $links = '';
-    $email = trim((string) ($theme->settings->headeremail ?? ''));
+    // A header with a line for the contacts keeps only the button in the bar.
+    $bar = $place === 'header' && in_array('strip', theme_educa_header_style($theme)['parts']);
+    $email = $bar ? '' : trim((string) ($theme->settings->headeremail ?? ''));
     if (validate_email($email)) {
         $links .= theme_educa_contact_link('mailto:' . $email, 'fa fa-envelope', $email, 'email');
     }
-    $phone = trim((string) ($theme->settings->headerphone ?? ''));
+    $phone = $bar ? '' : trim((string) ($theme->settings->headerphone ?? ''));
     $number = preg_replace('/[^0-9+]/', '', $phone);
     if ($number !== '') {
         $links .= theme_educa_contact_link('tel:' . $number, 'fa fa-phone', $phone, 'phone');
     }
     $text = trim((string) ($theme->settings->headerctatext ?? ''));
     $url = theme_educa_safe_url((string) ($theme->settings->headerctaurl ?? ''));
-    if ($text !== '' && $url !== '') {
+    if ($place !== 'strip' && $text !== '' && $url !== '') {
         $links .= html_writer::link($url, format_string($text), ['class' => 'btn btn-primary btn-sm educa-contacts__button']);
     }
     return $links === '' ? '' : html_writer::div($links, 'educa-contacts educa-contacts--' . $place);
@@ -544,7 +580,8 @@ function theme_educa_get_setting_scss($theme): string {
     $footer = trim((string) ($theme->settings->footercolour ?? ''));
     if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $footer)) {
         $text = theme_educa_text_colour($footer);
-        $scss .= ".educa-footer { background-color: {$footer}; color: {$text}; }\n";
+        $scss .= ".educa-footer { background-color: {$footer}; color: {$text}; background-image: none; "
+            . "--educa-heading: {$text}; --educa-line: currentcolor; }\n";
         $scss .= ".educa-footer a:not(.btn), .educa-footer a:not(.btn):hover { color: {$text}; "
             . "text-decoration: underline; }\n";
     }
@@ -555,7 +592,13 @@ function theme_educa_get_setting_scss($theme): string {
             . "rgba(0, 0, 0, 0.55)), url(\"{$image}\") center / cover; }\n";
         $scss .= "#page-header h1, #page-header a:not(.dropdown-item), #page-header .breadcrumb-item { color: #fff; }\n";
     }
-    $scss .= theme_educa_header_scss(trim((string) ($theme->settings->headercolour ?? '')));
+    $colour = trim((string) ($theme->settings->headercolour ?? ''));
+    $style = theme_educa_header_style($theme);
+    $scss .= theme_educa_header_scss($colour === '' ? $style['colour'] : $colour);
+    if ($colour !== '') {
+        // A colour of the settings replaces the gradient of the style.
+        $scss .= ".navbar.fixed-top { background-image: none !important; }\n";
+    }
     $scss .= theme_educa_login_scss((string) ($theme->settings->loginposition ?? ''));
     $scss .= empty($theme->settings->coursegrid) ? '' : theme_educa_course_grid_scss();
     if (!empty($theme->settings->breadcrumbcaps)) {
@@ -673,4 +716,267 @@ function theme_educa_myprofile_navigation(\core_user\output\myprofile\tree $tree
             $content
         ));
     }
+}
+
+/**
+ * The styles of the header: height on wide screens in pixels, colour of a dark bar and the parts it is made of.
+ *
+ * Parts: over (transparent above the opening picture of the front page), strip (line with the contacts), cats (button
+ * with the course categories), search (search field), find (round search button), row (menu in a row of its own),
+ * center and end (place of the menu), brand (logo in the middle), boxed, slim, float, caps and tabs (bar at the bottom
+ * of phones).
+ *
+ * @return array[] Number of the style => [height, colour, parts].
+ */
+function theme_educa_header_styles(): array {
+    return [
+        1 => [84, '#000012', 'over'],
+        2 => [80, '', 'cats search'],
+        3 => [80, '#0039a0', 'paint cats end'],
+        4 => [84, '#000012', 'over center'],
+        5 => [132, '', 'cats search row rowdark'],
+        6 => [118, '', 'strip end'],
+        7 => [128, '', 'brand row center'],
+        8 => [84, '#050b1f', 'boxed'],
+        9 => [60, '', 'slim'],
+        10 => [84, '#000012', 'over find'],
+        11 => [92, '', 'float center'],
+        12 => [76, '#050b1f', 'end'],
+        13 => [118, '', 'strip strippaint caps end'],
+        14 => [132, '', 'wide search row'],
+        15 => [64, '', 'slim center find tabs'],
+    ];
+}
+
+/**
+ * The chosen style of the header.
+ *
+ * @param theme_config $theme The theme.
+ * @return array With number, height, colour and parts.
+ */
+function theme_educa_header_style($theme): array {
+    $styles = theme_educa_header_styles();
+    $number = (int) ($theme->settings->headerstyle ?? 1);
+    $number = isset($styles[$number]) ? $number : 1;
+    [$height, $colour, $parts] = $styles[$number];
+    return ['number' => $number, 'height' => $height, 'colour' => $colour, 'parts' => explode(' ', $parts)];
+}
+
+/**
+ * Height of the header in pixels. A line for the contacts takes no space while there are none.
+ *
+ * @param theme_config $theme The theme.
+ * @return int
+ */
+function theme_educa_header_height($theme): int {
+    $style = theme_educa_header_style($theme);
+    $empty = in_array('strip', $style['parts']) && theme_educa_strip_html($theme) === '';
+    return $style['height'] - ($empty ? 42 : 0);
+}
+
+/**
+ * The classes of the page that carry the style of the header.
+ *
+ * @param theme_config $theme The theme.
+ * @param bool $over The page opens with a picture the header may lie on.
+ * @return string[]
+ */
+function theme_educa_header_classes($theme, bool $over): array {
+    $style = theme_educa_header_style($theme);
+    $classes = ['educa-header-' . $style['number']];
+    foreach ($style['parts'] as $part) {
+        if ($part === 'over' ? $over : ($part !== 'strip' || theme_educa_strip_html($theme) !== '')) {
+            $classes[] = 'educa-bar-' . $part;
+        }
+    }
+    return $classes;
+}
+
+/**
+ * Whether the full width region starts with a dark picture block, on which a transparent header stays readable.
+ *
+ * @param string $region HTML of the region.
+ * @return bool
+ */
+function theme_educa_opens_dark(string $region): bool {
+    if (!preg_match('/data-block="([a-z0-9_]+)"/', $region, $match)) {
+        return false;
+    }
+    return (bool) preg_match('/^educa_(slider_[1-8](_v)?|hero_[1345]|parallax(_apps|_counters|_features)?)$/', $match[1]);
+}
+
+/**
+ * The line above the bar: contacts and the social networks.
+ *
+ * @param theme_config $theme The theme.
+ * @return string HTML, empty when the style has no line or there is nothing to show.
+ */
+function theme_educa_strip_html($theme): string {
+    if (!in_array('strip', theme_educa_header_style($theme)['parts'])) {
+        return '';
+    }
+    $html = theme_educa_contacts_html($theme, 'strip') . theme_educa_social_links($theme);
+    return $html === '' ? '' : html_writer::div(html_writer::div($html, 'educa-strip__inner'), 'educa-strip');
+}
+
+/**
+ * The parts of the bar next to the menu: button with the categories and search for courses.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_header_tools($theme): string {
+    $parts = theme_educa_header_style($theme)['parts'];
+    $html = '';
+    if (in_array('cats', $parts)) {
+        $links = '';
+        foreach (theme_educa_categories() as [$name, $url]) {
+            $links .= html_writer::tag('li', html_writer::link($url, $name));
+        }
+        if ($links !== '') {
+            $glyph = html_writer::tag('i', '', ['class' => 'fa fa-th-large', 'aria-hidden' => 'true']);
+            $summary = html_writer::tag('summary', $glyph . html_writer::span(get_string('categories')));
+            $list = html_writer::tag('ul', $links, ['class' => 'list-unstyled']);
+            $html .= html_writer::tag('details', $summary . $list, ['class' => 'educa-cats']);
+        }
+    }
+    $search = (new moodle_url('/course/search.php'))->out(false);
+    $label = get_string('searchcourses');
+    $glyph = html_writer::tag('i', '', ['class' => 'fa fa-search', 'aria-hidden' => 'true']);
+    if (in_array('search', $parts)) {
+        $field = html_writer::empty_tag('input', [
+            'type' => 'search',
+            'name' => 'search',
+            'class' => 'form-control',
+            'placeholder' => $label,
+            'aria-label' => $label,
+            'required' => 'required',
+        ]);
+        $button = html_writer::tag('button', $glyph, ['type' => 'submit', 'class' => 'btn', 'aria-label' => get_string('search')]);
+        $html .= html_writer::tag('form', $field . $button, [
+            'action' => $search,
+            'method' => 'get',
+            'role' => 'search',
+            'class' => 'educa-find-field',
+        ]);
+    }
+    if (in_array('search', $parts) || in_array('find', $parts)) {
+        $html .= html_writer::link($search, $glyph, ['class' => 'educa-find', 'aria-label' => $label, 'title' => $label]);
+    }
+    return $html === '' ? '' : html_writer::div($html, 'educa-tools');
+}
+
+/**
+ * The bar at the bottom of phones.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_tabbar_html($theme): string {
+    if (!in_array('tabs', theme_educa_header_style($theme)['parts'])) {
+        return '';
+    }
+    $entries = [
+        ['/?redirect=0', 'fa fa-home', get_string('home')],
+        ['/course/index.php', 'fa fa-th-large', get_string('courses')],
+        ['/course/search.php', 'fa fa-search', get_string('search')],
+    ];
+    if (isloggedin() && !isguestuser()) {
+        $entries[] = ['/my/courses.php', 'fa fa-graduation-cap', get_string('mycourses')];
+        $entries[] = ['/my/', 'fa fa-dashboard', get_string('myhome')];
+    } else {
+        $entries[] = ['/login/index.php', 'fa fa-sign-in', get_string('login')];
+    }
+    $html = '';
+    foreach ($entries as [$path, $icon, $text]) {
+        $glyph = html_writer::tag('i', '', ['class' => $icon, 'aria-hidden' => 'true']);
+        $html .= html_writer::link(new moodle_url($path), $glyph . html_writer::span($text));
+    }
+    return html_writer::tag('nav', $html, ['class' => 'educa-tabbar', 'aria-label' => get_string('tabbar', 'theme_educa')]);
+}
+
+/**
+ * Put the parts of the header style into the bar that Boost has rendered.
+ *
+ * @param string $html The page.
+ * @param string $strip Line above the bar.
+ * @param string $tools Parts next to the menu.
+ * @return string
+ */
+function theme_educa_insert_header(string $html, string $strip, string $tools): string {
+    $start = strpos($html, '<nav class="navbar fixed-top');
+    foreach (['<div id="usernavigation"' => $tools, '<div class="container-fluid"' => $strip] as $anchor => $part) {
+        $position = $start === false || $part === '' ? false : strpos($html, $anchor, $start);
+        // The bar works without these parts, so a page of a future version is left as it is.
+        $html = $position === false ? $html : substr_replace($html, $part, $position, 0);
+    }
+    return $html;
+}
+
+/**
+ * The visible categories of the first level.
+ *
+ * @return array[] Name, ready for output, and address.
+ */
+function theme_educa_categories(): array {
+    $list = [];
+    foreach (array_slice(core_course_category::get(0)->get_children(), 0, 20) as $category) {
+        $url = new moodle_url('/course/index.php', ['categoryid' => $category->id]);
+        $list[] = [$category->get_formatted_name(), $url->out(false)];
+    }
+    return $list;
+}
+
+/**
+ * The number of the chosen footer.
+ *
+ * @param theme_config $theme The theme.
+ * @return int 1 to 10.
+ */
+function theme_educa_footer_style($theme): int {
+    $number = (int) ($theme->settings->footerstyle ?? 1);
+    return $number >= 1 && $number <= 10 ? $number : 1;
+}
+
+/**
+ * The line above the footer that asks visitors to act: a text of the settings with the button of the top bar.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_footer_call($theme): string {
+    $text = trim((string) ($theme->settings->footercall ?? ''));
+    if ($text === '') {
+        return '';
+    }
+    $html = html_writer::tag('p', format_string($text), ['class' => 'educa-footer__call-text']);
+    $button = trim((string) ($theme->settings->headerctatext ?? ''));
+    $url = theme_educa_safe_url((string) ($theme->settings->headerctaurl ?? ''));
+    if ($button !== '' && $url !== '') {
+        $html .= html_writer::link($url, format_string($button), ['class' => 'btn btn-primary']);
+    }
+    return html_writer::div($html, 'educa-footer__call');
+}
+
+/**
+ * The social networks of the settings as a list of icons.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_social_links($theme): string {
+    $links = '';
+    foreach (theme_educa_social_networks() as $key => [$icon, $name]) {
+        $url = clean_param(trim((string) ($theme->settings->{'social_' . $key} ?? '')), PARAM_URL);
+        if (strpos($url, 'https://') !== 0) {
+            continue;
+        }
+        $label = html_writer::span($name, 'accesshide');
+        $glyph = html_writer::tag('i', '', ['class' => $icon, 'aria-hidden' => 'true']);
+        $links .= html_writer::tag('li', html_writer::link($url, $glyph . $label, [
+            'rel' => 'noopener noreferrer',
+            'target' => '_blank',
+        ]));
+    }
+    return $links === '' ? '' : html_writer::tag('ul', $links, ['class' => 'educa-footer__social list-unstyled']);
 }

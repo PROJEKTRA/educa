@@ -27,6 +27,32 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /** @var array Regions already written to the page. */
     private $educaregions = [];
 
+    /** @var bool The header lies on the opening picture of the page. */
+    private $educaover = false;
+
+    /**
+     * Let the header lie on the opening picture of the page, if its style knows that.
+     *
+     * @param bool $over
+     */
+    public function educa_header_over(bool $over): void {
+        $this->educaover = $over;
+    }
+
+    /**
+     * Attributes of the body, with the classes of the header style.
+     *
+     * @param array|string $additionalclasses
+     * @return string
+     */
+    public function body_attributes($additionalclasses = []) {
+        if (!is_array($additionalclasses)) {
+            $additionalclasses = explode(' ', $additionalclasses);
+        }
+        $classes = theme_educa_header_classes($this->page->theme, $this->educaover);
+        return parent::body_attributes(array_merge($additionalclasses, $classes));
+    }
+
     /**
      * Course content header preceded by the "above content" region.
      *

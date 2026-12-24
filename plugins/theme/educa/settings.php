@@ -76,7 +76,17 @@ if ($ADMIN->fulltree) {
         ['maxfiles' => 1, 'accepted_types' => ['.jpg', '.png', '.svg', '.webp']]
     );
     $menus = ['all' => $s('primarymenu_all'), 'loggedin' => $s('primarymenu_loggedin'), 'none' => $s('primarymenu_none')];
+    $style = function (string $kind, int $count) use ($s): admin_setting {
+        $list = [];
+        for ($i = 1; $i <= $count; $i++) {
+            $list[$i] = $i . ' · ' . $s($kind . $i);
+        }
+        $name = $kind . 'style';
+        return new admin_setting_configselect('theme_educa/' . $name, $s($name), $s($name . '_desc'), 1, $list);
+    };
     $looks = [
+        $style('header', 15),
+        $style('footer', 10),
         $picture,
         $footerlogo,
         // Not the colour picker: it also accepts colour names, which the text colour cannot be computed from.
@@ -114,7 +124,10 @@ if ($ADMIN->fulltree) {
         'headerctaurl' => PARAM_RAW,
     ];
     foreach ($header as $name => $type) {
-        $settings->add(new admin_setting_configtext('theme_educa/' . $name, $s($name), $s($name . '_desc'), '', $type));
+        $field = new admin_setting_configtext('theme_educa/' . $name, $s($name), $s($name . '_desc'), '', $type);
+        // The height of some headers depends on them.
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
     }
 
     $positions = ['' => $s('loginposition_default')];
@@ -152,6 +165,7 @@ if ($ADMIN->fulltree) {
     }
 
     $settings->add(new admin_setting_configcheckbox('theme_educa/exposeblocks', $s('exposeblocks'), $s('exposeblocks_desc'), 0));
+    $settings->add(new admin_setting_configtext('theme_educa/footercall', $s('footercall'), $s('footercall_desc'), '', PARAM_TEXT));
     $settings->add(new admin_setting_configtextarea('theme_educa/footertext', $s('footertext'), $s('footertext_desc'), ''));
     foreach (theme_educa_social_networks() as $key => [$icon, $name]) {
         $settings->add(new admin_setting_configtext(

@@ -496,4 +496,85 @@ final class theme_test extends \advanced_testcase {
         $this->assertStringContainsString('/theme_educa/footerlogo/', $html);
         $this->assertStringContainsString('alt="' . s($SITE->fullname) . '"', $html);
     }
+
+    /**
+     * Every header and footer has a name, and each header reaches the page with its height.
+     */
+    public function test_header_and_footer_styles(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertCount(15, theme_educa_header_styles());
+        foreach (theme_educa_header_styles() as $number => [$height, , $parts]) {
+            $this->assertTrue(get_string_manager()->string_exists('header' . $number, 'theme_educa'));
+            set_config('headerstyle', $number, 'theme_educa');
+            $theme = \theme_config::load('educa');
+            $classes = theme_educa_header_classes($theme, false);
+            $this->assertContains('educa-header-' . $number, $classes);
+            $this->assertNotContains('educa-bar-over', $classes, 'Only above a dark opening picture');
+            $strip = in_array('strip', explode(' ', $parts));
+            $this->assertSame($height - ($strip ? 42 : 0), theme_educa_header_height($theme), 'No contacts, no line');
+            $expected = '$navbar-height: ' . theme_educa_header_height($theme) . 'px';
+            $this->assertStringContainsString($expected, theme_educa_get_pre_scss($theme));
+        }
+        set_config('footertext', 'Line', 'theme_educa');
+        foreach ([1 => 1, 10 => 10, 11 => 1, 'x"' => 1] as $value => $expected) {
+            set_config('footerstyle', $value, 'theme_educa');
+            $html = theme_educa_footer_html(\theme_config::load('educa'));
+            $this->assertStringContainsString("educa-footer--{$expected} ", $html);
+        }
+    }
+
+    /**
+     * The line with the contacts, the search and the call of the footer are built safely from the settings.
+     */
+    public function test_parts_of_the_header(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->getDataGenerator()->create_category(['name' => 'Languages <script>x</script>']);
+        set_config('headerstyle', 6, 'theme_educa');
+        set_config('headeremail', 'info@example.com', 'theme_educa');
+        set_config('headerctatext', 'Enrol', 'theme_educa');
+        set_config('headerctaurl', '/course/index.php', 'theme_educa');
+        $theme = \theme_config::load('educa');
+        $this->assertStringContainsString('mailto:info@example.com', theme_educa_strip_html($theme));
+        $this->assertStringNotContainsString('mailto:', theme_educa_contacts_html($theme, 'header'));
+        $this->assertStringContainsString('Enrol', theme_educa_contacts_html($theme, 'header'));
+        $this->assertSame(118, theme_educa_header_height($theme));
+
+        set_config('headerstyle', 2, 'theme_educa');
+        $theme = \theme_config::load('educa');
+        $this->assertSame('', theme_educa_strip_html($theme));
+        $tools = theme_educa_header_tools($theme);
+        $this->assertStringContainsString('Languages', $tools);
+        $this->assertStringContainsString('/course/search.php', $tools);
+        $this->assertStringNotContainsString('<script', $tools);
+
+        $page = '<nav class="navbar fixed-top"><div class="container-fluid"><div id="usernavigation"></div></div></nav>';
+        $expected = '<nav class="navbar fixed-top">S<div class="container-fluid">T<div id="usernavigation"></div></div></nav>';
+        $this->assertSame($expected, theme_educa_insert_header($page, 'S', 'T'));
+        $this->assertSame('<p></p>', theme_educa_insert_header('<p></p>', 'S', 'T'));
+
+        $this->assertSame('', theme_educa_footer_call($theme));
+        set_config('footercall', 'Start <script>x</script>today', 'theme_educa');
+        $html = theme_educa_footer_html(\theme_config::load('educa'));
+        $this->assertStringContainsString('educa-footer__call', $html);
+        $this->assertStringNotContainsString('<script', $html);
+    }
+
+    /**
+     * A transparent header needs a dark block at the top of the page.
+     */
+    public function test_transparent_header(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->assertTrue(theme_educa_opens_dark('<section data-block="educa_slider_2"><section data-block="html">'));
+        $this->assertTrue(theme_educa_opens_dark('<section data-block="educa_parallax">'));
+        $this->assertFalse(theme_educa_opens_dark('<section data-block="html"><section data-block="educa_slider_2">'));
+        $this->assertFalse(theme_educa_opens_dark('<section data-block="educa_parallax_white">'));
+        $this->assertFalse(theme_educa_opens_dark(''));
+        $classes = theme_educa_header_classes(\theme_config::load('educa'), true);
+        $this->assertContains('educa-bar-over', $classes);
+    }
 }
