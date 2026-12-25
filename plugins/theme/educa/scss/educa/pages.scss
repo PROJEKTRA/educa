@@ -214,6 +214,7 @@
 // Title band: the top of the pages, from edge to edge although the content keeps its column.
 .educa-band {
     // The menus at the sides move the content, but the band still starts at the edge of the window.
+    /* stylelint-disable-next-line length-zero-no-unit */
     --educa-band-shift: 0rem;
 
     &,
@@ -334,6 +335,7 @@ body #page.drawers .main-inner.educa-title-first {
 
 // When such a front page has nothing but its blocks, no empty room is left above the footer.
 .pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) {
+    /* stylelint-disable-next-line max-line-length */
     #page.drawers #topofscroll.main-inner:not(:has([role="main"] > :not(#maincontent, br), #user-notifications > *, .secondary-navigation)) {
         margin-block: 0;
         padding-block: 0;
