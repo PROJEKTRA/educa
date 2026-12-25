@@ -325,6 +325,85 @@ Od 15 zaglavlja i 10 podnožja okom su pregledana zaglavlja 1, 5, 6 i 12 te podn
 
 Nije provjereno: prijavljeni korisnici i kontrolna tabla, stilovi stranice kursa i bloga osim zadanih, četiri rasporeda prijave, blokovi koje demo stranice ne koriste (demo stranice koriste 24 tipa, od toga 9 od 12 novih), tastatura i čitač ekrana, drugi preglednici.
 
+## Popravke nakon četvrte provjere (25. 12. 2026.)
+
+Stanje nalaza 6 do 10 nakon rada na kodu teme. Mjereno lokalno na Moodleu 5.2 (širine 1400 i 420 px, gost i administrator); CI je naveden u `docs/qa/QA-IZVJESTAJ-razvoj.md`.
+
+| # | Stanje | Šta je urađeno |
+|---|---|---|
+| 6 | popravljeno | Na stranicama s trakom naslova traka sada otvara stranicu, a blokovi pune širine dolaze iza nje (redoslijed: traka, blokovi, Moodleove kartice, sadržaj; isti rub i širina trake kao bez blokova). Na naslovnoj koja počinje blokovima pune širine naziv sajta ostaje samo za čitače ekrana (i dalje jedan `h1`), a prazan prostor iznad podnožja je uklonjen kad stranica nema drugog sadržaja. Bez trake naslova (`titleband` = bez) naslov ostaje uz svoj sadržaj, ispod blokova: to je ostavljeno namjerno. |
+| 7 | otvoreno | Tamni način je funkcija Moodlea 5.3 i lokalno se na 5.2 ne može uključiti. Pokriva ga `darkmode.feature` u CI-ju na 5.3; okom ovdje nije pregledan. |
+| 8 | nije ponovljeno | Na stvarnoj stranici (1400 i 1920 px, lijeva ladica otvorena, gost i administrator) traka naslova ide do oba ruba, a podnožje zauzima cijelu širinu pored ladice. Raniji snimak je bio snimak cijele stranice, koji je vjerovatni uzrok. Nije mjereno: zatvorena ladica na stranici kursa i desna ladica. Kod nije mijenjan. |
+| 9 | popravljeno | Tema ima vlastiti tekst panela pored forme prijave: naziv sajta i jedna rečenica, bez "Welcome to Moodle" i Moodleovih brojeva. Upute sajta (Administracija > Dodaci > Autentifikacija > Upute) ga i dalje zamjenjuju. |
+| 10 | ponašanje Moodlea | Zamjenski CSS dok se stilovi grade je ponašanje Boosta (`usefallback`), isto bez Educe. Nije mijenjano. |
+
+Uočeno usput, nije popravljano: na stranici s otvorenom ladicom veza "Nazad na vrh" u podnožju dolazi ispod Moodleovog dugmeta za pomoć (niska težina). Dvostruka stavka "Calendar" u meniju na stranici kursa dolazi iz moje postavke menija, ne iz teme.
+
+Razlike u dizajnu iz ranijih prolaza, odluke:
+
+- Polje pretrage u heroju: nije dodano. Pretragu kurseva po tekstu, kategoriji, cijeni i ocjeni daje blok "Course finder", koji može stajati odmah ispod heroja.
+- Crtani set ikona: nije dodan. Originalni se ne smije koristiti, a novi set znači tuđe datoteke i licencu; to je odluka naručioca.
+- Blok svjedočanstava tipa "Home 13" (jedan citat s portretom): nije mijenjan.
+- Oznaka "Top Seller" uvijek vidljiva: nije mijenjano.
+
+### Efekti za slike, kartice, polja i dugmad (nova funkcija)
+
+Nove postavke teme, kartica "Općenito". Sve su isključene dok ih administrator ne izabere, pa se postojeći sajtovi ne mijenjaju:
+
+| Postavka | Šta radi |
+|---|---|
+| Okvir na slikama | tanka linija unutar ruba slike kursa, blog objave i galerije; pod pokazivačem se pomjeri prema rubu i dobije boju akcenta |
+| Animirani sloj preko slika | sloj u glavnoj boji podigne se preko slike pod pokazivačem |
+| Kružno svjetlo na karticama | svjetlo kruži rubom kartice kursa i blog objave pod pokazivačem, a kartica sjaji |
+| Kružno svjetlo i sjaj na poljima | dok se u polje forme piše, svjetlo kruži njegovim rubom i polje sjaji; prsten fokusa ostaje |
+| Animacija dugmadi | izbor jedne od jedanaest: podizanje sa sjenom, pritisak na rub, traka svjetla, sloj sa strane, sloj iz sredine, krug iz sredine, svjetlo koje teče, koso svjetlo koje stalno prolazi, sjaj, prstenovi koji pulsiraju, kružno svjetlo sa sjajem |
+
+Samo CSS, bez novih biblioteka i bez tuđeg koda; primjeri koje je naručilac poslao (kružno svjetlo sa sjajem, zbirka animacija dugmadi) poslužili su kao opis izgleda. Uz postavku uređaja "manje pokreta" ništa se ne pomjera (izmjereno za deset animacija, polje i kartice; jedanaesta se uz tu postavku ne prikazuje). Animacija dugmadi važi za glavnu dugmad (`btn-primary`, `btn-secondary` i obrubljene varijante), ne za dugmad spojenu s poljem, strelice menija i dugmad-ikone. Kartice kod kojih je slika podloga cijele kartice (mreža kurseva 3, istaknute objave) ostaju kakve jesu. Kružno svjetlo se vrti u preglednicima koji podržavaju `@property`; u ostalima svjetlo stoji.
+
+Lokalno mjereno (Moodle 5.2, Chrome): jedanaest animacija na dugmetu prijave, polje prijave, kartice kursa i bloga, te provjera stranica s uključenim efektima. Nije provjereno: galerija (demo stranice je nemaju), tamni način, ekrani na dodir, Firefox i Safari. Jedanaesta animacija (koso svjetlo koje stalno prolazi) napravljena je prema dugmetu koje je naručilac pokazao na stranici uživo i tražio da se pogleda; pogledano je samo ponašanje dugmeta, kod je vlastiti.
+
+### Četvrta gotova početna stranica: platforma za zdravlje i zajednicu (nova funkcija)
+
+Na zahtjev naručioca dodana je četvrta gotova stranica, "health", po uzoru na stranicu koju je naručilac naveo. Preuzet je samo raspored: mirno otvaranje u jednoj boji, kartice s vrstama pomoći, po jedna obojena traka za svaku grupu ljudi (odrastanje, život, starenje), tri prednosti i dva poziva na kraju. Tekstovi (engleski i bosanski), boje i slike su vlastiti; s uzora nije preuzet nijedan tekst, slika ni crtež. Stranica postavlja i boje teme (glavnu i sekundarnu) i serifni font naslova, a uklanjanje stranice ih vraća.
+
+Za otvaranje te stranice napravljen je, na zahtjev naručioca, jedan poseban novi blok "[Educa] Hero s valovima" (`block_educa_hero_wave`): obojena podloga koja se završava valom, slika u mekom obliku, obojeni oblik iza nje te prsten i tačka kao sitni elementi. Polja: naslov, tekst, dugme, slika, boja podloge, boja oblika i boja ispod vala (prazno: pozadina stranice). Val i oblici su vlastiti crtež (SVG putanja i CSS), ništa nije preuzeto s uzora. Blok radi i bez Educa teme.
+
+Tri trake programa koriste drugi novi blok, "[Educa] Kartice sa slikama u oblicima" (`block_educa_shape_cards`): svaka kartica ima vlastitu boju, fotografiju izrezanu u meki oblik (tri oblika se smjenjuju), obojeni oblik iza nje i strelicu kad ima poveznicu. Polja: naslov, podnaslov i boja pozadine bloka; po kartici naslov, tekst, poveznica, slika, boja kartice i boja oblika. Boja teksta se bira sama prema boji kartice. Blok po izboru crta val na gornjem, donjem ili oba ruba svoje obojene pozadine (isključeno dok se ne izabere); na ovoj stranici valove imaju žuta i zelena traka.
+
+Lokalno mjereno (Moodle 5.2, Chrome, 1400 i 420 px, engleski): 8 blokova, status 200, 0 prekršaja pristupačnosti, bez prelijevanja u širinu, bez grešaka u konzoli. Razlika prema uzoru koja ostaje: uzor ima crtane ilustracije i vrtuljak; ovdje su fotografije iz postojećeg demo skupa (učionice, biblioteka, zgrade), koje naručilac treba zamijeniti vlastitim. Nije provjereno: tamni način.
+
+### Šta iz originala još nedostaje (pregled 25. 12. 2026.) i kako se pravi iznova
+
+Pregled je sastavljen iz inventara `FEATURES.md`, ovog izvještaja i sadašnjeg koda. Naručilac traži da se ono što nedostaje ne kopira, nego napravi iznova, na vlastiti način.
+
+| Funkcija originala | Stanje u Educi | Vlastita verzija |
+|---|---|---|
+| Ekran za učitavanje (preloader) | urađeno ovdje | "Linija svjetla pri otvaranju stranice": tanka linija jednom pređe vrhom prozora, ništa ne prekriva i ne usporava; isključena dok se ne izabere |
+| Starost blog objava u blokovima | urađeno ovdje | polje "Samo objave iz posljednjih" (bilo koje / 30 / 90 / 365 dana) u četiri blog bloka; važi i za ručno izabrane objave |
+| Brzina i petlja karusela | urađeno | u sva 24 bloka s karuselom: "Koliko dugo stavka ostaje" (3 do 15 s) i "Na kraju kreni ispočetka"; u `slider_1/2/3` i vlastiti tekst strelica |
+| `courses_slider` bez izabranih kurseva | urađeno | prikazuje osam najnovijih vidljivih kurseva |
+| Slike u `blog_recent_list` | urađeno | mala slika uz objavu koja je ima |
+| Boje i slike po događaju | urađeno | uz događaje iz kalendara do četiri ručno unesena događaja (naslov, datum, poveznica, slika, boja kao linija sa strane) u `event_list` i `event_list_2` |
+| Ručno uneseni slajdovi u `featured_posts` | urađeno | do četiri ručne kartice uz stvarne objave |
+| Varijante izgleda (`style`) | urađeno u osam blokova | strelice na karticama kategorija, sažeti prikaz osoba, slika prije teksta (`tablets`), svijetla parallax traka (2 bloka), slajder kurseva na vlastitoj podlozi, slajder visine prozora, boja po programu; `course_intro` u originalu nema taj izbor |
+| `cf_paid` i `cf_rating` kao filteri | urađeno | `cf_paid`: izbor "plaćeni i besplatni, s filterom"; `cf_rating`: "filter po zvjezdicama"; koristi se skripta tražilice kurseva |
+| Mapa u `contact_form` | urađeno | širina, dužina i uvećanje; mapa s OpenStreetMapa učitava se tek kad posjetilac pritisne dugme (prije toga nijedan zahtjev ne ide van sajta) |
+| Boja dugmeta pod mišem u `course_grid_7/8`, boja podnaslova kursa | urađeno | polja boja u sedam blokova; boje po slajdu u `slider_4` već postoje |
+| Zaobljenost dugmadi i sjena | urađeno | postavke teme "Oblik dugmadi" i "Sjena kartica" |
+| Grupisanje kurseva po kategoriji (`group`) | urađeno | u svih osam mreža kurseva: ime kategorije stoji iznad njenih kartica, bez skripte |
+| Naslov i tekst iznad forme, datum u `parallax_subscribe` | urađeno | polja u `hero_4`, `parallax_subscribe` i `parallax_subscribe_2`; datum pokreće odbrojavanje |
+| Polje za pretragu u heroju | urađeno | izbor u bloku "Hero s valovima"; `hero_3` ga je već imao |
+| Alat za prenos postavki sa sajta s originalom | urađeno, isprobano samo na jednom bloku | `local/educacore/cli/migrate_edumy.php`: blokove `cocoon_*` na istom sajtu pretvara u `educa_*` (mjesto, redoslijed, postavke, slike); bez `--execute` samo izvještava. Na stvarnom sajtu s originalom nije isproban |
+| Prijava u skočnom prozoru | urađeno kao izbor | postavka "Prijava u prozoru iznad stranice" (isključena dok se ne izabere): Moodleova forma s tokenom prijave u `<dialog>`; bez skripte poveznica vodi na stranicu prijave |
+| Vizuelni uređivač blokova (Live Customizer) | nedostaje | velika cjelina; traži odluku naručioca o obimu |
+| Arapski jezik i RTL | nije preneseno | Moodle sam okreće stilove za jezike zdesna nalijevo; nije provjereno, a prevoda na arapski nema |
+| Vlastiti rasporedi profila i kontrolne ploče | Moodleovi | traži odluku naručioca |
+| Vlastiti skup ikona | Font Awesome | pitanje licence, odluka naručioca |
+
+Lokalno provjereno (Moodle 5.2, Chrome, 1400 i 420 px) na probnoj stranici s 18 blokova: status 200, bez prelijevanja, bez grešaka u konzoli, bez vanjskih adresa pri učitavanju, 0 prekršaja pristupačnosti. Pregledano okom: strelice kategorija, sažete osobe, svijetla traka, boje programa, ručni događaji, odbrojavanje, mapa (učitava se tek na klik), polje za pretragu u heroju. Prozor za prijavu: otvara se, zatvara tipkom Escape, pogrešna lozinka vodi na stranicu prijave s porukom, tačna prijavljuje. Filteri `cf_paid` i `cf_rating` nisu viđeni lokalno jer lokalni sajt nema plaćenih ni ocijenjenih kurseva; pokrivaju ih jedinični testovi.
+
+Lokalno provjereno za dvije urađene stavke: linija se prikazuje uz običan pokret i ne prikazuje uz "manje pokreta"; stranica s blog blokom se učitava bez greške. Filter starosti provjerava jedinični test u CI-ju; lokalno nije isproban.
+
 ## Prijavljen administrator (na `ee11f9e`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.
