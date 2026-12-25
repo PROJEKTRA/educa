@@ -62,7 +62,12 @@ if (data_submitted() && confirm_sesskey()) {
 }
 
 $region = clean_param($record->defaultregion, PARAM_ALPHANUMEXT);
-$contents = new block_contents(['id' => 'inst' . $id, 'class' => 'block_' . $record->blockname . ' block']);
+$contents = new block_contents([
+    'id' => 'inst' . $id,
+    'class' => 'block_' . $record->blockname . ' block',
+    'data-block' => $record->blockname,
+    'data-instance-id' => $id,
+]);
 $contents->blockinstanceid = $id;
 $contents->content = $block->get_content()->text ?? '';
 
