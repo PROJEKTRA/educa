@@ -427,6 +427,138 @@ JS;
     }
 
     /**
+     * Measures the contrast of the texts of the blocks in pictures of the window, with every picture of a block plain white.
+     *
+     * @Then /^the texts of the Educa blocks can be read on white pictures$/
+     */
+    public function texts_can_be_read_on_white_pictures(): void {
+        $prepare = <<<'JS'
+return (function() {
+    var picture = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1200'%3E" +
+        "%3Crect width='1600' height='1200' fill='white'/%3E%3C/svg%3E";
+    var blocks = '.block[data-block^="educa_"]';
+    document.querySelectorAll(blocks + ' img').forEach(function(image) {
+        image.removeAttribute('srcset');
+        image.loading = 'eager';
+        image.src = picture;
+    });
+    document.querySelectorAll(blocks + ' [style*="background-image"]').forEach(function(element) {
+        element.style.backgroundImage = 'url("' + picture + '")';
+    });
+    var style = document.createElement('style');
+    style.textContent = '* { transition: none !important; animation: none !important; scroll-behavior: auto !important; }' +
+        '.navbar, .btn-footer-popover, #goto-top-link { display: none !important; }';
+    document.head.appendChild(style);
+    window.educaTexts = [];
+    document.querySelectorAll(blocks).forEach(function(block) {
+        var walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            var element = walker.currentNode.parentElement;
+            // Texts that only show under the mouse are transparent now.
+            var shown = element.checkVisibility({opacityProperty: true, visibilityProperty: true});
+            if (shown && walker.currentNode.data.trim() && !element.closest('.visually-hidden, .accesshide, .sr-only, option')) {
+                var look = window.getComputedStyle(element);
+                var size = parseFloat(look.fontSize);
+                window.educaTexts.push({
+                    name: block.getAttribute('data-block') + ' "' + walker.currentNode.data.trim().substring(0, 30) + '"',
+                    node: walker.currentNode,
+                    colour: look.color.match(/[\d.]+/g).map(Number),
+                    contrast: size >= 24 || (size >= 18.6 && look.fontWeight >= 700) ? 3 : 4.5
+                });
+            }
+        }
+    });
+    var hide = document.createElement('style');
+    hide.textContent = blocks + ' * { color: transparent !important; text-shadow: none !important; ' +
+        'text-decoration-color: transparent !important; }';
+    document.head.appendChild(hide);
+})();
+JS;
+        $look = <<<'JS'
+return (function() {
+    window.scrollTo(0, POSITION);
+    var found = [];
+    window.educaTexts.forEach(function(text) {
+        var range = document.createRange();
+        range.selectNodeContents(text.node);
+        Array.prototype.forEach.call(range.getClientRects(), function(box) {
+            var points = [];
+            for (var step = 0.5; step < 20; step++) {
+                var x = box.left + box.width * step / 20;
+                var y = box.top + box.height / 2;
+                var hit = document.elementFromPoint(x, y);
+                // Not outside the window, not cut off by a slider and not covered.
+                if (y >= 0 && hit && text.node.parentElement.contains(hit)) {
+                    points.push([Math.floor(x), Math.floor(y)]);
+                }
+            }
+            if (points.length) {
+                found.push([text.name, text.colour, text.contrast, points]);
+            }
+        });
+    });
+    return JSON.stringify({width: window.innerWidth, height: window.innerHeight,
+        page: document.documentElement.scrollHeight, texts: found});
+})();
+JS;
+        $session = $this->getSession();
+        $problems = [];
+        $measured = 0;
+        foreach ([1400, 500] as $width) {
+            $session->getDriver()->resizeWindow($width, 1000);
+            $session->reload();
+            $session->wait(10000, "document.readyState === 'complete'");
+            $session->executeScript($prepare);
+            $session->wait(10000, 'Array.from(document.images).every(function(image) { return image.complete; })');
+            $session->wait(1000);
+            $position = 0;
+            do {
+                $view = json_decode($session->evaluateScript(str_replace('POSITION', (string) $position, $look)));
+                $picture = imagecreatefromstring($session->getDriver()->getScreenshot());
+                $scale = imagesx($picture) / $view->width;
+                foreach ($view->texts as [$name, $colour, $contrast, $points]) {
+                    $weak = 0;
+                    foreach ($points as [$x, $y]) {
+                        $across = min(imagesx($picture) - 1, (int) ($x * $scale));
+                        $down = min(imagesy($picture) - 1, (int) ($y * $scale));
+                        $ground = imagecolorsforindex($picture, imagecolorat($picture, $across, $down));
+                        $ground = [$ground['red'], $ground['green'], $ground['blue']];
+                        $weak += $this->contrast($colour, $ground) < $contrast ? 1 : 0;
+                    }
+                    $measured++;
+                    if ($weak > count($points) / 5) {
+                        $problems[$name . ' at ' . $width] = "{$name} at {$width} pixels: {$weak} of " . count($points) . ' points';
+                    }
+                }
+                $position += $view->height - 100;
+            } while ($position < $view->page);
+        }
+        if ($problems || !$measured) {
+            $message = $problems ? "Text is hard to read on a white picture:\n" . implode("\n", $problems) : 'No text was measured.';
+            throw new \Behat\Mink\Exception\ExpectationException($message, $session);
+        }
+    }
+
+    /**
+     * Contrast of a text on a ground as in WCAG.
+     *
+     * @param array $colour Red, green, blue and possibly the opacity of the text.
+     * @param array $ground Red, green and blue of the ground.
+     * @return float
+     */
+    private function contrast(array $colour, array $ground): float {
+        $light = [0, 0];
+        foreach ([0.2126, 0.7152, 0.0722] as $i => $weight) {
+            $opacity = $colour[3] ?? 1;
+            foreach ([$colour[$i] * $opacity + $ground[$i] * (1 - $opacity), $ground[$i]] as $which => $value) {
+                $value /= 255;
+                $light[$which] += $weight * ($value <= 0.04045 ? $value / 12.92 : pow(($value + 0.055) / 1.055, 2.4));
+            }
+        }
+        return (max($light) + 0.05) / (min($light) + 0.05);
+    }
+
+    /**
      * Walks through the whole page with the Tab key: every control must be reached, and in the footer from top to bottom.
      *
      * @Then /^the Tab key walks through the whole Educa page$/

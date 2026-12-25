@@ -24,3 +24,20 @@ Feature: Text on the backgrounds chosen for Educa blocks
       | 31   | 60  | bright backgrounds |
       | 61   | 90  | bright backgrounds |
       | 91   | 120 | bright backgrounds |
+
+  Scenario Outline: Blocks <from> to <to> with white pictures
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+      | forcelogin      | 0     |
+    And the front page shows Educa blocks "<from>" to "<to>" with sample content
+    When I am on site homepage
+    Then the texts of the Educa blocks can be read on white pictures
+
+    Examples:
+      | from | to  |
+      | 1    | 30  |
+      | 31   | 60  |
+      | 61   | 90  |
+      | 91   | 120 |

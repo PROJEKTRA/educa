@@ -489,6 +489,7 @@
     }
 }
 
+.educa-hero-3:has(> .educa-hero-3__slides)::before,
 .educa-hero-4:has(> .educa-hero-4__image)::before {
     background: linear-gradient(transparent 55%, rgba(0, 0, 18, 0.72)), var(--educa-hero-paint);
 }
@@ -858,7 +859,7 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: var(--educa-hero-paint);
+        background: linear-gradient(transparent, rgba(0, 0, 18, 0.7)), var(--educa-hero-paint);
     }
 
     .btn-primary {
@@ -1073,7 +1074,23 @@
     padding-inline: 1.5rem;
 }
 
+// The entries of slider 8 stand on the lower edge of the picture.
+.educa-slider--8 .educa-slider__slide::before {
+    background:
+        linear-gradient(transparent 50%, rgba(3, 9, 30, 0.8) 88%),
+        linear-gradient(90deg, rgba(3, 9, 30, 0.92) 25%, rgba(3, 9, 30, 0.25));
+}
+
 @media (max-width: 767.98px) {
+    // The text takes the whole width here, so the dark layer does too.
+    .educa-slider--4 .educa-slider__slide::before {
+        background: linear-gradient(90deg, var(--educa-brand-deep) 34%, rgba(3, 9, 30, 0.7));
+    }
+
+    .educa-slider--8 .educa-slider__slide::before {
+        background: linear-gradient(90deg, rgba(3, 9, 30, 0.92) 25%, rgba(3, 9, 30, 0.6));
+    }
+
     .educa-slider__slide {
         padding-bottom: 7.5rem;
     }
