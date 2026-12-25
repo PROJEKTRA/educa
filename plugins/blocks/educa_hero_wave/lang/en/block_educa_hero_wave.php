@@ -34,3 +34,4 @@ $string['educa_hero_wave:addinstance'] = 'Add a new Educa Hero with waves block'
 $string['educa_hero_wave:myaddinstance'] = 'Add a new Educa Hero with waves block to the Dashboard';
 $string['pluginname'] = '[Educa] Hero with waves';
 $string['privacy:metadata'] = 'The Educa Hero with waves block does not store any personal data.';
+$string['search'] = 'Field to search the courses';

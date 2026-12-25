@@ -43,6 +43,7 @@ class block_educa_hero_wave extends \local_educacore\block\items_block {
                 'subtitle' => ['type' => 'text'],
                 'button_text' => ['type' => 'text'],
                 'button_link' => ['type' => 'url'],
+                'search' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'image' => ['type' => 'image'],
                 'color_bg' => ['type' => 'colour'],
                 'color_shape' => ['type' => 'colour'],

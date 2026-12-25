@@ -45,6 +45,12 @@
         {{#email}}<li><span class="fa fa-envelope" aria-hidden="true"></span>{{#emailurl}}<a href="{{emailurl}}">{{{email}}}</a>{{/emailurl}}{{^emailurl}}{{{email}}}{{/emailurl}}</li>{{/email}} {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </ul>
     {{/hasways}}
+    {{#mapembed}}
+    <div class="educa-contact__map" data-educa-map="{{mapembed}}" data-educa-map-title="{{#str}}maptitle, block_educa_contact_form{{/str}}">
+        <p class="educa-contact__mapnote">{{#str}}mapnote, block_educa_contact_form{{/str}}</p>
+        <a class="btn btn-secondary" href="{{maplink}}" rel="noopener noreferrer" target="_blank">{{#str}}mapload, block_educa_contact_form{{/str}}</a>
+    </div>
+    {{/mapembed}}
     {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
     {{^hasform}}
         {{#contacturl}}<a class="btn btn-primary" href="{{contacturl}}">{{#button_text}}{{{button_text}}}{{/button_text}}{{^button_text}}{{#str}}contactus, block_educa_contact_form{{/str}}{{/button_text}}</a>{{/contacturl}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

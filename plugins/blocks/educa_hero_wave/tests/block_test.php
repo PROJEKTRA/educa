@@ -59,4 +59,23 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_hero_wave');
         $this->assertIsString(block_instance('educa_hero_wave', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * The search field is there only when it is switched on, and it searches the courses of this site.
+     */
+    public function test_search_field(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        foreach (['1' => 1, '0' => 0] as $choice => $forms) {
+            $record = $this->getDataGenerator()->create_block('educa_hero_wave', [
+                'parentcontextid' => \context_system::instance()->id,
+                'configdata' => base64_encode(serialize((object) ['title' => 'Hello', 'search' => (string) $choice])),
+            ]);
+            $html = block_instance('educa_hero_wave', $record, $page)->get_content()->text;
+            $this->assertSame($forms, substr_count($html, 'action="' . $CFG->wwwroot . '/course/search.php"'));
+        }
+    }
 }

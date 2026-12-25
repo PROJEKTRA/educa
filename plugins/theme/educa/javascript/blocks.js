@@ -107,7 +107,27 @@
         filter();
     };
 
+    // The map of the contact block: nothing is loaded from the map service until the visitor presses the button.
+    const startMap = (place) => {
+        const button = place.querySelector('a.btn');
+        button.addEventListener('click', (event) => {
+            const address = place.dataset.educaMap;
+            if (!address.startsWith('https://www.openstreetmap.org/export/embed.html?')) {
+                return;
+            }
+            event.preventDefault();
+            const frame = document.createElement('iframe');
+            frame.src = address;
+            frame.title = place.dataset.educaMapTitle;
+            frame.loading = 'lazy';
+            frame.referrerPolicy = 'no-referrer';
+            place.replaceChildren(frame);
+            place.classList.add('educa-contact__map--open');
+        });
+    };
+
     const start = () => {
+        document.querySelectorAll('[data-educa-map]').forEach(startMap);
         document.querySelectorAll('[data-educa-countdown]').forEach(startCountdown);
         document.querySelectorAll('[data-educa-notice]').forEach(startNotice);
         document.querySelectorAll('[data-educa-finder]').forEach(startFinder);

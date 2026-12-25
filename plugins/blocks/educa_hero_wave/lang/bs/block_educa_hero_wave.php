@@ -34,3 +34,4 @@ $string['educa_hero_wave:addinstance'] = 'Dodaj novi Educa blok: Hero s valovima
 $string['educa_hero_wave:myaddinstance'] = 'Dodaj novi Educa blok: Hero s valovima na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Hero s valovima';
 $string['privacy:metadata'] = 'Educa blok „Hero s valovima“ ne pohranjuje lične podatke.';
+$string['search'] = 'Polje za pretragu kurseva';
