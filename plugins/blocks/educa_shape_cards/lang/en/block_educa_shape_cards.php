@@ -33,3 +33,7 @@ $string['educa_shape_cards:myaddinstance'] = 'Add a new Educa Cards with shaped 
 $string['link_target'] = 'When the link is clicked';
 $string['pluginname'] = '[Educa] Cards with shaped pictures';
 $string['privacy:metadata'] = 'The Educa Cards with shaped pictures block does not store any personal data.';
+$string['wave'] = 'Wave at the edge of the background';
+$string['wave_both'] = 'Above and below';
+$string['wave_bottom'] = 'Below';
+$string['wave_top'] = 'Above';

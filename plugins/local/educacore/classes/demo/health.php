@@ -124,6 +124,7 @@ class health extends page {
                 'Za vrtiće, škole i klubove: što je mjesto ranije zdravo i sigurno, to duže traje.'
             ),
             'color_bg' => self::SUN,
+            'wave' => 'both',
             'items' => 3,
         ] + $this->cards([
             [
@@ -191,6 +192,7 @@ class health extends page {
                 'Za domove i dnevne centre: dobra njega brine i o onima koji je pružaju.'
             ),
             'color_bg' => self::SAGE,
+            'wave' => 'both',
             'items' => 3,
         ] + $this->cards([
             [

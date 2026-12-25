@@ -33,3 +33,7 @@ $string['educa_shape_cards:myaddinstance'] = 'Dodaj novi Educa blok: Kartice sa 
 $string['link_target'] = 'Nakon klika na poveznicu';
 $string['pluginname'] = '[Educa] Kartice sa slikama u oblicima';
 $string['privacy:metadata'] = 'Educa blok „Kartice sa slikama u oblicima“ ne pohranjuje lične podatke.';
+$string['wave'] = 'Val na rubu pozadine';
+$string['wave_both'] = 'Gore i dolje';
+$string['wave_bottom'] = 'Dolje';
+$string['wave_top'] = 'Gore';

@@ -37,6 +37,7 @@ final class block_test extends \advanced_testcase {
         $config = (object) [
             'title' => 'Hello<script>x</script>',
             'items' => 2,
+            'wave' => 'both',
             'title1' => 'First<script>y</script>',
             'color1' => '#7a3b5d',
             'title2' => 'Second',
@@ -57,6 +58,17 @@ final class block_test extends \advanced_testcase {
         $this->assertSame(1, substr_count($html, 'data-bs-theme="light" data-educa-item'));
         $this->assertSame(1, substr_count($html, 'educa-shapecards__arrow'));
         $this->assertStringNotContainsString('red;x', $html);
+        // The waves are there only when they are chosen, and only a known choice counts.
+        $this->assertStringContainsString('educa-shapecards--wave-both', $html);
+        foreach (['', 'sideways'] as $choice) {
+            $config->wave = $choice;
+            $record = $this->getDataGenerator()->create_block('educa_shape_cards', [
+                'parentcontextid' => \context_system::instance()->id,
+                'configdata' => base64_encode(serialize($config)),
+            ]);
+            $html = block_instance('educa_shape_cards', $record, $page)->get_content()->text;
+            $this->assertStringNotContainsString('educa-shapecards__wave', $html, $choice);
+        }
         $empty = $this->getDataGenerator()->create_block('educa_shape_cards');
         $this->assertIsString(block_instance('educa_shape_cards', $empty, $page)->get_content()->text);
     }
