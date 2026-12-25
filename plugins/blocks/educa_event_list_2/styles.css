@@ -25,7 +25,7 @@
     color: var(--educa-color-date, inherit);
 }
 
-/* An event written by hand: its own picture, and its own colour as a line at the side and on the day. */
+/* An event written by hand: its own picture, and its own colour as a line at the side. The text keeps its colour. */
 .educa-event-list__image {
     flex: 0 0 4.5rem;
     width: 4.5rem;
@@ -36,8 +36,4 @@
 
 .educa-event-list__item[style*="--educa-color:"] {
     border-inline-start: 0.25rem solid var(--educa-color);
-}
-
-.educa-event-list__item[style*="--educa-color:"] .educa-event-list__day {
-    color: var(--educa-color);
 }

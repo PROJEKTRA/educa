@@ -434,14 +434,21 @@ class edumy {
      * @return array
      */
     private static function file_moves(\stdClass $record, items_block $block): array {
+        global $DB;
+
         $context = \context_block::instance($record->id);
         $areas = $block->file_areas();
         $images = $block->image_fields();
         $ofitems = array_values(array_unique(array_column(array_filter($images, fn($field) => $field[2] > 0), 0)));
         $ofblock = array_values(array_unique(array_column(array_filter($images, fn($field) => $field[2] == 0), 0)));
         $moves = [];
-        $files = get_file_storage()->get_area_files($context->id, 'block_' . $record->blockname, false, false, 'id', false);
-        foreach ($files as $file) {
+        $storage = get_file_storage();
+        $rows = $DB->get_records('files', ['contextid' => $context->id, 'component' => 'block_' . $record->blockname], 'id');
+        foreach ($rows as $row) {
+            if ($row->filename === '.') {
+                continue;
+            }
+            $file = $storage->get_file_instance($row);
             $area = null;
             if (in_array($file->get_filearea(), $areas, true)) {
                 $area = $file->get_filearea();
