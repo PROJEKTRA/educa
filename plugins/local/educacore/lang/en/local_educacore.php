@@ -33,6 +33,7 @@ $string['cssclass'] = 'Custom CSS class';
 $string['demo'] = 'Educa demo home page';
 $string['demo_academy'] = 'Academy that offers courses';
 $string['demo_company'] = 'Training site of a company';
+$string['demo_health'] = 'Platform for health and community programmes';
 $string['demo_install'] = 'Set up this home page';
 $string['demo_installed'] = 'The home page is ready. Blocks added: {$a}.';
 $string['demo_intro'] = 'Choose a finished home page and change its texts and pictures afterwards, block by block. Your own blocks on the front page stay as they are. If the front page of Moodle is switched off, it is switched on.';

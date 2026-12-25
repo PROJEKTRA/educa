@@ -27,7 +27,12 @@ namespace local_educacore\demo;
  */
 class installer {
     /** @var string[] The pages: name => class. */
-    public const PAGES = ['academy' => academy::class, 'school' => school::class, 'company' => company::class];
+    public const PAGES = [
+        'academy' => academy::class,
+        'school' => school::class,
+        'company' => company::class,
+        'health' => health::class,
+    ];
 
     /** @var string Region of the theme that takes the whole width. */
     private const REGION = 'fullwidth-top';

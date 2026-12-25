@@ -57,3 +57,4 @@ Feature: Educa demo home pages
       | Academy that offers courses | Learn a skill you can use on Monday    | academy |
       | School or faculty           | A place to think, ask and grow         | school  |
       | Training site of a company  | Training that fits into the working day | company |
+      | Platform for health and community programmes | Good health in every place of life | health |

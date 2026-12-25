@@ -33,6 +33,7 @@ $string['cssclass'] = 'Vlastita CSS klasa';
 $string['demo'] = 'Educa demo početna stranica';
 $string['demo_academy'] = 'Akademija koja nudi kurseve';
 $string['demo_company'] = 'Stranica za obuku u firmi';
+$string['demo_health'] = 'Platforma za programe zdravlja i zajednice';
 $string['demo_install'] = 'Postavi ovu početnu stranicu';
 $string['demo_installed'] = 'Početna stranica je spremna. Dodano blokova: {$a}.';
 $string['demo_intro'] = 'Odaberite gotovu početnu stranicu, a tekstove i slike zatim promijenite blok po blok. Vaši vlastiti blokovi na naslovnici ostaju kakvi jesu. Ako je naslovnica Moodlea isključena, uključuje se.';

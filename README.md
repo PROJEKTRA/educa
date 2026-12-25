@@ -11,7 +11,7 @@ In development; there is no release yet. What has been tested on which Moodle ve
 | Part | Content |
 |---|---|
 | `plugins/theme/educa` | Theme based on Boost: 15 headers, 10 footers, 4 login layouts, 6 blog styles, 3 course page styles, regions for blocks |
-| `plugins/local/educacore` | Shared code of the blocks and three demo home pages (academy, school, company) |
+| `plugins/local/educacore` | Shared code of the blocks and four demo home pages (academy, school, company, health platform) |
 | `plugins/local/projektra_formbuilder` | Forms for the block `form` (in place of the Form Builder of the original) |
 | `plugins/blocks/educa_*` | 120 blocks: all 107 of the original and 13 new ones, see the [map](docs/migration-map.md) |
 | `.github/workflows/` | Graded tests and security checks, see [TESTING.md](TESTING.md) |
@@ -48,7 +48,7 @@ U razvoju; izdanje još ne postoji. Šta je testirano na kojoj verziji Moodlea, 
 | Dio | Sadržaj |
 |---|---|
 | `plugins/theme/educa` | Tema na osnovi Boosta: 15 zaglavlja, 10 podnožja, 4 rasporeda prijave, 6 stilova bloga, 3 stila stranice kursa, regije za blokove |
-| `plugins/local/educacore` | Zajednički kod blokova i tri demo početne stranice (akademija, škola, firma) |
+| `plugins/local/educacore` | Zajednički kod blokova i četiri demo početne stranice (akademija, škola, firma, platforma za zdravlje) |
 | `plugins/local/projektra_formbuilder` | Forme za blok `form` (zamjena za Form Builder originala) |
 | `plugins/blocks/educa_*` | 120 blokova: svih 107 iz originala i 13 novih, vidi [mapu](docs/migration-map.md) |
 | `.github/workflows/` | Gradirani testovi i sigurnosne provjere, vidi [TESTING.md](TESTING.md) |
