@@ -63,4 +63,22 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_contact_form');
         $this->assertIsString(block_instance('educa_contact_form', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * With a position the block offers the map, but does not load it; a position that is none gives no map.
+     */
+    public function test_map_is_offered_not_loaded(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $html = $this->render_block(['title' => 'Find us', 'map_lat' => '43.8563', 'map_lng' => '18.4131', 'zoom' => '14']);
+        $this->assertStringContainsString('data-educa-map="https://www.openstreetmap.org/export/embed.html?bbox=', $html);
+        $this->assertStringContainsString('marker=43.8563%2C18.4131', $html);
+        $this->assertStringContainsString('#map=14/43.8563/18.4131', $html);
+        $this->assertStringNotContainsString('<iframe', $html);
+
+        foreach ([['x', '18'], ['99', '18'], ['43', '181'], ['43', '']] as [$lat, $lng]) {
+            $html = $this->render_block(['title' => 'Find us', 'map_lat' => $lat, 'map_lng' => $lng]);
+            $this->assertStringNotContainsString('data-educa-map', $html);
+        }
+    }
 }

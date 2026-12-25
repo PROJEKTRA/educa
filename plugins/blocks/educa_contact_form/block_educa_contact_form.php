@@ -45,6 +45,9 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
                 'button_text' => ['type' => 'text'],
                 'address' => ['type' => 'textarea'],
                 'map_url' => ['type' => 'url'],
+                'map_lat' => ['type' => 'decimal'],
+                'map_lng' => ['type' => 'decimal'],
+                'zoom' => ['type' => 'select', 'options' => array_combine(range(3, 18), range(3, 18)), 'default' => '15'],
                 'phone' => ['type' => 'text'],
                 'email' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],
@@ -74,6 +77,24 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
             $login = $support == CONTACT_SUPPORT_AUTHENTICATED && (!isloggedin() || isguestuser());
             $url = new \moodle_url($login ? get_login_url() : '/user/contactsitesupport.php');
             $data['contacturl'] = $url->out(false);
+        }
+        $data['mapembed'] = '';
+        $lat = $this->config->map_lat ?? '';
+        $lng = $this->config->map_lng ?? '';
+        if (is_numeric($lat) && is_numeric($lng) && abs((float) $lat) <= 85 && abs((float) $lng) <= 180) {
+            // The map is not loaded with the page: the visitor asks for it, and only then OpenStreetMap is contacted.
+            $lat = (float) $lat;
+            $lng = (float) $lng;
+            $zoom = max(3, min(18, (int) ($this->config->zoom ?? 15)));
+            $span = 360 / (2 ** $zoom);
+            $box = [$lng - $span, $lat - $span / 2, $lng + $span, $lat + $span / 2];
+            $data['mapembed'] = (new \moodle_url('https://www.openstreetmap.org/export/embed.html', [
+                'bbox' => implode(',', array_map(fn($value) => round($value, 5), $box)),
+                'layer' => 'mapnik',
+                'marker' => $lat . ',' . $lng,
+            ]))->out(false);
+            $data['maplink'] = (new \moodle_url('https://www.openstreetmap.org/', ['mlat' => $lat, 'mlon' => $lng]))->out(false)
+                . '#map=' . $zoom . '/' . $lat . '/' . $lng;
         }
         return $data;
     }
