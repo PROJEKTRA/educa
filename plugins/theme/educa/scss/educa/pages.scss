@@ -334,9 +334,8 @@
 
 // When such a front page has nothing but its blocks, no empty room is left above the footer.
 .pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) {
-    #page.drawers #topofscroll.main-inner:not(
-        :has([role="main"] > :not(#maincontent, br), #user-notifications > *, .secondary-navigation)
-    ) {
+    /* stylelint-disable-next-line max-line-length */
+    #page.drawers #topofscroll.main-inner:not(:has([role="main"] > :not(#maincontent, br), #user-notifications > *, .secondary-navigation)) {
         margin-block: 0;
         padding-block: 0;
 

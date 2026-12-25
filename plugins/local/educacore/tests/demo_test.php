@@ -188,12 +188,14 @@ final class demo_test extends \advanced_testcase {
         $this->assertSame('12', get_config('theme_educa', 'headerstyle'));
 
         // A page with a colour and a font of its own takes both away again.
+        set_config('brandcolor', '#123456', 'theme_educa');
+        unset_config('headingfont', 'theme_educa');
         installer::install('health', 'en', true);
         $this->assertSame('#7a3b5d', get_config('theme_educa', 'brandcolor'));
         $this->assertSame('lora', get_config('theme_educa', 'headingfont'));
 
         installer::remove();
-        $this->assertFalse(get_config('theme_educa', 'brandcolor'));
+        $this->assertSame('#123456', get_config('theme_educa', 'brandcolor'));
         $this->assertFalse(get_config('theme_educa', 'headingfont'));
         $this->assertSame('', installer::current());
         $this->assertSame($blocks, $DB->count_records('block_instances'));
