@@ -93,6 +93,28 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Shows the heroes without a setting for their background, with a light title and no picture.
+     *
+     * @Given the front page shows Educa heroes with light titles and no picture
+     */
+    public function the_front_page_shows_heroes_with_light_titles(): void {
+        global $DB;
+
+        $colours = ['color_title' => '#ffffff', 'color_subtitle' => '#ffffff', 'color_features' => '#ffffff'];
+        $form = \local_projektra_formbuilder\manager::create_form('Newsletter', 'email|email|Your email|1');
+        foreach (['educa_hero_4' => ['form' => $form], 'educa_hero_7' => []] as $name => $settings) {
+            $record = testing_util::get_data_generator()->create_block($name, [
+                'parentcontextid' => \context_system::instance()->id,
+                'pagetypepattern' => 'site-index',
+                'defaultregion' => 'fullwidth-top',
+            ]);
+            $texts = ['title' => 'Learn from anywhere', 'subtitle' => 'At your own pace', 'items' => 1, 'title1' => 'Design'];
+            $config = (object) ($settings + $texts + $colours);
+            $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+        }
+    }
+
+    /**
      * Fails when the edge of a form field does not stand out from the field.
      *
      * @Then /^the fields of the Educa form have a visible edge$/
