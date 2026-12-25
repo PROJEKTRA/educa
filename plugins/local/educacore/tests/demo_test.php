@@ -29,6 +29,7 @@ use local_educacore\demo\installer;
  * @covers     \local_educacore\demo\academy
  * @covers     \local_educacore\demo\school
  * @covers     \local_educacore\demo\company
+ * @covers     \local_educacore\demo\health
  */
 final class demo_test extends \advanced_testcase {
     /**
@@ -50,7 +51,7 @@ final class demo_test extends \advanced_testcase {
      * @return array
      */
     public static function pages(): array {
-        return ['academy' => ['academy'], 'school' => ['school'], 'company' => ['company']];
+        return ['academy' => ['academy'], 'school' => ['school'], 'company' => ['company'], 'health' => ['health']];
     }
 
     /**
@@ -186,7 +187,14 @@ final class demo_test extends \advanced_testcase {
         $this->assertSame($blocks + $second, $DB->count_records('block_instances'));
         $this->assertSame('12', get_config('theme_educa', 'headerstyle'));
 
+        // A page with a colour and a font of its own takes both away again.
+        installer::install('health', 'en', true);
+        $this->assertSame('#7a3b5d', get_config('theme_educa', 'brandcolor'));
+        $this->assertSame('lora', get_config('theme_educa', 'headingfont'));
+
         installer::remove();
+        $this->assertFalse(get_config('theme_educa', 'brandcolor'));
+        $this->assertFalse(get_config('theme_educa', 'headingfont'));
         $this->assertSame('', installer::current());
         $this->assertSame($blocks, $DB->count_records('block_instances'));
         $this->assertTrue($DB->record_exists('block_instances', ['id' => $own->id]));
