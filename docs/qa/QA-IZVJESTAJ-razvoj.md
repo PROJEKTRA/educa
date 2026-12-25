@@ -103,6 +103,7 @@ Stanje: 25.12.2026., commit `aee4ba6`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 83 | Alat za prenos blokova nije nalazio fajlove bloka (pogrešan poziv za listu fajlova) | srednja | fajlovi se čitaju po kontekstu i komponenti | `migration_test` pao je u CI-ju (run `51840450255`) | zatvoren, čeka zeleni run |
 | 84 | Sažeti prikaz osoba nije se primjenjivao: stil teme je bio jači od stila bloka | niska | jači selektor u bloku | nađeno pregledom u pregledniku; nema automatskog testa | zatvoren |
 | 85 | Ručno unesen događaj bez poveznice prikazivao je naslov kao običan sitan tekst | niska | naslov bez poveznice ima isti stil kao naslov s poveznicom | nađeno pregledom u pregledniku; nema automatskog testa | zatvoren |
+| 86 | U jezicima zdesna nalijevo strelica na karticama kategorija (varijanta sa strelicama) pokazivala je udesno | niska | strelica i njen pomak okrenuti su za te jezike | nađeno pregledom u pregledniku; izmjereno nakon popravke (strelica ulijevo, pomak -6 px); nema automatskog testa | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -147,7 +148,7 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Fontovi direktno s Googlea nisu dio CI-ja. Ručno je provjereno: servis odgovara na adrese za Inter, Figtree, Lobster (samo jedna debljina) i par Source Sans 3 / Playfair Display, a taj par se u Chromeu učitava s bosanskim slovima, podebljano i kurzivom.
 - Alat za prenos blokova sa sajta s originalnom temom isproban je lokalno samo na jednom ručno upisanom bloku i jediničnim testom; na stvarnom sajtu s originalom nije.
 - Nove funkcije od 25. 12. 2026.: pregledane u Chromeu na Moodleu 5.2 (1400 i 420 px, svijetli način). Nisu pregledane u tamnom načinu, u Firefoxu i Safariju, na stvarnom telefonu ni na Moodleu 4.5 do 5.1. Filteri `cf_paid` i `cf_rating`, varijante "slika prije teksta", "slajder visine prozora" i "slajder kurseva na podlozi" nisu pregledani okom. Mapa zavisi od servisa OpenStreetMap i njegovih uslova korištenja; to nije dio CI-ja.
-- Jezici zdesna nalijevo (arapski): nisu provjereni i prevoda nema.
+- Jezici zdesna nalijevo: provjerena je samo naslovnica s 18 blokova, lokalno, s engleskim tekstom prikazanim zdesna nalijevo. Stvarni arapski ili hebrejski tekst, ostale stranice i svih 15 zaglavlja nisu provjereni; prevoda teme na te jezike nema.
 - Prozor za prijavu: isproban s ručnom prijavom; s vanjskim načinima prijave (OAuth, SSO) i s menadžerom lozinki nije.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
