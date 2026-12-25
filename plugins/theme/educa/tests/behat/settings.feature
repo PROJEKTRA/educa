@@ -47,6 +47,12 @@ Feature: Layout settings of Educa
       | center   |
       | right    |
 
+  Scenario: The login page speaks for the site, not for Moodle
+    When I visit "/login/index.php"
+    Then I should not see "Welcome to Moodle"
+    And I should not see "500M"
+    And the Educa theme page has no layout or accessibility defects
+
   Scenario: Courses side by side on the front page, in the search and in the catalogue
     Given the following config values are set as admin:
       | coursegrid | 1 | theme_educa |
