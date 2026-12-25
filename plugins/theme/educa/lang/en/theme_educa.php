@@ -65,6 +65,7 @@ $string['effectbutton_press'] = 'Pressed down on an edge';
 $string['effectbutton_pulse'] = 'Rings that pulse';
 $string['effectbutton_ring'] = 'Circling light with glow';
 $string['effectbutton_rise'] = 'Rise with a shadow';
+$string['effectbutton_sheen'] = 'Slanted light that always runs';
 $string['effectbutton_shine'] = 'Band of light';
 $string['effectbutton_swipe'] = 'Layer that fills from the side';
 $string['effectcardglow'] = 'Circling light on cards';
