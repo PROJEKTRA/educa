@@ -97,6 +97,12 @@ Stanje: 25.12.2026., commit `aee4ba6`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 77 | Izbor samo podloge bloka: na tamnoj podlozi oko 40 blokova imalo je nečitljiv tamni tekst (kontrast 1,2 do 1,8), a tamni blokovi na svijetloj podlozi bijeli tekst; isto za podlogu kartice, pločice i panela | srednja | tekst prati svjetlinu izabrane podloge; boje teksta koje urednik izabere ostaju glavne | `backgrounds.feature` (svih 120 blokova na tamnoj i na jarkoj podlozi) i PHPUnit `test_text_follows_the_chosen_background`; mjereno i na snimljenim stranicama 4.5 (4 podloge) i 5.3 (8 podloga), prije i poslije | zatvoren |
 | 78 | Bijeli tekst na svijetloj slici bio je slabo čitljiv na dijelu slike: hero 3, slider 8, slider 4 na uskom ekranu i prijava preko slike (obje varijante) na uskom ekranu | srednja | tamni sloj pokriva mjesto na kojem tekst stoji | `backgrounds.feature`, korak `the texts of the Educa blocks can be read on white pictures` mjeri kontrast iz piksela sa sasvim bijelim slikama (1400 i 500 px); na snimljenim stranicama pada sa starim stilovima, a prolazi s novim na 4.5 i 5.3 | zatvoren |
 | 79 | Blok s aplikacijama: preljev je stajao uz prozor, pa je bijeli tekst pri pomjeranju stranice na uskom ekranu prelazio preko svijetlog ugla | niska | preljev se pomjera s blokom | isti korak pao je u CI-ju (run `51765380468`, Moodle 4.5) i ponovljen je lokalno na toj stranici; s novim stilom prolazi u svakom položaju pomjeranja | zatvoren |
+| 80 | Novo polje "Samo objave iz posljednjih" u četiri blog bloka nije imalo učinka kad su objave izabrane ručno | niska | granica starosti važi i za izabrane objave | `settings_effect_test` (svaka postavka mora promijeniti prikaz) pao je u CI-ju (run `51836126061`); proširen `cards_test` | zatvoren, čeka zeleni run |
+| 81 | Vlastita boja ručno unesenog događaja bojila je i dan i mjesec, pa je na tamnoj ili svijetloj podlozi bloka kontrast bio 1,56 odnosno 2,33 | srednja | boja je samo linija sa strane; tekst zadržava boju teme | `backgrounds.feature` (tamne i svijetle podloge) pao je u CI-ju (run `51840450255`) | zatvoren, čeka zeleni run |
+| 82 | Dugme "Prikaži mapu" u kontakt bloku mijenjalo je boju između svijetlog i tamnog načina, iako blok s izabranim bojama mora izgledati isto | niska | dugme ima vlastite stalne boje | `darkmode.feature` pao je u CI-ju (run `51840450255`) | zatvoren, čeka zeleni run |
+| 83 | Alat za prenos blokova nije nalazio fajlove bloka (pogrešan poziv za listu fajlova) | srednja | fajlovi se čitaju po kontekstu i komponenti | `migration_test` pao je u CI-ju (run `51840450255`) | zatvoren, čeka zeleni run |
+| 84 | Sažeti prikaz osoba nije se primjenjivao: stil teme je bio jači od stila bloka | niska | jači selektor u bloku | nađeno pregledom u pregledniku; nema automatskog testa | zatvoren |
+| 85 | Ručno unesen događaj bez poveznice prikazivao je naslov kao običan sitan tekst | niska | naslov bez poveznice ima isti stil kao naslov s poveznicom | nađeno pregledom u pregledniku; nema automatskog testa | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -105,6 +111,8 @@ Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane 
 Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste se (`noclean`), kao kod Moodleovog HTML bloka: samo korisnici koji smiju uređivati blokove mogu unijeti HTML. U korisničkom kontekstu tekst se čisti. Ovo je namjerno i treba ostati dokumentirano u sigurnosnom pregledu.
 
 ## Stanje CI-ja
+
+**Stanje 25. 12. 2026. (grana `feat/fork-foundation`):** od `aee4ba6` je dodano mnogo toga (efekti, četvrta demo stranica, dva nova bloka i funkcije iz pregleda "Šta iz originala još nedostaje"). Nijedan run na tim izmjenama još nije prošao u cijelosti. Run `51840450255` (standardni, `d15ff10`): pale su statičke provjere (tri predugačka reda), PHPUnit (1 test) i Behat (3 od 114 scenarija); to su nalazi 81 do 83 i popravljeni su. Puna matrica na ovim izmjenama nije pokrenuta do kraja. Tekst ispod opisuje posljednje potpuno zeleno stanje.
 
 `full` run `51770758873` na commitu `aee4ba6` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (264 testa), Behat (110 od 110 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
@@ -137,7 +145,10 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Štampanje potvrde na pravom štampaču i iz Safarija (pregledani su PDF-ovi iz Chromea i Firefoxa). Svijetli logo je u svih 15 zaglavlja pregledan na snimkama Moodlea 5.3, u CI-ju samo u zadanom.
 - Nove postavke, 10 podnožja, stilovi bloga, kursa i trake naslova na telefonu pregledani su na lokalnim kopijama snimljenih stranica, ne na stvarnom telefonu.
 - Fontovi direktno s Googlea nisu dio CI-ja. Ručno je provjereno: servis odgovara na adrese za Inter, Figtree, Lobster (samo jedna debljina) i par Source Sans 3 / Playfair Display, a taj par se u Chromeu učitava s bosanskim slovima, podebljano i kurzivom.
-- Migracija sa starih instalacija (nije u opsegu).
+- Alat za prenos blokova sa sajta s originalnom temom isproban je lokalno samo na jednom ručno upisanom bloku i jediničnim testom; na stvarnom sajtu s originalom nije.
+- Nove funkcije od 25. 12. 2026.: pregledane u Chromeu na Moodleu 5.2 (1400 i 420 px, svijetli način). Nisu pregledane u tamnom načinu, u Firefoxu i Safariju, na stvarnom telefonu ni na Moodleu 4.5 do 5.1. Filteri `cf_paid` i `cf_rating`, varijante "slika prije teksta", "slajder visine prozora" i "slajder kurseva na podlozi" nisu pregledani okom. Mapa zavisi od servisa OpenStreetMap i njegovih uslova korištenja; to nije dio CI-ja.
+- Jezici zdesna nalijevo (arapski): nisu provjereni i prevoda nema.
+- Prozor za prijavu: isproban s ručnom prijavom; s vanjskim načinima prijave (OAuth, SSO) i s menadžerom lozinki nije.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 
