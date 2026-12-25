@@ -40,5 +40,6 @@ $OUTPUT->educa_header_over($PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_
 
 ob_start();
 require($CFG->dirroot . '/theme/boost/layout/drawers.php');
-$html = theme_educa_insert_regions(ob_get_clean(), $fullwidthtop, $fullwidthbottom, $tiles);
+$titlefirst = in_array('educa-band', theme_educa_page_classes($PAGE), true);
+$html = theme_educa_insert_regions(ob_get_clean(), $fullwidthtop, $fullwidthbottom, $tiles, $titlefirst);
 echo theme_educa_insert_header($html, theme_educa_strip_html($PAGE->theme), theme_educa_header_tools($PAGE->theme));

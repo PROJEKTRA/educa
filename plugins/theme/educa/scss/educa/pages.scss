@@ -306,6 +306,47 @@
     }
 }
 
+// The title band above full width blocks: its column is that of the content, without the room around it.
+#page.drawers .main-inner.educa-title-first {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: none;
+
+    #page-header {
+        margin-bottom: 0;
+    }
+}
+
+// A front page that opens with full width blocks: the name of the site stays for screen readers, not as a lone line at the end.
+.pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) #page-header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// When such a front page has nothing but its blocks, no empty room is left above the footer.
+.pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) {
+    #page.drawers #topofscroll.main-inner:not(:has([role="main"] > :not(#maincontent, br), #user-notifications > *)) {
+        margin-block: 0;
+        padding-block: 0;
+
+        #page-content {
+            padding-bottom: 0 !important;
+        }
+
+        [role="main"] > br {
+            display: none;
+        }
+    }
+}
+
 // The tiles of the artwork are cut at their joints: two rows in the large band, one in the small one.
 .educa-band-small #page-header::after {
     background-size: auto 600%;
@@ -313,7 +354,8 @@
 
 // On a phone the title and the content share one margin.
 @media (max-width: 767.98px) {
-    #page.drawers #topofscroll.main-inner {
+    #page.drawers #topofscroll.main-inner,
+    #page.drawers .main-inner.educa-title-first {
         padding-inline: 1.25rem;
     }
 
@@ -411,7 +453,8 @@
 body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic, .pagelayout-frontpage),
 body#page-course-search {
     // 46 pixels are the padding of Moodle on both sides: the content starts below the logo.
-    #page.drawers #topofscroll {
+    #page.drawers #topofscroll,
+    #page.drawers .educa-title-first {
         width: 100%;
         max-width: calc(77.5rem + 46px);
     }

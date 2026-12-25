@@ -1125,6 +1125,15 @@ return (function() {
     if (headings !== 1 && !document.querySelector('body#page-login-index')) {
         found.push('main headings: ' + headings);
     }
+    // The title of the page stands above the full width blocks or is left to screen readers: never as a line below them.
+    var title = document.getElementById('page-header');
+    var blocks = document.querySelector('.educa-region--fullwidth-top');
+    if (title && blocks && !document.body.classList.contains('editing')) {
+        var line = title.getBoundingClientRect();
+        if (line.height > 2 && line.top >= blocks.getBoundingClientRect().bottom - 1) {
+            found.push('title of the page below the full width blocks');
+        }
+    }
     // The footer: the call begins where the rest begins, and the icons are readable in the light and in the dark mode.
     var call = document.querySelector('.educa-footer:not(.educa-footer--4, .educa-footer--10) .educa-footer__call-text');
     var bar = document.querySelector('.educa-footer__bar');
