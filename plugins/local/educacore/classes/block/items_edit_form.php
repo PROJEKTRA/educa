@@ -125,8 +125,12 @@ abstract class items_edit_form extends edit_form {
                 $mform->addElement('select', $element, $label, $def['options'] ?? []);
                 break;
             case 'icon':
-                $names = array_keys(safe::icons());
-                $mform->addElement('select', $element, $label, ['' => ''] + array_combine($names, $names));
+                $own = [];
+                foreach (safe::own_icons() as $name) {
+                    $own['educa-' . $name] = get_string('field_iconown', 'local_educacore', $name);
+                }
+                $names = array_keys(array_diff_key(safe::icons(), $own));
+                $mform->addElement('select', $element, $label, ['' => ''] + $own + array_combine($names, $names));
                 break;
             case 'textarea':
                 $mform->addElement('textarea', $element, $label, ['rows' => 3]);

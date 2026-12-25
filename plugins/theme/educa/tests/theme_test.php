@@ -187,7 +187,7 @@ final class theme_test extends \advanced_testcase {
         $expected = [
             'brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4',
             'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4', 'effectframe', 'effectbutton',
-            'buttonshape', 'cardshadow', 'loginpopup', 'liveeditor',
+            'buttonshape', 'cardshadow', 'loginpopup', 'liveeditor', 'workdashboard', 'workhead',
         ];
         foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);
@@ -1024,5 +1024,47 @@ final class theme_test extends \advanced_testcase {
         $login->set_pagelayout('login');
         $login->force_theme('educa');
         $this->assertSame('', theme_educa_login_dialog_html($login));
+    }
+
+    /**
+     * The workspace shows the menu of the person on the dashboard and the profile, only where it is switched on.
+     */
+    public function test_workspace_menu(): void {
+        $this->resetAfterTest();
+        $page = function (string $layout, string $path): \moodle_page {
+            \theme_config::reset_caches();
+            $page = new \moodle_page();
+            $page->set_url($path);
+            $page->set_context(\context_system::instance());
+            $page->set_pagelayout($layout);
+            $page->force_theme('educa');
+            return $page;
+        };
+        $user = $this->getDataGenerator()->create_user(['firstname' => 'Amra', 'lastname' => 'Test']);
+        $this->setUser($user);
+        $this->assertSame('', theme_educa_work_html($page('mydashboard', '/my/')));
+        $this->assertNotContains('educa-work', theme_educa_page_classes($page('mydashboard', '/my/')));
+
+        set_config('workdashboard', 1, 'theme_educa');
+        $dashboard = $page('mydashboard', '/my/');
+        $html = theme_educa_work_html($dashboard);
+        $this->assertContains('educa-work', theme_educa_page_classes($dashboard));
+        $this->assertStringContainsString('Amra Test', $html);
+        $this->assertStringContainsString('educa-work__rail--gradient educa-work__rail--sticky', $html);
+        $this->assertSame(1, substr_count($html, 'aria-current="page"'));
+        $this->assertMatchesRegularExpression('~/my/"[^>]*aria-current="page"~', $html);
+        $this->assertStringContainsString('/login/logout.php?sesskey=' . sesskey(), $html);
+        $this->assertSame('', theme_educa_work_html($page('mypublic', '/user/profile.php')));
+        $this->assertSame('', theme_educa_work_html($page('frontpage', '/')));
+
+        set_config('workprofile', 1, 'theme_educa');
+        set_config('worksticky', 0, 'theme_educa');
+        set_config('workhead', 'plain', 'theme_educa');
+        $html = theme_educa_work_html($page('mypublic', '/user/profile.php'));
+        $this->assertStringContainsString('educa-work__rail--plain', $html);
+        $this->assertStringNotContainsString('educa-work__rail--sticky', $html);
+
+        $this->setGuestUser();
+        $this->assertSame('', theme_educa_work_html($page('mydashboard', '/my/')));
     }
 }

@@ -73,6 +73,7 @@ $string['field_hidden'] = 'Skriveno';
 $string['field_hover_accent'] = 'Istaknuti tekst';
 $string['field_hover_text'] = 'Tekst pri prelasku mišem';
 $string['field_icon'] = 'Ikona';
+$string['field_iconown'] = 'Educa: {$a}';
 $string['field_image'] = 'Slika';
 $string['field_imagealt'] = 'Opis slike';
 $string['field_item'] = 'Stavka {$a}';

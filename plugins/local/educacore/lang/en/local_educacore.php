@@ -73,6 +73,7 @@ $string['field_hidden'] = 'Hidden';
 $string['field_hover_accent'] = 'Accent text';
 $string['field_hover_text'] = 'Hover text';
 $string['field_icon'] = 'Icon';
+$string['field_iconown'] = 'Educa: {$a}';
 $string['field_image'] = 'Image';
 $string['field_imagealt'] = 'Image description';
 $string['field_item'] = 'Item {$a}';

@@ -97,7 +97,22 @@ final class safe {
     }
 
     /**
-     * Icons offered to editors. The key is stored, the value is the Font Awesome class.
+     * The icons drawn for Educa: the names of the pictures in pix/icons.
+     *
+     * @return string[]
+     */
+    public static function own_icons(): array {
+        return [
+            'apple', 'bell', 'book', 'calendar', 'camera', 'cap', 'certificate', 'chart', 'chat', 'check', 'clock',
+            'compass', 'drop', 'flag', 'flask', 'folder', 'gift', 'globe', 'headphones', 'heart', 'home', 'laptop',
+            'leaf', 'lightbulb', 'mail', 'map-pin', 'music', 'open-book', 'pencil', 'people', 'person', 'phone',
+            'play', 'search', 'shield', 'star', 'sun', 'target', 'trophy', 'video',
+        ];
+    }
+
+    /**
+     * Icons offered to editors. The key is stored, the value is the class of the icon: one of Font Awesome,
+     * or one of the icons drawn for Educa (their keys begin with educa-).
      *
      * @return array
      */
@@ -118,6 +133,10 @@ final class safe {
         $icons = [];
         foreach ($names as $name) {
             $icons[$name] = 'fa fa-' . $name;
+        }
+        foreach (self::own_icons() as $name) {
+            // The class fa-fw gives the icon the fixed width the styles of the blocks expect of an icon.
+            $icons['educa-' . $name] = 'educa-icon fa-fw educa-icon-' . $name;
         }
         return $icons;
     }
