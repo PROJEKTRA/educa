@@ -974,3 +974,102 @@
         }
     }
 }
+
+// Backgrounds chosen in the settings of a block: the text follows the lightness of the background, see items_block::get_content().
+.educa-own-colours.educa-own-ground[data-bs-theme],
+.educa-own-cards :is(.educa-course, .educa-faqs__panel) {
+    color: var(--educa-text);
+}
+
+[data-educa-item][data-bs-theme] {
+    color: var(--educa-color-body, var(--educa-text));
+
+    &:hover,
+    &:focus {
+        color: var(--educa-color-body-hover, var(--educa-color-body, var(--educa-text)));
+    }
+}
+
+// Colours of middle lightness: only plain white or black can be read there.
+.educa-own-ground--strong,
+.educa-own-cards--strong :is(.educa-course, .educa-faqs__panel),
+[data-educa-item][data-educa-strong] {
+    --educa-strong: #000;
+    --educa-heading: var(--educa-strong);
+    --educa-text: var(--educa-strong);
+    --bs-secondary-color: var(--educa-strong);
+    --educa-brand-text: var(--educa-strong);
+    --educa-accent-ink: var(--educa-strong);
+    --educa-go: var(--educa-strong);
+}
+
+.educa-own-ground--strong.educa-own-ground--dark,
+.educa-own-cards--strong.educa-own-cards--dark :is(.educa-course, .educa-faqs__panel),
+[data-educa-item][data-educa-strong][data-bs-theme="dark"] {
+    --educa-strong: #fff;
+    --educa-mist: rgba(0, 0, 0, 0.14);
+    --educa-brand-soft: rgba(0, 0, 0, 0.14);
+    --educa-accent-soft: rgba(0, 0, 0, 0.14);
+}
+
+// Blocks that bring text colours for a ground of their own take those of the chosen one. Text on a picture keeps its own.
+.educa-own-ground .educa-section.educa-dark,
+.educa-own-ground .educa-courses--grid4,
+.educa-own-ground .educa-hero--1,
+.educa-own-ground .educa-hero--5,
+.educa-own-ground .educa-notice,
+.educa-own-ground .educa-subscribe:not(.educa-subscribe--parallax),
+.educa-own-ground .educa-subscribe--parallax:not([data-educa-bg]),
+.educa-own-ground .educa-parallax-testimonials:not([style*="background-image"]) {
+    --educa-heading: inherit;
+    --educa-text: inherit;
+    --educa-line: inherit;
+    --educa-go: inherit;
+    --educa-accent-ink: inherit;
+    color: var(--educa-color-title, var(--educa-text));
+
+    .educa-section__title {
+        color: var(--educa-color-title, var(--educa-heading));
+    }
+
+    .educa-section__subtitle,
+    .educa-subscribe__subtitle,
+    .lead {
+        color: var(--educa-color-subtitle, var(--educa-text));
+    }
+}
+
+.educa-own-ground--light :is(.educa-section.educa-dark, .educa-courses--grid4) {
+    --educa-ink-2: #fff;
+
+    .h2,
+    .educa-users__name {
+        color: var(--educa-heading);
+    }
+
+    .educa-dark__item p {
+        color: var(--educa-text);
+    }
+}
+
+.educa-own-ground--dark .educa-subscribe .btn-primary {
+    border-color: var(--educa-accent);
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+}
+
+// Entries with a background of their own.
+.educa-categories__card[data-bs-theme] {
+    &,
+    &:hover,
+    &:focus {
+        color: var(--educa-heading);
+    }
+}
+
+.educa-categories__card[style*="-hover:"] {
+    &:hover,
+    &:focus {
+        color: var(--educa-color-title-hover, var(--educa-heading));
+    }
+}

@@ -39,8 +39,8 @@
     {{#hasitems}}
     <div class="educa-tablets__tiles">
         {{#items}}
-            {{#link}}<a class="educa-tablets__tile" href="{{link}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}}
-            {{^link}}<div class="educa-tablets__tile" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>{{/link}}
+            {{#link}}<a class="educa-tablets__tile" href="{{link}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} {{#ground}}data-bs-theme="{{scheme}}"{{#strong}} data-educa-strong{{/strong}}{{/ground}} data-educa-item>{{/link}}
+            {{^link}}<div class="educa-tablets__tile" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} {{#ground}}data-bs-theme="{{scheme}}"{{#strong}} data-educa-strong{{/strong}}{{/ground}} data-educa-item>{{/link}}
                 {{#icon}}<span class="educa-tablets__icon {{icon}}" aria-hidden="true"></span>{{/icon}}
                 {{#title}}<h3 class="h5 educa-tablets__title">{{{title}}}</h3>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 {{#subtitle}}<p>{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

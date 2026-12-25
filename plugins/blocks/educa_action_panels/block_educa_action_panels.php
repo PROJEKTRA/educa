@@ -62,4 +62,21 @@ class block_educa_action_panels extends \local_educacore\block\items_block {
             ],
         ];
     }
+
+    /**
+     * Panels with a chosen background and no chosen text colour get text that can be read there.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        foreach (['panel_1', 'panel_2'] as $panel) {
+            $ground = \local_educacore\safe::ground($data["{$panel}_color_bg"]);
+            foreach ($ground ? ['title', 'body'] : [] as $part) {
+                $name = "{$panel}_color_{$part}";
+                $data[$name] = $data[$name] ?: ($ground['scheme'] === 'dark' ? '#ffffff' : '#000000');
+            }
+        }
+        return $data;
+    }
 }

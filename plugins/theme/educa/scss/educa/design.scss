@@ -24,7 +24,8 @@ $educa-end: mix($educa-start, $educa-brand-readable, 12%) !default;
 $educa-middle: mix($educa-start, $educa-end, 34%);
 
 :root,
-[data-bs-theme="light"] {
+[data-bs-theme="light"],
+.educa-own-cards--light :is(.educa-course, .educa-faqs__panel) {
     // The components of Moodle 5.3 bring a font of their own.
     --mds-font-family-base: #{$font-family-sans-serif};
     --bs-primary: #{$primary};
@@ -61,7 +62,8 @@ $educa-middle: mix($educa-start, $educa-end, 34%);
     --educa-hero-solid: var(--educa-glow), linear-gradient(108deg, #{$educa-start}, #{$educa-middle} 52%, #{$educa-end});
 }
 
-[data-bs-theme="dark"] {
+[data-bs-theme="dark"],
+.educa-own-cards--dark :is(.educa-course, .educa-faqs__panel) {
     --bs-body-bg: #0a1229;
     --bs-body-bg-rgb: 10, 18, 41;
     --bs-secondary-bg: #18254c;

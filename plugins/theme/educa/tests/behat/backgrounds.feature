@@ -1,0 +1,26 @@
+@theme @theme_educa @javascript @accessibility
+Feature: Text on the backgrounds chosen for Educa blocks
+  In order to choose a background without choosing every other colour
+  As an editor
+  I need the texts of a block to stay readable on the background I choose
+
+  Scenario Outline: Blocks <from> to <to> on <backgrounds>
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+      | forcelogin      | 0     |
+    And the front page shows Educa blocks "<from>" to "<to>" with <backgrounds>
+    When I am on site homepage
+    Then the Educa page has no layout or accessibility defects
+
+    Examples:
+      | from | to  | backgrounds        |
+      | 1    | 30  | dark backgrounds   |
+      | 31   | 60  | dark backgrounds   |
+      | 61   | 90  | dark backgrounds   |
+      | 91   | 120 | dark backgrounds   |
+      | 1    | 30  | bright backgrounds |
+      | 31   | 60  | bright backgrounds |
+      | 61   | 90  | bright backgrounds |
+      | 91   | 120 | bright backgrounds |

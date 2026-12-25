@@ -57,6 +57,46 @@ final class safe {
     }
 
     /**
+     * How light a colour is, from 0 (black) to 1 (white). A colour that lets the ground through is seen on white.
+     *
+     * @param string $colour Colour accepted by colour().
+     * @return float Relative luminance as in WCAG.
+     */
+    public static function luminance(string $colour): float {
+        if ($colour[0] === '#') {
+            $hex = substr($colour, 1);
+            $hex = strlen($hex) === 3 ? preg_replace('/./', '$0$0', $hex) : $hex;
+            $parts = array_map('hexdec', str_split($hex, 2));
+            $alpha = ($parts[3] ?? 255) / 255;
+        } else {
+            preg_match_all('/[0-9.]+/', $colour, $matches);
+            $parts = array_map('floatval', $matches[0]);
+            $alpha = $parts[3] ?? 1;
+        }
+        $light = 0;
+        foreach ([0.2126, 0.7152, 0.0722] as $i => $weight) {
+            $value = ($parts[$i] * $alpha + 255 * (1 - $alpha)) / 255;
+            $light += $weight * ($value <= 0.04045 ? $value / 12.92 : pow(($value + 0.055) / 1.055, 2.4));
+        }
+        return $light;
+    }
+
+    /**
+     * The colour mode whose text can be read on a chosen background.
+     *
+     * @param string $colour Colour accepted by colour(), or an empty string.
+     * @return array Empty without a colour, otherwise 'scheme' (light or dark) and 'strong': only plain black or white will do.
+     */
+    public static function ground(string $colour): array {
+        if ($colour === '') {
+            return [];
+        }
+        $light = self::luminance($colour);
+        // White has the better contrast below 0.179. The softer text of the two modes needs a darker or a lighter ground.
+        return ['scheme' => $light > 0.179 ? 'light' : 'dark', 'strong' => $light > 0.09 && $light < 0.56];
+    }
+
+    /**
      * Icons offered to editors. The key is stored, the value is the Font Awesome class.
      *
      * @return array

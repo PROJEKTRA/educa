@@ -512,4 +512,49 @@ final class all_blocks_test extends \advanced_testcase {
             $this->assertSame($expected, strpos($html, 'data-bs-theme="light"') !== false, $name . json_encode($colours));
         }
     }
+
+    /**
+     * The text of a block follows the lightness of the background an editor chose, unless the editor chose its colour too.
+     */
+    public function test_text_follows_the_chosen_background(): void {
+        $this->resetAfterTest();
+        $this->assertSame([], safe::ground(''));
+        $this->assertSame(['scheme' => 'dark', 'strong' => false], safe::ground('#10204a'));
+        $this->assertSame(['scheme' => 'light', 'strong' => false], safe::ground('#fff'));
+        $this->assertSame(['scheme' => 'light', 'strong' => true], safe::ground('rgb(249, 115, 22)'));
+        $this->assertSame(['scheme' => 'dark', 'strong' => true], safe::ground('#2563eb'));
+        // Black that lets most of a white page through is light.
+        $this->assertSame('light', safe::ground('rgba(0, 0, 0, 0.1)')['scheme']);
+        $this->assertSame('light', safe::ground('#00000010')['scheme']);
+        // Plain black or white reaches the contrast of 4.5 on every grey.
+        for ($i = 0; $i < 256; $i++) {
+            $colour = sprintf('#%02x%02x%02x', $i, $i, $i);
+            $light = safe::luminance($colour);
+            $contrast = safe::ground($colour)['scheme'] === 'dark' ? 1.05 / ($light + 0.05) : ($light + 0.05) / 0.05;
+            $this->assertGreaterThanOrEqual(4.5, $contrast, $colour);
+        }
+
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $html = function (string $name, array $colours) use ($page): string {
+            $config = (object) (['title' => 'Hello', 'items' => 1, 'title1' => 'First', 'panel_1_title' => 'Panel'] + $colours);
+            $record = $this->getDataGenerator()->create_block($name, ['configdata' => base64_encode(serialize($config))]);
+            return block_instance($name, $record, $page)->get_content()->text;
+        };
+        $dark = $html('educa_boxes', ['color_bg' => '#10204a']);
+        $this->assertStringContainsString('educa-own-ground educa-own-ground--dark" data-bs-theme="dark"', $dark);
+        $middle = $html('educa_boxes', ['color_bg' => '#f97316']);
+        $this->assertStringContainsString('educa-own-ground--light educa-own-ground--strong" data-bs-theme="light"', $middle);
+        $this->assertStringNotContainsString('educa-own-ground', $html('educa_boxes', ['color_title' => '#10204a']));
+        $tile = $html('educa_tablets', ['color1' => '#10204a', 'color_hover1' => '#fff3cd']);
+        $this->assertStringContainsString('data-bs-theme="dark" data-educa-item', $tile);
+        $this->assertStringContainsString('--educa-color-title-hover: #000000', $tile);
+        $chosen = $html('educa_tablets', ['color_hover1' => '#fff3cd', 'color_title1' => '#5c1a1a']);
+        $this->assertStringNotContainsString('--educa-color-title-hover', $chosen);
+        $panel = $html('educa_action_panels', ['panel_1_color_bg' => '#fff3cd', 'panel_1_color_title' => '#5c1a1a']);
+        $this->assertStringContainsString('background: #fff3cd; color: #000000;', $panel);
+        $this->assertStringContainsString('<h3 style="color: #5c1a1a;">', $panel);
+        $gradient = ['color_gradient_start' => '#fff3cd', 'color_gradient_end' => '#ffffff', 'title' => 'Hello', 'body' => 'Text'];
+        $this->assertStringContainsString('educa-own-ground--light', $html('educa_hero_1', $gradient));
+    }
 }
