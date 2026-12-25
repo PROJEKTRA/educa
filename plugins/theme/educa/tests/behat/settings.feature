@@ -155,6 +155,39 @@ Feature: Layout settings of Educa
     And I visit "/admin/settings.php?section=themesettingeduca"
     And I save an Educa screenshot "options_settings" of "1400" by "2600" pixels
 
+  Scenario Outline: The main menu stands in its line in headers with a row, a frame or a floating bar
+    Given the following config values are set as admin:
+      | headerstyle | <style> | theme_educa |
+    And the Educa theme caches are reset
+    When I log in as "admin"
+    And I am on site homepage
+    Then the Educa main menu shows "Home"
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "header_<style>" of "1400" by "500" pixels
+
+    Examples:
+      | style |
+      | 5     |
+      | 7     |
+      | 8     |
+      | 11    |
+      | 13    |
+      | 14    |
+
+  Scenario: Fonts and backgrounds of the site
+    Given the Educa site has fonts and backgrounds of its own
+    And the Educa theme caches are reset
+    When I visit "/login/index.php"
+    Then the Educa page shows the uploaded "loginbackgroundimage"
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_ownlogin" of "1400" by "900" pixels
+    And I log in as "admin"
+    And I am on site homepage
+    And the Educa fonts are "Educa Text" and "Educa Heading", loaded from this site
+    And the Educa page shows the uploaded "backgroundimage"
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_ownfonts" of "1400" by "900" pixels
+
   Scenario: Pictures of the site in the top bar and in the title
     Given the following config values are set as admin:
       | logoheight | 44 | theme_educa |

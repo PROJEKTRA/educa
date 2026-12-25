@@ -561,6 +561,72 @@ JS;
     }
 
     /**
+     * Uploads a font for the text, one for the headings, and pictures for the login page and behind all pages.
+     *
+     * @Given /^the Educa site has fonts and backgrounds of its own$/
+     */
+    public function the_site_has_fonts_of_its_own(): void {
+        global $CFG;
+        $image = imagecreatetruecolor(1200, 800);
+        imagefill($image, 0, 0, imagecolorallocate($image, 200, 225, 235));
+        ob_start();
+        imagepng($image);
+        $picture = ob_get_clean();
+        $files = [
+            'fontbody' => ['body.woff2', file_get_contents($CFG->dirroot . '/theme/educa/fonts/lexend-latin.woff2')],
+            'fontheading' => ['heading.woff2', file_get_contents($CFG->dirroot . '/theme/educa/fonts/lora-latin.woff2')],
+            'loginbackgroundimage' => ['login.png', $picture],
+            'backgroundimage' => ['background.png', $picture],
+        ];
+        foreach ($files as $area => [$name, $content]) {
+            get_file_storage()->create_file_from_string([
+                'contextid' => context_system::instance()->id,
+                'component' => 'theme_educa',
+                'filearea' => $area,
+                'itemid' => 0,
+                'filepath' => '/',
+                'filename' => $name,
+            ], $content);
+            set_config($area, '/' . $name, 'theme_educa');
+        }
+    }
+
+    /**
+     * Fails when no part of the page shows the uploaded picture, or the server does not deliver it.
+     *
+     * @Then /^the Educa page shows the uploaded "(?P<area>[a-z]+)"$/
+     *
+     * @param string $area File area of the picture.
+     */
+    public function the_page_shows_the_uploaded(string $area): void {
+        $script = <<<'JS'
+return (function(area) {
+    var address = '';
+    document.querySelectorAll('body, body *').forEach(function(element) {
+        ['', '::before', '::after'].forEach(function(part) {
+            var picture = window.getComputedStyle(element, part || null).backgroundImage;
+            var match = picture.match(new RegExp('url\\("([^"]*/theme_educa/' + area + '/[^"]*)"\\)'));
+            if (match && element.getBoundingClientRect().width) {
+                address = match[1];
+            }
+        });
+    });
+    if (!address) {
+        return area + ' is not shown.';
+    }
+    var request = new XMLHttpRequest();
+    request.open('GET', address, false);
+    request.send();
+    return request.status === 200 ? '' : address + ' answers ' + request.status;
+})(AREA);
+JS;
+        $problem = $this->getSession()->evaluateScript(str_replace('AREA', json_encode($area), $script));
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
      * Fails when the light logo is not shown at its height, or a picture of the settings is not delivered.
      *
      * @Then /^the Educa top bar shows the light logo "(?P<height>\d+)" pixels high, and the title its picture$/
@@ -831,6 +897,20 @@ return (function() {
             }
         }
     });
+    // Every entry of the main menu stands in the middle of its line, whatever the header looks like.
+    document.querySelectorAll('.primary-navigation .nav-item > a').forEach(function(entry) {
+        var link = entry.getBoundingClientRect();
+        var line = entry.closest('.primary-navigation').getBoundingClientRect();
+        var beside = (link.top + link.bottom - line.top - line.bottom) / 2;
+        if (link.height && Math.abs(beside) > 4) {
+            found.push('menu entry not in its line: ' + entry.textContent.trim() + ' ' + beside);
+        }
+    });
+    // One main heading tells a screen reader what the page is. The login page of Moodle 5.3 has two of its own.
+    var headings = document.querySelectorAll('h1').length;
+    if (headings !== 1 && !document.querySelector('body#page-login-index')) {
+        found.push('main headings: ' + headings);
+    }
     // The box of a comparison may scroll, but on a phone nobody would find the hidden columns.
     document.querySelectorAll('.educa-compare__scroll').forEach(function(box) {
         if (box.scrollWidth > box.clientWidth + 1) {
