@@ -48,3 +48,18 @@
     height: 24rem;
     border: 0;
 }
+
+/* The title of a further way of contact stands above its text. */
+.educa-contact .educa-contact__way {
+    display: block;
+}
+
+/* The picture of the block stands before the form. */
+.educa-contact__picture {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 0.75rem;
+}

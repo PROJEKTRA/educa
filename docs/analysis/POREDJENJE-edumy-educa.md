@@ -388,6 +388,7 @@ Pregled je sastavljen iz inventara `FEATURES.md`, ovog izvještaja i sadašnjeg 
 | Varijante izgleda (`style`) | urađeno u osam blokova | strelice na karticama kategorija, sažeti prikaz osoba, slika prije teksta (`tablets`), svijetla parallax traka (2 bloka), slajder kurseva na vlastitoj podlozi, slajder visine prozora, boja po programu; `course_intro` u originalu nema taj izbor |
 | `cf_paid` i `cf_rating` kao filteri | urađeno | `cf_paid`: izbor "plaćeni i besplatni, s filterom"; `cf_rating`: "filter po zvjezdicama"; koristi se skripta tražilice kurseva |
 | Mapa u `contact_form` | urađeno | širina, dužina i uvećanje; mapa s OpenStreetMapa učitava se tek kad posjetilac pritisne dugme (prije toga nijedan zahtjev ne ide van sajta) |
+| Stavke kontakta s ikonom i slika u `contact_form` | urađeno | do šest dodatnih načina kontakta (naslov, tekst, ikona) uz adresu, telefon i e-poštu, i slika ispred forme. reCAPTCHA iz originala nije prenesena: forma Educe traži ključ sesije, a zaštita od neželjenih poruka vanjskim servisom je odluka naručioca |
 | Boja dugmeta pod mišem u `course_grid_7/8`, boja podnaslova kursa | urađeno | polja boja u sedam blokova; boje po slajdu u `slider_4` već postoje |
 | Zaobljenost dugmadi i sjena | urađeno | postavke teme "Oblik dugmadi" i "Sjena kartica" |
 | Grupisanje kurseva po kategoriji (`group`) | urađeno | u svih osam mreža kurseva: ime kategorije stoji iznad njenih kartica, bez skripte |

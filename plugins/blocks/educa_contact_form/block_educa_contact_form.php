@@ -37,7 +37,7 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
      */
     public function schema(): array {
         return [
-            'max' => 0,
+            'max' => 6,
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
@@ -50,8 +50,15 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
                 'zoom' => ['type' => 'select', 'options' => array_combine(range(3, 18), range(3, 18)), 'default' => '15'],
                 'phone' => ['type' => 'text'],
                 'email' => ['type' => 'text'],
+                'image' => ['type' => 'image'],
+                'imagealt' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
+            ],
+            'item' => [
+                'title' => ['type' => 'text'],
+                'body' => ['type' => 'textarea'],
+                'icon' => ['type' => 'icon'],
             ],
         ];
     }
@@ -71,7 +78,10 @@ class block_educa_contact_form extends \local_educacore\block\items_block {
         $data['phoneurl'] = $number === '' ? '' : 'tel:' . $number;
         $email = trim((string) ($this->config->email ?? ''));
         $data['emailurl'] = validate_email($email) ? 'mailto:' . $email : '';
-        $data['hasways'] = trim($data['address'] . $data['phone'] . $data['email']) !== '';
+        // A further way of contact needs a title or a text: an icon alone is not one.
+        $data['items'] = array_values(array_filter($data['items'], fn($item) => trim($item['title'] . $item['body']) !== ''));
+        $data['hasitems'] = !empty($data['items']);
+        $data['hasways'] = trim($data['address'] . $data['phone'] . $data['email']) !== '' || $data['hasitems'];
         if ($support != CONTACT_SUPPORT_DISABLED) {
             // The support page sends a visitor it does not accept to the front page without a word.
             $login = $support == CONTACT_SUPPORT_AUTHENTICATED && (!isloggedin() || isguestuser());

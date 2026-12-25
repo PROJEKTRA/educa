@@ -43,6 +43,12 @@
         {{/address}}
         {{#phone}}<li><span class="fa fa-phone" aria-hidden="true"></span>{{#phoneurl}}<a href="{{phoneurl}}">{{{phone}}}</a>{{/phoneurl}}{{^phoneurl}}{{{phone}}}{{/phoneurl}}</li>{{/phone}} {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
         {{#email}}<li><span class="fa fa-envelope" aria-hidden="true"></span>{{#emailurl}}<a href="{{emailurl}}">{{{email}}}</a>{{/emailurl}}{{^emailurl}}{{{email}}}{{/emailurl}}</li>{{/email}} {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#items}}
+            <li>
+                {{#icon}}<span class="{{icon}}" aria-hidden="true"></span>{{/icon}}
+                <div>{{#title}}<strong class="educa-contact__way">{{{title}}}</strong>{{/title}}{{{body}}}</div> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            </li>
+        {{/items}}
     </ul>
     {{/hasways}}
     {{#mapembed}}
@@ -51,6 +57,7 @@
         <a class="btn" href="{{maplink}}" rel="noopener noreferrer" target="_blank">{{#str}}mapload, block_educa_contact_form{{/str}}</a>
     </div>
     {{/mapembed}}
+    {{#image}}<img class="educa-contact__picture" src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
     {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
     {{^hasform}}
         {{#contacturl}}<a class="btn btn-primary" href="{{contacturl}}">{{#button_text}}{{{button_text}}}{{/button_text}}{{^button_text}}{{#str}}contactus, block_educa_contact_form{{/str}}{{/button_text}}</a>{{/contacturl}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
