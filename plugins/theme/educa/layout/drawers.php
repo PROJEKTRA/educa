@@ -37,9 +37,11 @@ $fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwi
     . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
 // While the page is edited, the tools of the blocks need the place at the top.
 $OUTPUT->educa_header_over($PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_editing() && theme_educa_opens_dark($fullwidthtop));
+$hero = theme_educa_opens_hero($fullwidthtop);
+$OUTPUT->educa_hero($hero);
 
 ob_start();
 require($CFG->dirroot . '/theme/boost/layout/drawers.php');
-$titlefirst = in_array('educa-band', theme_educa_page_classes($PAGE), true);
+$titlefirst = in_array('educa-band', theme_educa_page_classes($PAGE, $hero), true);
 $html = theme_educa_insert_regions(ob_get_clean(), $fullwidthtop, $fullwidthbottom, $tiles, $titlefirst);
 echo theme_educa_insert_header($html, theme_educa_strip_html($PAGE->theme), theme_educa_header_tools($PAGE->theme));
