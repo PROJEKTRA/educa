@@ -1266,6 +1266,10 @@ return (function() {
     }
     // Beside an open drawer the title band and the footer still reach the edges of the window. Footer 9 is a box on purpose.
     if (document.querySelector('#page:is(.show-drawer-left, .show-drawer-right)') && window.innerWidth > 991) {
+        // A drawer that is still moving after the window became wider says nothing: measure where everything ends up.
+        var calm = document.createElement('style');
+        calm.textContent = '*, *::before, *::after { transition: none !important; }';
+        document.head.appendChild(calm);
         var place = [window.scrollX, window.scrollY];
         document.querySelectorAll('.educa-band #page-header, #page > .educa-footer:not(.educa-footer--9)').forEach(function(part) {
             part.scrollIntoView({block: 'center', behavior: 'instant'});
@@ -1273,11 +1277,13 @@ return (function() {
             [2, limit - 3].forEach(function(x) {
                 var hit = document.elementFromPoint(x, (Math.max(box.top, 0) + Math.min(box.bottom, window.innerHeight)) / 2);
                 if (box.height > 1 && hit && !part.contains(hit) && !hit.closest('.drawer, .drawer-toggles, .btn-footer-popover')) {
-                    found.push('cut off beside the drawer: ' + (part.id || part.className) + ' at ' + x);
+                    var other = hit.tagName + '#' + hit.id + '.' + hit.className;
+                    found.push('cut off beside the drawer: ' + (part.id || part.className) + ' at ' + x + ', there is ' + other);
                 }
             });
         });
         window.scrollTo({left: place[0], top: place[1], behavior: 'instant'});
+        calm.remove();
     }
     // The footer: the call begins where the rest begins, and the icons are readable in the light and in the dark mode.
     var call = document.querySelector('.educa-footer:not(.educa-footer--4, .educa-footer--10) .educa-footer__call-text');
