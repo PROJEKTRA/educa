@@ -396,7 +396,7 @@ Pregled je sastavljen iz inventara `FEATURES.md`, ovog izvještaja i sadašnjeg 
 | Alat za prenos postavki sa sajta s originalom | urađeno, isprobano samo na jednom bloku | `local/educacore/cli/migrate_edumy.php`: blokove `cocoon_*` na istom sajtu pretvara u `educa_*` (mjesto, redoslijed, postavke, slike); bez `--execute` samo izvještava. Na stvarnom sajtu s originalom nije isproban |
 | Prijava u skočnom prozoru | urađeno kao izbor | postavka "Prijava u prozoru iznad stranice" (isključena dok se ne izabere): Moodleova forma s tokenom prijave u `<dialog>`; bez skripte poveznica vodi na stranicu prijave |
 | Vizuelni uređivač blokova (Live Customizer) | nedostaje | velika cjelina; traži odluku naručioca o obimu |
-| Arapski jezik i RTL | nije preneseno | Moodle sam okreće stilove za jezike zdesna nalijevo; nije provjereno, a prevoda na arapski nema |
+| Arapski jezik i RTL | smjer zdesna nalijevo radi; prevoda na arapski nema | Moodle sam okreće stilove. Provjereno lokalno s engleskim tekstom prikazanim zdesna nalijevo (1400 i 420 px): bez prelijevanja, karuseli se kreću u pravom smjeru, prozor za prijavu je okrenut. Jedini nalaz (strelica na karticama kategorija) je popravljen. Sa stvarnim arapskim tekstom i fontom nije provjereno |
 | Vlastiti rasporedi profila i kontrolne ploče | Moodleovi | traži odluku naručioca |
 | Vlastiti skup ikona | Font Awesome | pitanje licence, odluka naručioca |
 

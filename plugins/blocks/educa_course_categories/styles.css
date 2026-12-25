@@ -26,9 +26,19 @@
     transition: transform 0.2s ease;
 }
 
+/* Where the language reads from right to left, the arrow points left. */
+.dir-rtl .educa-categories--arrow .educa-categories__card::after {
+    content: "\2190";
+}
+
 .educa-categories--arrow .educa-categories__card:hover::after,
 .educa-categories--arrow .educa-categories__card:focus::after {
     transform: translateX(0.375rem);
+}
+
+.dir-rtl .educa-categories--arrow .educa-categories__card:hover::after,
+.dir-rtl .educa-categories--arrow .educa-categories__card:focus::after {
+    transform: translateX(-0.375rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
