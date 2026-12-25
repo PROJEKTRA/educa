@@ -39,7 +39,7 @@ class behat_theme_educa extends behat_base {
     /**
      * Fills the front page with a group of Educa blocks, in alphabetical order, each with sample content.
      *
-     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with (?P<content>(sample|chosen|dark|bright) \w+)$/
+     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with (?P<content>[a-z ]+)$/
      *
      * @param string $from First block, counted from 1.
      * @param string $to Last block.
