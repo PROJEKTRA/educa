@@ -189,7 +189,9 @@
         let last = '';
         const check = () => {
             const values = read();
-            const now = JSON.stringify(values);
+            // An uploaded or removed picture changes no field of the form, only the list of files shown in it.
+            const files = Array.from(form.querySelectorAll('.filemanager .fp-filename'), (file) => file.textContent);
+            const now = JSON.stringify([values, files]);
             if (now === last) {
                 return;
             }
