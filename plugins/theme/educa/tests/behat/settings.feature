@@ -159,6 +159,7 @@ Feature: Layout settings of Educa
     Given the following config values are set as admin:
       | logoheight | 44 | theme_educa |
     And the Educa site has logos and a title picture of its own
+    And the Educa theme caches are reset
     When I visit "/course/index.php"
     Then the Educa top bar shows the light logo "44" pixels high, and the title its picture
     And the Educa theme page has no layout or accessibility defects

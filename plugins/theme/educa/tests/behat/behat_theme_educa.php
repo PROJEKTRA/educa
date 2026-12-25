@@ -558,7 +558,6 @@ JS;
             ], ob_get_clean());
             set_config($area, '/' . $area . '.png', $component);
         }
-        theme_reset_all_caches();
     }
 
     /**
