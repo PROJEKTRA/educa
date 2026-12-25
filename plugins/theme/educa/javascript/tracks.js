@@ -45,28 +45,41 @@
         const end = () => track.scrollWidth - track.clientWidth;
         const forward = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
         let timer = null;
+        // The editor of the block chooses how long an entry stays and whether the row starts again at its end.
+        const seconds = parseInt(track.getAttribute('data-educa-speed'), 10);
+        const delay = seconds >= 2 && seconds <= 30 ? seconds * 1000 : DELAY;
+        const loop = !track.hasAttribute('data-educa-noloop');
         let stopped = !track.hasAttribute('data-educa-autoplay') || calm.matches;
+
+        const pause = () => {
+            window.clearInterval(timer);
+            timer = null;
+        };
 
         const move = (step) => {
             const place = Math.abs(track.scrollLeft);
             let target = place + step * track.clientWidth;
             // Past the last entry the row starts again, before the first one it goes to the end.
             if (step > 0 && place >= end() - 4) {
+                if (!loop) {
+                    // At the end a row that does not start again stays where it is.
+                    pause();
+                    return;
+                }
                 target = 0;
             } else if (step < 0 && place <= 4) {
+                if (!loop) {
+                    return;
+                }
                 target = end();
             }
             track.scrollTo({left: forward * target, behavior: calm.matches ? 'auto' : 'smooth'});
         };
 
-        const pause = () => {
-            window.clearInterval(timer);
-            timer = null;
-        };
         const play = () => {
             pause();
             if (!stopped && !document.hidden) {
-                timer = window.setInterval(() => move(1), DELAY);
+                timer = window.setInterval(() => move(1), delay);
             }
         };
 

@@ -40,6 +40,8 @@ class block_educa_courses_slider extends \local_educacore\block\courses_block {
             'max' => 0,
             'block' => array_merge([
                 'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
+                'autoplay_speed' => ['type' => 'select', 'options' => $this->speed_options(), 'default' => '6'],
+                'loop' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
             ], $this->course_fields(), [
@@ -53,5 +55,21 @@ class block_educa_courses_slider extends \local_educacore\block\courses_block {
                 'color_button' => ['type' => 'colour'],
             ]),
         ];
+    }
+
+    /**
+     * Ids of the courses to show: the chosen ones, or the newest courses while none is chosen.
+     *
+     * @return array
+     */
+    protected function course_ids(): array {
+        global $DB;
+
+        $chosen = parent::course_ids();
+        if ($chosen) {
+            return $chosen;
+        }
+        $sql = 'SELECT id, timecreated FROM {course} WHERE visible = 1 AND id <> :site ORDER BY timecreated DESC, id DESC';
+        return array_map('intval', array_keys($DB->get_records_sql($sql, ['site' => SITEID], 0, 8)));
     }
 }

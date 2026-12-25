@@ -57,5 +57,20 @@ final class block_test extends \advanced_testcase {
         $this->assertStringContainsString('Open', $html);
         $this->assertStringNotContainsString('<script', $html);
         $this->assertStringNotContainsString('Private draft', $html);
+
+        // A card written by hand stands beside the entries, and alone it is enough to show the block.
+        $config = (object) ['title' => 'News', 'title2' => 'By hand<script>y</script>', 'link2' => 'https://example.com/'];
+        $record = $this->getDataGenerator()->create_block('educa_featured_posts', [
+            'parentcontextid' => \context_system::instance()->id,
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+        $html = block_instance('educa_featured_posts', $record, $page)->get_content()->text;
+        $this->assertStringContainsString('By hand', $html);
+        $this->assertStringContainsString('Open', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertSame(2, substr_count($html, '<article'));
+        $DB->delete_records('post');
+        $html = block_instance('educa_featured_posts', $record, $page)->get_content()->text;
+        $this->assertSame(1, substr_count($html, '<article'));
     }
 }

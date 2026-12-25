@@ -37,15 +37,35 @@ class block_educa_featured_posts extends \local_educacore\block\items_block {
      */
     public function schema(): array {
         return [
-            'max' => 0,
+            'max' => 4,
             'posts' => 8,
             'block' => [
                 'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
+                'autoplay_speed' => ['type' => 'select', 'options' => $this->speed_options(), 'default' => '6'],
+                'loop' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
                 'title' => ['type' => 'text'],
                 'posts_number' => ['type' => 'select', 'options' => $this->number_options(), 'default' => '8'],
                 'posts_age' => ['type' => 'select', 'options' => $this->age_options()],
                 'chosen_posts' => ['type' => 'posts'],
             ],
+            // Cards written by hand stand after the blog entries; an empty one is left out.
+            'item' => [
+                'title' => ['type' => 'text'],
+                'body' => ['type' => 'textarea'],
+                'link' => ['type' => 'url'],
+                'image' => ['type' => 'image'],
+            ],
         ];
+    }
+
+    /**
+     * Data for the template: the block is shown when it has blog entries or cards written by hand.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $data['hasany'] = !empty($data['hasposts']) || !empty($data['hasitems']);
+        return $data;
     }
 }

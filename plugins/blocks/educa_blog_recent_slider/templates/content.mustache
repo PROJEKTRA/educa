@@ -34,7 +34,7 @@
 <section class="educa-section educa-blog {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    <div class="educa-blog__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}>
+    <div class="educa-blog__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}{{#autoplay_speed}} data-educa-speed="{{autoplay_speed}}"{{/autoplay_speed}}{{^loop}} data-educa-noloop{{/loop}}>
         {{#posts}}
             <article class="educa-blog__post" data-educa-item>
                 {{#image}}<div class="educa-blog__image"><img src="{{image}}" alt="" loading="lazy"></div>{{/image}}

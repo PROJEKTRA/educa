@@ -32,7 +32,7 @@
 }}
 {{#hasitems}}
 <section class="educa-slider educa-slider--6 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
-    <div class="educa-slider__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}>
+    <div class="educa-slider__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}{{#autoplay_speed}} data-educa-speed="{{autoplay_speed}}"{{/autoplay_speed}}{{^loop}} data-educa-noloop{{/loop}}>
         {{#items}}
             <div class="educa-slider__slide" {{#image}}style="background-image: url('{{image}}');"{{/image}} data-educa-item>
                 {{#title}}<h2>{{{title}}} {{{title_2}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

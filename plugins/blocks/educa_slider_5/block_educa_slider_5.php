@@ -42,6 +42,8 @@ class block_educa_slider_5 extends \local_educacore\block\items_block {
             'defaultcount' => 3,
             'block' => [
                 'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
+                'autoplay_speed' => ['type' => 'select', 'options' => $this->speed_options(), 'default' => '6'],
+                'loop' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
             ],
             'item' => [
                 'slide_title' => ['type' => 'text'],

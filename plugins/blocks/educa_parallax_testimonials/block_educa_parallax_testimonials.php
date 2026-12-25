@@ -42,6 +42,8 @@ class block_educa_parallax_testimonials extends \local_educacore\block\items_blo
             'defaultcount' => 3,
             'block' => [
                 'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
+                'autoplay_speed' => ['type' => 'select', 'options' => $this->speed_options(), 'default' => '6'],
+                'loop' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
                 'image' => ['type' => 'image'],
