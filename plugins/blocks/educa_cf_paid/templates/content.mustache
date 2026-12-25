@@ -31,11 +31,28 @@
     }
 }}
 {{#hascards}}
-<section class="educa-section educa-courses {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-section educa-courses{{#filter}} educa-finder{{/filter}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}{{#filter}} data-educa-finder{{/filter}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#filter}}
+    <div class="educa-finder__tools" role="search" hidden>
+        <label class="accesshide" for="{{uniqid}}">{{#str}}searchcourses, core{{/str}}</label>
+        <input type="search" class="form-control" id="{{uniqid}}" placeholder="{{#str}}searchcourses, core{{/str}}" autocomplete="off">
+        <div class="educa-finder__categories" role="group" aria-label="{{#str}}price, block_educa_cf_paid{{/str}}">
+            <button type="button" aria-pressed="true" data-educa-price="">{{#str}}anyprice, block_educa_cf_paid{{/str}}</button>
+            <button type="button" aria-pressed="false" data-educa-price="free">{{#str}}free, block_educa_cf_paid{{/str}}</button>
+            <button type="button" aria-pressed="false" data-educa-price="paid">{{#str}}paid, block_educa_cf_paid{{/str}}</button>
+        </div>
+        <p class="educa-finder__count" role="status">{{#str}}shown, block_educa_cf_paid{{/str}} <strong></strong></p>
+    </div>
+    <div class="educa-grid">
+        {{#cards}}<div class="educa-finder__card" data-educa-category="{{categoryid}}" data-educa-price="{{#paid}}paid{{/paid}}{{^paid}}free{{/paid}}" data-educa-rating="{{average}}">{{> local_educacore/course_card}}</div>{{/cards}}
+    </div>
+    {{/filter}}
+    {{^filter}}
     <div class="educa-grid">
         {{#cards}}{{> local_educacore/course_card}}{{/cards}}
     </div>
+    {{/filter}}
 </section>
 {{/hascards}}

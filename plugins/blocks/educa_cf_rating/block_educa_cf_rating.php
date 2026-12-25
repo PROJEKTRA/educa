@@ -43,6 +43,7 @@ class block_educa_cf_rating extends \local_educacore\block\courses_block {
                 'subtitle' => ['type' => 'text'],
             ], $this->course_fields(), [
                 'courses' => ['type' => 'courses'],
+                'filter' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
                 'color_subtitle' => ['type' => 'colour'],
@@ -75,5 +76,23 @@ class block_educa_cf_rating extends \local_educacore\block\courses_block {
         $chosen = parent::course_ids();
         $ids = array_map('intval', array_keys($DB->get_records_sql($sql, [], 0, $chosen ? 0 : 12)));
         return $chosen ? array_slice(array_values(array_intersect($ids, $chosen)), 0, 12) : $ids;
+    }
+
+    /**
+     * Data for the template: the filter by stars, with the steps that at least one course reaches.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $data['ratings'] = [];
+        $averages = array_filter(array_column($data['cards'], 'average'));
+        foreach ([4, 3] as $stars) {
+            if (array_filter($averages, fn($average) => (float) $average >= $stars)) {
+                $data['ratings'][] = ['stars' => $stars, 'label' => get_string('ratingfrom', 'block_educa_cf_rating', $stars)];
+            }
+        }
+        $data['filter'] = !empty($data['filter']) && !empty($data['ratings']);
+        return $data;
     }
 }

@@ -44,6 +44,7 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
                 'show' => ['type' => 'select', 'options' => [
                     'paid' => get_string('onlypaid', 'block_educa_cf_paid'),
                     'free' => get_string('onlyfree', 'block_educa_cf_paid'),
+                    'both' => get_string('both', 'block_educa_cf_paid'),
                 ], 'default' => 'paid'],
             ], $this->course_fields(), [
                 'courses' => ['type' => 'courses'],
@@ -76,6 +77,7 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
             }
         }
         $wantpaid = ($this->config->show ?? 'paid') !== 'free';
+        $both = ($this->config->show ?? 'paid') === 'both';
         $chosen = parent::course_ids();
         $ids = [];
         $select = 'id <> :site AND visible = 1';
@@ -84,7 +86,7 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
             if ($chosen && !in_array((int) $id, $chosen, true)) {
                 continue;
             }
-            if (in_array((int) $id, $paid, true) === $wantpaid) {
+            if ($both || in_array((int) $id, $paid, true) === $wantpaid) {
                 $ids[] = (int) $id;
             }
             if (count($ids) >= 12) {
@@ -92,5 +94,17 @@ class block_educa_cf_paid extends \local_educacore\block\courses_block {
             }
         }
         return $ids;
+    }
+
+    /**
+     * Data for the template: with both kinds of courses the visitor gets a filter, when it can tell the courses apart.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $kinds = count(array_unique(array_column($data['cards'], 'paid')));
+        $data['filter'] = ($this->config->show ?? 'paid') === 'both' && $kinds > 1;
+        return $data;
     }
 }

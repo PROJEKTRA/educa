@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['anyprice'] = 'Any price';
+$string['both'] = 'Paid and free courses, with a filter for the visitor';
 $string['color_bg'] = 'Background colour';
 $string['color_button'] = 'Button colour';
 $string['color_course_card'] = 'Course card colour';
@@ -34,8 +36,12 @@ $string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Paid or free courses';
 $string['educa_cf_paid:addinstance'] = 'Add a new Educa Course filter (paid) block';
 $string['educa_cf_paid:myaddinstance'] = 'Add a new Educa Course filter (paid) block to the Dashboard';
+$string['free'] = 'Free';
 $string['onlyfree'] = 'Free courses';
 $string['onlypaid'] = 'Paid courses';
+$string['paid'] = 'With a price';
 $string['pluginname'] = '[Educa] Course filter (paid)';
+$string['price'] = 'Price';
 $string['privacy:metadata'] = 'The Educa Course filter (paid) block does not store any personal data.';
 $string['show'] = 'Show';
+$string['shown'] = 'Courses shown:';

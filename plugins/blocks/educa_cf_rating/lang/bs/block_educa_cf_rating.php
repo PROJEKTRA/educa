@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['anyrating'] = 'Sve ocjene';
 $string['color_bg'] = 'Boja pozadine';
 $string['color_button'] = 'Boja dugmeta';
 $string['color_course_card'] = 'Boja kartice kursa';
@@ -34,5 +35,9 @@ $string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Najbolje ocijenjeni kursevi';
 $string['educa_cf_rating:addinstance'] = 'Dodaj novi Educa blok: Filter kurseva (ocjena)';
 $string['educa_cf_rating:myaddinstance'] = 'Dodaj novi Educa blok: Filter kurseva (ocjena) na Nadzornu ploču';
+$string['filter'] = 'Filter po zvjezdicama za posjetioca';
 $string['pluginname'] = '[Educa] Filter kurseva (ocjena)';
 $string['privacy:metadata'] = 'Educa blok „Filter kurseva (ocjena)“ ne pohranjuje lične podatke.';
+$string['rating'] = 'Ocjena';
+$string['ratingfrom'] = '{$a} i više zvjezdica';
+$string['shown'] = 'Prikazano kurseva:';

@@ -63,6 +63,14 @@ final class block_test extends \advanced_testcase {
         $this->assertLessThan(strpos($html, 'Plain course'), strpos($html, 'Good'));
         $this->assertStringNotContainsString('Secret course', $html);
         $this->assertStringNotContainsString('Unrated course', $html);
+        $this->assertStringNotContainsString('data-educa-finder', $html);
+
+        // With the filter the visitor can ask for four stars and more; every card carries its average.
+        $html = $this->render_block(['price' => '1', 'filter' => '1']);
+        $this->assertStringContainsString('data-educa-finder', $html);
+        $this->assertStringContainsString('data-educa-rating="4"', $html);
+        $this->assertSame(1, substr_count($html, 'data-educa-rating="5"'));
+        $this->assertSame(1, substr_count($html, 'data-educa-rating="2"'));
     }
 
     /**

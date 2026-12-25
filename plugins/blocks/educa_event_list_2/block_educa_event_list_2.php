@@ -69,6 +69,9 @@ class block_educa_event_list_2 extends \local_educacore\block\items_block {
      */
     protected function template_data(): array {
         $data = parent::template_data();
+        // An event needs a title: a colour or a picture alone is not one.
+        $data['items'] = array_values(array_filter($data['items'], fn($item) => $item['title'] !== ''));
+        $data['hasitems'] = !empty($data['items']);
         foreach ($data['items'] as $index => $item) {
             $stamp = (int) ($this->config->{'date' . $item['number']} ?? 0);
             $data['items'][$index]['day'] = $stamp > 0 ? userdate($stamp, '%d') : '';

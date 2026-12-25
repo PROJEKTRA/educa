@@ -703,7 +703,7 @@ abstract class items_block extends base {
      *
      * @param int $limit Number of entries, at most 12.
      * @param int[] $chosen Only these entries, empty for all.
-     * @param int $maxage Only entries of the last so many days, 0 for any age. Chosen entries are shown at any age.
+     * @param int $maxage Only entries of the last so many days, 0 for any age. This holds for chosen entries too.
      * @return array
      */
     protected function blog_posts(int $limit, array $chosen = [], int $maxage = 0): array {
@@ -721,7 +721,8 @@ abstract class items_block extends base {
             [$idsql, $ids] = $DB->get_in_or_equal($chosen, SQL_PARAMS_NAMED, 'id');
             $select .= " AND id $idsql";
             $params += $ids;
-        } else if ($maxage > 0) {
+        }
+        if ($maxage > 0) {
             $select .= ' AND created >= :since';
             $params['since'] = time() - $maxage * DAYSECS;
         }
