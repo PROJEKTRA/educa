@@ -870,9 +870,11 @@
 // 2: the call stands on a band of its own.
 .educa-footer--2 {
     .educa-footer__call {
-        margin: calc(-1 * #{"clamp(3rem, 6vw, 5rem)"}) calc(50% - 50vw) #{"clamp(2.5rem, 5vw, 4rem)"};
-        padding: 2.75rem #{"max(1.25rem, calc((100vw - 82rem) / 2))"};
+        margin-top: calc(-1 * #{"clamp(3rem, 6vw, 5rem)"});
+        padding: 2.75rem 0;
         background: var(--educa-accent);
+        box-shadow: 0 0 0 100vmax var(--educa-accent);
+        clip-path: inset(0 -100vmax);
 
         .educa-footer__call-text {
             color: var(--educa-on-accent);
@@ -919,8 +921,9 @@
         background-color: #0b1530;
         color: #c9d5e8;
 
-        .educa-footer__social a {
+        .educa-footer__social a:not(:hover, :focus) {
             background: rgba(255, 255, 255, 0.1);
+            color: #fff;
         }
     }
 }
@@ -932,6 +935,10 @@
     .educa-footer__main {
         display: block;
         text-align: center;
+    }
+
+    .educa-contacts {
+        justify-content: center;
     }
 
     .educa-footer__logo {

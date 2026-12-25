@@ -812,6 +812,7 @@ final class theme_test extends \advanced_testcase {
         $this->assertDoesNotMatchRegularExpression($always, theme_educa_logo_scss($theme, ''));
         $this->assertStringContainsString('[data-bs-theme="dark"] .navbar.fixed-top', theme_educa_logo_scss($theme, ''));
         $this->assertStringContainsString('height: 44px', theme_educa_logo_scss($theme, ''));
+        $this->assertMatchesRegularExpression('/dark.*educa-footer--3.*educa-footer__logo/', theme_educa_logo_scss($theme, ''));
 
         set_config('logoheight', '900', 'theme_educa');
         $this->assertStringNotContainsString('900', theme_educa_logo_scss(\theme_config::load('educa'), ''));

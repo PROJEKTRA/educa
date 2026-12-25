@@ -997,6 +997,9 @@ function theme_educa_logo_scss($theme, string $colour): string {
             $scss .= ".navbar.fixed-top .logo {$rule}";
         }
         $scss .= "[data-bs-theme=\"dark\"] .drawer-primary .logo {$rule}";
+        // The light footers become dark in the dark mode.
+        $scss .= "[data-bs-theme=\"dark\"] :is(.educa-footer--3, .educa-footer--4, .educa-footer--7, .educa-footer--9) "
+            . ".educa-footer__logo {$rule}";
     }
     $height = (int) ($theme->settings->logoheight ?? 0);
     if ($height >= 20 && $height <= 120) {
