@@ -30,6 +30,7 @@ Feature: Educa block regions
     Given the following "blocks" exist:
       | blockname     | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion |
       | educa_about_1 | System       |           | course-index-*  | 1                 | fullwidth-top |
+    And I log in as "admin"
     When I visit "/course/index.php"
     Then I should see "Our values" in the ".educa-region--fullwidth-top" "css_element"
     And ".educa-title-first #page-header h1" "css_element" should exist
