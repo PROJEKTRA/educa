@@ -245,7 +245,7 @@ final class theme_test extends \advanced_testcase {
 
         // Every effect has its styles and its name in both languages, and each leaves people alone who ask for less motion.
         $css = \theme_config::load('educa')->get_css_content();
-        foreach (['frame', 'veil', 'cardglow', 'glow'] as $name) {
+        foreach (['frame', 'veil', 'cardglow', 'glow', 'loadline'] as $name) {
             $this->assertStringContainsString('.educa-fx-' . $name, $css);
         }
         foreach (theme_educa_button_effects() as $name) {

@@ -77,6 +77,7 @@ $string['field_link'] = 'Link';
 $string['field_linktext'] = 'Link text';
 $string['field_name'] = 'Name';
 $string['field_noform'] = 'No form';
+$string['field_posts_age'] = 'Only entries of the last';
 $string['field_posts_number'] = 'Number of entries';
 $string['field_price'] = 'Price';
 $string['field_style'] = 'Style';
