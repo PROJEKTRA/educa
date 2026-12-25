@@ -158,6 +158,8 @@ Feature: Layout settings of Educa
   Scenario: Pictures of the site in the top bar and in the title
     Given the following config values are set as admin:
       | logoheight | 44 | theme_educa |
+    And the following config values are set as admin:
+      | forcelogin | 0 |
     And the Educa site has logos and a title picture of its own
     And the Educa theme caches are reset
     When I visit "/course/index.php"
