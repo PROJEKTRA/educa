@@ -554,6 +554,8 @@ final class all_blocks_test extends \advanced_testcase {
         $panel = $html('educa_action_panels', ['panel_1_color_bg' => '#fff3cd', 'panel_1_color_title' => '#5c1a1a']);
         $this->assertStringContainsString('background: #fff3cd; color: #000000;', $panel);
         $this->assertStringContainsString('<h3 style="color: #5c1a1a;">', $panel);
+        $cards = $html('educa_faqs', ['faq_title1' => 'Why?', 'color_panel_bg' => '#10204a']);
+        $this->assertStringContainsString('educa-own-cards educa-own-cards--dark" data-bs-theme="light"', $cards);
         $gradient = ['color_gradient_start' => '#fff3cd', 'color_gradient_end' => '#ffffff', 'title' => 'Hello', 'body' => 'Text'];
         $this->assertStringContainsString('educa-own-ground--light', $html('educa_hero_1', $gradient));
     }
