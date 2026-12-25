@@ -155,6 +155,15 @@ Feature: Layout settings of Educa
     And I visit "/admin/settings.php?section=themesettingeduca"
     And I save an Educa screenshot "options_settings" of "1400" by "2600" pixels
 
+  Scenario: Pictures of the site in the top bar and in the title
+    Given the following config values are set as admin:
+      | logoheight | 44 | theme_educa |
+    And the Educa site has logos and a title picture of its own
+    When I visit "/course/index.php"
+    Then the Educa top bar shows the light logo "44" pixels high, and the title its picture
+    And the Educa theme page has no layout or accessibility defects
+    And I save an Educa screenshot "options_logo" of "1400" by "700" pixels
+
   Scenario: A receipt of a payment
     Given the following config values are set as admin:
       | seller      | Academy Ltd             | block_educa_myorders |
@@ -168,3 +177,4 @@ Feature: Layout settings of Educa
     And "Print or save as PDF" "button" should be visible
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "options_receipt" of "1000" by "900" pixels
+    And the Educa receipt is ready for paper

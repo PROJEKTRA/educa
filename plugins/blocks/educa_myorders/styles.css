@@ -39,8 +39,37 @@
     white-space: nowrap;
 }
 
+/* On paper: always dark text on white, also from the dark mode, and no empty second page. */
 @media print {
     .educa-receipt__print {
         display: none;
+    }
+
+    html:has(#page-blocks-educa_myorders-receipt) {
+        height: auto;
+        background: #fff;
+        color-scheme: light;
+    }
+
+    #page-blocks-educa_myorders-receipt,
+    #page-blocks-educa_myorders-receipt :has(.educa-receipt) {
+        height: auto;
+        min-height: 0;
+        margin-top: 0;
+        padding-top: 0;
+        background: #fff;
+    }
+
+    #page-blocks-educa_myorders-receipt .educa-receipt,
+    #page-blocks-educa_myorders-receipt .educa-receipt h2,
+    #page-blocks-educa_myorders-receipt .educa-receipt .table > :not(caption) > * > * {
+        border-color: #999;
+        background: none;
+        color: #000;
+    }
+
+    #page-blocks-educa_myorders-receipt .educa-receipt {
+        max-width: none;
+        margin: 0;
     }
 }

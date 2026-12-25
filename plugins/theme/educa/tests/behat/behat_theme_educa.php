@@ -532,6 +532,143 @@ JS;
     }
 
     /**
+     * Uploads a dark logo for the site, a light one for the theme and a picture for the title band.
+     *
+     * @Given /^the Educa site has logos and a title picture of its own$/
+     */
+    public function the_site_has_pictures_of_its_own(): void {
+        $areas = [
+            ['core_admin', 'logocompact', [6, 18, 43]],
+            ['theme_educa', 'logolight', [255, 255, 255]],
+            ['theme_educa', 'headingimage', [40, 90, 110]],
+        ];
+        foreach ($areas as [$component, $area, $colour]) {
+            $image = imagecreatetruecolor(400, 100);
+            imagefill($image, 0, 0, imagecolorallocate($image, ...$colour));
+            imagefilledellipse($image, 50, 50, 80, 80, imagecolorallocate($image, 133, 206, 209));
+            ob_start();
+            imagepng($image);
+            get_file_storage()->create_file_from_string([
+                'contextid' => context_system::instance()->id,
+                'component' => $component,
+                'filearea' => $area,
+                'itemid' => 0,
+                'filepath' => '/',
+                'filename' => $area . '.png',
+            ], ob_get_clean());
+            set_config($area, '/' . $area . '.png', $component);
+        }
+        theme_reset_all_caches();
+    }
+
+    /**
+     * Fails when the light logo is not shown at its height, or a picture of the settings is not delivered.
+     *
+     * @Then /^the Educa top bar shows the light logo "(?P<height>\d+)" pixels high, and the title its picture$/
+     *
+     * @param string $height Height of the settings.
+     */
+    public function the_light_logo_is_shown(string $height): void {
+        $script = <<<'JS'
+return (function(height) {
+    var logo = document.querySelector('.navbar.fixed-top .navbar-brand .logo');
+    if (!logo) {
+        return 'There is no logo in the top bar.';
+    }
+    var problems = [];
+    if (Math.abs(logo.getBoundingClientRect().height - height) > 1) {
+        problems.push('height of the logo: ' + logo.getBoundingClientRect().height);
+    }
+    var pictures = {
+        logolight: window.getComputedStyle(logo).content,
+        headingimage: window.getComputedStyle(document.getElementById('page-header'), '::before').backgroundImage
+    };
+    Object.keys(pictures).forEach(function(area) {
+        var address = pictures[area].match(/url\("([^"]*)"\)/);
+        if (!address || address[1].indexOf('/theme_educa/' + area + '/') === -1) {
+            problems.push(area + ' is not used: ' + pictures[area]);
+            return;
+        }
+        var request = new XMLHttpRequest();
+        request.open('GET', address[1], false);
+        request.send();
+        if (request.status !== 200 || request.getResponseHeader('Content-Type').indexOf('image/') !== 0) {
+            problems.push(address[1] + ' answers ' + request.status);
+        }
+    });
+    return problems.join('\n');
+})(HEIGHT);
+JS;
+        $problems = $this->getSession()->evaluateScript(str_replace('HEIGHT', (string) (int) $height, $script));
+        if ($problems) {
+            throw new \Behat\Mink\Exception\ExpectationException($problems, $this->getSession());
+        }
+    }
+
+    /**
+     * Fails when the receipt would print with a dark ground, pale text, the button or an empty second page.
+     *
+     * @Then /^the Educa receipt is ready for paper$/
+     */
+    public function the_receipt_is_ready_for_paper(): void {
+        $script = <<<'JS'
+return (function() {
+    // The rules for paper are applied to the screen, in the dark mode.
+    var rules = 0;
+    Array.prototype.forEach.call(document.styleSheets, function(sheet) {
+        var list = [];
+        try {
+            list = sheet.cssRules;
+        } catch (error) {
+            return;
+        }
+        Array.prototype.forEach.call(list, function(rule) {
+            if (rule.media && rule.media.mediaText === 'print') {
+                rule.media.mediaText = 'all';
+                rules++;
+            }
+        });
+    });
+    var still = document.createElement('style');
+    still.textContent = '* { transition: none !important; }';
+    document.head.appendChild(still);
+    document.documentElement.setAttribute('data-bs-theme', 'dark');
+    var receipt = document.querySelector('.educa-receipt');
+    var problems = rules ? [] : ['no rules for paper'];
+    var light = function(colour) {
+        var parts = colour.match(/[\d.]+/g).map(Number);
+        return (parts[0] + parts[1] + parts[2]) / 3;
+    };
+    for (var element = receipt; element; element = element.parentElement) {
+        var ground = window.getComputedStyle(element).backgroundColor;
+        if (!/, 0\)$/.test(ground) && light(ground) < 250) {
+            problems.push('ground of ' + element.tagName + '#' + element.id + ': ' + ground);
+        }
+    }
+    receipt.querySelectorAll('strong, address, h2, dt, dd, th, td, p').forEach(function(text) {
+        var colour = window.getComputedStyle(text).color;
+        if (light(colour) > 90) {
+            problems.push('text of ' + text.tagName + ': ' + colour);
+        }
+    });
+    if (receipt.querySelector('[data-educa-print]').offsetHeight) {
+        problems.push('the button is printed');
+    }
+    // Higher than the window means one more page on paper, although the receipt is short.
+    var more = document.documentElement.scrollHeight - window.innerHeight;
+    if (more > 1 && receipt.offsetHeight < window.innerHeight) {
+        problems.push('an empty page follows, too high by ' + more);
+    }
+    return problems.join('\n');
+})();
+JS;
+        $problems = $this->getSession()->evaluateScript($script);
+        if ($problems) {
+            throw new \Behat\Mink\Exception\ExpectationException($problems, $this->getSession());
+        }
+    }
+
+    /**
      * Fails when the picture of the first course card does not stand above its text.
      *
      * @Then /^the Educa course picture stands above its text$/

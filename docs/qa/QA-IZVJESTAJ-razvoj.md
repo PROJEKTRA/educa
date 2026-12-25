@@ -84,6 +84,7 @@ Stanje: 25.12.2026., commit `295cb9c`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 64 | Označene riječi u rezultatima pretrage slabo su se čitale u tamnom načinu (tamnotirkizna na tamnoplavoj) | srednja | oznaka u boji teme s tamnim tekstom | pregled na snimkama | popravljen |
 | 65 | Broj kurseva u kategorijama stajao je bez riječi (samo „2”) | niska | „Courses: 2”, „Kursevi: 2” | PHPUnit `test_number_of_courses_has_a_label` | zatvoren |
 | 66 | Sitnice u izgledu: opis je dodirivao dugme u tamnim cijenama, uvod aktivnosti stajao je po sredini široke stranice, šara u zaglavlju bila je presječena, naslovi sadržaja bili su sivi, profil je na širem telefonu imao dvije uske kolone | niska | po jedno ciljano pravilo | mjerenje i pregled na snimkama 4.5 i 5.3 | popravljen |
+| 67 | Potvrda o uplati štampala se s praznom drugom stranicom, a iz tamnog načina na tamnoj podlozi sa svijetlim tekstom | srednja | pravila za štampu: crn tekst na bijelom, visina po sadržaju | korak `the Educa receipt is ready for paper`; na snimljenim stranicama 4.5 i 5.3 pada sa starim stilovima; PDF iz Chromea pregledan | popravljen, čeka CI |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -121,8 +122,8 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Čitač ekrana nije provjeren. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`); ostatak stranice nije provjeren.
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
-- Učitavanje vlastitih slika pozadine i vlastitih fontova kroz preglednik (vlastiti font je provjeren samo u stylesheetu; fontovi teme se provjeravaju i u pregledniku).
-- Svijetli logo za tamnu traku i visina loga s pravom slikom u pregledniku (provjerena su pravila stilova, ne prikaz); štampanje potvrde o uplati na papir ili u PDF.
+- Učitavanje slike pozadine stranice i prijave te vlastitih fontova kroz preglednik (slika zaglavlja i logo se provjeravaju; vlastiti font je provjeren samo u stylesheetu; fontovi teme se provjeravaju i u pregledniku).
+- Svijetli logo u svih 15 zaglavlja (provjeren je u zadanom zaglavlju s pravom slikom); štampanje potvrde na pravom štampaču i iz Firefoxa ili Safarija (provjeren je PDF iz Chromea).
 - Nove postavke na telefonu pregledane su samo provjerom rasporeda, ne pojedinačno na snimkama.
 - Fontovi direktno s Googlea u stvarnom pregledniku: provjereno je da se adresa pojavljuje na stranici samo uz dozvolu i da Google na nju odgovara.
 - Migracija sa starih instalacija (nije u opsegu).
