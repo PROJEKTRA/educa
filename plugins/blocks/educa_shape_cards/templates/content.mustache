@@ -31,7 +31,15 @@
     }
 }}
 {{#hasitems}}
-<section class="educa-section educa-shapecards {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-section educa-shapecards {{#wave}}educa-shapecards--wave-{{wave}}{{/wave}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#wave}}
+        <svg class="educa-shapecards__wave educa-shapecards__wave--top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 0h1440v34c-210 46-430 42-690 10S240 8 0 50z"/>
+        </svg>
+        <svg class="educa-shapecards__wave educa-shapecards__wave--bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 80V42c230-36 480-32 730 4s490 26 710-14v48z"/>
+        </svg>
+    {{/wave}}
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-shapecards__grid">

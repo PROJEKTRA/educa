@@ -1,5 +1,46 @@
+/* The colour of the page, kept from outside the block, where a ground of its own has not changed it yet. */
+.block_educa_shape_cards {
+    --educa-shapecards-page: var(--bs-body-bg, #fff);
+}
+
 .educa-shapecards {
+    --educa-shapecards-wave: clamp(1.5rem, 4.5vw, 4.5rem);
+    position: relative;
     background: var(--educa-color-bg, transparent);
+}
+
+.educa-shapecards__wave {
+    position: absolute;
+    left: 0;
+    display: none;
+    width: 100%;
+    height: var(--educa-shapecards-wave);
+    fill: var(--educa-shapecards-page, #fff);
+}
+
+.educa-shapecards__wave--top {
+    top: calc(-1px - var(--educa-shapecards-wave));
+}
+
+.educa-shapecards__wave--bottom {
+    bottom: calc(-1px - var(--educa-shapecards-wave));
+}
+
+.educa-shapecards--wave-top .educa-shapecards__wave--top,
+.educa-shapecards--wave-both .educa-shapecards__wave--top,
+.educa-shapecards--wave-bottom .educa-shapecards__wave--bottom,
+.educa-shapecards--wave-both .educa-shapecards__wave--bottom {
+    display: block;
+}
+
+.educa-shapecards--wave-top,
+.educa-shapecards--wave-both {
+    border-top: var(--educa-shapecards-wave) solid transparent;
+}
+
+.educa-shapecards--wave-bottom,
+.educa-shapecards--wave-both {
+    border-bottom: var(--educa-shapecards-wave) solid transparent;
 }
 
 .educa-shapecards__grid {

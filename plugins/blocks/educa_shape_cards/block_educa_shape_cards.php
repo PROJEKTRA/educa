@@ -44,6 +44,12 @@ class block_educa_shape_cards extends \local_educacore\block\items_block {
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],
+                'wave' => ['type' => 'select', 'options' => [
+                    '' => get_string('none'),
+                    'top' => get_string('wave_top', 'block_educa_shape_cards'),
+                    'bottom' => get_string('wave_bottom', 'block_educa_shape_cards'),
+                    'both' => get_string('wave_both', 'block_educa_shape_cards'),
+                ]],
             ],
             'item' => [
                 'title' => ['type' => 'text'],
