@@ -750,6 +750,25 @@
     }
 }
 
+// The blue ring of Boost is hardly seen on a dark top bar.
+.navbar.fixed-top .navbar-brand:focus-visible,
+.navbar.fixed-top .navbar-toggler:focus-visible,
+.navbar.fixed-top .usermenu .dropdown-toggle:focus-visible,
+.navbar.fixed-top .custom-control-input:focus-visible ~ .custom-control-label::before,
+.navbar.fixed-top .mds-switch-input:focus-visible + .mds-switch-control .mds-switch-focus-ring {
+    outline: 2px solid currentcolor;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.navbar.fixed-top .usermenu .dropdown-toggle:focus-visible {
+    outline-offset: -4px;
+}
+
+.navbar.fixed-top .navbar-toggler:focus-visible {
+    color: inherit;
+}
+
 .educa-footer__main {
     display: grid;
     gap: 2.5rem #{"clamp(2rem, 5vw, 5rem)"};

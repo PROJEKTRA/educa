@@ -959,6 +959,35 @@ return (function() {
         root.setAttribute('data-bs-theme', mode);
     }
     still.remove();
+    // The blue ring of Boost is too weak on a dark bar: control, and the part of it that shows the focus.
+    var rings = [
+        ['.navbar.fixed-top .navbar-brand', ''],
+        ['.navbar.fixed-top .navbar-toggler', ''],
+        ['.navbar.fixed-top .usermenu .dropdown-toggle', ''],
+        ['.navbar.fixed-top .mds-switch-input', '.mds-switch-focus-ring']
+    ];
+    var last = document.activeElement;
+    rings.forEach(function(pair) {
+        var control = Array.prototype.find.call(document.querySelectorAll(pair[0]), function(element) {
+            return element.getClientRects().length && window.getComputedStyle(element).visibility !== 'hidden';
+        });
+        if (!control) {
+            return;
+        }
+        control.focus({preventScroll: true});
+        // After a click the browser shows no ring at all.
+        if (control.matches(':focus-visible')) {
+            var part = pair[1] ? control.parentElement.querySelector(pair[1]) : control;
+            var ring = window.getComputedStyle(part);
+            if (ring.outlineStyle !== 'solid' || parseFloat(ring.outlineWidth) < 1.5) {
+                found.push('weak focus: ' + pair[0]);
+            }
+        }
+        control.blur();
+    });
+    if (last && last !== document.body) {
+        last.focus({preventScroll: true});
+    }
     var title = document.querySelector('.path-blog [role="main"] > h2');
     var add = document.querySelector('.path-blog .addbloglink a');
     if (title && add && add.getBoundingClientRect().top - title.getBoundingClientRect().bottom < 8) {
