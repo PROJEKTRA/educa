@@ -1,6 +1,6 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 25.12.2026., commit `d27ef9b`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 25.12.2026., commit `ea2fcd2`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
@@ -8,7 +8,7 @@ Stanje: 25.12.2026., commit `d27ef9b`. Ovo je radni izvještaj. Prvo izdanje jo�
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
 | Unit i integracijski testovi (PHPUnit) | 262 testa za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 81 scenarij: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| End-to-end (Behat) | 88 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
 | Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 163 do 339 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
@@ -85,8 +85,8 @@ Stanje: 25.12.2026., commit `d27ef9b`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 65 | Broj kurseva u kategorijama stajao je bez riječi (samo „2”) | niska | „Courses: 2”, „Kursevi: 2” | PHPUnit `test_number_of_courses_has_a_label` | zatvoren |
 | 66 | Sitnice u izgledu: opis je dodirivao dugme u tamnim cijenama, uvod aktivnosti stajao je po sredini široke stranice, šara u zaglavlju bila je presječena, naslovi sadržaja bili su sivi, profil je na širem telefonu imao dvije uske kolone | niska | po jedno ciljano pravilo | mjerenje i pregled na snimkama 4.5 i 5.3 | popravljen |
 | 67 | Potvrda o uplati štampala se s praznom drugom stranicom, a iz tamnog načina na tamnoj podlozi sa svijetlim tekstom | srednja | pravila za štampu: crn tekst na bijelom, visina po sadržaju | korak `the Educa receipt is ready for paper`; na snimljenim stranicama 4.5 i 5.3 pada sa starim stilovima; PDF iz Chromea pregledan | zatvoren |
-| 68 | Moodle 5.3: u zaglavljima 5, 7, 8, 11 i 14 stavke glavnog menija stajale su 12 do 38 px prenisko, u zaglavlju 5 ispod plave trake; zaglavlje 13 nije imalo velika slova | srednja | visina stavki prema redu zaglavlja, pravila i za novi meni Moodlea 5.3 | `menu entry not in its line` i scenarij za šest zaglavlja; na snimljenim stranicama pada sa starim stilovima | popravljen, čeka CI |
-| 69 | Glavni naslov (h1): pet hero blokova pravilo je drugi pored imena stranice, a potvrda o uplati nije imala nijedan | niska | hero blokovi koriste h2 istog izgleda, potvrda h1 | `main headings`; pada na snimljenim stranicama; izgled prije i poslije isti u pikselu | popravljen, čeka CI |
+| 68 | Moodle 5.3: u zaglavljima 5, 7, 8, 11 i 14 stavke glavnog menija stajale su 12 do 38 px prenisko, u zaglavlju 5 ispod plave trake; zaglavlje 13 nije imalo velika slova | srednja | visina stavki prema redu zaglavlja, pravila i za novi meni Moodlea 5.3 | `menu entry not in its line` i scenarij za šest zaglavlja; na snimljenim stranicama pada sa starim stilovima | zatvoren |
+| 69 | Glavni naslov (h1): pet hero blokova pravilo je drugi pored imena stranice, a potvrda o uplati nije imala nijedan | niska | hero blokovi koriste h2 istog izgleda, potvrda h1 | `main headings`; pada na snimljenim stranicama; izgled prije i poslije isti u pikselu | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -96,7 +96,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51701986394` na commitu `d27ef9b` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (262 testa), Behat (81 od 81 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
+`full` run `51712354212` na commitu `ea2fcd2` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (262 testa), Behat (88 od 88 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
