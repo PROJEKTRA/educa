@@ -538,7 +538,8 @@ abstract class items_block extends base {
                     $itemcolours[$name] = $item[$name];
                 }
             }
-            $item['inlinestyle'] = self::colour_style($itemcolours);
+            $item['ground'] = safe::ground(($item['color_bfbg'] ?? '') ?: ($item['color'] ?? ''));
+            $item['inlinestyle'] = self::colour_style($itemcolours + self::hover_colours($item));
             if (empty($schema['count']) && !self::has_content($item)) {
                 continue;
             }
@@ -582,6 +583,12 @@ abstract class items_block extends base {
         $data['name'] = str_replace('_', '-', $this->component()) . '-' . $this->instance->id;
         $data['cssclass'] = spacing::css_class($this->config);
         $data['inlinestyle'] = trim(spacing::margin_style($this->config) . ' ' . self::colour_style($colours));
+        $data['ground'] = safe::ground(($data['color_bg'] ?? '') ?: ($data['color_bfbg'] ?? ''));
+        $gradient = [$data['color_gradient_start'] ?? '', $data['color_gradient_end'] ?? ''];
+        if (!in_array('', $gradient) && safe::ground($gradient[0])['scheme'] === safe::ground($gradient[1])['scheme']) {
+            $data['ground'] = ['strong' => true] + safe::ground($gradient[0]);
+        }
+        $data['cards'] = safe::ground($data['color_course_card'] ?? $data['color_panel_bg'] ?? '');
         return $data;
     }
 
@@ -827,6 +834,26 @@ abstract class items_block extends base {
     }
 
     /**
+     * Text colours for a background chosen for the mouse over an entry, where the editor chose none.
+     *
+     * @param array $item Values of the entry.
+     * @return array Field name => colour.
+     */
+    private static function hover_colours(array $item): array {
+        $ground = safe::ground(($item['color_bfbg_hover'] ?? '') ?: ($item['color_hover'] ?? ''));
+        if (!$ground) {
+            return [];
+        }
+        $colours = [];
+        foreach (['title', 'body', 'icon'] as $part) {
+            if (empty($item["color_{$part}"]) && empty($item["color_{$part}_hover"])) {
+                $colours["color_{$part}_hover"] = $ground['scheme'] === 'dark' ? '#ffffff' : '#000000';
+            }
+        }
+        return $colours;
+    }
+
+    /**
      * Builds the block.
      *
      * @return \stdClass
@@ -848,8 +875,16 @@ abstract class items_block extends base {
         }
         if ($this->content->text !== '' && $this->has_own_colours($data)) {
             // Colours are chosen while looking at the light mode, so the block keeps that mode on a dark page.
-            $attributes = ['data-bs-theme' => 'light'];
-            $this->content->text = \html_writer::div($this->content->text, 'educa-own-colours', $attributes);
+            // On a background of its own the block has the mode whose text can be read there.
+            $attributes = ['data-bs-theme' => $data['ground']['scheme'] ?? 'light'];
+            $classes = 'educa-own-colours';
+            foreach (['ground' => 'educa-own-ground', 'cards' => 'educa-own-cards'] as $part => $class) {
+                if (!empty($data[$part])) {
+                    $strong = $data[$part]['strong'] ? " {$class}--strong" : '';
+                    $classes .= " {$class} {$class}--{$data[$part]['scheme']}{$strong}";
+                }
+            }
+            $this->content->text = \html_writer::div($this->content->text, $classes, $attributes);
         }
         return $this->content;
     }

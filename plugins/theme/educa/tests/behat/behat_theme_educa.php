@@ -39,11 +39,11 @@ class behat_theme_educa extends behat_base {
     /**
      * Fills the front page with a group of Educa blocks, in alphabetical order, each with sample content.
      *
-     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with (?P<content>sample content|chosen colours)$/
+     * @Given /^the front page shows Educa blocks "(?P<from>\d+)" to "(?P<to>\d+)" with (?P<content>(sample|chosen|dark|bright) \w+)$/
      *
      * @param string $from First block, counted from 1.
      * @param string $to Last block.
-     * @param string $content With chosen colours every colour setting gets a value too.
+     * @param string $content With chosen colours every colour setting gets a value, with backgrounds the surfaces.
      */
     public function the_front_page_shows_educa_blocks(string $from, string $to, string $content): void {
         global $CFG;
@@ -65,6 +65,10 @@ class behat_theme_educa extends behat_base {
                 'defaultweight' => $weight++,
             ]);
             $this->configure_block($name, $record, $sample, $content === 'chosen colours');
+            $grounds = ['dark backgrounds' => '#10204a', 'bright backgrounds' => '#f97316'];
+            if (isset($grounds[$content])) {
+                $this->choose_backgrounds($name, $record, $grounds[$content]);
+            }
         }
     }
 
@@ -1258,6 +1262,31 @@ JS;
             }
         }
         $DB->set_field('block_instances', 'configdata', base64_encode(serialize((object) $config)), ['id' => $record->id]);
+    }
+
+    /**
+     * Gives every surface of a block a background and leaves the colours of the texts to the theme.
+     *
+     * @param string $name Block name without prefix.
+     * @param \stdClass $record Block instance record.
+     * @param string $colour The background.
+     */
+    private function choose_backgrounds(string $name, \stdClass $record, string $colour): void {
+        global $DB;
+
+        $block = block_instance($name, $record);
+        $schema = $block instanceof \local_educacore\block\items_block ? $block->schema() : [];
+        $config = unserialize_object(base64_decode($DB->get_field('block_instances', 'configdata', ['id' => $record->id])));
+        foreach (['block' => [''], 'item' => [1, 2, 3]] as $part => $numbers) {
+            foreach ($schema[$part] ?? [] as $field => $def) {
+                if ($def['type'] === 'colour' && preg_match('/(bg|card|^color|start|end)$/', $field)) {
+                    foreach ($numbers as $number) {
+                        $config->{$field . $number} = $colour;
+                    }
+                }
+            }
+        }
+        $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
     }
 
     /**
