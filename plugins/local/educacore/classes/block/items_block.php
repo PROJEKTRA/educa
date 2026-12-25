@@ -91,6 +91,19 @@ abstract class items_block extends base {
     }
 
     /**
+     * Seconds an entry of a row stays before the row moves on by itself.
+     *
+     * @return array
+     */
+    protected function speed_options(): array {
+        $options = [];
+        foreach ([3, 4, 5, 6, 8, 10, 15] as $seconds) {
+            $options[(string) $seconds] = get_string('numseconds', '', $seconds);
+        }
+        return $options;
+    }
+
+    /**
      * No or yes.
      *
      * @return array

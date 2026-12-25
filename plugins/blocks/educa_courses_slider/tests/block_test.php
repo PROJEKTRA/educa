@@ -64,11 +64,34 @@ final class block_test extends \advanced_testcase {
     }
 
     /**
-     * An empty configuration shows nothing and does not fail.
+     * An empty configuration does not fail; without a choice the newest visible courses are shown.
      */
     public function test_empty_configuration(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
         $this->assertIsString($this->render_block([]));
+
+        $generator = $this->getDataGenerator();
+        $generator->create_course(['fullname' => 'Newest course']);
+        $generator->create_course(['fullname' => 'Hidden course', 'visible' => 0]);
+        $html = $this->render_block([]);
+        $this->assertStringContainsString('Newest course', $html);
+        $this->assertStringNotContainsString('Hidden course', $html);
+    }
+
+    /**
+     * The time an entry stays and the choice not to start again reach the row; a time that is not offered does not.
+     */
+    public function test_speed_and_loop(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $this->getDataGenerator()->create_course();
+        $html = $this->render_block(['autoplay' => '1', 'autoplay_speed' => '10', 'loop' => '0']);
+        $this->assertStringContainsString('data-educa-speed="10"', $html);
+        $this->assertStringContainsString('data-educa-noloop', $html);
+        $html = $this->render_block(['autoplay' => '1', 'autoplay_speed' => '1" onload="x']);
+        $this->assertStringNotContainsString('data-educa-speed', $html);
+        $this->assertStringNotContainsString('data-educa-noloop', $html);
+        $this->assertStringNotContainsString('onload', $html);
     }
 }
