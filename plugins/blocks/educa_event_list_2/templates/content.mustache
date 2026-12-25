@@ -30,7 +30,7 @@
         "inlinestyle": ""
     }
 }}
-{{#hasevents}}
+{{#hasany}}
 <section class="educa-section educa-event-list {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
@@ -41,7 +41,14 @@
                 <span><a href="{{url}}">{{{name}}}</a><br><small>{{date}}</small></span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </li>
         {{/events}}
+        {{#items}}
+            <li class="educa-event-list__item" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>
+                {{#image}}<img class="educa-event-list__image" src="{{image}}" alt="" loading="lazy">{{/image}}
+                {{#day}}<span class="educa-event-list__day"><span>{{day}}</span><span>{{month}}</span></span>{{/day}}
+                <span>{{#link}}<a href="{{link}}">{{{title}}}</a>{{/link}}{{^link}}{{{title}}}{{/link}}{{#date}}<br><small>{{date}}</small>{{/date}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            </li>
+        {{/items}}
     </ul>
     {{#button_text}}<p class="mt-3 text-center"><a class="btn btn-primary" href="{{config.wwwroot}}/calendar/view.php?view=upcoming" {{#color_btn}}style="background: {{color_btn}}; border-color: {{color_btn}};"{{/color_btn}}>{{{button_text}}}</a></p>{{/button_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>
-{{/hasevents}}
+{{/hasany}}

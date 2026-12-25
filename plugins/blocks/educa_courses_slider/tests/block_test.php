@@ -94,4 +94,17 @@ final class block_test extends \advanced_testcase {
         $this->assertStringNotContainsString('data-educa-noloop', $html);
         $this->assertStringNotContainsString('onload', $html);
     }
+
+    /**
+     * The colour chosen in the settings reaches the block as a custom property; a value that is no colour does not.
+     */
+    public function test_own_colour(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $html = $this->render_block(['courses' => [$course->id], 'color_course_subtitle' => '#aa3300']);
+        $this->assertStringContainsString('--educa-color-course-subtitle: #aa3300', $html);
+        $html = $this->render_block(['courses' => [$course->id], 'color_course_subtitle' => 'red; x']);
+        $this->assertStringNotContainsString('--educa-color-course-subtitle', $html);
+    }
 }

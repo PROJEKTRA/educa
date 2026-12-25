@@ -28,6 +28,7 @@ $string['button_link'] = 'Button address';
 $string['button_text'] = 'Button text';
 $string['color_bg'] = 'Background colour';
 $string['color_button'] = 'Button colour';
+$string['color_button_hover'] = 'Button colour under the mouse';
 $string['color_course_card'] = 'Course card colour';
 $string['color_course_price'] = 'Course price colour';
 $string['color_course_title'] = 'Course title colour';

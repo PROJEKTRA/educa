@@ -28,6 +28,7 @@ $string['button_link'] = 'Adresa dugmeta';
 $string['button_text'] = 'Tekst dugmeta';
 $string['color_bg'] = 'Boja pozadine';
 $string['color_button'] = 'Boja dugmeta';
+$string['color_button_hover'] = 'Boja dugmeta pri prelasku mišem';
 $string['color_course_card'] = 'Boja kartice kursa';
 $string['color_course_price'] = 'Boja cijene kursa';
 $string['color_course_title'] = 'Boja naslova kursa';

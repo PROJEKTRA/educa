@@ -50,6 +50,7 @@ class block_educa_featuredcourses extends \local_educacore\block\courses_block {
                 'color_subtitle' => ['type' => 'colour'],
                 'color_course_card' => ['type' => 'colour'],
                 'color_course_title' => ['type' => 'colour'],
+                'color_course_subtitle' => ['type' => 'colour'],
                 'color_course_price' => ['type' => 'colour'],
                 'color_button' => ['type' => 'colour'],
             ]),

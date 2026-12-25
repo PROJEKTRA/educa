@@ -52,6 +52,7 @@ class block_educa_course_grid_7 extends \local_educacore\block\courses_block {
                 'color_course_title' => ['type' => 'colour'],
                 'color_course_price' => ['type' => 'colour'],
                 'color_button' => ['type' => 'colour'],
+                'color_button_hover' => ['type' => 'colour'],
             ]),
         ];
     }

@@ -90,4 +90,32 @@ final class block_test extends \advanced_testcase {
         $this->assertStringNotContainsString('Old party', $html);
         $this->assertStringNotContainsString('User event', $html);
     }
+
+    /**
+     * An event written by hand is shown without any event in the calendar, with its day, its colour and a safe title.
+     */
+    public function test_events_written_by_hand(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $config = (object) [
+            'title1' => 'Open<script>x</script> day',
+            'date1' => mktime(12, 0, 0, 3, 14, 2030),
+            'link1' => 'https://example.com/',
+            'color1' => '#aa3300',
+            'color2' => 'red; x',
+        ];
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $record = $this->getDataGenerator()->create_block('educa_event_list_2', [
+            'parentcontextid' => \context_system::instance()->id,
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+        $html = block_instance('educa_event_list_2', $record, $page)->get_content()->text;
+        $this->assertStringContainsString('Open', $html);
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertStringContainsString('<span>14</span>', $html);
+        $this->assertStringContainsString('--educa-color: #aa3300', $html);
+        $this->assertStringNotContainsString('red; x', $html);
+        $this->assertSame(1, substr_count($html, 'educa-event-list__item'));
+    }
 }

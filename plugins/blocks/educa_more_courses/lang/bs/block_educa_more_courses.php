@@ -28,6 +28,7 @@ $string['color_bg'] = 'Boja pozadine';
 $string['color_button'] = 'Boja dugmeta';
 $string['color_course_card'] = 'Boja kartice kursa';
 $string['color_course_price'] = 'Boja cijene kursa';
+$string['color_course_subtitle'] = 'Boja reda ispod naslova kursa';
 $string['color_course_title'] = 'Boja naslova kursa';
 $string['color_subtitle'] = 'Boja podnaslova';
 $string['color_title'] = 'Boja naslova';

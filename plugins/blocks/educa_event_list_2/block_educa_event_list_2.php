@@ -37,7 +37,7 @@ class block_educa_event_list_2 extends \local_educacore\block\items_block {
      */
     public function schema(): array {
         return [
-            'max' => 0,
+            'max' => 4,
             'events' => 5,
             'block' => [
                 'title' => ['type' => 'text'],
@@ -51,6 +51,30 @@ class block_educa_event_list_2 extends \local_educacore\block\items_block {
                 'color_subtitle' => ['type' => 'colour'],
                 'color_btn' => ['type' => 'colour'],
             ],
+            // Events written by hand stand after those of the calendar, each with its own picture and colour.
+            'item' => [
+                'title' => ['type' => 'text'],
+                'date' => ['type' => 'date'],
+                'link' => ['type' => 'url'],
+                'image' => ['type' => 'image'],
+                'color' => ['type' => 'colour'],
+            ],
         ];
+    }
+
+    /**
+     * Data for the template: day and month of the events written by hand; the block is shown when it has any event.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        foreach ($data['items'] as $index => $item) {
+            $stamp = (int) ($this->config->{'date' . $item['number']} ?? 0);
+            $data['items'][$index]['day'] = $stamp > 0 ? userdate($stamp, '%d') : '';
+            $data['items'][$index]['month'] = $stamp > 0 ? userdate($stamp, '%b') : '';
+        }
+        $data['hasany'] = !empty($data['hasevents']) || !empty($data['hasitems']);
+        return $data;
     }
 }
