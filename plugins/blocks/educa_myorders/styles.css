@@ -61,7 +61,7 @@
     }
 
     #page-blocks-educa_myorders-receipt .educa-receipt,
-    #page-blocks-educa_myorders-receipt .educa-receipt h2,
+    #page-blocks-educa_myorders-receipt .educa-receipt h1,
     #page-blocks-educa_myorders-receipt .educa-receipt .table > :not(caption) > * > * {
         border-color: #999;
         background: none;

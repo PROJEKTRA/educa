@@ -85,6 +85,8 @@ Stanje: 25.12.2026., commit `d27ef9b`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 65 | Broj kurseva u kategorijama stajao je bez riječi (samo „2”) | niska | „Courses: 2”, „Kursevi: 2” | PHPUnit `test_number_of_courses_has_a_label` | zatvoren |
 | 66 | Sitnice u izgledu: opis je dodirivao dugme u tamnim cijenama, uvod aktivnosti stajao je po sredini široke stranice, šara u zaglavlju bila je presječena, naslovi sadržaja bili su sivi, profil je na širem telefonu imao dvije uske kolone | niska | po jedno ciljano pravilo | mjerenje i pregled na snimkama 4.5 i 5.3 | popravljen |
 | 67 | Potvrda o uplati štampala se s praznom drugom stranicom, a iz tamnog načina na tamnoj podlozi sa svijetlim tekstom | srednja | pravila za štampu: crn tekst na bijelom, visina po sadržaju | korak `the Educa receipt is ready for paper`; na snimljenim stranicama 4.5 i 5.3 pada sa starim stilovima; PDF iz Chromea pregledan | zatvoren |
+| 68 | Moodle 5.3: u zaglavljima 5, 7, 8, 11 i 14 stavke glavnog menija stajale su 12 do 38 px prenisko, u zaglavlju 5 ispod plave trake; zaglavlje 13 nije imalo velika slova | srednja | visina stavki prema redu zaglavlja, pravila i za novi meni Moodlea 5.3 | `menu entry not in its line` i scenarij za šest zaglavlja; na snimljenim stranicama pada sa starim stilovima | popravljen, čeka CI |
+| 69 | Glavni naslov (h1): pet hero blokova pravilo je drugi pored imena stranice, a potvrda o uplati nije imala nijedan | niska | hero blokovi koriste h2 istog izgleda, potvrda h1 | `main headings`; pada na snimljenim stranicama; izgled prije i poslije isti u pikselu | popravljen, čeka CI |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -119,11 +121,10 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 
 ## Nije testirano
 
-- Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Čitač ekrana nije provjeren. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`); ostatak stranice nije provjeren.
+- Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Provjera sa stvarnim čitačem ekrana (npr. NVDA) nije urađena; na 57 snimljenih stranica po verziji provjereni su jezik, naslovi, oblasti stranice i imena kontrola. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`); ostatak stranice nije provjeren.
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
-- Učitavanje slike pozadine stranice i prijave te vlastitih fontova kroz preglednik (slika zaglavlja i logo se provjeravaju; vlastiti font je provjeren samo u stylesheetu; fontovi teme se provjeravaju i u pregledniku).
-- Svijetli logo u svih 15 zaglavlja (provjeren je u zadanom zaglavlju s pravom slikom); štampanje potvrde na pravom štampaču i iz Firefoxa ili Safarija (provjeren je PDF iz Chromea).
+- Štampanje potvrde na pravom štampaču i iz Safarija (pregledani su PDF-ovi iz Chromea i Firefoxa). Svijetli logo je u svih 15 zaglavlja pregledan na snimkama Moodlea 5.3, u CI-ju samo u zadanom.
 - Nove postavke na telefonu pregledane su samo provjerom rasporeda, ne pojedinačno na snimkama.
 - Fontovi direktno s Googlea u stvarnom pregledniku: provjereno je da se adresa pojavljuje na stranici samo uz dozvolu i da Google na nju odgovara.
 - Migracija sa starih instalacija (nije u opsegu).

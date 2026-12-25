@@ -2,7 +2,6 @@
 .educa-hero,
 .educa-slider,
 .educa-parallax {
-    h1,
     h2 {
         margin: 0;
         font-weight: 900;
@@ -298,7 +297,7 @@
     padding: #{"clamp(4rem, 8vw, 7.5rem)"} #{"max(var(--educa-gutter, 0rem), clamp(1.25rem, 4vw, 3rem))"};
     color: var(--educa-color-title, var(--educa-heading));
 
-    h1 {
+    h2 {
         max-width: 15ch;
         font-size: #{"clamp(2.375rem, 1.3rem + 3.8vw, 4.75rem)"};
     }
@@ -372,7 +371,7 @@
 .educa-hero--7 {
     text-align: center;
 
-    h1,
+    h2,
     .lead {
         margin-inline: auto;
     }
@@ -412,12 +411,12 @@
 .educa-hero--7 {
     text-align: start;
 
-    h1,
+    h2,
     .lead {
         margin-inline: 0;
     }
 
-    h1 {
+    h2 {
         max-width: 18ch;
     }
 

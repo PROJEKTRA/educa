@@ -45,6 +45,11 @@
     font-weight: 800;
 }
 
+// The menu of Moodle 5.3 gives every entry the height of the whole bar, with a stronger rule.
+.primary-navigation .navigation.primarynav-navbar .nav-item {
+    height: var(--educa-row);
+}
+
 .secondary-navigation .moremenu {
     &,
     .nav-link {
@@ -325,7 +330,7 @@
         }
     }
 
-    .educa-bar-caps .primary-navigation .nav-link {
+    .educa-bar-caps .primary-navigation :is(.nav-link, .mds-nav-pill__label) {
         font-size: 0.875rem;
         letter-spacing: 0.05em;
         text-transform: uppercase;
@@ -428,6 +433,10 @@
         justify-content: center;
     }
 
+    .educa-bar-rowdark .primary-navigation .nav-item:first-child > .mds-nav-pill {
+        padding-inline-start: 0;
+    }
+
     .educa-bar-rowdark .navbar.fixed-top .primary-navigation {
         &::before {
             border: 0;
@@ -480,11 +489,16 @@
         border: 1px solid rgba(255, 255, 255, 0.34);
         border-radius: 50rem;
 
-        .nav-link:not(.dropdown-item) {
+        :is(.nav-link, .mds-nav-pill):not(.dropdown-item) {
             border-radius: 50rem;
         }
 
-        .nav-link:not(.dropdown-item).active {
+        .mds-nav-pill:not(.dropdown-item) {
+            height: 100%;
+        }
+
+        .nav-link:not(.dropdown-item).active,
+        .mds-nav-pill:not(.dropdown-item)[aria-current] {
             background: #fff !important;
             color: #06122b !important;
             text-decoration: none;
