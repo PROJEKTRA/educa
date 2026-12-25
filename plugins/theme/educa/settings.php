@@ -230,6 +230,11 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
+    // Effects for pictures and buttons. They are classes of the page, so no styles have to be built again.
+    foreach (theme_educa_effects() as $name) {
+        $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s($name . '_desc'), 0));
+    }
+
     for ($i = 1; $i <= 4; $i++) {
         $title = get_string('footertitle', 'theme_educa', $i);
         $settings->add(new admin_setting_configtext('theme_educa/footertitle' . $i, $title, '', '', PARAM_TEXT));
