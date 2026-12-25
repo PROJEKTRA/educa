@@ -494,11 +494,22 @@
     background: linear-gradient(transparent 55%, rgba(0, 0, 18, 0.72)), var(--educa-hero-paint);
 }
 
+// Heroes without a setting for their background: a light title brings the dark ground it needs.
+.educa-hero-dark {
+    --educa-heading: #fff;
+    --educa-text: #fff;
+    --educa-line: rgba(255, 255, 255, 0.45);
+    --educa-brand-text: #fff;
+    background: linear-gradient(180deg, #06122b, #0e285c);
+    color: var(--educa-color-title, #fff);
+}
+
 .educa-hero-4__cta .btn {
     padding: 0.875rem 2rem;
 }
 
-.educa-hero-4:has(> .educa-hero-4__image) .btn-primary {
+.educa-hero-4:has(> .educa-hero-4__image) .btn-primary,
+.educa-hero-4.educa-hero-dark .btn-primary {
     border-color: var(--educa-accent);
     background: var(--educa-accent);
     color: var(--educa-on-accent);
