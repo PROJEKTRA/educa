@@ -359,7 +359,7 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 
 | # | Nalaz | Težina |
 |---|---|---|
-| 13 | Iste boje daju nečitljiv tekst u tri bloka: `hero_4` ("Home 12"), `hero_7` ("Home 17") i naslovi kurseva u `course_grid_2` ("Home 12"). Demo tamo bira bijeli tekst, koji u originalu stoji na slici ili tamnom prelivu, a u Educi na svijetloj podlozi. | srednja |
+| 13 | Iste boje daju nečitljiv tekst u tri bloka: `hero_4` ("Home 12"), `hero_7` ("Home 17") i naslovi kurseva u `course_grid_2` ("Home 12"). Demo tamo bira bijeli tekst. Slika heroja ni u demou nije postavljena: original i bez nje crta taman ili obojen sloj, a Educa taman sloj crta samo uz sliku (`hero_4`). Kod `course_grid_2` tekst u originalu stoji na slici kursa, u Educi ispod nje. | srednja |
 | 14 | Traka s naslovom stoji i iznad heroja ili slajdera. U originalu heroj zamjenjuje traku, a naslov stranice je mali red ispod njega. | odluka o dizajnu |
 | 8 | Potvrđeno i na 5.3: uz otvorenu lijevu ladicu slika naslova i podnožje kursa ne idu do lijevog ruba. | niska |
 
