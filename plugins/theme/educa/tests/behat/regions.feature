@@ -25,7 +25,7 @@ Feature: Educa block regions
     And I should see "Our values" in the ".educa-region--below-content" "css_element"
     And I should see "Our values" in the ".educa-region--fullwidth-bottom" "css_element"
 
-  @javascript
+  @javascript @accessibility
   Scenario: The title band stands above the full width blocks of a page
     Given the following "blocks" exist:
       | blockname     | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion |

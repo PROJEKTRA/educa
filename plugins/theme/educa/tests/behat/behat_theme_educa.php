@@ -235,21 +235,28 @@ return (function(kind) {
         return element ? window.getComputedStyle(element, part || null) : null;
     };
     if (kind === 'buttons') {
-        var button = style('body.educa-fx-motion.educa-fx-shine .btn.btn-primary:not(.dropdown-toggle)');
-        if (!button) {
-            found.push('no button with the effects on the page');
+        var primary = 'body.educa-fx-button-ring .btn.btn-primary:not(.dropdown-toggle)';
+        if (!style(primary)) {
+            found.push('no button with the animation on the page');
+        } else if (style(primary, '::before').backgroundImage.indexOf('conic-gradient') === -1) {
+            found.push('button without the circling light');
+        }
+        var field = document.querySelector('body.educa-fx-glow input.form-control');
+        if (!field) {
+            found.push('no field with the glow on the page');
         } else {
-            if (button.backgroundImage.indexOf('linear-gradient') !== 0) {
-                found.push('button without the band of light: ' + button.backgroundImage);
+            field.focus();
+            if (window.getComputedStyle(field).backgroundImage.indexOf('conic-gradient') === -1) {
+                found.push('field without the circling light: ' + window.getComputedStyle(field).backgroundImage);
             }
-            // The tests may run with reduced motion, where no button moves.
-            var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!still && button.transitionProperty.indexOf('transform') === -1) {
-                found.push('button that does not move: ' + button.transitionProperty);
-            }
+            field.blur();
         }
     } else {
         var picture = 'body.educa-fx-frame.educa-fx-veil .educa-course__media';
+        var card = style('body.educa-fx-cardglow .educa-course', '::after');
+        if (!card || card.backgroundImage.indexOf('conic-gradient') === -1) {
+            found.push('course card without the circling light');
+        }
         if (!style(picture)) {
             found.push('no course picture with the effects on the page');
         } else {

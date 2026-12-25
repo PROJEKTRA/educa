@@ -1074,10 +1074,54 @@
     }
 }
 
-// Effects of the settings for pictures and buttons. Each is off until the administrator switches it on,
+// Effects of the settings for pictures, cards, fields and buttons. Each is off until the administrator chooses it,
 // and nothing moves for people who ask their device for less motion.
-:is(.educa-fx-motion, .educa-fx-shine) {
+
+// A light that circles an edge needs an angle that can be animated: a property of its own.
+// Browsers that do not know such properties show the light standing still.
+@property --educa-fx-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes educa-fx-turn {
+    to {
+        --educa-fx-angle: 360deg;
+    }
+}
+
+@keyframes educa-fx-pulse {
+    from {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--educa-brand) 65%, transparent);
+    }
+
+    to {
+        box-shadow: 0 0 0 0.875rem transparent;
+    }
+}
+
+@keyframes educa-fx-flow {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+// The rule is weak on purpose: a button that is placed in its own way keeps its place.
+:where(.educa-fx-button-ring) :where(.btn) {
+    position: relative;
+}
+
+// Buttons: one animation, chosen in the settings. The layers are backgrounds of the button, so its text stays above them.
+// Buttons joined to a field or to each other, the arrows of menus and buttons that are icons stay as they are.
+[class*="educa-fx-button-"] {
     .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        background-repeat: no-repeat;
+
         @media (prefers-reduced-motion: no-preference) {
             transition:
                 background-color 0.25s,
@@ -1085,13 +1129,30 @@
                 border-color 0.25s,
                 transform 0.35s var(--educa-ease),
                 box-shadow 0.35s,
-                background-position 0.7s var(--educa-ease);
+                background-position 0.7s var(--educa-ease),
+                background-size 0.5s var(--educa-ease);
+        }
+    }
+
+    :is(.input-group, .btn-group) > .btn {
+        &,
+        &:hover,
+        &:active {
+            background-image: none;
+            box-shadow: none;
+            transform: none;
+            animation: none;
+        }
+
+        &::before,
+        &::after {
+            content: none;
         }
     }
 }
 
-// Buttons rise under the pointer and settle when pressed. Buttons joined to a field or to each other stay in their row.
-.educa-fx-motion {
+// Rise: the button rises under the pointer and settles when pressed.
+.educa-fx-button-rise {
     .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
         @media (hover: hover) and (prefers-reduced-motion: no-preference) {
             &:hover:not(:focus-visible) {
@@ -1105,28 +1166,164 @@
             }
         }
     }
+}
 
-    .input-group > .btn,
-    .btn-group > .btn {
-        &:hover:not(:focus-visible),
-        &:active:not(:focus-visible) {
-            box-shadow: none;
-            transform: none;
+// Press: the button stands on an edge and is pushed down on it.
+.educa-fx-button-press {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        &:not(:focus-visible) {
+            box-shadow: 0 0.3125rem 0 rgba(3, 9, 30, 0.38);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            &:hover:not(:focus-visible) {
+                box-shadow: 0 0.1875rem 0 rgba(3, 9, 30, 0.38);
+                transform: translateY(0.125rem);
+            }
+
+            &:active:not(:focus-visible) {
+                box-shadow: 0 0 0 rgba(3, 9, 30, 0.38);
+                transform: translateY(0.3125rem);
+            }
         }
     }
 }
 
-// A band of light crosses the button under the pointer. It is a layer of the background, so the text stays above it.
-.educa-fx-shine {
+// Shine: a band of light crosses the button.
+.educa-fx-button-shine {
     .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
         background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
-        background-repeat: no-repeat;
         background-position: 130% 0;
         background-size: 220% 100%;
 
-        @media (hover: hover) {
-            &:hover {
-                background-position: -30% 0;
+        &:hover {
+            background-position: -30% 0;
+        }
+    }
+}
+
+// Swipe: a darker layer fills the button from its start. Curtain: the layer opens from the middle.
+:is(.educa-fx-button-swipe, .educa-fx-button-curtain) {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        background-image: linear-gradient(rgba(3, 9, 30, 0.24), rgba(3, 9, 30, 0.24));
+        background-position: 0 0;
+        background-size: 0% 100%;
+
+        &:hover,
+        &:focus-visible {
+            background-size: 100% 100%;
+        }
+    }
+}
+
+.educa-fx-button-curtain {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        background-position: center;
+    }
+}
+
+// Circle: a circle grows from the middle of the button.
+.educa-fx-button-circle {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        background-image: radial-gradient(circle closest-side, rgba(3, 9, 30, 0.24) 98%, transparent);
+        background-position: center;
+        background-size: 0 0;
+
+        &:hover,
+        &:focus-visible {
+            background-size: 44rem 44rem;
+        }
+    }
+}
+
+// Flow: light keeps moving across the button while the pointer is on it.
+.educa-fx-button-flow {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        &:hover {
+            background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+            background-size: 50% 100%;
+
+            @media (prefers-reduced-motion: no-preference) {
+                animation: educa-fx-flow 1.4s linear infinite;
+            }
+        }
+    }
+}
+
+// Glow: the button glows in the main colour.
+.educa-fx-button-glow {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        &:hover:not(:focus-visible) {
+            box-shadow:
+                0 0 0.5rem color-mix(in srgb, var(--educa-brand) 60%, transparent),
+                0 0 1.75rem color-mix(in srgb, var(--educa-brand) 55%, transparent);
+        }
+    }
+}
+
+// Pulse: rings leave the button while the pointer is on it.
+.educa-fx-button-pulse {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        @media (prefers-reduced-motion: no-preference) {
+            &:hover:not(:focus-visible) {
+                animation: educa-fx-pulse 1.2s ease-out infinite;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &:hover:not(:focus-visible) {
+                box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--educa-brand) 35%, transparent);
+            }
+        }
+    }
+}
+
+// Ring: a light runs around the button, with a glow behind it.
+.educa-fx-button-ring {
+    .btn:is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):not(.dropdown-toggle, .btn-icon) {
+        &::before,
+        &::after {
+            position: absolute;
+            inset: -3px;
+            padding: 3px;
+            border-radius: inherit;
+            background:
+                conic-gradient(
+                    from var(--educa-fx-angle),
+                    transparent,
+                    var(--educa-accent) 14%,
+                    var(--educa-brand) 28%,
+                    transparent 42%,
+                    transparent 50%,
+                    var(--educa-accent) 64%,
+                    var(--educa-brand) 78%,
+                    transparent 92%
+                );
+            opacity: 0;
+            content: "";
+            pointer-events: none;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+
+            @media (prefers-reduced-motion: no-preference) {
+                transition: opacity 0.3s;
+            }
+        }
+
+        &::after {
+            filter: blur(0.5rem);
+        }
+
+        &:hover,
+        &:focus-visible {
+            &::before,
+            &::after {
+                opacity: 1;
+
+                @media (prefers-reduced-motion: no-preference) {
+                    animation: educa-fx-turn 2.6s linear infinite;
+                }
             }
         }
     }
@@ -1201,4 +1398,84 @@
 // The label and the text of a course picture stay above the frame and the layer.
 :is(.educa-fx-frame, .educa-fx-veil) :is(.educa-course__accent, .educa-course__hover) {
     z-index: 2;
+}
+
+// Fields: while a field is written in, its edge carries the circling light and the field glows.
+// The ring of the focus stays around it. A field cannot carry a layer of its own, so the edge is its background.
+body.educa-fx-glow {
+    :is(input.form-control, textarea.form-control):focus:not(:disabled) {
+        border-color: transparent;
+        background:
+            linear-gradient(var(--educa-surface), var(--educa-surface)) padding-box,
+            conic-gradient(
+                from var(--educa-fx-angle),
+                var(--educa-brand),
+                var(--educa-accent) 25%,
+                var(--educa-brand) 50%,
+                var(--educa-accent) 75%,
+                var(--educa-brand)
+            ) border-box;
+        box-shadow:
+            0 0 0 0.2rem color-mix(in srgb, var(--educa-brand) 32%, transparent),
+            0 0 1.5rem color-mix(in srgb, var(--educa-brand) 45%, transparent);
+
+        @media (prefers-reduced-motion: no-preference) {
+            animation: educa-fx-turn 3.2s linear infinite;
+        }
+    }
+
+    :is(.form-select, .custom-select):focus:not(:disabled) {
+        box-shadow:
+            0 0 0 0.2rem color-mix(in srgb, var(--educa-brand) 32%, transparent),
+            0 0 1.5rem color-mix(in srgb, var(--educa-brand) 45%, transparent);
+    }
+}
+
+// Cards of courses and of blog entries: the light runs around the card under the pointer.
+.educa-fx-cardglow {
+    :is(.educa-course, .educa-blog__post) {
+        &:not(.educa-courses--grid3 *, .educa-featured-posts *) {
+            position: relative;
+
+            &::after {
+                position: absolute;
+                z-index: 3;
+                inset: 0;
+                padding: 3px;
+                border-radius: inherit;
+                background:
+                    conic-gradient(
+                        from var(--educa-fx-angle),
+                        transparent,
+                        var(--educa-accent) 12%,
+                        var(--educa-brand) 24%,
+                        transparent 36%
+                    );
+                opacity: 0;
+                content: "";
+                pointer-events: none;
+                -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                -webkit-mask-composite: xor;
+                mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+
+                @media (prefers-reduced-motion: no-preference) {
+                    transition: opacity 0.3s;
+                }
+            }
+
+            &:hover::after,
+            &:focus-within::after {
+                opacity: 1;
+
+                @media (prefers-reduced-motion: no-preference) {
+                    animation: educa-fx-turn 3.2s linear infinite;
+                }
+            }
+
+            &:hover,
+            &:focus-within {
+                box-shadow: var(--educa-lift), 0 0 1.75rem color-mix(in srgb, var(--educa-brand) 40%, transparent);
+            }
+        }
+    }
 }

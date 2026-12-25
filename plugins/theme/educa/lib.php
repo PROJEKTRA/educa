@@ -641,12 +641,21 @@ function theme_educa_page_classes($page): array {
 }
 
 /**
- * The effects for pictures and buttons: the names of their settings.
+ * The effects that are switches: the names of their settings.
  *
  * @return string[]
  */
 function theme_educa_effects(): array {
-    return ['effectframe', 'effectveil', 'effectbuttonmotion', 'effectbuttonshine'];
+    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow'];
+}
+
+/**
+ * The animations a button can have. One of them is chosen in the settings.
+ *
+ * @return string[]
+ */
+function theme_educa_button_effects(): array {
+    return ['rise', 'press', 'shine', 'swipe', 'curtain', 'circle', 'flow', 'glow', 'pulse', 'ring'];
 }
 
 /**
@@ -659,8 +668,12 @@ function theme_educa_effect_classes($theme): array {
     $classes = [];
     foreach (theme_educa_effects() as $name) {
         if (!empty($theme->settings->$name)) {
-            $classes[] = 'educa-fx-' . preg_replace('/^effect(button)?/', '', $name);
+            $classes[] = 'educa-fx-' . substr($name, strlen('effect'));
         }
+    }
+    $button = (string) ($theme->settings->effectbutton ?? '');
+    if (in_array($button, theme_educa_button_effects(), true)) {
+        $classes[] = 'educa-fx-button-' . $button;
     }
     return $classes;
 }
@@ -830,7 +843,8 @@ function theme_educa_setting_tabs(): array {
     return [
         'general' => array_merge(
             ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
-            theme_educa_effects()
+            theme_educa_effects(),
+            ['effectbutton']
         ),
         'fonts' => [
             'textfont', 'headingfont', 'googlefonts', 'googletextfont', 'googleheadingfont', 'fontbody', 'fontheading',
