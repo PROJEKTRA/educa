@@ -1680,3 +1680,102 @@ body.educa-preview {
         margin: 1rem auto;
     }
 }
+
+// The workspace: the dashboard and the profile with the menu of the person at the side.
+.educa-work__rail {
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--bs-body-bg, #fff);
+    overflow: hidden;
+
+    ul {
+        display: flex;
+        gap: 0.25rem;
+        margin: 0;
+        padding: 0.5rem;
+        overflow-x: auto;
+    }
+}
+
+.educa-work__me {
+    display: none;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 1.25rem 1rem;
+    overflow-wrap: anywhere;
+
+    img {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+}
+
+.educa-work__rail--gradient .educa-work__me {
+    background: linear-gradient(135deg, $educa-start, $educa-end);
+    color: #fff;
+}
+
+.educa-work__link {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    .fa {
+        flex: 0 0 1.25rem;
+        text-align: center;
+    }
+
+    &:hover,
+    &:focus {
+        background: rgba(127, 127, 127, 0.14);
+        color: inherit;
+    }
+
+    &[aria-current="page"] {
+        background: var(--educa-heading);
+        color: var(--bs-body-bg, #fff);
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .educa-work__rail {
+        float: inline-start;
+        width: 16rem;
+
+        ul {
+            display: block;
+            overflow: visible;
+        }
+    }
+
+    .educa-work__rail--sticky {
+        position: sticky;
+        top: 5.5rem;
+    }
+
+    .educa-work__me {
+        display: flex;
+    }
+
+    body.educa-work #page-content {
+        margin-inline-start: 17.5rem;
+    }
+
+    // The menu takes its room beside the content, not out of it.
+    body.educa-work.limitedwidth #page.drawers .main-inner {
+        max-width: 70rem;
+    }
+
+    body.educa-work #topofscroll::after {
+        content: "";
+        display: block;
+        clear: both;
+    }
+}

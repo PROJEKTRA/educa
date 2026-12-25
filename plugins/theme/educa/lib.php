@@ -630,6 +630,9 @@ function theme_educa_page_classes($page): array {
     if (theme_educa_is_quiet($page)) {
         $classes[] = 'educa-quiet';
     }
+    if (theme_educa_is_workspace($page)) {
+        $classes[] = 'educa-work';
+    }
     if (strpos((string) $page->pagetype, 'blog-') === 0) {
         $single = optional_param('entryid', 0, PARAM_INT) || $page->pagetype !== 'blog-index';
         $classes[] = $single ? 'educa-blog-single' : 'educa-blog-' . theme_educa_style_number($theme, 'blogstyle', 6);
@@ -873,7 +876,7 @@ function theme_educa_setting_tabs(): array {
         'pages' => array_merge(
             [
                 'loginposition', 'loginpopup', 'liveeditor', 'loginbackgroundimage', 'blogstyle', 'blogbyline',
-                'profilecourses', 'profileviews',
+                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'worksticky', 'workhead',
             ],
             $tiles
         ),
@@ -888,6 +891,8 @@ function theme_educa_setting_tabs(): array {
  * @return string HTML, empty when no tile has a title.
  */
 function theme_educa_dashboard_tiles($theme): string {
+    // The icons are those of the blocks, the ones drawn for Educa among them.
+    $known = class_exists('\local_educacore\safe') ? \local_educacore\safe::icons() : [];
     $tiles = '';
     for ($i = 1; $i <= 4; $i++) {
         $title = trim((string) ($theme->settings->{'tiletitle' . $i} ?? ''));
@@ -897,8 +902,8 @@ function theme_educa_dashboard_tiles($theme): string {
         $text = trim((string) ($theme->settings->{'tiletext' . $i} ?? ''));
         $url = theme_educa_safe_url((string) ($theme->settings->{'tileurl' . $i} ?? ''));
         $icon = (string) ($theme->settings->{'tileicon' . $i} ?? '');
-        $body = preg_match('/^[a-z-]+$/', $icon)
-            ? html_writer::tag('i', '', ['class' => 'educa-tile__icon fa fa-' . $icon, 'aria-hidden' => 'true']) : '';
+        $class = $known[$icon] ?? (preg_match('/^[a-z-]+$/', $icon) ? 'fa fa-' . $icon : '');
+        $body = $class === '' ? '' : html_writer::tag('i', '', ['class' => 'educa-tile__icon ' . $class, 'aria-hidden' => 'true']);
         $body .= html_writer::tag('span', format_string($title), ['class' => 'h5 d-block']);
         $body .= $text === '' ? '' : html_writer::tag('span', format_string($text), ['class' => 'd-block']);
         $attributes = ['class' => 'educa-tile educa-tile--' . $i];
@@ -1329,6 +1334,74 @@ function theme_educa_header_tools($theme): string {
         $html .= html_writer::link($search, $glyph, ['class' => 'educa-find', 'aria-label' => $label, 'title' => $label]);
     }
     return $html === '' ? '' : html_writer::div($html, 'educa-tools');
+}
+
+/**
+ * Whether the page is shown as a workspace: the dashboard and the profile with the menu of the person at the side.
+ *
+ * @param moodle_page $page The page.
+ * @return bool
+ */
+function theme_educa_is_workspace($page): bool {
+    if (!isloggedin() || isguestuser()) {
+        return false;
+    }
+    $settings = $page->theme->settings;
+    if (in_array($page->pagelayout, ['mydashboard', 'mycourses'], true)) {
+        return !empty($settings->workdashboard);
+    }
+    return $page->pagelayout === 'mypublic' && !empty($settings->workprofile);
+}
+
+/**
+ * The menu of the workspace: the person and their own pages. Empty where the page is no workspace.
+ *
+ * @param moodle_page $page The page.
+ * @return string
+ */
+function theme_educa_work_html($page): string {
+    global $CFG, $OUTPUT, $USER;
+
+    if (!theme_educa_is_workspace($page)) {
+        return '';
+    }
+    // Older versions have no switch for these two pages: there they always exist.
+    $on = fn(string $name) => !isset($CFG->$name) || !empty($CFG->$name);
+    $entries = [];
+    if ($on('enabledashboard')) {
+        $entries[] = ['/my/', 'fa-home', get_string('myhome'), []];
+    }
+    if ($on('enablemycourses')) {
+        $entries[] = ['/my/courses.php', 'fa-graduation-cap', get_string('mycourses'), []];
+    }
+    $entries[] = ['/user/profile.php', 'fa-user', get_string('profile'), ['id' => $USER->id]];
+    $entries[] = ['/grade/report/overview/index.php', 'fa-table', get_string('grades', 'grades'), []];
+    if (!empty($CFG->messaging)) {
+        $entries[] = ['/message/index.php', 'fa-comments', get_string('messages', 'message'), []];
+    }
+    $entries[] = ['/calendar/view.php', 'fa-calendar', get_string('calendar', 'calendar'), ['view' => 'month']];
+    if (has_capability('moodle/user:manageownfiles', context_user::instance($USER->id))) {
+        $entries[] = ['/user/files.php', 'fa-file', get_string('privatefiles'), []];
+    }
+    $entries[] = ['/user/preferences.php', 'fa-cog', get_string('preferences'), []];
+    $entries[] = ['/login/logout.php', 'fa-sign-out', get_string('logout'), ['sesskey' => sesskey()]];
+    $items = '';
+    foreach ($entries as [$path, $icon, $text, $params]) {
+        $url = new moodle_url($path, $params);
+        $attributes = ['class' => 'educa-work__link'];
+        if ($page->has_set_url() && $page->url->compare($url, URL_MATCH_BASE)) {
+            $attributes['aria-current'] = 'page';
+        }
+        $label = html_writer::span('', 'fa ' . $icon, ['aria-hidden' => 'true']) . html_writer::span($text);
+        $items .= html_writer::tag('li', html_writer::link($url, $label, $attributes));
+    }
+    $picture = $OUTPUT->user_picture($USER, ['size' => 64, 'link' => false, 'alttext' => false]);
+    $me = html_writer::div($picture . html_writer::tag('strong', fullname($USER)), 'educa-work__me');
+    $settings = $page->theme->settings;
+    $class = 'educa-work__rail educa-work__rail--' . (($settings->workhead ?? '') === 'plain' ? 'plain' : 'gradient');
+    $class .= !isset($settings->worksticky) || !empty($settings->worksticky) ? ' educa-work__rail--sticky' : '';
+    $list = html_writer::tag('ul', $items, ['class' => 'list-unstyled']);
+    return html_writer::tag('nav', $me . $list, ['class' => $class, 'aria-label' => get_string('workmenu', 'theme_educa')]);
 }
 
 /**

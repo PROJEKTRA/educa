@@ -32,6 +32,7 @@ if (!empty($PAGE->theme->settings->categorymenu)) {
 $quiet = theme_educa_is_quiet($PAGE);
 $fullwidthtop = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-top');
 $tiles = $PAGE->pagetype === 'my-index' ? theme_educa_dashboard_tiles($PAGE->theme) : '';
+$work = $quiet ? '' : theme_educa_work_html($PAGE);
 // The footer of the settings follows the blocks. Boost's own footer is a popover behind the help button.
 $fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom')
     . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
@@ -42,5 +43,5 @@ $OUTPUT->educa_header_over($PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_
 ob_start();
 require($CFG->dirroot . '/theme/boost/layout/drawers.php');
 $titlefirst = in_array('educa-band', theme_educa_page_classes($PAGE), true);
-$html = theme_educa_insert_regions(ob_get_clean(), $fullwidthtop, $fullwidthbottom, $tiles, $titlefirst);
+$html = theme_educa_insert_regions(ob_get_clean(), $fullwidthtop, $fullwidthbottom, $tiles . $work, $titlefirst);
 echo theme_educa_insert_header($html, theme_educa_strip_html($PAGE->theme), theme_educa_header_tools($PAGE->theme));
