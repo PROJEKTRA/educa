@@ -17,7 +17,7 @@
 namespace local_educacore\demo;
 
 /**
- * Home page of a platform for health and community programmes: a calm opening, then one coloured band for every group of people.
+ * Home page of a platform for health and community programmes: an opening that ends in a wave, then one coloured band for every group.
  *
  * @package    local_educacore
  * @copyright  2026 PROJEKTRA
@@ -62,7 +62,7 @@ class health extends page {
         $courses = $this->url('/course/index.php');
         $contact = $this->url('/user/contactsitesupport.php');
         $blocks = [];
-        $blocks[] = ['hero_1', [
+        $blocks[] = ['hero_wave', [
             'title' => $this->t('Good health in every place of life', 'Dobro zdravlje na svakom mjestu života'),
             'subtitle' => $this->t(
                 'Nurseries, schools, neighbourhoods and care homes: we help you make them healthier, '
@@ -73,16 +73,16 @@ class health extends page {
             'button_text' => $this->t('See all programmes', 'Pogledaj sve programe'),
             'button_link' => $courses,
             'image' => 'group.jpg',
-            'color_gradient_start' => self::PLUM,
-            'color_gradient_end' => self::PLUM,
+            'color_bg' => self::PLUM,
+            'color_shape' => self::GOLD,
         ]];
-        $blocks[] = ['services', [
+        $blocks[] = ['boxes', [
             'title' => $this->t('What you find here', 'Šta ovdje nalazite'),
             'subtitle' => $this->t(
                 'Four kinds of help, alone or together, online or in your house.',
                 'Četiri vrste pomoći, pojedinačno ili zajedno, na mreži ili kod vas.'
             ),
-            'slidesnumber' => 4,
+            'items' => 4,
         ] + $this->items(['title', 'body', 'icon'], [
             [
                 $this->t('Personal advice', 'Lični savjet'),
