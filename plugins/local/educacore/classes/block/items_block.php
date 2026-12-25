@@ -161,6 +161,19 @@ abstract class items_block extends base {
     }
 
     /**
+     * How old a blog entry may be, in days; 0 is any age.
+     *
+     * @return array
+     */
+    protected function age_options(): array {
+        $options = ['0' => get_string('any')];
+        foreach ([30, 90, 365] as $days) {
+            $options[(string) $days] = get_string('numdays', '', $days);
+        }
+        return $options;
+    }
+
+    /**
      * Numbers from 1 to 12.
      *
      * @return array
@@ -555,7 +568,8 @@ abstract class items_block extends base {
         if (!empty($schema['posts'])) {
             $data['posts'] = $this->blog_posts(
                 (int) ($this->config->posts_number ?? $schema['posts']),
-                $data['chosen_posts'] ?? []
+                $data['chosen_posts'] ?? [],
+                (int) ($data['posts_age'] ?? 0)
             );
             $data['hasposts'] = !empty($data['posts']);
         }
@@ -676,9 +690,10 @@ abstract class items_block extends base {
      *
      * @param int $limit Number of entries, at most 12.
      * @param int[] $chosen Only these entries, empty for all.
+     * @param int $maxage Only entries of the last so many days, 0 for any age. Chosen entries are shown at any age.
      * @return array
      */
-    protected function blog_posts(int $limit, array $chosen = []): array {
+    protected function blog_posts(int $limit, array $chosen = [], int $maxage = 0): array {
         global $CFG, $DB;
 
         $systemcontext = \context_system::instance();
@@ -693,6 +708,9 @@ abstract class items_block extends base {
             [$idsql, $ids] = $DB->get_in_or_equal($chosen, SQL_PARAMS_NAMED, 'id');
             $select .= " AND id $idsql";
             $params += $ids;
+        } else if ($maxage > 0) {
+            $select .= ' AND created >= :since';
+            $params['since'] = time() - $maxage * DAYSECS;
         }
         $rows = $DB->get_records_select('post', $select, $params, 'created DESC, id DESC', $fields, 0, max(1, min(12, $limit)));
         $images = self::blog_images(array_keys($rows));

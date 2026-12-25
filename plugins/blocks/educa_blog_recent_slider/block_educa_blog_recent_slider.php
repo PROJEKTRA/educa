@@ -43,6 +43,7 @@ class block_educa_blog_recent_slider extends \local_educacore\block\items_block 
                 'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'title' => ['type' => 'text'],
                 'posts_number' => ['type' => 'select', 'options' => $this->number_options(), 'default' => '8'],
+                'posts_age' => ['type' => 'select', 'options' => $this->age_options()],
                 'chosen_posts' => ['type' => 'posts'],
                 'subtitle' => ['type' => 'text'],
                 'color_bg' => ['type' => 'colour'],

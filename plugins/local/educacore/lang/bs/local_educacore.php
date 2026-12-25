@@ -77,6 +77,7 @@ $string['field_link'] = 'Poveznica';
 $string['field_linktext'] = 'Tekst poveznice';
 $string['field_name'] = 'Ime';
 $string['field_noform'] = 'Bez obrasca';
+$string['field_posts_age'] = 'Samo objave iz posljednjih';
 $string['field_posts_number'] = 'Broj objava';
 $string['field_price'] = 'Cijena';
 $string['field_style'] = 'Stil';

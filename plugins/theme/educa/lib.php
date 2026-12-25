@@ -646,7 +646,7 @@ function theme_educa_page_classes($page): array {
  * @return string[]
  */
 function theme_educa_effects(): array {
-    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow'];
+    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow', 'effectloadline'];
 }
 
 /**

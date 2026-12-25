@@ -105,6 +105,15 @@ final class cards_test extends \advanced_testcase {
         $this->assertStringContainsString("/blog/attachment/{$ids[1]}/photo.png", $posts[2]);
         $this->assertStringNotContainsString('<img', $posts[3]);
         $this->assertSame(2, substr_count($this->render('educa_blog_recent', ['posts_number' => '2']), '<article'));
+
+        // An old entry is left out when the block is limited to the last days, but not when it is chosen by hand.
+        $DB->set_field('post', 'created', time() - 40 * DAYSECS, ['id' => $ids[2]]);
+        $this->assertSame(3, substr_count($this->render('educa_blog_recent', []), '<article'));
+        $this->assertSame(2, substr_count($this->render('educa_blog_recent', ['posts_age' => '30']), '<article'));
+        $this->assertSame(3, substr_count($this->render('educa_blog_recent', ['posts_age' => '90']), '<article'));
+        $chosen = ['posts_age' => '30', 'chosen_posts' => [$ids[2]]];
+        $this->assertSame(1, substr_count($this->render('educa_blog_recent', $chosen), '<article'));
+        $this->assertSame(3, substr_count($this->render('educa_blog_recent', ['posts_age' => '31']), '<article'));
     }
 
     /**
