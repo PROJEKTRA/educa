@@ -37,3 +37,6 @@ $string['educa_course_categories:addinstance'] = 'Add a new Educa Course categor
 $string['educa_course_categories:myaddinstance'] = 'Add a new Educa Course categories block to the Dashboard';
 $string['pluginname'] = '[Educa] Course categories';
 $string['privacy:metadata'] = 'The Educa Course categories block does not store any personal data.';
+$string['style'] = 'Arrow';
+$string['style_arrow'] = 'With an arrow on every card';
+$string['style_standard'] = 'Without an arrow';

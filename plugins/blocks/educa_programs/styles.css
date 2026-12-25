@@ -2,3 +2,45 @@
     width: 100%;
     border-radius: 0.5rem;
 }
+
+/* Every entry may carry a colour of its own: a line above it and its title. */
+.educa-programs__item[class*="educa-programs__item--"] {
+    padding-top: 1rem;
+    border-top: 0.25rem solid var(--educa-programs-ink);
+}
+
+.educa-programs__item[class*="educa-programs__item--"] h3 {
+    color: var(--educa-programs-ink);
+}
+
+.educa-programs__item--warm {
+    --educa-programs-ink: #b3261e;
+}
+
+.educa-programs__item--green {
+    --educa-programs-ink: #1f6f43;
+}
+
+.educa-programs__item--blue {
+    --educa-programs-ink: #1d4ed8;
+}
+
+.educa-programs__item--teal {
+    --educa-programs-ink: #0f6b6b;
+}
+
+[data-bs-theme="dark"] .educa-programs__item--warm {
+    --educa-programs-ink: #ff9a91;
+}
+
+[data-bs-theme="dark"] .educa-programs__item--green {
+    --educa-programs-ink: #7fd6a4;
+}
+
+[data-bs-theme="dark"] .educa-programs__item--blue {
+    --educa-programs-ink: #9bb8ff;
+}
+
+[data-bs-theme="dark"] .educa-programs__item--teal {
+    --educa-programs-ink: #7fd6d6;
+}

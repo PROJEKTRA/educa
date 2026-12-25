@@ -39,3 +39,6 @@ $string['educa_tablets:addinstance'] = 'Dodaj novi Educa blok: Pločice';
 $string['educa_tablets:myaddinstance'] = 'Dodaj novi Educa blok: Pločice na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Pločice';
 $string['privacy:metadata'] = 'Educa blok „Pločice“ ne pohranjuje lične podatke.';
+$string['style'] = 'Mjesto slike';
+$string['style_left'] = 'Slika prije teksta';
+$string['style_standard'] = 'Slika poslije teksta';

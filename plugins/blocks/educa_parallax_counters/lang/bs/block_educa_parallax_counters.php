@@ -44,3 +44,6 @@ $string['educa_parallax_counters:addinstance'] = 'Dodaj novi Educa blok: Paralla
 $string['educa_parallax_counters:myaddinstance'] = 'Dodaj novi Educa blok: Parallax brojači na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Parallax brojači';
 $string['privacy:metadata'] = 'Educa blok „Parallax brojači“ ne pohranjuje lične podatke.';
+$string['style'] = 'Izgled';
+$string['style_light'] = 'Svijetlo: taman tekst na svijetlom velu';
+$string['style_standard'] = 'Tamno: bijeli tekst na tamnom velu';

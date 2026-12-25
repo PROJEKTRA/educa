@@ -37,3 +37,6 @@ $string['educa_course_categories:addinstance'] = 'Dodaj novi Educa blok: Kategor
 $string['educa_course_categories:myaddinstance'] = 'Dodaj novi Educa blok: Kategorije kurseva na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Kategorije kurseva';
 $string['privacy:metadata'] = 'Educa blok „Kategorije kurseva“ ne pohranjuje lične podatke.';
+$string['style'] = 'Strelica';
+$string['style_arrow'] = 'Sa strelicom na svakoj kartici';
+$string['style_standard'] = 'Bez strelice';

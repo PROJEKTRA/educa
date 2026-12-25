@@ -48,6 +48,13 @@ class block_educa_programs extends \local_educacore\block\items_block {
             'item' => [
                 'slide_title' => ['type' => 'text'],
                 'slide_subtitle' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_programs'),
+                    'warm' => get_string('style_warm', 'block_educa_programs'),
+                    'green' => get_string('style_green', 'block_educa_programs'),
+                    'blue' => get_string('style_blue', 'block_educa_programs'),
+                    'teal' => get_string('style_teal', 'block_educa_programs'),
+                ]],
                 'file_slide' => ['type' => 'image'],
             ],
         ];

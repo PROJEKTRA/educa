@@ -44,3 +44,6 @@ $string['educa_parallax_counters:addinstance'] = 'Add a new Educa Parallax count
 $string['educa_parallax_counters:myaddinstance'] = 'Add a new Educa Parallax counters block to the Dashboard';
 $string['pluginname'] = '[Educa] Parallax counters';
 $string['privacy:metadata'] = 'The Educa Parallax counters block does not store any personal data.';
+$string['style'] = 'Look';
+$string['style_light'] = 'Light: dark text on a light veil';
+$string['style_standard'] = 'Dark: white text on a dark veil';

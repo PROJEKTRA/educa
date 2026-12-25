@@ -40,6 +40,10 @@ class block_educa_users extends \local_educacore\block\items_block {
             'max' => 0,
             'block' => [
                 'title' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_users'),
+                    'compact' => get_string('style_compact', 'block_educa_users'),
+                ]],
                 'users' => ['type' => 'users'],
             ],
         ];

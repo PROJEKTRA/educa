@@ -50,3 +50,15 @@
 [data-bs-theme="dark"] :not(.educa-own-colours) > .educa-tablets .educa-tablets__tile:focus {
     background: var(--educa-color-hover, var(--educa-color, var(--bs-secondary-bg, #343a40)));
 }
+
+/* The picture before the text. */
+.educa-tablets--left {
+    display: flex;
+    flex-direction: column;
+}
+
+.educa-tablets--left .educa-tablets__image {
+    order: -1;
+    align-self: center;
+    margin-bottom: 1.5rem;
+}

@@ -31,3 +31,6 @@ $string['educa_parallax:addinstance'] = 'Add a new Educa Parallax block';
 $string['educa_parallax:myaddinstance'] = 'Add a new Educa Parallax block to the Dashboard';
 $string['pluginname'] = '[Educa] Parallax';
 $string['privacy:metadata'] = 'The Educa Parallax block does not store any personal data.';
+$string['style'] = 'Look';
+$string['style_light'] = 'Light: dark text on a light veil';
+$string['style_standard'] = 'Dark: white text on a dark veil';

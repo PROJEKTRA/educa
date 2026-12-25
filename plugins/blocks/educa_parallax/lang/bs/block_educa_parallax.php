@@ -31,3 +31,6 @@ $string['educa_parallax:addinstance'] = 'Dodaj novi Educa blok: Parallax';
 $string['educa_parallax:myaddinstance'] = 'Dodaj novi Educa blok: Parallax na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Parallax';
 $string['privacy:metadata'] = 'Educa blok „Parallax“ ne pohranjuje lične podatke.';
+$string['style'] = 'Izgled';
+$string['style_light'] = 'Svijetlo: taman tekst na svijetlom velu';
+$string['style_standard'] = 'Tamno: bijeli tekst na tamnom velu';

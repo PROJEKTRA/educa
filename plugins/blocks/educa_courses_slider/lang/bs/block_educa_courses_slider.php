@@ -37,3 +37,6 @@ $string['educa_courses_slider:addinstance'] = 'Dodaj novi Educa blok: Slider kur
 $string['educa_courses_slider:myaddinstance'] = 'Dodaj novi Educa blok: Slider kurseva na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Slider kurseva';
 $string['privacy:metadata'] = 'Educa blok „Slider kurseva“ ne pohranjuje lične podatke.';
+$string['style'] = 'Izgled';
+$string['style_ground'] = 'Na vlastitoj blagoj podlozi';
+$string['style_standard'] = 'Standardno';

@@ -44,6 +44,10 @@ class block_educa_courses_slider extends \local_educacore\block\courses_block {
                 'loop' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_courses_slider'),
+                    'ground' => get_string('style_ground', 'block_educa_courses_slider'),
+                ]],
             ], $this->course_fields(), [
                 'courses' => ['type' => 'courses'],
                 'color_bg' => ['type' => 'colour'],
