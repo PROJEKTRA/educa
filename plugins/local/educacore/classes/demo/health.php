@@ -17,7 +17,7 @@
 namespace local_educacore\demo;
 
 /**
- * Home page of a platform for health and community programmes: an opening that ends in a wave, then one coloured band for every group.
+ * Home page of a platform for health and community programmes: an opening with a wave, then one coloured band for every group.
  *
  * @package    local_educacore
  * @copyright  2026 PROJEKTRA
