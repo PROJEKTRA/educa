@@ -433,7 +433,9 @@ function theme_educa_footer_html($theme): string {
     $only = $call . $brand . $columns . $bar === $contacts;
     $html = $call;
     $brand = $brand === '' ? '' : html_writer::div($brand, 'educa-footer__brand');
-    $html .= $brand . $columns === '' ? '' : html_writer::div($brand . $columns, 'educa-footer__main');
+    // Footer 8 has the logo and the links below the columns: the Tab key and screen readers follow the same order.
+    $main = theme_educa_footer_style($theme) === 8 ? $columns . $brand : $brand . $columns;
+    $html .= $main === '' ? '' : html_writer::div($main, 'educa-footer__main');
     $html .= $bar === '' ? '' : html_writer::div($bar, 'educa-footer__bar');
     $class = 'educa-footer educa-footer--' . theme_educa_footer_style($theme) . ' container-fluid';
     return html_writer::div($html, $class . ($only ? ' educa-footer--contacts-only' : ''));

@@ -74,35 +74,37 @@ Feature: The pages of Moodle in the look of Educa
 
   Scenario Outline: Styles of the footer, the blog, the title band and the course page
     Given the following config values are set as admin:
-      | footerstyle     | <footer>                          | theme_educa |
-      | blogstyle       | <blog>                            | theme_educa |
-      | titleband       | <band>                            | theme_educa |
-      | coursestyle     | <course>                          | theme_educa |
-      | footercall      | Ready to start learning?          | theme_educa |
-      | headerctatext   | All courses                       | theme_educa |
-      | headerctaurl    | /course/index.php                 | theme_educa |
-      | headeremail     | info@example.com                  | theme_educa |
-      | headerphone     | +387 33 123 456                   | theme_educa |
-      | social_facebook | https://example.com/f             | theme_educa |
-      | social_youtube  | https://example.com/y             | theme_educa |
-      | footertitle1    | Courses                           | theme_educa |
-      | footerbody1     | <p>Design, business and more.</p> | theme_educa |
-      | footertitle2    | Help                              | theme_educa |
-      | footerbody2     | <p>Write to us at any time.</p>   | theme_educa |
-      | footermenu      | Catalogue\|/course/index.php      | theme_educa |
-      | footertext      | Educa footer line                 | theme_educa |
-      | backtotop       | 1                                 | theme_educa |
+      | footerstyle     | <footer>                                                   | theme_educa |
+      | blogstyle       | <blog>                                                     | theme_educa |
+      | titleband       | <band>                                                     | theme_educa |
+      | coursestyle     | <course>                                                   | theme_educa |
+      | footercall      | Ready to start learning?                                   | theme_educa |
+      | headerctatext   | All courses                                                | theme_educa |
+      | headerctaurl    | /course/index.php                                          | theme_educa |
+      | headeremail     | info@example.com                                           | theme_educa |
+      | headerphone     | +387 33 123 456                                            | theme_educa |
+      | social_facebook | https://example.com/f                                      | theme_educa |
+      | social_youtube  | https://example.com/y                                      | theme_educa |
+      | footertitle1    | Courses                                                    | theme_educa |
+      | footerbody1     | <p><a href="/course/index.php">Design and business</a></p> | theme_educa |
+      | footertitle2    | Help                                                       | theme_educa |
+      | footerbody2     | <p><a href="/user/profile.php">Your profile</a></p>        | theme_educa |
+      | footermenu      | Catalogue\|/course/index.php                               | theme_educa |
+      | footertext      | Educa footer line                                          | theme_educa |
+      | backtotop       | 1                                                          | theme_educa |
     And I log in as "student1"
     When I visit "/blog/index.php"
     Then I should see "Ready to start learning?" in the ".educa-footer--<footer>" "css_element"
     And ".educa-blog-<blog>" "css_element" should exist
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "style_<footer>" of "1400" by "2200" pixels
+    And the Tab key walks through the whole Educa page
     And I save an Educa screenshot "stylephone_<footer>" of "420" by "3400" pixels
     And I am on "WEB" course homepage
     And ".educa-coursepage-<course>" "css_element" should exist
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "stylecourse_<footer>" of "1400" by "1400" pixels
+    And the Tab key walks through the whole Educa page
 
     Examples:
       | footer | blog | band  | course |

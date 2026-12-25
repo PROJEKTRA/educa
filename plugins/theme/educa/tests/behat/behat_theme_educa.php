@@ -423,6 +423,82 @@ JS;
     }
 
     /**
+     * Walks through the whole page with the Tab key: every control must be reached, and in the footer from top to bottom.
+     *
+     * @Then /^the Tab key walks through the whole Educa page$/
+     */
+    public function the_tab_key_walks_through_the_page(): void {
+        $prepare = <<<'JS'
+return (function() {
+    var radios = {};
+    var selector = 'a[href], button, input:not([type=hidden]), select, textarea, summary, [tabindex]';
+    var controls = Array.prototype.filter.call(document.querySelectorAll(selector), function(element) {
+        if (element.disabled || element.tabIndex < 0 || !element.getClientRects().length ||
+                window.getComputedStyle(element).visibility === 'hidden') {
+            return false;
+        }
+        // The Tab key stops once in a group of radio buttons.
+        var known = element.type === 'radio' && radios[element.name];
+        radios[element.name] = true;
+        return !known;
+    });
+    window.educaWalk = {controls: controls, seen: []};
+    var start = document.createElement('button');
+    start.style.position = 'absolute';
+    document.body.insertBefore(start, document.body.firstChild);
+    start.focus();
+    return controls.length;
+})();
+JS;
+        $look = <<<'JS'
+return (function() {
+    var walk = window.educaWalk;
+    var index = walk.controls.indexOf(document.activeElement);
+    if (index >= 0 && walk.seen.indexOf(index) < 0) {
+        walk.seen.push(index);
+    }
+    return walk.seen.length;
+})();
+JS;
+        $report = <<<'JS'
+return (function() {
+    var walk = window.educaWalk;
+    var name = function(element) {
+        return element.outerHTML.substring(0, 140);
+    };
+    var found = walk.controls.filter(function(element, index) {
+        return walk.seen.indexOf(index) < 0;
+    }).map(function(element) {
+        return 'Not reached: ' + name(element);
+    });
+    walk.seen.map(function(index) {
+        return walk.controls[index];
+    }).filter(function(element) {
+        return element.closest('.educa-footer');
+    }).forEach(function(element, index, links) {
+        var last = index ? links[index - 1].getBoundingClientRect() : null;
+        var box = element.getBoundingClientRect();
+        // The next column begins higher up, but always further to the right.
+        if (last && box.bottom <= last.top + 2 && box.left < last.right) {
+            found.push('Back up in the footer: ' + name(element));
+        }
+    });
+    return found.slice(0, 20).join('\n');
+})();
+JS;
+        $session = $this->getSession();
+        $count = (int) $session->evaluateScript($prepare);
+        for ($press = 0, $seen = 0; $seen < $count && $press < $count + 30; $press++) {
+            behat_base::type_keys($session, [behat_keys::TAB]);
+            $seen = (int) $session->evaluateScript($look);
+        }
+        $problems = $session->evaluateScript($report);
+        if ($problems) {
+            throw new \Behat\Mink\Exception\ExpectationException($problems, $session);
+        }
+    }
+
+    /**
      * Fails when the top bar does not have the given background, or shows no main menu to read on it.
      *
      * @Then /^the Educa top bar has the background "(?P<colour>[^"]*)"$/
