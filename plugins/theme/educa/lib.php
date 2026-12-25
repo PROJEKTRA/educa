@@ -871,7 +871,7 @@ function theme_educa_setting_tabs(): array {
             'showcoursestart', 'activitynavigation', 'quietactivities',
         ],
         'pages' => array_merge(
-            ['loginposition', 'loginbackgroundimage', 'blogstyle', 'blogbyline', 'profilecourses', 'profileviews'],
+            ['loginposition', 'loginpopup', 'loginbackgroundimage', 'blogstyle', 'blogbyline', 'profilecourses', 'profileviews'],
             $tiles
         ),
         'advanced' => ['exposeblocks', 'scsspre', 'scss'],
@@ -1326,6 +1326,56 @@ function theme_educa_header_tools($theme): string {
         $html .= html_writer::link($search, $glyph, ['class' => 'educa-find', 'aria-label' => $label, 'title' => $label]);
     }
     return $html === '' ? '' : html_writer::div($html, 'educa-tools');
+}
+
+/**
+ * The login form in a window over the page, for visitors who are not logged in. Empty when the setting is off.
+ *
+ * The form is the plain form of Moodle with its login token, so password managers fill it in and every check of
+ * the login page still applies. Without the script of the theme the link of the header opens the login page as before.
+ *
+ * @param moodle_page $page The page.
+ * @return string
+ */
+function theme_educa_login_dialog_html($page): string {
+    global $CFG;
+
+    if (
+        empty($page->theme->settings->loginpopup) || (isloggedin() && !isguestuser())
+            || $page->pagelayout === 'login' || !empty($CFG->alternateloginurl)
+    ) {
+        return '';
+    }
+    $s = fn(string $name) => get_string($name, 'theme_educa');
+    $field = function (string $name, string $type, string $label, string $complete): string {
+        $id = 'educa-login-' . $name;
+        $input = ['type' => $type, 'name' => $name, 'id' => $id, 'class' => 'form-control', 'autocomplete' => $complete];
+        $html = html_writer::label($label, $id, false, ['class' => 'form-label']);
+        $html .= html_writer::empty_tag('input', $input + ['required' => 'required']);
+        return html_writer::div($html, 'educa-login-dialog__field');
+    };
+    $loginurl = get_login_url();
+    $form = html_writer::empty_tag('input', [
+        'type' => 'hidden',
+        'name' => 'logintoken',
+        'value' => \core\session\manager::get_login_token(),
+    ]);
+    $form .= $field('username', 'text', get_string('username'), 'username');
+    $form .= $field('password', 'password', get_string('password'), 'current-password');
+    $form .= html_writer::tag('button', get_string('login'), ['type' => 'submit', 'class' => 'btn btn-primary']);
+    $links = html_writer::link(new moodle_url('/login/forgot_password.php'), get_string('forgotten'));
+    $links .= html_writer::link($loginurl, $s('loginpopup_more'));
+    $close = html_writer::tag('button', html_writer::span('', 'fa fa-xmark', ['aria-hidden' => 'true']), [
+        'type' => 'submit',
+        'class' => 'educa-login-dialog__close',
+        'aria-label' => get_string('closebuttontitle'),
+    ]);
+    $html = html_writer::tag('form', $close, ['method' => 'dialog']);
+    $html .= html_writer::tag('h2', get_string('login'), ['id' => 'educa-login-title', 'class' => 'h4']);
+    $html .= html_writer::tag('form', $form, ['method' => 'post', 'action' => $loginurl, 'class' => 'educa-login-dialog__form']);
+    $html .= html_writer::div($links, 'educa-login-dialog__links');
+    $attributes = ['class' => 'educa-login-dialog', 'id' => 'educa-login-dialog', 'aria-labelledby' => 'educa-login-title'];
+    return html_writer::tag('dialog', $html, $attributes + ['data-educa-login' => $loginurl]);
 }
 
 /**

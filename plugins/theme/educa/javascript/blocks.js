@@ -126,7 +126,32 @@
         });
     };
 
+    // The login window: the links to the login page open it; without it they lead to the login page as always.
+    const startLogin = (dialog) => {
+        if (typeof dialog.showModal !== 'function') {
+            return;
+        }
+        const address = dialog.dataset.educaLogin.split('?')[0];
+        document.addEventListener('click', (event) => {
+            const link = event.target.closest('a[href]');
+            if (!link || dialog.contains(link) || link.href.split('?')[0] !== address
+                    || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) {
+                return;
+            }
+            event.preventDefault();
+            dialog.showModal();
+            dialog.querySelector('input[name="username"]').focus();
+        });
+        // A click beside the window closes it, as the Escape key does.
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
+    };
+
     const start = () => {
+        document.querySelectorAll('[data-educa-login]').forEach(startLogin);
         document.querySelectorAll('[data-educa-map]').forEach(startMap);
         document.querySelectorAll('[data-educa-countdown]').forEach(startCountdown);
         document.querySelectorAll('[data-educa-notice]').forEach(startNotice);

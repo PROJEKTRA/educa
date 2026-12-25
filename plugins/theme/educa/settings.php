@@ -198,6 +198,7 @@ if ($ADMIN->fulltree) {
     }
     $choices = [
         new admin_setting_configselect('theme_educa/loginposition', $s('loginposition'), $s('loginposition_desc'), '', $positions),
+        new admin_setting_configcheckbox('theme_educa/loginpopup', $s('loginpopup'), $s('loginpopup_desc'), 0),
         new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 1),
         $style('course', 3),
         $style('blog', 6),

@@ -35,6 +35,7 @@ $tiles = $PAGE->pagetype === 'my-index' ? theme_educa_dashboard_tiles($PAGE->the
 // The footer of the settings follows the blocks. Boost's own footer is a popover behind the help button.
 $fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom')
     . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
+$fullwidthbottom .= theme_educa_login_dialog_html($PAGE);
 // While the page is edited, the tools of the blocks need the place at the top.
 $OUTPUT->educa_header_over($PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_editing() && theme_educa_opens_dark($fullwidthtop));
 
