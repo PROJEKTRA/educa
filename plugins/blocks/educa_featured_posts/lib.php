@@ -33,7 +33,15 @@
  * @param bool $forcedownload Whether to force the download.
  * @param array $options Send options.
  */
-function block_educa_featured_posts_pluginfile($course, $birecord, $context, $filearea, $args, $forcedownload, array $options = []) {
+function block_educa_featured_posts_pluginfile(
+    $course,
+    $birecord,
+    $context,
+    $filearea,
+    $args,
+    $forcedownload,
+    array $options = []
+) {
     $serve = '\local_educacore\block\files::serve';
     $serve('block_educa_featured_posts', ['image'], $course, $birecord, $context, $filearea, $args, $forcedownload, $options);
 }

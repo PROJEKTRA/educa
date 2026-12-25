@@ -73,8 +73,8 @@ final class block_test extends \advanced_testcase {
         $html = $this->render_block(['title' => 'Soon', 'date' => time() + 3 * DAYSECS + 60]);
         $this->assertStringContainsString('data-educa-countdown', $html);
         $this->assertStringContainsString('data-educa-unit="days">3<', $html);
-        $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon', 'date' => time() - 60]));
-        $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon', 'date' => 'x']));
-        $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon']));
+        foreach ([['date' => time() - 60], ['date' => 'x'], []] as $config) {
+            $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon'] + $config));
+        }
     }
 }

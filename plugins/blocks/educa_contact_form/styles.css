@@ -28,6 +28,15 @@
     margin: 0;
 }
 
+/* The button keeps its colours in both colour modes, as everything in a block does. */
+.educa-contact__map .btn,
+.educa-contact__map .btn:hover,
+.educa-contact__map .btn:focus {
+    border-color: #111a2e;
+    background: #111a2e;
+    color: #fff;
+}
+
 .educa-contact__map--open {
     display: block;
     padding: 0;

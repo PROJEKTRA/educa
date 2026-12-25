@@ -75,7 +75,8 @@ final class block_test extends \advanced_testcase {
         $this->assertStringContainsString('Paid', $html);
         $this->assertStringNotContainsString('Secret paid course', $html);
         $this->assertStringContainsString('data-educa-finder', $html);
-        $this->assertSame(1, substr_count($html, 'educa-finder__card" data-educa-category="' . $paid->category . '" data-educa-price="paid"'));
+        $card = 'educa-finder__card" data-educa-category="' . $paid->category . '" data-educa-price="paid"';
+        $this->assertSame(1, substr_count($html, $card));
         $this->assertSame(1, substr_count($html, 'data-educa-price="free" data-educa-rating'));
 
         // Without prices on the cards there is nothing to filter by.
