@@ -1052,7 +1052,7 @@ final class theme_test extends \advanced_testcase {
         $this->assertStringContainsString('Amra Test', $html);
         $this->assertStringContainsString('educa-work__rail--gradient educa-work__rail--sticky', $html);
         $this->assertSame(1, substr_count($html, 'aria-current="page"'));
-        $this->assertMatchesRegularExpression('~/my/"[^>]*aria-current="page"~', $html);
+        $this->assertMatchesRegularExpression('~aria-current="page" href="[^"]*/my/"~', $html);
         $this->assertStringContainsString('/login/logout.php?sesskey=' . sesskey(), $html);
         $this->assertSame('', theme_educa_work_html($page('mypublic', '/user/profile.php')));
         $this->assertSame('', theme_educa_work_html($page('frontpage', '/')));
