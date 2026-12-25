@@ -1264,6 +1264,21 @@ return (function() {
     if (first && first.getBoundingClientRect().top - document.getElementById('page').getBoundingClientRect().top > 1) {
         found.push('empty room above the title band');
     }
+    // Beside an open drawer the title band and the footer still reach the edges of the window. Footer 9 is a box on purpose.
+    if (document.querySelector('#page:is(.show-drawer-left, .show-drawer-right)') && window.innerWidth > 991) {
+        var place = [window.scrollX, window.scrollY];
+        document.querySelectorAll('.educa-band #page-header, #page > .educa-footer:not(.educa-footer--9)').forEach(function(part) {
+            part.scrollIntoView({block: 'center', behavior: 'instant'});
+            var box = part.getBoundingClientRect();
+            [2, limit - 3].forEach(function(x) {
+                var hit = document.elementFromPoint(x, (Math.max(box.top, 0) + Math.min(box.bottom, window.innerHeight)) / 2);
+                if (box.height > 1 && hit && !part.contains(hit) && !hit.closest('.drawer, .drawer-toggles, .btn-footer-popover')) {
+                    found.push('cut off beside the drawer: ' + (part.id || part.className) + ' at ' + x);
+                }
+            });
+        });
+        window.scrollTo({left: place[0], top: place[1], behavior: 'instant'});
+    }
     // The footer: the call begins where the rest begins, and the icons are readable in the light and in the dark mode.
     var call = document.querySelector('.educa-footer:not(.educa-footer--4, .educa-footer--10) .educa-footer__call-text');
     var bar = document.querySelector('.educa-footer__bar');
