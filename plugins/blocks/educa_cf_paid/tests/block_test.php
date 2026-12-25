@@ -67,6 +67,20 @@ final class block_test extends \advanced_testcase {
         $html = $this->render_block(['show' => 'free', 'price' => '1']);
         $this->assertStringContainsString('Free course', $html);
         $this->assertStringNotContainsString('Paid', $html);
+        $this->assertStringNotContainsString('data-educa-finder', $html);
+
+        // Both kinds together come with a filter by price; a hidden course is still not shown.
+        $html = $this->render_block(['show' => 'both', 'price' => '1']);
+        $this->assertStringContainsString('Free course', $html);
+        $this->assertStringContainsString('Paid', $html);
+        $this->assertStringNotContainsString('Secret paid course', $html);
+        $this->assertStringContainsString('data-educa-finder', $html);
+        $this->assertSame(1, substr_count($html, 'educa-finder__card" data-educa-category="' . $paid->category . '" data-educa-price="paid"'));
+        $this->assertSame(1, substr_count($html, 'data-educa-price="free" data-educa-rating'));
+
+        // Without prices on the cards there is nothing to filter by.
+        $html = $this->render_block(['show' => 'both', 'price' => '0']);
+        $this->assertStringNotContainsString('data-educa-finder', $html);
     }
 
     /**

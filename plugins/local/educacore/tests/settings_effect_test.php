@@ -568,8 +568,9 @@ final class settings_effect_test extends \advanced_testcase {
             'summary' => '<p>Oldest entry text</p>',
             'summaryformat' => FORMAT_HTML,
             'publishstate' => 'site',
-            'created' => time() - WEEKSECS,
-            'lastmodified' => time() - WEEKSECS,
+            // Older than a month, so that the limit of age makes a difference.
+            'created' => time() - 45 * DAYSECS,
+            'lastmodified' => time() - 45 * DAYSECS,
         ]);
         $posts = $DB->get_fieldset_select('post', 'id', "module = 'blog' AND subject <> ?", ['Sample entry']);
         $this->data['posts'] = array_map('intval', $posts);

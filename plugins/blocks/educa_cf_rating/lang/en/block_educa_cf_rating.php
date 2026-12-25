@@ -24,6 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['anyrating'] = 'Any rating';
 $string['color_bg'] = 'Background colour';
 $string['color_button'] = 'Button colour';
 $string['color_course_card'] = 'Course card colour';
@@ -34,5 +35,9 @@ $string['color_title'] = 'Title colour';
 $string['defaulttitle'] = 'Best rated courses';
 $string['educa_cf_rating:addinstance'] = 'Add a new Educa Course filter (rating) block';
 $string['educa_cf_rating:myaddinstance'] = 'Add a new Educa Course filter (rating) block to the Dashboard';
+$string['filter'] = 'Filter by stars for the visitor';
 $string['pluginname'] = '[Educa] Course filter (rating)';
 $string['privacy:metadata'] = 'The Educa Course filter (rating) block does not store any personal data.';
+$string['rating'] = 'Rating';
+$string['ratingfrom'] = '{$a} stars and more';
+$string['shown'] = 'Courses shown:';

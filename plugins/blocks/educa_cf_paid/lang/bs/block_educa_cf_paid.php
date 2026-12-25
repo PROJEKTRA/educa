@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['anyprice'] = 'Sve cijene';
+$string['both'] = 'Plaćeni i besplatni kursevi, s filterom za posjetioca';
 $string['color_bg'] = 'Boja pozadine';
 $string['color_button'] = 'Boja dugmeta';
 $string['color_course_card'] = 'Boja kartice kursa';
@@ -34,8 +36,12 @@ $string['color_title'] = 'Boja naslova';
 $string['defaulttitle'] = 'Plaćeni ili besplatni kursevi';
 $string['educa_cf_paid:addinstance'] = 'Dodaj novi Educa blok: Filter kurseva (plaćeni)';
 $string['educa_cf_paid:myaddinstance'] = 'Dodaj novi Educa blok: Filter kurseva (plaćeni) na Nadzornu ploču';
+$string['free'] = 'Besplatno';
 $string['onlyfree'] = 'Besplatni kursevi';
 $string['onlypaid'] = 'Plaćeni kursevi';
+$string['paid'] = 'Uz plaćanje';
 $string['pluginname'] = '[Educa] Filter kurseva (plaćeni)';
+$string['price'] = 'Cijena';
 $string['privacy:metadata'] = 'Educa blok „Filter kurseva (plaćeni)“ ne pohranjuje lične podatke.';
 $string['show'] = 'Prikaži';
+$string['shown'] = 'Prikazano kurseva:';
