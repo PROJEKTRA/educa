@@ -45,6 +45,7 @@ class block_educa_course_grid_4 extends \local_educacore\block\courses_block {
                 'button_link' => ['type' => 'url'],
             ], $this->course_fields(), [
                 'courses' => ['type' => 'courses'],
+                'group' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
                 'color_subtitle' => ['type' => 'colour'],

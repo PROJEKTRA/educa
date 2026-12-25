@@ -41,6 +41,9 @@ class block_educa_parallax_subscribe_2 extends \local_educacore\block\items_bloc
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'date' => ['type' => 'datetime'],
+                'form_title' => ['type' => 'text'],
+                'form_text' => ['type' => 'text'],
                 'form' => $this->form_field(),
                 'button_text' => ['type' => 'text'],
                 'button_url' => ['type' => 'url'],
@@ -50,5 +53,21 @@ class block_educa_parallax_subscribe_2 extends \local_educacore\block\items_bloc
                 'color_subtitle' => ['type' => 'colour'],
             ],
         ];
+    }
+
+    /**
+     * Data for the template, with the countdown to the chosen date.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $until = $this->config->date ?? 0;
+        $until = is_numeric($until) ? (int) $until : 0;
+        $data['running'] = $until > time();
+        $data['stamp'] = $until;
+        // The script of the theme adds hours, minutes and seconds. Without it the days remain.
+        $data['days'] = intdiv(max(0, $until - time()), DAYSECS);
+        return $data;
     }
 }

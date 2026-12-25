@@ -34,7 +34,11 @@
     {{#image}}<img class="educa-hero-4__image" src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
+    {{#hasform}}
+        {{#form_title}}<h3 class="educa-form-title">{{{form_title}}}</h3>{{/form_title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#form_text}}<p class="educa-form-text">{{{form_text}}}</p>{{/form_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#form}}{{> local_educacore/form }}{{/form}}
+    {{/hasform}}
     {{^hasform}}
         {{#button_url}}{{#button_text}}<p class="educa-hero-4__cta"><a class="btn btn-primary" href="{{button_url}}">{{{button_text}}}</a></p>{{/button_text}}{{/button_url}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{/hasform}}

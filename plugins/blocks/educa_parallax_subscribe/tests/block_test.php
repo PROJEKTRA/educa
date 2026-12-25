@@ -63,4 +63,18 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_parallax_subscribe');
         $this->assertIsString(block_instance('educa_parallax_subscribe', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * A date in the future shows a countdown, a past date and no date show none.
+     */
+    public function test_countdown(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $html = $this->render_block(['title' => 'Soon', 'date' => time() + 3 * DAYSECS + 60]);
+        $this->assertStringContainsString('data-educa-countdown', $html);
+        $this->assertStringContainsString('data-educa-unit="days">3<', $html);
+        $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon', 'date' => time() - 60]));
+        $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon', 'date' => 'x']));
+        $this->assertStringNotContainsString('data-educa-countdown', $this->render_block(['title' => 'Soon']));
+    }
 }

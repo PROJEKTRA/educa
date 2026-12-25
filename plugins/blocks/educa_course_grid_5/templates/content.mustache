@@ -34,9 +34,17 @@
 <section class="educa-section educa-courses educa-courses--grid5 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{^hasgroups}}
     <div class="educa-grid">
         {{#cards}}{{> local_educacore/course_card}}{{/cards}}
     </div>
+    {{/hasgroups}}
+    {{#groups}}
+        {{#name}}<h3 class="educa-courses__group">{{{name}}}</h3>{{/name}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        <div class="educa-grid">
+            {{#cards}}{{> local_educacore/course_card}}{{/cards}}
+        </div>
+    {{/groups}}
     {{#button_link}}{{#button_text}}<p class="educa-courses__more"><a class="btn btn-primary" href="{{button_link}}" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{button_text}}}</a></p>{{/button_text}}{{/button_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>
 {{/hascards}}

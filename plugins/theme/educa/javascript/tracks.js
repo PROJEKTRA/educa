@@ -36,6 +36,7 @@
         glyph.setAttribute('aria-hidden', 'true');
         button.append(glyph);
         button.setAttribute('aria-label', label);
+        button.title = label;
         button.addEventListener('click', action);
         return button;
     };
@@ -85,7 +86,7 @@
 
         const arrows = document.createElement('div');
         arrows.className = 'educa-arrows';
-        arrows.append(createButton('fa-chevron-left', text('trackprevious'), () => {
+        arrows.append(createButton('fa-chevron-left', track.getAttribute('data-educa-prev') || text('trackprevious'), () => {
             move(-1);
             play();
         }));
@@ -98,7 +99,7 @@
             });
             arrows.append(toggle);
         }
-        arrows.append(createButton('fa-chevron-right', text('tracknext'), () => {
+        arrows.append(createButton('fa-chevron-right', track.getAttribute('data-educa-next') || text('tracknext'), () => {
             move(1);
             play();
         }));

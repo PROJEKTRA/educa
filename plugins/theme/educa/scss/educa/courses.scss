@@ -738,3 +738,13 @@ a:hover > .educa-featured-video__play {
         background: var(--educa-brand);
     }
 }
+
+// Courses grouped by category: the name of the category stands above its cards.
+.educa-courses__group {
+    margin: 2rem 0 1rem;
+    font-size: 1.25rem;
+
+    &:first-of-type {
+        margin-top: 0;
+    }
+}

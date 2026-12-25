@@ -29,6 +29,7 @@ $string['button_url'] = 'Adresa dugmeta';
 $string['color_bg'] = 'Boja pozadine';
 $string['color_subtitle'] = 'Boja podnaslova';
 $string['color_title'] = 'Boja naslova';
+$string['date'] = 'Odbrojavanje do ovog datuma';
 $string['defaulttitle'] = 'Parallax pretplata';
 $string['educa_parallax_subscribe:addinstance'] = 'Dodaj novi Educa blok: Parallax pretplata';
 $string['educa_parallax_subscribe:myaddinstance'] = 'Dodaj novi Educa blok: Parallax pretplata na Nadzornu ploču';

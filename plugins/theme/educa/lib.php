@@ -675,6 +675,13 @@ function theme_educa_effect_classes($theme): array {
     if (in_array($button, theme_educa_button_effects(), true)) {
         $classes[] = 'educa-fx-button-' . $button;
     }
+    // The shape of the buttons and the shadow of the cards; an empty choice keeps the design of the theme.
+    foreach (['buttonshape' => ['square', 'soft', 'pill'], 'cardshadow' => ['none', 'strong']] as $name => $choices) {
+        $value = (string) ($theme->settings->$name ?? '');
+        if (in_array($value, $choices, true)) {
+            $classes[] = 'educa-' . $name . '-' . $value;
+        }
+    }
     return $classes;
 }
 
@@ -844,7 +851,7 @@ function theme_educa_setting_tabs(): array {
         'general' => array_merge(
             ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
             theme_educa_effects(),
-            ['effectbutton']
+            ['effectbutton', 'buttonshape', 'cardshadow']
         ),
         'fonts' => [
             'textfont', 'headingfont', 'googlefonts', 'googletextfont', 'googleheadingfont', 'fontbody', 'fontheading',

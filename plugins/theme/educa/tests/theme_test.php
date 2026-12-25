@@ -243,6 +243,16 @@ final class theme_test extends \advanced_testcase {
         set_config('effectbutton', 'shine x" onload="', 'theme_educa');
         $this->assertSame(['educa-fx-frame', 'educa-fx-glow'], theme_educa_effect_classes(\theme_config::load('educa')));
 
+        // The shape of the buttons and the shadow of the cards are classes too; a choice that is not offered is ignored.
+        set_config('buttonshape', 'pill', 'theme_educa');
+        set_config('cardshadow', 'none" onload="x', 'theme_educa');
+        $this->assertSame(
+            ['educa-fx-frame', 'educa-fx-glow', 'educa-buttonshape-pill'],
+            theme_educa_effect_classes(\theme_config::load('educa'))
+        );
+        set_config('buttonshape', '', 'theme_educa');
+        set_config('cardshadow', '', 'theme_educa');
+
         // Every effect has its styles and its name in both languages, and each leaves people alone who ask for less motion.
         $css = \theme_config::load('educa')->get_css_content();
         foreach (['frame', 'veil', 'cardglow', 'glow', 'loadline'] as $name) {
