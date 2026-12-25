@@ -187,7 +187,7 @@ final class theme_test extends \advanced_testcase {
         $expected = [
             'brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4',
             'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4', 'effectframe', 'effectbutton',
-            'buttonshape', 'cardshadow', 'loginpopup',
+            'buttonshape', 'cardshadow', 'loginpopup', 'liveeditor',
         ];
         foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);

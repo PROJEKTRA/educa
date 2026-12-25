@@ -871,7 +871,10 @@ function theme_educa_setting_tabs(): array {
             'showcoursestart', 'activitynavigation', 'quietactivities',
         ],
         'pages' => array_merge(
-            ['loginposition', 'loginpopup', 'loginbackgroundimage', 'blogstyle', 'blogbyline', 'profilecourses', 'profileviews'],
+            [
+                'loginposition', 'loginpopup', 'liveeditor', 'loginbackgroundimage', 'blogstyle', 'blogbyline',
+                'profilecourses', 'profileviews',
+            ],
             $tiles
         ),
         'advanced' => ['exposeblocks', 'scsspre', 'scss'],
@@ -1326,6 +1329,49 @@ function theme_educa_header_tools($theme): string {
         $html .= html_writer::link($search, $glyph, ['class' => 'educa-find', 'aria-label' => $label, 'title' => $label]);
     }
     return $html === '' ? '' : html_writer::div($html, 'educa-tools');
+}
+
+/**
+ * The live editor: beside the settings form of an Educa block stands its preview, which follows the form while it is
+ * filled in. Empty on every other page, and when the setting is off.
+ *
+ * @param moodle_page $page The page.
+ * @return string
+ */
+function theme_educa_liveedit_html($page): string {
+    global $DB;
+
+    $id = optional_param('bui_editid', 0, PARAM_INT);
+    if (!$id || empty($page->theme->settings->liveeditor)) {
+        return '';
+    }
+    $name = (string) $DB->get_field('block_instances', 'blockname', ['id' => $id]);
+    if (strpos($name, 'educa_') !== 0) {
+        return '';
+    }
+    $s = fn(string $key) => get_string($key, 'theme_educa');
+    $widths = '';
+    foreach (['' => 'liveedit_desktop', '768' => 'liveedit_tablet', '390' => 'liveedit_phone'] as $width => $key) {
+        $widths .= html_writer::tag('button', $s($key), [
+            'type' => 'button',
+            'class' => 'btn btn-sm btn-outline-secondary',
+            'data-educa-width' => $width,
+            'aria-pressed' => $width === '' ? 'true' : 'false',
+        ]);
+    }
+    $bar = html_writer::tag('strong', $s('liveedit'));
+    $bar .= html_writer::div($widths, 'educa-liveedit__widths', ['role' => 'group', 'aria-label' => $s('liveedit_width')]);
+    $bar .= html_writer::tag('button', $s('liveedit_hide'), [
+        'type' => 'button',
+        'class' => 'btn btn-sm btn-outline-secondary',
+        'data-educa-liveedit-toggle' => $s('liveedit_show'),
+        'aria-expanded' => 'true',
+    ]);
+    $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
+    $url = (new moodle_url('/local/educacore/preview.php', ['id' => $id]))->out(false);
+    $frame = html_writer::tag('iframe', '', ['name' => 'educa-liveedit-frame', 'title' => $s('liveedit_frame'), 'src' => $url]);
+    $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage');
+    return html_writer::div($html, 'educa-liveedit', ['data-educa-liveedit' => $url, 'hidden' => 'hidden']);
 }
 
 /**

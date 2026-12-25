@@ -99,6 +99,49 @@ abstract class base extends \block_base {
     }
 
     /**
+     * Takes the values of the settings form as they stand while it is filled in, to show a preview. Nothing is stored.
+     *
+     * @param array $values Values of the form fields by setting name, without the prefix config_.
+     */
+    public function preview(array $values): void {
+        $config = new \stdClass();
+        $editors = $this->editors();
+        foreach ($values as $key => $value) {
+            if (!is_string($key) || !preg_match('/^[a-z0-9_]+$/', $key)) {
+                continue;
+            }
+            $value = $this->preview_value($key, $value, isset($editors[$key]));
+            if ($value !== null) {
+                $config->$key = $value;
+            }
+        }
+        $this->config = $config;
+    }
+
+    /**
+     * One value of the settings form, as the form would hand it over for saving.
+     *
+     * @param string $key Setting name.
+     * @param mixed $value Submitted value.
+     * @param bool $editor Whether the setting is an editor.
+     * @return mixed The value, null to leave the setting out.
+     */
+    protected function preview_value(string $key, $value, bool $editor) {
+        if ($editor) {
+            $value = is_array($value) ? $value : [];
+            return [
+                'text' => clean_param($value['text'] ?? '', PARAM_RAW),
+                'format' => clean_param($value['format'] ?? FORMAT_HTML, PARAM_INT),
+            ];
+        }
+        if (is_array($value)) {
+            // Lists of chosen courses, people, categories, events or blog entries.
+            return array_values(array_filter(array_map(fn($one) => is_scalar($one) ? (int) $one : 0, $value)));
+        }
+        return clean_param($value, PARAM_TEXT);
+    }
+
+    /**
      * Notes in the settings which files the block holds. Restore leaves out a block whose settings equal those
      * of one already there, without looking at files: blocks that differ only in pictures must not be equal.
      *

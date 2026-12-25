@@ -195,6 +195,56 @@ abstract class items_block extends base {
         return array_combine(range(1, 12), range(1, 12));
     }
 
+    /** @var int[] Draft areas of the pictures while a preview is shown: setting name => draft item id. */
+    private array $drafts = [];
+
+    /**
+     * One value of the settings form for a preview: pictures stay in their draft area, dates become time stamps.
+     *
+     * @param string $key Setting name.
+     * @param mixed $value Submitted value.
+     * @param bool $editor Whether the setting is an editor.
+     * @return mixed The value, null to leave the setting out.
+     */
+    protected function preview_value(string $key, $value, bool $editor) {
+        foreach ($this->image_fields() as [, $imagekey]) {
+            if ($imagekey === $key) {
+                $this->drafts[$key] = is_scalar($value) ? (int) $value : 0;
+                return null;
+            }
+        }
+        $schema = $this->schema();
+        $type = $schema['block'][$key]['type'] ?? '';
+        if ($type === '' && preg_match('/^(.+?)(\d+)$/', $key, $parts) && $parts[2] <= $this->max_items()) {
+            $type = $schema['item'][$parts[1]]['type'] ?? '';
+        }
+        if ($type === 'date' || $type === 'datetime') {
+            if (!is_array($value) || empty($value['enabled'])) {
+                return 0;
+            }
+            $part = fn(string $name) => (int) ($value[$name] ?? 0);
+            return make_timestamp($part('year'), $part('month'), $part('day'), $part('hour'), $part('minute'));
+        }
+        return parent::preview_value($key, $value, $editor);
+    }
+
+    /**
+     * Address of a picture: of the block, or of the draft area while a preview is shown.
+     *
+     * @param \stored_file $file The picture.
+     * @param string $name Field name.
+     * @param int $itemid Item number, 0 for the block.
+     * @return string
+     */
+    private function picture_url(\stored_file $file, string $name, int $itemid): string {
+        if ($file->get_component() === 'user' && $file->get_filearea() === 'draft') {
+            return \moodle_url::make_draftfile_url($file->get_itemid(), '/', $file->get_filename())->out(false);
+        }
+        $filename = $file->get_filename();
+        $url = \moodle_url::make_pluginfile_url($this->context->id, $this->component(), $name, $itemid, '/', $filename);
+        return $url->out(false);
+    }
+
     /**
      * Highest number of items.
      *
@@ -393,22 +443,17 @@ abstract class items_block extends base {
             case 'target':
                 return (string) $raw === '_blank' ? 'target="_blank" rel="noopener noreferrer"' : '';
             case 'images':
-                $contextid = $this->context->id;
-                $component = $this->component();
                 $images = [];
                 foreach ($this->pictures[$name][$itemid] ?? [] as $file) {
-                    $url = \moodle_url::make_pluginfile_url($contextid, $component, $name, $itemid, '/', $file->get_filename());
-                    $images[] = ['url' => $url->out(false), 'name' => s($file->get_filename())];
+                    $images[] = ['url' => $this->picture_url($file, $name, $itemid), 'name' => s($file->get_filename())];
                 }
                 return $images;
             case 'image':
-                $contextid = $this->context->id;
                 $file = $this->pictures[$name][$itemid][0] ?? null;
                 if (!$file) {
                     return '';
                 }
-                $url = \moodle_url::make_pluginfile_url($contextid, $this->component(), $name, $itemid, '/', $file->get_filename());
-                return $url->out(false);
+                return $this->picture_url($file, $name, $itemid);
         }
         return '';
     }
@@ -456,6 +501,19 @@ abstract class items_block extends base {
             $files = get_file_storage()->get_area_files($contextid, $component, array_values($areas), false, $sort, false);
             foreach ($files as $file) {
                 $this->pictures[$file->get_filearea()][$file->get_itemid()][] = $file;
+            }
+        }
+        if ($this->drafts) {
+            // A preview shows the pictures as they stand in the form: the draft areas of the person who edits.
+            global $USER;
+            $usercontextid = \context_user::instance($USER->id)->id;
+            foreach ($this->image_fields() as [$name, $key, $itemid]) {
+                if (!isset($this->drafts[$key])) {
+                    continue;
+                }
+                $draftid = $this->drafts[$key];
+                $files = get_file_storage()->get_area_files($usercontextid, 'user', 'draft', $draftid, 'filename', false);
+                $this->pictures[$name][$itemid] = array_values($files);
             }
         }
         $this->chosencourses = self::load_courses($courseids);

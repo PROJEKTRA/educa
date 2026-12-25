@@ -1604,3 +1604,79 @@ body.educa-cardshadow-strong {
     margin-top: 1.25rem;
     font-size: 0.9375rem;
 }
+
+// The live editor: the preview of a block stays in view above its settings form.
+.educa-liveedit {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--bs-body-bg, #fff);
+    box-shadow: var(--educa-lift);
+    overflow: hidden;
+}
+
+.educa-liveedit__bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--educa-line);
+}
+
+.educa-liveedit__widths {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-start: auto;
+
+    [aria-pressed="true"] {
+        border-color: var(--educa-heading);
+        background: var(--educa-heading);
+        color: var(--bs-body-bg, #fff);
+    }
+}
+
+.educa-liveedit__state {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.educa-liveedit__stage {
+    height: 46vh;
+    min-height: 14rem;
+    overflow: auto;
+    resize: vertical;
+    background: rgba(127, 127, 127, 0.15);
+
+    iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+        border: 0;
+        background: var(--bs-body-bg, #fff);
+    }
+}
+
+// The page that shows one block alone: no frame of its own around the block.
+body.educa-preview {
+    #page,
+    #page-content,
+    #region-main {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .educa-region--side-pre {
+        max-width: 24rem;
+        margin: 1rem auto;
+    }
+}
