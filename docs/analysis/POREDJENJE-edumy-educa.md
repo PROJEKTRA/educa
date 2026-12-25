@@ -402,8 +402,6 @@ Pregled je sastavljen iz inventara `FEATURES.md`, ovog izvještaja i sadašnjeg 
 
 Lokalno provjereno (Moodle 5.2, Chrome, 1400 i 420 px) na probnoj stranici s 18 blokova: status 200, bez prelijevanja, bez grešaka u konzoli, bez vanjskih adresa pri učitavanju, 0 prekršaja pristupačnosti. Pregledano okom: strelice kategorija, sažete osobe, svijetla traka, boje programa, ručni događaji, odbrojavanje, mapa (učitava se tek na klik), polje za pretragu u heroju. Prozor za prijavu: otvara se, zatvara tipkom Escape, pogrešna lozinka vodi na stranicu prijave s porukom, tačna prijavljuje. Filteri `cf_paid` i `cf_rating` nisu viđeni lokalno jer lokalni sajt nema plaćenih ni ocijenjenih kurseva; pokrivaju ih jedinični testovi.
 
-Lokalno provjereno za dvije urađene stavke: linija se prikazuje uz običan pokret i ne prikazuje uz "manje pokreta"; stranica s blog blokom se učitava bez greške. Filter starosti provjerava jedinični test u CI-ju; lokalno nije isproban.
-
 ## Prijavljen administrator (na `ee11f9e`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.
