@@ -102,5 +102,7 @@ $string['marginbottom'] = 'Bottom margin (px)';
 $string['margindefault'] = 'Default';
 $string['margintop'] = 'Top margin (px)';
 $string['pluginname'] = 'Educa core';
+$string['preview_notsupported'] = 'This block has no preview.';
+$string['preview_title'] = 'Preview of the block';
 $string['privacy:metadata'] = 'The Educa core plugin does not store any personal data.';
 $string['watchvideo'] = 'Watch the video';

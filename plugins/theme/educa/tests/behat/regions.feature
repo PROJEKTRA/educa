@@ -49,6 +49,22 @@ Feature: Educa block regions
     Then I should see "Welcome to Educa" in the ".educa-region--fullwidth-top" "css_element"
 
   @javascript
+  Scenario: The live editor shows a block as its settings are typed, and stores nothing before saving
+    Given I log in as "admin"
+    And I am on site homepage
+    And I keep block drawer closed
+    And I turn editing mode on
+    When I open the "[Educa] About (text with image)" blocks action menu
+    And I click on "Live editor" "link"
+    Then I should see "Live preview"
+    And I set the field "Title" to "Typed in the live editor"
+    And I switch to "educa-liveedit-frame" iframe
+    And I should see "Typed in the live editor"
+    And I switch to the main frame
+    And I press "Cancel"
+    And I should not see "Typed in the live editor"
+
+  @javascript
   Scenario: The footer text of the settings is visible on the page
     Given the following config values are set as admin:
       | footertext | Educa footer line | theme_educa |

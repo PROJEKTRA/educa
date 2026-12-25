@@ -126,6 +126,27 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The menu of an Educa block also offers the live editor: its settings with a preview that follows them.
+     *
+     * @param array $actions The entries of the menu.
+     * @param string|null $blockid The id of the block element.
+     * @return string
+     */
+    public function block_controls($actions, $blockid = null) {
+        $on = !empty($this->page->theme->settings->liveeditor);
+        if ($actions && $on && preg_match('/^inst(\d+)$/', (string) $blockid, $id)) {
+            $block = $this->page->blocks->find_instance((int) $id[1]);
+            if ($block instanceof \local_educacore\block\base) {
+                $url = new \moodle_url($this->page->url, ['bui_editid' => (int) $id[1], 'sesskey' => sesskey()]);
+                $text = get_string('liveedit_open', 'theme_educa');
+                $icon = new \pix_icon('i/preview', '', 'moodle', ['class' => 'iconsmall']);
+                $actions[] = new \action_menu_link_secondary($url, $icon, $text, ['class' => 'editing_liveedit']);
+            }
+        }
+        return parent::block_controls($actions, $blockid);
+    }
+
+    /**
      * A region the first time it is asked for.
      *
      * @param string $region Region name.

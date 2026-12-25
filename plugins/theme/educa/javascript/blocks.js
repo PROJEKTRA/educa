@@ -150,7 +150,95 @@
         });
     };
 
+    // The live editor: the preview stands above the settings form and is drawn again whenever the form has changed.
+    const startLiveEdit = (pane) => {
+        const field = document.querySelector('form.mform [name^="bui_"]');
+        const frame = pane.querySelector('iframe');
+        if (!field || !frame) {
+            return;
+        }
+        const form = field.form;
+        const state = pane.querySelector('.educa-liveedit__state');
+        form.parentNode.insertBefore(pane, form);
+        pane.hidden = false;
+        // A top bar that stays in place would cover the preview: the preview stops below it.
+        const bar = document.querySelector('.navbar.fixed-top');
+        if (bar && getComputedStyle(bar).position === 'fixed') {
+            pane.style.top = Math.round(bar.getBoundingClientRect().bottom) + 'px';
+        }
+
+        const sender = document.createElement('form');
+        sender.method = 'post';
+        sender.action = pane.dataset.educaLiveedit;
+        sender.target = frame.name;
+        sender.hidden = true;
+        document.body.append(sender);
+
+        const read = () => {
+            if (window.tinyMCE && typeof window.tinyMCE.triggerSave === 'function') {
+                window.tinyMCE.triggerSave();
+            }
+            const values = [];
+            new FormData(form).forEach((value, name) => {
+                if (typeof value === 'string' && (name === 'sesskey' || name.startsWith('config_'))) {
+                    values.push([name, value]);
+                }
+            });
+            return values;
+        };
+        let last = '';
+        const check = () => {
+            const values = read();
+            const now = JSON.stringify(values);
+            if (now === last) {
+                return;
+            }
+            const first = last === '';
+            last = now;
+            if (first) {
+                // The frame already shows the stored block.
+                return;
+            }
+            sender.textContent = '';
+            values.forEach(([name, value]) => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = name;
+                input.value = value;
+                sender.append(input);
+            });
+            state.textContent = state.dataset.educaUpdating;
+            sender.submit();
+        };
+        frame.addEventListener('load', () => {
+            state.textContent = '';
+        });
+        window.setTimeout(() => {
+            check();
+            window.setInterval(check, 800);
+        }, 1500);
+
+        pane.querySelectorAll('[data-educa-width]').forEach((button) => {
+            button.addEventListener('click', () => {
+                frame.style.width = button.dataset.educaWidth ? button.dataset.educaWidth + 'px' : '';
+                pane.querySelectorAll('[data-educa-width]').forEach((other) => {
+                    other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+                });
+            });
+        });
+        const toggle = pane.querySelector('[data-educa-liveedit-toggle]');
+        toggle.addEventListener('click', () => {
+            const open = toggle.getAttribute('aria-expanded') === 'true';
+            const text = toggle.textContent;
+            toggle.textContent = toggle.dataset.educaLiveeditToggle;
+            toggle.dataset.educaLiveeditToggle = text;
+            toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+            pane.querySelector('.educa-liveedit__stage').hidden = open;
+        });
+    };
+
     const start = () => {
+        document.querySelectorAll('[data-educa-liveedit]').forEach(startLiveEdit);
         document.querySelectorAll('[data-educa-login]').forEach(startLogin);
         document.querySelectorAll('[data-educa-map]').forEach(startMap);
         document.querySelectorAll('[data-educa-countdown]').forEach(startCountdown);

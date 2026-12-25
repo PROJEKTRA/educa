@@ -102,5 +102,7 @@ $string['marginbottom'] = 'Donja margina (px)';
 $string['margindefault'] = 'Zadano';
 $string['margintop'] = 'Gornja margina (px)';
 $string['pluginname'] = 'Educa jezgro';
+$string['preview_notsupported'] = 'Ovaj blok nema pregled.';
+$string['preview_title'] = 'Pregled bloka';
 $string['privacy:metadata'] = 'Dodatak Educa jezgro ne pohranjuje lične podatke.';
 $string['watchvideo'] = 'Pogledajte video';
