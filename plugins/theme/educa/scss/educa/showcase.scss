@@ -1167,7 +1167,8 @@
 
     .form-control {
         min-height: 3.25rem;
-        border-color: transparent;
+        // A chosen background can be as light as the field, so the edge shows where to write.
+        border-color: #6b7785;
         border-radius: 0.875rem;
     }
 }

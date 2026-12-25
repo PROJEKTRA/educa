@@ -73,6 +73,52 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Shows the newsletter block with a form on the front page.
+     *
+     * @Given /^the front page shows an Educa newsletter form on the background "(?P<colour>#[0-9a-f]{6})"$/
+     *
+     * @param string $colour Background of the block.
+     */
+    public function the_front_page_shows_a_newsletter_form(string $colour): void {
+        global $DB;
+
+        $form = \local_projektra_formbuilder\manager::create_form('Newsletter', 'email|email|Your email|1');
+        $record = testing_util::get_data_generator()->create_block('educa_subscribe', [
+            'parentcontextid' => \context_system::instance()->id,
+            'pagetypepattern' => 'site-index',
+            'defaultregion' => 'fullwidth-top',
+        ]);
+        $config = (object) ['title' => 'Newsletter', 'form' => $form, 'color_bg' => $colour];
+        $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+    }
+
+    /**
+     * Fails when the edge of a form field does not stand out from the field.
+     *
+     * @Then /^the fields of the Educa form have a visible edge$/
+     */
+    public function the_fields_have_a_visible_edge(): void {
+        $script = <<<'JS'
+return Array.from(document.querySelectorAll('.educa-form__form .form-control')).map(function(field) {
+    var style = window.getComputedStyle(field);
+    return [style.borderTopColor, style.backgroundColor].map(function(colour) {
+        return colour.match(/[\d.]+/g).map(Number);
+    });
+});
+JS;
+        $fields = $this->getSession()->evaluateScript($script);
+        if (!$fields) {
+            throw new \Behat\Mink\Exception\ExpectationException('There is no form field on the page.', $this->getSession());
+        }
+        foreach ($fields as [$edge, $ground]) {
+            if (($edge[3] ?? 1) < 1 || $this->contrast($edge, $ground) < 3) {
+                $message = 'Edge of a field: ' . json_encode($edge) . ' on ' . json_encode($ground);
+                throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+            }
+        }
+    }
+
+    /**
      * Saves a picture and the markup of the window, when the environment names a folder for the pictures.
      *
      * @Then /^I save an Educa screenshot "(?P<name>[a-z0-9_]+)" of "(?P<width>\d+)" by "(?P<height>\d+)" pixels$/
