@@ -78,6 +78,11 @@
     }
 }
 
+// Moodle leaves no room between the switch for editing and what follows it.
+.editmode-switch-form + .educa-contacts--header {
+    margin-inline-start: 0.75rem;
+}
+
 @media (max-width: 1499.98px) {
     .educa-contacts--header .educa-contacts__text {
         position: absolute;

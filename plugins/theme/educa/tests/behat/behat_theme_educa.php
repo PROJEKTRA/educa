@@ -1110,6 +1110,15 @@ return (function() {
     if (footer && footer.getClientRects().length && !footer.innerText.trim()) {
         return shown + ', and an empty footer';
     }
+    // Since Moodle 5.0 the switch for editing stands right before the contacts.
+    var editing = document.querySelector('.navbar.fixed-top .editmode-switch-form');
+    var contacts = document.querySelector('.educa-contacts--header');
+    if (editing && contacts && editing.getClientRects().length && contacts.getClientRects().length) {
+        var room = contacts.getBoundingClientRect().left - editing.getBoundingClientRect().right;
+        if (room > -1 && room < 8) {
+            return shown + ', ' + Math.round(room) + ' pixels beside the switch for editing';
+        }
+    }
     // The button keeps its own text colour in a coloured footer.
     var buttons = ['header', 'footer'].map(function(place) {
         var button = document.querySelector('.educa-contacts--' + place + ' .educa-contacts__button');
