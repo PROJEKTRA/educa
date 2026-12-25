@@ -47,6 +47,26 @@ Feature: Layout settings of Educa
       | center   |
       | right    |
 
+  Scenario: Effects for pictures and buttons are off until they are switched on
+    Given the Educa courses have pictures
+    And the following "blocks" exist:
+      | blockname           | contextlevel | reference | pagetypepattern | defaultregion |
+      | educa_course_finder | System       |           | site-index      | fullwidth-top |
+    When I am on site homepage
+    Then "body[class*='educa-fx-']" "css_element" should not exist
+    And the following config values are set as admin:
+      | effectframe        | 1 | theme_educa |
+      | effectveil         | 1 | theme_educa |
+      | effectbuttonmotion | 1 | theme_educa |
+      | effectbuttonshine  | 1 | theme_educa |
+    And I visit "/login/index.php"
+    And the Educa buttons carry their effects
+    And the Educa theme page has no layout or accessibility defects
+    And I log in as "admin"
+    And I am on site homepage
+    And the Educa pictures carry their effects
+    And the Educa page has no layout or accessibility defects
+
   Scenario: The login page speaks for the site, not for Moodle
     When I visit "/login/index.php"
     Then I should not see "Welcome to Moodle"

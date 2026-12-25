@@ -186,7 +186,7 @@ final class theme_test extends \advanced_testcase {
         }
         $expected = [
             'brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4',
-            'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4',
+            'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4', 'effectframe', 'effectbuttonshine',
         ];
         foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);
@@ -222,6 +222,31 @@ final class theme_test extends \advanced_testcase {
             $this->assertNotSame('', $field->write_setting($value), $value);
             $this->assertSame('#102030', get_config('theme_educa', 'footercolour'));
         }
+    }
+
+    /**
+     * The effects for pictures and buttons are classes of the page, and only those that are switched on.
+     */
+    public function test_effects_of_the_settings(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertSame([], theme_educa_effect_classes(\theme_config::load('educa')));
+
+        set_config('effectframe', 1, 'theme_educa');
+        set_config('effectbuttonshine', 1, 'theme_educa');
+        $this->assertSame(['educa-fx-frame', 'educa-fx-shine'], theme_educa_effect_classes(\theme_config::load('educa')));
+
+        set_config('effectveil', 1, 'theme_educa');
+        set_config('effectbuttonmotion', 1, 'theme_educa');
+        $classes = ['educa-fx-frame', 'educa-fx-veil', 'educa-fx-motion', 'educa-fx-shine'];
+        $this->assertSame($classes, theme_educa_effect_classes(\theme_config::load('educa')));
+        // Every effect has its styles, and each leaves people alone who ask for less motion.
+        $css = \theme_config::load('educa')->get_css_content();
+        foreach ($classes as $class) {
+            $this->assertStringContainsString('.' . $class, $css);
+        }
+        $this->assertStringContainsString('prefers-reduced-motion: no-preference', $css);
     }
 
     /**

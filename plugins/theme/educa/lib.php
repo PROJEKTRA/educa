@@ -641,6 +641,31 @@ function theme_educa_page_classes($page): array {
 }
 
 /**
+ * The effects for pictures and buttons: the names of their settings.
+ *
+ * @return string[]
+ */
+function theme_educa_effects(): array {
+    return ['effectframe', 'effectveil', 'effectbuttonmotion', 'effectbuttonshine'];
+}
+
+/**
+ * The classes of the page for the effects that are switched on.
+ *
+ * @param theme_config $theme The theme.
+ * @return string[]
+ */
+function theme_educa_effect_classes($theme): array {
+    $classes = [];
+    foreach (theme_educa_effects() as $name) {
+        if (!empty($theme->settings->$name)) {
+            $classes[] = 'educa-fx-' . preg_replace('/^effect(button)?/', '', $name);
+        }
+    }
+    return $classes;
+}
+
+/**
  * Whether the page is an activity that is shown without the footer, the menu and the full width blocks.
  *
  * @param moodle_page $page The page.
@@ -803,7 +828,10 @@ function theme_educa_setting_tabs(): array {
         array_push($tiles, 'tiletitle' . $i, 'tiletext' . $i, 'tileurl' . $i, 'tileicon' . $i, 'tilecolour' . $i);
     }
     return [
-        'general' => ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
+        'general' => array_merge(
+            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
+            theme_educa_effects()
+        ),
         'fonts' => [
             'textfont', 'headingfont', 'googlefonts', 'googletextfont', 'googleheadingfont', 'fontbody', 'fontheading',
         ],

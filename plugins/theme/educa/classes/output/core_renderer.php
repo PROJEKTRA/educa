@@ -50,6 +50,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
             $additionalclasses = explode(' ', $additionalclasses);
         }
         $classes = theme_educa_header_classes($this->page->theme, $this->educaover);
+        $classes = array_merge($classes, theme_educa_effect_classes($this->page->theme));
         $attributes = parent::body_attributes(array_merge($additionalclasses, $classes, theme_educa_page_classes($this->page)));
         $picture = theme_educa_course_picture($this->page);
         if ($picture !== '') {

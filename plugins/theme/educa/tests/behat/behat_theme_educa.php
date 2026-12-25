@@ -221,6 +221,56 @@ JS;
     }
 
     /**
+     * Fails when a button or a picture of the page is without the effects that the settings switch on.
+     *
+     * @Then /^the Educa (?P<kind>buttons|pictures) carry their effects$/
+     * @param string $kind What to look at.
+     */
+    public function the_educa_parts_carry_their_effects(string $kind): void {
+        $script = <<<'JS'
+return (function(kind) {
+    var found = [];
+    var style = function(selector, part) {
+        var element = document.querySelector(selector);
+        return element ? window.getComputedStyle(element, part || null) : null;
+    };
+    if (kind === 'buttons') {
+        var button = style('body.educa-fx-motion.educa-fx-shine .btn.btn-primary:not(.dropdown-toggle)');
+        if (!button) {
+            found.push('no button with the effects on the page');
+        } else {
+            if (button.backgroundImage.indexOf('linear-gradient') !== 0) {
+                found.push('button without the band of light: ' + button.backgroundImage);
+            }
+            // The tests may run with reduced motion, where no button moves.
+            var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!still && button.transitionProperty.indexOf('transform') === -1) {
+                found.push('button that does not move: ' + button.transitionProperty);
+            }
+        }
+    } else {
+        var picture = 'body.educa-fx-frame.educa-fx-veil .educa-course__media';
+        if (!style(picture)) {
+            found.push('no course picture with the effects on the page');
+        } else {
+            if (style(picture, '::after').borderTopStyle !== 'solid') {
+                found.push('picture without a frame: ' + style(picture, '::after').borderTopStyle);
+            }
+            if (style(picture, '::before').content === 'none' || style(picture, '::before').opacity !== '0') {
+                found.push('picture without a layer that waits for the pointer');
+            }
+        }
+    }
+    return found;
+})('KIND');
+JS;
+        $found = $this->getSession()->evaluateScript(str_replace('KIND', $kind, $script));
+        if ($found) {
+            throw new \Behat\Mink\Exception\ExpectationException(implode("\n", $found), $this->getSession());
+        }
+    }
+
+    /**
      * Fails when the login form is not in the named part of a wide window.
      *
      * @Then /^the Educa login form is on the "(?P<side>left|center|right)" side$/
@@ -1125,10 +1175,11 @@ return (function() {
     if (headings !== 1 && !document.querySelector('body#page-login-index')) {
         found.push('main headings: ' + headings);
     }
-    // The title of the page stands above the full width blocks or is left to screen readers: never as a line below them.
+    // The title band stands above the full width blocks, and the front page leaves its title to screen readers:
+    // neither shows it as a line below the blocks. Without a band the title stays with its content.
     var title = document.getElementById('page-header');
     var blocks = document.querySelector('.educa-region--fullwidth-top');
-    if (title && blocks && !document.body.classList.contains('editing')) {
+    if (title && blocks && document.body.matches('.educa-band:not(.editing), .pagelayout-frontpage:not(.editing)')) {
         var line = title.getBoundingClientRect();
         if (line.height > 2 && line.top >= blocks.getBoundingClientRect().bottom - 1) {
             found.push('title of the page below the full width blocks');
