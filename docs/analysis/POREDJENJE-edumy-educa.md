@@ -139,7 +139,7 @@ Stanje prvog prolaza je sačuvano lokalno (`vergleich/baseline`), pa su obje var
 - 47 od 49 slika koje su u prvom prolazu vođene kao "nesmještene" zapisano je u bazi demoa, ali fajlovi **ne postoje u demo paketu proizvođača** (npr. `hero_2`, `programs`, `event_slider`). Stvarno nesmještene su 2. Original u dijelu tih blokova ipak prikazuje sliku; odakle, nije provjereno po bloku.
 - Logotipi partnera se učitavaju kad se dođe do njih (provjereno); na snimcima cijele stranice ih nema.
 - Pet novih grešaka 403 u konzoli javlja se samo na pet stranica na kojima skripta otvara ladicu s blokovima kao gost. Uzrok (vjerovatno čuvanje postavke korisnika) nije potvrđen, niti je provjeren Boost.
-- Naslovna Educe ispod blokova prikazuje spisak 25 demo stranica (aktivnosti kursa naslovne); original ga na snimku ne prikazuje. Nije usklađeno.
+- Naslovna Educe ispod blokova prikazuje spisak 25 demo stranica (aktivnosti kursa naslovne). Ispravka od 25. 12.: i original ga prikazuje na svojoj naslovnoj; to nije razlika.
 
 Mjera "vidljivo manje" ostaje 42 tipa i u drugom prolazu. Dio je stvarna razlika (tabela ispod), a dio posljedica toga što original u DOM-u umnožava stavke karusela (potvrđeno za svjedočanstva: iste slike tri puta), pa broj znakova nije presuda.
 
@@ -260,7 +260,7 @@ Pregledano okom na 1400 px: naslovna, "Home 10", "Home 13" (uz original), "Conta
 - Na demo stranicama traka s naslovom stranice stoji ispod blokova, pri dnu; u originalu je odmah ispod hero bloka. Uzrok nije razdvojen: moj raspored blokova (svi u regiji `fullwidth-top`, kao u demou) ili tema.
 - Hero na "Home 13": original ima polje za pretragu u heroju, Educa nema.
 - Kartice kurseva: original prikazuje datum izmjene i zvjezdice, Educa oznaku "Top Seller", polaznike, aktivnosti i cijenu.
-- Naslovna i dalje ispod blokova prikazuje spisak 25 demo stranica.
+- Naslovna ispod blokova prikazuje spisak 25 demo stranica, kao i naslovna originala.
 - Na stranici kursa s obje otvorene ladice sadržaj je uzak, a podnožje uže od stranice.
 - Prvo otvaranje stranice nakon čišćenja keša prikazano je bez stilova teme (zamjenski CSS dok se stilovi grade); nakon toga uredno. Viđeno jednom, nije ponovljeno.
 
@@ -302,24 +302,26 @@ Izgled, okom (naslovne tri demo stranice gore, cijela "academy" svijetla i tamna
 |---|---|
 | Roze na plavom | Moje podešavanje (boje originala). S vlastitim bojama ga nema. |
 | Ikone pogrešne ili ponovljene | Moje pravilo za izbor. Demo stranice imaju smislene ikone. |
-| Oznaka "Top Seller" na svakoj kartici | Podatak iz demoa originala (`hover_accent`), ne dizajn. |
+| Oznaka "Top Seller" na svakoj kartici | Tekst je podatak iz demoa originala (`hover_accent`). Razlika ostaje: Educa ga prikazuje stalno, original tek pri prelasku mišem. |
 | Hero samo tekst i dugme | Podešavanje: demo stranice imaju sliku ili preliv; "school" ima i red prednosti u heroju. Polje za pretragu u heroju ne postoji; pretraga je u bloku `course_finder`. |
-| Red kartica umjesto jednog svjedočanstva | Miješao sam tipove blokova; nije razlika u dizajnu. |
+| Red kartica umjesto jednog svjedočanstva | Zavisi od tipa bloka: na naslovnoj (`tstmnls`) oba sajta prikazuju jedno svjedočanstvo; na "Home 13" original prikazuje jedno s portretom, Educa red od četiri kartice. Stvarna razlika za taj tip. |
 | Spisak 25 stranica ispod blokova | Sadržaj demoa; i original ga prikazuje na svojoj naslovnoj. |
 | Sive slike | Paket proizvođača; isto na oba sajta. |
 | Teški naslovi | Dizajn. Stvar ukusa; font i težina se mijenjaju izborom fonta. |
 | Standardne ikone umjesto crtanih | Stvarna razlika: 94 ikone Font Awesome, original ima vlastiti crtani skup. |
-| Traka s naslovom ispod blokova | Stvarno, vidi nalaz 6. |
+| Traka s naslovom ispod blokova | Stvarno, vidi nalaz 6: tema umeće regiju `fullwidth-top` iznad zaglavlja stranice (`theme_educa_insert_regions`). |
 
 Novi nalazi (nisu popravljani):
 
 | # | Nalaz | Težina |
 |---|---|---|
 | 6 | Naslov stranice stoji ispod blokova regije pune širine: na naslovnoj se naziv sajta (`h1`) pojavljuje sam iznad podnožja, na stranicama s blokovima traka s naslovom je pri dnu. U tamnom načinu taj naslov stoji u bijelom okviru i nema dovoljan kontrast. | srednja |
-| 7 | U temi nije nađen prekidač za tamni način; stilovi postoje, ali ih posjetilac nema čime uključiti. Provjereno pretragom koda teme, ne u svim postavkama Moodlea. | srednja, ako se tamni način nudi korisnicima |
+| 7 | Tamni način se ovdje (Moodle 5.2) ne može uključiti: nema prekidača, a postavka preglednika "tamno" ne mijenja stranicu. Prema `COMPATIBILITY.md` tamni način je funkcija Moodlea 5.3; na 5.3 ovdje nije provjeren. | za provjeru na 5.3 |
 | 8 | Stranica kursa s otvorenom lijevom ladicom: slika naslova ne ide do desnog ruba, podnožje je uže i pomjereno. Viđeno na jednom snimku. | niska |
 | 9 | Stranica prijave prikazuje Moodleov vlastiti tekst ("Welcome to Moodle", "500M users"). Tekst je iz jezgra Moodlea 5.2. | niska |
 | 10 | Prvo otvaranje nakon izmjene postavki teme stiže bez stilova teme dok se stilovi grade (zamjenski CSS). | niska |
+
+Od 15 zaglavlja i 10 podnožja okom su pregledana zaglavlja 1, 5, 6 i 12 te podnožja 1 i 10; ostala su samo izmjerena.
 
 Nije provjereno: prijavljeni korisnici i kontrolna tabla, stilovi stranice kursa i bloga osim zadanih, četiri rasporeda prijave, blokovi koje demo stranice ne koriste (demo stranice koriste 24 tipa, od toga 9 od 12 novih), tastatura i čitač ekrana, drugi preglednici.
 
