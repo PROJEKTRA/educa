@@ -325,6 +325,60 @@ Od 15 zaglavlja i 10 podnožja okom su pregledana zaglavlja 1, 5, 6 i 12 te podn
 
 Nije provjereno: prijavljeni korisnici i kontrolna tabla, stilovi stranice kursa i bloga osim zadanih, četiri rasporeda prijave, blokovi koje demo stranice ne koriste (demo stranice koriste 24 tipa, od toga 9 od 12 novih), tastatura i čitač ekrana, drugi preglednici.
 
+## Peti prolaz: iste postavke na oba sajta, Educa na Moodleu 5.3 (25. 12. 2026.)
+
+Rađeno na drugom računaru, neovisno o prethodnim prolazima: Edumy 4.0.4 na Moodleu 4.0.1 i Educa 0.4.7 (`49a3ab9` s dvije popravke ispod) na Moodleu 5.3.2+. Oba sajta rade samo lokalno i stoje jedan pored drugog na jednoj stranici, kao snimak i uživo.
+
+Šta je izjednačeno: 8 kategorija, 58 kurseva, 25 stranica, 4 blog objave s oznakama, 124 komentara, događaji, korisnici, 186 Educinih blokova na istim mjestima, boje, fontovi, meni, zaglavlje 1, podnožje 1, kontakt, društvene mreže i pristup gosta. Od postavki blokova upisano je 2079, 206 nema mjesto u Educi, a 499 se ne koristi ni u originalu (stavke iznad izabranog broja i postavke karusela).
+
+Prilagođeno na oba sajta jednako:
+
+- Sive zamjenske slike iz paketa proizvođača zamijenjene su fotografijama iz `local/educacore/demo/`, a portreti inicijalima.
+- 50 slika nedostaje u paketu; zamijenjene su slikama istog imena iz teme originala.
+- Dva događaja su pomjerena u 2027, jer Educa prikazuje samo nadolazeće.
+
+Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skriptom sam podiže na vrh.
+
+| Mjera (35 parova stranica, 1400 i 420 px, gost) | Edumy | Educa |
+|---|---|---|
+| Stranice s greškom u konzoli ili odgovorom 4xx | 3 | 0 |
+| Slomljene slike | 1 | 0 |
+| Horizontalno pomjeranje | 0 | 0 |
+| Tipovi blokova vidljivi na snimljenim stranicama | 96 | 92 |
+
+Četiri tipa bez prikaza: `featured_teacher` (na kursevima nema nastavnika), `cf_paid` (nema kursa s cijenom), `cf_rating` (nema ocjena) i `globalsearch_sb` (uzrok nije ispitan). `courses_slider` bez izabranih kurseva ne prikazuje ništa na "Home 2" i "Home 3".
+
+### Popravljeno u ovom prolazu
+
+| # | Nalaz | Težina | Popravka i test |
+|---|---|---|---|
+| 11 | Na Moodleu 5.3 je iznad trake s naslovom, kad iza nje slijede blokovi pune širine, stajala prazna pruga od 40 px. Moodle 5.3 ima jače pravilo za stranice ograničene širine; na 5.2 se ne vidi. | niska | Pravilo u `pages.scss` imenuje i `body`. Izmjereno prije 124 px, poslije 84 px (donji rub menija). Provjera je dodana u zajednički korak za izgled stranice. |
+| 12 | Polja formi u blokovima (bilten, kontakt, `hero_4`) imala su proziran okvir: na svijetloj pozadini polje se nije vidjelo. axe to ne prijavljuje. Testne stranice nisu imale nijednu formu u bloku. | srednja | Vidljiv okvir u `showcase.scss`; novi scenario s formom na pozadini svijetloj kao polje. |
+
+### Otvoreno
+
+| # | Nalaz | Težina |
+|---|---|---|
+| 13 | Iste boje daju nečitljiv tekst u tri bloka: `hero_4` ("Home 12"), `hero_7` ("Home 17") i naslovi kurseva u `course_grid_2` ("Home 12"). Demo tamo bira bijeli tekst, koji u originalu stoji na slici ili tamnom prelivu, a u Educi na svijetloj podlozi. | srednja |
+| 14 | Traka s naslovom stoji i iznad heroja ili slajdera. U originalu heroj zamjenjuje traku, a naslov stranice je mali red ispod njega. | odluka o dizajnu |
+| 8 | Potvrđeno i na 5.3: uz otvorenu lijevu ladicu slika naslova i podnožje kursa ne idu do lijevog ruba. | niska |
+
+### Vidljive razlike uz iste postavke
+
+- Bočna kolona: original na kursu, kategoriji, blogu i događaju prikazuje blokove stalno desno; Educa ih drži u ladici koju posjetilac otvara. To je najveća razlika u rasporedu.
+- Lista svih kurseva: original prikazuje kategorije sa slikama, Educa sklopljen spisak kategorija.
+- `featured_event` ("Event List"): original ima sliku lijevo i tekst desno; Educa velike kartice jednu ispod druge, pa je stranica duža (4419 prema 2561 px).
+- `tablets` ("What We Do"): original ima četiri obojene kartice pored teksta, Educa sive kartice u redu ispod.
+- `course_categories` i `course_categories_4`: original prikazuje sliku kategorije, Educa obojenu ili sivu pločicu.
+- Prva stavka pitanja i odgovora je u originalu otvorena, u Educi su sve zatvorene.
+- Brojači: original ih pri učitavanju odbrojava, pa snimci pokazuju različite brojeve; upisane vrijednosti su iste.
+- Oznaka "Top Seller" je u originalu vidljiva tek pri prelasku mišem, u Educi stalno.
+- Vlastiti HTML iz demoa (npr. dugme "Read More", stranica "UI Elements") koristi CSS klase originala i u Educi nema njegov izgled.
+
+Postavke bez mjesta u Educi, najčešće: varijanta izgleda (`style`), grupisanje kurseva (`group`), boje dugmeta za upis i pri prelasku mišem, zaobljenost dugmeta, naslov i tekst iznad forme (`hero_4`, `parallax_subscribe*`), brojači i mapa u `contact_form`, boje pojedinih događaja, ručni slajdovi u `featured_posts`.
+
+Nije testirano u ovom prolazu: prijavljeni korisnici, slanje formi, tamni način, ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru).
+
 ## Prijavljen administrator (na `ee11f9e`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.
