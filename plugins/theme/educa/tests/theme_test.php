@@ -187,6 +187,7 @@ final class theme_test extends \advanced_testcase {
         $expected = [
             'brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4',
             'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4', 'effectframe', 'effectbutton',
+            'buttonshape', 'cardshadow', 'loginpopup',
         ];
         foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);
@@ -979,5 +980,49 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame(6, substr_count($html, 'educa-cardfacts__updated'));
         $this->assertStringContainsString('49', $html);
         $this->assertStringNotContainsString('educa-cardfacts__rating', $html);
+    }
+
+    /**
+     * The login window is offered only to visitors who are not logged in, only when it is switched on, and not on the login page.
+     */
+    public function test_login_window(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $page->set_context(\context_system::instance());
+        $page->set_pagelayout('frontpage');
+        $page->force_theme('educa');
+
+        $this->assertSame('', theme_educa_login_dialog_html($page));
+
+        set_config('loginpopup', 1, 'theme_educa');
+        \theme_config::reset_caches();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $page->set_context(\context_system::instance());
+        $page->set_pagelayout('frontpage');
+        $page->force_theme('educa');
+        $html = theme_educa_login_dialog_html($page);
+        $this->assertStringContainsString('<dialog', $html);
+        $this->assertStringContainsString('name="logintoken"', $html);
+        $this->assertStringContainsString('autocomplete="current-password"', $html);
+        $this->assertStringContainsString('action="' . $CFG->wwwroot . '/login/index.php"', $html);
+
+        $this->setGuestUser();
+        $this->assertStringContainsString('<dialog', theme_educa_login_dialog_html($page));
+        $this->setUser($this->getDataGenerator()->create_user());
+        $this->assertSame('', theme_educa_login_dialog_html($page));
+
+        $this->setUser(null);
+        $CFG->alternateloginurl = 'https://example.com/sso';
+        $this->assertSame('', theme_educa_login_dialog_html($page));
+        $CFG->alternateloginurl = '';
+        $login = new \moodle_page();
+        $login->set_url('/login/index.php');
+        $login->set_context(\context_system::instance());
+        $login->set_pagelayout('login');
+        $login->force_theme('educa');
+        $this->assertSame('', theme_educa_login_dialog_html($login));
     }
 }
