@@ -1,16 +1,16 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 25.12.2026., commit `892f30e`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 25.12.2026., commit `adabff7`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 263 testa za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 98 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, 10 podnožja sa stilovima bloga, kursa i trake naslova, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| Unit i integracijski testovi (PHPUnit) | 264 testa za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| End-to-end (Behat) | 106 scenarija: svih 120 blokova na tamnoj i jarkoj podlozi, dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, 10 podnožja sa stilovima bloga, kursa i trake naslova, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
-| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 149 do 299 ms na pet verzija, bez grešaka |
+| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 167 do 310 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
 | Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
@@ -94,6 +94,7 @@ Stanje: 25.12.2026., commit `892f30e`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 74 | Bez trake naslova ime stranice bilo je sivo umjesto boje naslova | niska | pravilo naslovnice važi za sve stranice bez trake | pregled na slikama | popravljen |
 | 75 | Tastatura: na tamnoj gornjoj traci okvir fokusa oko loga, korisničkog menija, prekidača i dugmeta menija na telefonu bio je jedva vidljiv (kontrast 1,6 do 2,8; potrebno 3) | srednja | okvir u boji teksta trake | `weak focus` u zajedničkoj provjeri stranica; na snimljenim stranicama 4.5 i 5.3 pada sa starim stilovima | zatvoren |
 | 76 | Podnožje 8: tipka Tab išla je prvo na logo i ikone na dnu, pa nazad gore na kolone | niska | dijelovi podnožja pišu se redom kojim se vide | korak `the Tab key walks through the whole Educa page` i PHPUnit `test_footer_order`; korak na snimljenim stranicama 4.5 i 5.3 pada na starom podnožju | zatvoren |
+| 77 | Izbor samo podloge bloka: na tamnoj podlozi oko 40 blokova imalo je nečitljiv tamni tekst (kontrast 1,2 do 1,8), a tamni blokovi na svijetloj podlozi bijeli tekst; isto za podlogu kartice, pločice i panela | srednja | tekst prati svjetlinu izabrane podloge; boje teksta koje urednik izabere ostaju glavne | `backgrounds.feature` (svih 120 blokova na tamnoj i na jarkoj podlozi) i PHPUnit `test_text_follows_the_chosen_background`; mjereno i na snimljenim stranicama 4.5 (4 podloge) i 5.3 (8 podloga), prije i poslije | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -103,7 +104,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51735563640` na commitu `892f30e` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (263 testa), Behat (98 od 98 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
+`full` run `51754932250` na commitu `adabff7` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (264 testa), Behat (106 od 106 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
@@ -129,11 +130,11 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 ## Nije testirano
 
 - Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Provjera sa stvarnim čitačem ekrana (npr. NVDA) nije urađena; na 57 snimljenih stranica po verziji provjereni su jezik, naslovi, oblasti stranice i imena kontrola. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`). Na ostatku stranice kontrast okvira fokusa izmjeren je na snimljenim stranicama 4.5 i 5.3 (1400 i 420 px, na 5.3 i u tamnom načinu). Tipkom Tab je na tim stranicama, u svih 15 zaglavlja i 10 podnožja dostupna svaka vidljiva kontrola; u CI-ju se to provjerava na blogu i stranici kursa sa svakim podnožjem. U zaglavljima 5, 7 i 14 redoslijed je logo, glavni meni, alati, iako alati stoje iznad menija; to je Moodleov redoslijed.
-- Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
+- Stilovi blokova su provjereni samo s primjerima sadržaja. Tekst na izabranoj podlozi bira tema, ali ako urednik izabere i boju teksta, ona ostaje takva i kad je kontrast slab. Kod preljeva iz svijetle u tamnu boju i kod teksta na slici kontrast nije mjeren.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
 - Štampanje potvrde na pravom štampaču i iz Safarija (pregledani su PDF-ovi iz Chromea i Firefoxa). Svijetli logo je u svih 15 zaglavlja pregledan na snimkama Moodlea 5.3, u CI-ju samo u zadanom.
 - Nove postavke, 10 podnožja, stilovi bloga, kursa i trake naslova na telefonu pregledani su na lokalnim kopijama snimljenih stranica, ne na stvarnom telefonu.
-- Fontovi direktno s Googlea u stvarnom pregledniku: provjereno je da se adresa pojavljuje na stranici samo uz dozvolu i da Google na nju odgovara.
+- Fontovi direktno s Googlea nisu dio CI-ja. Ručno je provjereno: servis odgovara na adrese za Inter, Figtree, Lobster (samo jedna debljina) i par Source Sans 3 / Playfair Display, a taj par se u Chromeu učitava s bosanskim slovima, podebljano i kurzivom.
 - Migracija sa starih instalacija (nije u opsegu).
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
