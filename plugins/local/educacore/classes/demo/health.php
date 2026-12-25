@@ -226,6 +226,11 @@ class health extends page {
             [$this->t('Advisers with experience', 'Savjetnici s iskustvom'), 'award'],
             [$this->t('Free for your house', 'Besplatno za vašu ustanovu'), 'gift'],
         ])];
+        $blocks[] = ['blog_recent', [
+            'title' => $this->t('News from the houses', 'Novosti iz ustanova'),
+            'button_text' => $this->t('All news', 'Sve novosti'),
+            'button_link' => $this->url('/blog/index.php'),
+        ]];
         $blocks[] = ['action_panels', [
             'panel_1_title' => $this->t('Not sure where to begin?', 'Niste sigurni odakle početi?'),
             'panel_1_text' => $this->t(
