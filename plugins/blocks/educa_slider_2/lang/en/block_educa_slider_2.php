@@ -47,3 +47,6 @@ $string['slide_btn_text'] = 'Slide: button text';
 $string['slide_btn_url'] = 'Slide: button address';
 $string['slide_subtitle'] = 'Slide: subtitle';
 $string['slide_title'] = 'Slide: title';
+$string['style'] = 'Size of the slider';
+$string['style_full'] = 'As high as the window';
+$string['style_standard'] = 'Standard height';

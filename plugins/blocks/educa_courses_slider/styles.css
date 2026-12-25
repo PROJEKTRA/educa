@@ -16,3 +16,10 @@
 [style*="--educa-color-course-subtitle"] .educa-course__facts {
     color: var(--educa-color-course-subtitle);
 }
+
+/* On a ground of its own: a soft band behind the row. */
+.educa-courses.educa-courses--ground {
+    padding: 3rem 1.5rem;
+    border-radius: 1.5rem;
+    background: rgba(127, 127, 127, 0.1);
+}

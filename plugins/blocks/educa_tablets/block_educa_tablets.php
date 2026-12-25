@@ -43,6 +43,10 @@ class block_educa_tablets extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_tablets'),
+                    'left' => get_string('style_left', 'block_educa_tablets'),
+                ]],
                 'body' => ['type' => 'editor'],
                 'button_text' => ['type' => 'text'],
                 'button_link' => ['type' => 'url'],

@@ -47,3 +47,6 @@ $string['slide_btn_text'] = 'Slajd: tekst dugmeta';
 $string['slide_btn_url'] = 'Slajd: adresa dugmeta';
 $string['slide_subtitle'] = 'Slajd: podnaslov';
 $string['slide_title'] = 'Slajd: naslov';
+$string['style'] = 'Veličina slajdera';
+$string['style_full'] = 'Visine prozora';
+$string['style_standard'] = 'Standardna visina';

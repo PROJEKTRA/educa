@@ -37,3 +37,6 @@ $string['educa_courses_slider:addinstance'] = 'Add a new Educa Courses slider bl
 $string['educa_courses_slider:myaddinstance'] = 'Add a new Educa Courses slider block to the Dashboard';
 $string['pluginname'] = '[Educa] Courses slider';
 $string['privacy:metadata'] = 'The Educa Courses slider block does not store any personal data.';
+$string['style'] = 'Look';
+$string['style_ground'] = 'On a soft ground of its own';
+$string['style_standard'] = 'Standard';

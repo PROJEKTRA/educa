@@ -41,6 +41,10 @@ class block_educa_course_categories extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_course_categories'),
+                    'arrow' => get_string('style_arrow', 'block_educa_course_categories'),
+                ]],
                 'button_text' => ['type' => 'text'],
                 'body' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
                 'categories' => ['type' => 'categories'],

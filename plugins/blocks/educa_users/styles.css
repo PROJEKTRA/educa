@@ -42,3 +42,17 @@
     flex: 0 0 12rem;
     scroll-snap-align: start;
 }
+
+/* Compact: a small picture beside the name, so that many people fit. */
+.educa-users--compact .educa-users__card {
+    flex-direction: row;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    text-align: start;
+}
+
+.educa-users--compact .educa-users__picture {
+    flex: 0 0 3rem;
+    width: 3rem;
+    height: 3rem;
+}

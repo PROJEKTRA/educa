@@ -41,6 +41,10 @@ class block_educa_parallax extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_parallax'),
+                    'light' => get_string('style_light', 'block_educa_parallax'),
+                ]],
                 'button_text' => ['type' => 'text'],
                 'button_link' => ['type' => 'url'],
                 'image' => ['type' => 'image'],

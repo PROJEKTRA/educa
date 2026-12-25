@@ -39,3 +39,6 @@ $string['educa_tablets:addinstance'] = 'Add a new Educa Tablets block';
 $string['educa_tablets:myaddinstance'] = 'Add a new Educa Tablets block to the Dashboard';
 $string['pluginname'] = '[Educa] Tablets';
 $string['privacy:metadata'] = 'The Educa Tablets block does not store any personal data.';
+$string['style'] = 'Place of the picture';
+$string['style_left'] = 'Picture before the text';
+$string['style_standard'] = 'Picture after the text';

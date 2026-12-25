@@ -31,7 +31,7 @@
     }
 }}
 {{#hasitems}}
-<section class="educa-slider educa-slider--2 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-slider educa-slider--2{{#style}} educa-slider--{{style}}{{/style}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     <div class="educa-slider__track" tabindex="0"{{#autoplay}} data-educa-autoplay{{/autoplay}}{{#autoplay_speed}} data-educa-speed="{{autoplay_speed}}"{{/autoplay_speed}}{{^loop}} data-educa-noloop{{/loop}}{{#prev}} data-educa-prev="{{prev}}"{{/prev}}{{#next}} data-educa-next="{{next}}"{{/next}}>
         {{#items}}
             <div class="educa-slider__slide" {{#file_slide}}style="background-image: url('{{file_slide}}');"{{/file_slide}} data-educa-item>

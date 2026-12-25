@@ -29,4 +29,7 @@ $string['educa_users:addinstance'] = 'Add a new Educa Users block';
 $string['educa_users:myaddinstance'] = 'Add a new Educa Users block to the Dashboard';
 $string['pluginname'] = '[Educa] Users';
 $string['privacy:metadata'] = 'The Educa Users block does not store any personal data.';
+$string['style'] = 'Layout';
+$string['style_compact'] = 'Compact: small pictures beside the names';
+$string['style_standard'] = 'Full: large pictures in a grid';
 $string['users'] = 'Users';

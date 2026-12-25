@@ -37,7 +37,7 @@
     {{#image}}<img class="img-fluid educa-programs__banner" src="{{image}}" alt="">{{/image}}
     <div class="educa-grid">
         {{#items}}
-            <div class="educa-programs__item" data-educa-item>
+            <div class="educa-programs__item{{#style}} educa-programs__item--{{style}}{{/style}}" data-educa-item>
                 {{#file_slide}}<img src="{{file_slide}}" alt="">{{/file_slide}}
                 {{#slide_title}}<h3 class="h5">{{{slide_title}}}</h3>{{/slide_title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 <p>{{{slide_subtitle}}}</p> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

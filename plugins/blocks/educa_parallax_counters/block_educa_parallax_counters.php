@@ -41,6 +41,10 @@ class block_educa_parallax_counters extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'style' => ['type' => 'select', 'options' => [
+                    '' => get_string('style_standard', 'block_educa_parallax_counters'),
+                    'light' => get_string('style_light', 'block_educa_parallax_counters'),
+                ]],
                 'image' => ['type' => 'image'],
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
