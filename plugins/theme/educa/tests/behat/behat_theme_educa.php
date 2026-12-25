@@ -1192,6 +1192,10 @@ return (function() {
             found.push('title of the page below the full width blocks');
         }
     }
+    var first = document.querySelector('#page > .educa-title-first');
+    if (first && first.getBoundingClientRect().top - document.getElementById('page').getBoundingClientRect().top > 1) {
+        found.push('empty room above the title band');
+    }
     // The footer: the call begins where the rest begins, and the icons are readable in the light and in the dark mode.
     var call = document.querySelector('.educa-footer:not(.educa-footer--4, .educa-footer--10) .educa-footer__call-text');
     var bar = document.querySelector('.educa-footer__bar');
