@@ -217,9 +217,9 @@
     /* stylelint-disable-next-line length-zero-no-unit */
     --educa-band-shift: 0rem;
 
+    // Not the page itself: beside an open drawer it is narrower than the window.
     &,
-    #page-wrapper,
-    #page {
+    #page-wrapper {
         overflow-x: clip;
     }
 

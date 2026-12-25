@@ -346,7 +346,7 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 | Horizontalno pomjeranje | 0 | 0 |
 | Tipovi blokova vidljivi na snimljenim stranicama | 96 | 92 |
 
-Četiri tipa bez prikaza: `featured_teacher` (na kursevima nema nastavnika), `cf_paid` (nema kursa s cijenom), `cf_rating` (nema ocjena) i `globalsearch_sb` (uzrok nije ispitan). `courses_slider` bez izabranih kurseva ne prikazuje ništa na "Home 2" i "Home 3".
+Četiri tipa bez prikaza: `featured_teacher` (na kursevima nema nastavnika), `cf_paid` (nema kursa s cijenom), `cf_rating` (nema ocjena) i `globalsearch_sb` (globalna pretraga na Educinom sajtu nije uključena, pa blok s razlogom ne prikazuje formu). `courses_slider` bez izabranih kurseva ne prikazuje ništa na "Home 2" i "Home 3".
 
 ### Popravljeno u ovom prolazu
 
@@ -355,13 +355,13 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 | 11 | Na Moodleu 5.3 je iznad trake s naslovom, kad iza nje slijede blokovi pune širine, stajala prazna pruga od 40 px. Moodle 5.3 ima jače pravilo za stranice ograničene širine; na 5.2 se ne vidi. | niska | Pravilo u `pages.scss` imenuje i `body`. Izmjereno prije 124 px, poslije 84 px (donji rub menija). Provjera je dodana u zajednički korak za izgled stranice. |
 | 12 | Polja formi u blokovima (bilten, kontakt, `hero_4`) imala su proziran okvir: na svijetloj pozadini polje se nije vidjelo. axe to ne prijavljuje. Testne stranice nisu imale nijednu formu u bloku. | srednja | Vidljiv okvir u `showcase.scss`; novi scenario s formom na pozadini svijetloj kao polje. |
 | 13 | `hero_4` ("Home 12") i `hero_7` ("Home 17") nemaju postavku za podlogu, pa je izabrani bijeli naslov stajao na svijetloj stranici i nije se mogao pročitati. Slika heroja ni u demou nije postavljena; original i bez nje crta taman ili obojen sloj. | srednja | Svijetao naslov bez slike dobija tamnu podlogu. Test za oba bloka (svijetao, taman i crven naslov, bez boje) i scenario koji provjerava kontrast na stranici. |
+| 8 | Uz otvorenu ladicu slika naslova i podnožje kursa nisu išli do ruba prozora (nalaz iz ranijeg prolaza, potvrđen i na 5.3): `#page` je uži od prozora i sam je odsijecao traku. | niska | Odsijeca se tek na `#page-wrapper`, a podloga podnožja ide do rubova. Provjereno na 1400 px s lijevom, desnom, obje i bez ladice, te bez trake. Provjera je dodana u zajednički korak za izgled stranice. |
 
 ### Otvoreno
 
 | # | Nalaz | Težina |
 |---|---|---|
 | 14 | Traka s naslovom stoji i iznad heroja ili slajdera. U originalu heroj zamjenjuje traku, a naslov stranice je mali red ispod njega. | odluka o dizajnu |
-| 8 | Potvrđeno i na 5.3: uz otvorenu lijevu ladicu slika naslova i podnožje kursa ne idu do lijevog ruba. | niska |
 
 ### Vidljive razlike uz iste postavke
 
