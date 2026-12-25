@@ -1,14 +1,16 @@
-# Poređenje: Edumy 4.0.4 i Educa (lokalno, 24. 12. 2026.)
+# Poređenje: Edumy 4.0.4 i Educa (lokalno, 24. i 25. 12. 2026.)
 
-Educa commit: `ee11f9e`. Oba sajta su instalirana lokalno, s istim demo sadržajem, i otvorena kao gost u Chromeu (Playwright) na širinama 1400 i 420 px.
+Educa commit: `ee11f9e` (prvi i drugi prolaz) i `efb971d` (treći prolaz, 25. 12. 2026.). Oba sajta su instalirana lokalno, s istim demo sadržajem, i otvorena kao gost u Chromeu (Playwright) na širinama 1400 i 420 px.
 
-**Zaključak:** Urađena su dva prolaza: Educa bez podešavanja i Educa podešena kao što bi to uradio administrator. U oba je Educa tehnički čistija (pristupačnost, bez vanjskih servera, manje zahtjeva). Podešena Educa prikazuje sadržaj u 92 od 96 tipova blokova iz demoa, ali joj nedostaje niz funkcija originala (forme u blokovima, cijena i korpa, karuseli, ocjene na karticama, slike blog objava) i na pregledanim stranicama izgleda skromnije. Cilj iz `PRODUCT.md` ("identično ili bolje, dizajn ljepši od originalnog") **nije dostignut**.
+**Zaključak (treći prolaz, `efb971d`):** Većina razlika iz drugog prolaza je zatvorena i to je provjereno na stranicama: forme u blokovima (jedna je i poslana), cijena i korpa, red veza ispod slajdera, strelice karusela, broj polaznika na karticama, slike blog objava, sekcije od ruba do ruba, čitljiva tamna stranica. Educa je i dalje tehnički čistija (28 prema 1437 prekršaja pristupačnosti, bez vanjskih servera). Ostaje kraći spisak razlika (tabela "Šta i dalje nedostaje" u trećem prolazu), a tri tipa blokova s podacima demoa ne prikazuju ništa. Cilj "sve funkcije originala, identične ili bolje" time **još nije potpuno dostignut**; da li je dizajn ljepši od originalnog ostaje odluka naručioca, jer je okom pregledano samo pet stranica.
+
+Zaključak prva dva prolaza (`ee11f9e`), radi poređenja: Urađena su dva prolaza: Educa bez podešavanja i Educa podešena kao što bi to uradio administrator. U oba je Educa tehnički čistija (pristupačnost, bez vanjskih servera, manje zahtjeva). Podešena Educa prikazuje sadržaj u 92 od 96 tipova blokova iz demoa, ali joj nedostaje niz funkcija originala (forme u blokovima, cijena i korpa, karuseli, ocjene na karticama, slike blog objava) i na pregledanim stranicama izgleda skromnije. Cilj iz `PRODUCT.md` ("identično ili bolje, dizajn ljepši od originalnog") **nije dostignut**.
 
 Ograničenje koje važi za prvi prolaz (odjeljci do "Drugi prolaz"): Edumy je radio s gotovim podešavanjima teme iz demoa proizvođača, a Educa bez ikakvih podešavanja teme (zaglavlje, podnožje, boje, logo). Postavke blokova su prenesene samo tamo gdje se ime postavke poklapa.
 
 ## Stanje nakon poređenja (dopuna, 24. 12. 2026.)
 
-Tekst ispod opisuje commit `ee11f9e`. Od tada je dizajn urađen iznova, a razlike iz tabele "Šta Educa nema ni kad je podešena" su riješene u kodu. Poređenje dvaju sajtova jedan uz drugi **nije ponovljeno**, pa brojevi ispod nisu mjera današnjeg stanja.
+Tekst ispod opisuje commit `ee11f9e`. Od tada je dizajn urađen iznova, a razlike iz tabele "Šta Educa nema ni kad je podešena" su riješene u kodu. Poređenje dvaju sajtova jedan uz drugi ponovljeno je 25. 12. 2026. na commitu `efb971d`; rezultati su u odjeljku "Treći prolaz". Brojevi u odjeljcima prije njega opisuju `ee11f9e`.
 
 | Ranija razlika | Danas u kodu |
 |---|---|
@@ -184,7 +186,95 @@ Slabije od originala:
 - **Slabije:** funkcije iz tabele i izgled na pregledanim stranicama. Cilj "dizajn ljepši od originalnog" nije dostignut.
 - **Za migraciju:** boje `rgb()`/`rgba()` treba pretvarati u heks (211 vrijednosti u demou), a ikone se ne mogu prenijeti jedan na jedan.
 
-## Prijavljen administrator
+## Treći prolaz: Educa na `efb971d` (25. 12. 2026.)
+
+Kod dodataka je uzet iz commita `efb971d` (`git archive`), stari dodaci su obrisani, prazan sajt je nadograđen (`admin/cli/upgrade.php`, bez grešaka, 120 blokova) i demo sadržaj je unesen iznova. Edumy nije mijenjan. Educa radi na Moodleu 5.2.6; CI projekta radi na 5.3.
+
+Podešeno drugačije nego u drugom prolazu, jer nova verzija to nudi:
+
+- Tema: zaglavlje 3 ("Blue bar with categories"), podnožje 1 ("Dark with columns"), velika traka s naslovom, cijena, ocjena i broj polaznika na karticama. Ostalo kao u drugom prolazu. Logo, slika naslova i vlastiti SCSS nisu postavljeni.
+- Tri forme u dodatku Form Builder s poljima formi originala (bilten: e-pošta; kontakt: ime, e-pošta, tema, poruka; lista kurseva: ime, prezime, e-pošta, interes) i izabrane u blokovima `subscribe`, `parallax_subscribe`, `parallax_subscribe_2`, `hero_4`, `contact_form`.
+- `contact_form`: adresa, telefon, e-pošta i veza na mapu (OpenStreetMap, iz koordinata demoa).
+- `slider_1`, `slider_2`: red veza; `blog_recent*`, `featured_posts`, `event_list*`: broj objava i događaja.
+- Boje `rgb()`/`rgba()` upisane kako stoje u demou (Educa ih sada prima); pretvorena je jedna neispravna vrijednost.
+- Ikone: Educa nudi 94 ikone; i dalje su birane pravilom po ključnoj riječi (131 ikona), pa izbor ikona na snimcima nije mjerilo.
+- Sadržaj: 4 upisa polaznika iz demoa, 3 od 4 slike blog objava (četvrtog fajla nema u paketu proizvođača) i cijena 49 USD na prvom kursu kao upis uz plaćanje. Original cijenu upisuje kao tekst u blok, pa kartica tog kursa na Educi pokazuje cijenu, a na originalu ne.
+
+| Mjera (31 stranica, 1400 px) | Edumy | Educa, drugi prolaz (`ee11f9e`) | Educa, treći prolaz (`efb971d`) |
+|---|---|---|---|
+| Stranice sa statusom 200 | 31 | 31 | 31 |
+| Tipovi blokova sa sadržajem (od 96) | 96 | 92 | 93 |
+| Postavke demoa s mjestom u Educi | – | 2366 od 2714 | 2422 od 2714 |
+| Prekršaji pristupačnosti (elementi) | 1437 | 121 | 28 |
+| – od toga kontrast boja u blokovima | 244 | 106 (16 tipova) | 17 (13 tipova) |
+| Zahtjevi ukupno | 1347 | 1077 | 1221 |
+| Preneseni podaci ukupno | 258 MB | 187 MB | 192 MB |
+| Stranice koje zovu vanjske servere | 31 | 0 | 0 |
+| Stranice s greškom u konzoli | 5 | 6 | 5 |
+| Horizontalno pomjeranje na 420 px | 0 | 1 | 0 |
+| Odgovori 404 | 2 | 1 (favicon) | 0 |
+
+- 11 prekršaja izvan blokova i dalje dolazi iz HTML-a demo stranice "UI Elements".
+- Preostalih 17 prekršaja kontrasta, s bojama demoa: `course_grid_3` do `course_grid_8`, `featuredcourses`, `course_categories_4`, `boxes`, `subscribe`, `tstmnls_5`, `hero_6`, `hero_7` (po jedan ili dva elementa).
+- Pet grešaka u konzoli su isti odgovori 403 na pet stranica na kojima skripta otvara ladicu s blokovima kao gost; uzrok i dalje nije potvrđen.
+- Favicon sada vraća 200 (provjereno direktnim zahtjevom); nalaz 1 je zatvoren. Nalaz 2 (prazan okvir bloka bez postavki) nije ponovo provjeren.
+- axe broji samo sigurne prekršaje. Tekst na prelivu ili slici ne ocjenjuje: takvih neocijenjenih elemenata je na "Home 10" i "Home 13" 20 i 4 na Educi, a 93 i 65 na originalu. Brojevi kontrasta zato nisu potpuna slika ni za jedan sajt.
+- Mjera "uporediv sadržaj / vidljivo manje": pravilo iz drugog prolaza (50 / 42) nije sačuvano i ne mogu ga ponoviti. S jednim pravilom primijenjenim na oba prolaza (vidljiv tekst ispod polovine, veze ispod polovine ili manje kontrola nego original) dobija se 40 / 52 za drugi i 41 / 52 za treći prolaz. Mjera je gruba: forma umjesto veze i umnožene stavke karusela originala računaju se kao "manje". Zato je presudna tabela ispod, provjerena na stranicama.
+
+### Razlike iz drugog prolaza, provjerene na stranici
+
+| Ranija razlika | Stanje na `efb971d` |
+|---|---|
+| Forma u bloku | Zatvoreno. Forme se prikazuju u svih pet blokova; forma biltena na naslovnoj je poslana kao gost i zapisana (poruka "Thank you, your message was sent."). Ostale forme nisu slane. Naslov, tekst i ikona iznad forme u `hero_4` te naslov forme u `parallax_subscribe*` nemaju polje. |
+| Mapa, brojači i kartice s adresom u `contact_form` | Djelimično. Adresa, telefon i e-pošta s ikonama i veza "Show on the map" postoje; mape u stranici, četiri brojača i slike nema. |
+| Cijena, puna cijena, korpa u `course_details` | Zatvoreno. Prikazano: "USD 49.00", precrtano "$69.00", "Buy now", "Add to Cart". Cijena dolazi iz upisa uz plaćanje, ne iz bloka. Kupovina nije isprobana. |
+| Red veza ispod slajdera | Zatvoreno u `slider_1`. U `slider_2` polja postoje, ali demo tamo nema adrese; prikaz nije posebno provjeren. |
+| Karusel | Djelimično. Strelice postoje (po dvije kontrole u slajderima, svjedočanstvima i redovima instruktora); postavka `autoplay` postoji, brzina i petlja ne. Pomicanje nije isprobano. |
+| Ocjena i broj polaznika na kartici | Broj polaznika i broj aktivnosti se prikazuju. Ocjena nije provjerena: demo nema nijednu ocjenu, pa je Educa ne prikazuje, dok original crta prazne zvjezdice "(0)". |
+| Slika blog objave | Zatvoreno u `blog_recent` i `blog_recent_slider` (3 slike, koliko ih ima u paketu). `blog_recent_list` ne prikazuje slike (original 4). |
+| Boje i slike po događaju, ručni izbor događaja | Polje za izbor događaja postoji (nije isprobano). Boje i slike po pojedinom događaju nemaju polje. |
+| Ručno uneseni slajdovi u `featured_posts` | Otvoreno; umjesto toga izbor stvarnih blog objava. |
+| Varijante izgleda (`style`) | Otvoreno: `course_categories`, `users`, `tablets`, `parallax`, `parallax_counters`, `courses_slider`, `slider_2`, `course_intro`, `programs` nemaju to polje. |
+| Broj i starost blog objava | Broj postoji, starost ne. |
+| Boje dugmadi | Zatvoreno za `subscribe` i `hero_4`. Otvoreno: boja pri prelasku mišem u `course_grid_7` i `course_grid_8`, boje po slajdu u `slider_4`, boja podnaslova kursa. |
+| Izbor ikona | 94 ikone umjesto 28; original i dalje ima veći vlastiti skup. |
+| Sekcije od ruba do ruba, traka s naslovom | Zatvoreno; vidi izgled. |
+| Nečitljiva tamna stranica ("Home 13") | Uglavnom zatvoreno: naslovi kurseva, kartice i cjenovnik su čitljivi. Ostaju dva dugmeta s bojama demoa: "View All Courses" u `course_categories_4` (kontrast 1,81) i dugme u `course_grid_4` (3,87). |
+
+### Šta i dalje nedostaje
+
+- Bez prikaza s podacima demoa: `cf_rating` (demo nema ocjena), `featured_teacher` (demo nema nastavnika na kursu; original blok ipak prikazuje), `globalsearch_sb` (uzrok nije potvrđen). `cf_paid` sada prikazuje kurs s cijenom.
+- `cf_paid` i `cf_rating` su i dalje kartice, ne filteri. Filteri su u novom bloku `course_finder`, koji demo ne koristi i ovdje nije isproban.
+- `courses_slider` bez izabranih kurseva ne prikazuje ništa ("Home 2", "Home 3"); original tada prikazuje kurseve. Isto je bilo i u drugom prolazu.
+- 292 postavke demoa nemaju mjesto: pored redova iz tabele, zaobljenost dugmadi, grupisanje kurseva po kategoriji (`group`), tekstovi strelica, sjena, recenzije instruktora, datum u `parallax_subscribe`.
+- Alat za migraciju postavki sa starog sajta i dalje ne postoji; prenos je ovdje rađen vlastitom skriptom.
+
+### Izgled na `efb971d`
+
+Pregledano okom na 1400 px: naslovna, "Home 10", "Home 13" (uz original), "Contact Us", stranica kursa; "Home 10" na 420 px. Ostalih 26 stranica nije pregledano okom.
+
+- Sekcije idu od ruba do ruba, s vlastitim pozadinama i ritmom; hero blokovi imaju tamni preliv i strelice. Stranice više ne izgledaju kao osnovni Boost.
+- Tamna stranica je čitljiva: kartice kurseva, koraci i cjenovnik imaju tamne kartice sa svijetlim tekstom.
+- "Contact Us": naslov, adresa, telefon, e-pošta i forma s četiri polja.
+- Na 420 px sve stoji u jednoj koloni bez pomjeranja stranice; redovi instruktora i svjedočanstava se pomiču vodoravno unutar bloka.
+- Na demo stranicama traka s naslovom stranice stoji ispod blokova, pri dnu; u originalu je odmah ispod hero bloka. Uzrok nije razdvojen: moj raspored blokova (svi u regiji `fullwidth-top`, kao u demou) ili tema.
+- Hero na "Home 13": original ima polje za pretragu u heroju, Educa nema.
+- Kartice kurseva: original prikazuje datum izmjene i zvjezdice, Educa oznaku "Top Seller", polaznike, aktivnosti i cijenu.
+- Naslovna i dalje ispod blokova prikazuje spisak 25 demo stranica.
+- Na stranici kursa s obje otvorene ladice sadržaj je uzak, a podnožje uže od stranice.
+- Prvo otvaranje stranice nakon čišćenja keša prikazano je bez stilova teme (zamjenski CSS dok se stilovi grade); nakon toga uredno. Viđeno jednom, nije ponovljeno.
+
+Poređenje izgleda je zapažanje na pet stranica, ne ocjena dizajna.
+
+### Nije testirano u trećem prolazu
+
+- 12 novih blokova i `course_finder`, 15 zaglavlja (korišteno jedno), 10 podnožja (jedno), stilovi bloga, stranice kursa i prijave, tamni način rada, tri demo početne stranice, fontovi.
+- Slanje formi osim biltena, kupovina, ocjenjivanje kursa, pomicanje karusela, izbor događaja i objava.
+- Unos kroz forme blokova i teme: postavke su i ovdje upisane skriptom u bazu.
+- Prijavljen administrator, polaznik i nastavnik na novom commitu.
+- Educa na Moodleu 4.5, 5.0, 5.1 i 5.3 lokalno; brzina, opterećenje, sigurnost; tastatura, čitač ekrana, RTL, drugi preglednici.
+
+## Prijavljen administrator (na `ee11f9e`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.
 
