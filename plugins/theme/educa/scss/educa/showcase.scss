@@ -705,6 +705,7 @@
 
 .block_educa_parallax_apps .educa-parallax {
     background-image: var(--educa-hero-solid);
+    background-attachment: scroll;
     box-shadow: none;
 
     .btn-light {
