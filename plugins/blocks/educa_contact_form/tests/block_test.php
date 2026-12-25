@@ -81,4 +81,29 @@ final class block_test extends \advanced_testcase {
             $this->assertStringNotContainsString('data-educa-map', $html);
         }
     }
+
+    /**
+     * Further ways of contact are shown with their icon; one without title and text is left out.
+     */
+    public function test_further_ways_of_contact(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $html = $this->render_block([
+            'title' => 'Find us',
+            'title1' => 'Opening hours',
+            'body1' => 'Monday to Friday <script>alert(1)</script>',
+            'icon1' => 'clock',
+            'icon2' => 'headset',
+            'body3' => 'Second floor',
+        ]);
+        $this->assertStringContainsString('educa-contact__ways', $html);
+        $this->assertStringContainsString('Opening hours', $html);
+        $this->assertStringContainsString('fa-clock', $html);
+        $this->assertStringContainsString('Second floor', $html);
+        $this->assertStringNotContainsString('fa-headset', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+
+        $html = $this->render_block(['title' => 'Find us', 'icon1' => 'headset']);
+        $this->assertStringNotContainsString('educa-contact__ways', $html);
+    }
 }

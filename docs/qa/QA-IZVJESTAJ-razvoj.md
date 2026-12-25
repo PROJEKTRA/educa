@@ -149,6 +149,7 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Alat za prenos blokova sa sajta s originalnom temom isproban je lokalno samo na jednom ručno upisanom bloku i jediničnim testom; na stvarnom sajtu s originalom nije.
 - Nove funkcije od 25. 12. 2026.: pregledane u Chromeu na Moodleu 5.2 (1400 i 420 px, svijetli način). Nisu pregledane u tamnom načinu, u Firefoxu i Safariju, na stvarnom telefonu ni na Moodleu 4.5 do 5.1. Filteri `cf_paid` i `cf_rating`, varijante "slika prije teksta", "slajder visine prozora" i "slajder kurseva na podlozi" nisu pregledani okom. Mapa zavisi od servisa OpenStreetMap i njegovih uslova korištenja; to nije dio CI-ja.
 - Jezici zdesna nalijevo: provjerena je samo naslovnica s 18 blokova, lokalno, s engleskim tekstom prikazanim zdesna nalijevo. Stvarni arapski ili hebrejski tekst, ostale stranice i svih 15 zaglavlja nisu provjereni; prevoda teme na te jezike nema.
+- Kontakt blok: dodatni načini kontakta pregledani su lokalno (1400 i 420 px); slika ispred forme nije pregledana okom, a forma nema zaštitu od neželjenih poruka vanjskim servisom (reCAPTCHA iz originala nije prenesena).
 - Prozor za prijavu: isproban s ručnom prijavom; s vanjskim načinima prijave (OAuth, SSO) i s menadžerom lozinki nije.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
