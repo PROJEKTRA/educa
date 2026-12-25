@@ -534,7 +534,7 @@ JS;
             } while ($position < $view->page);
         }
         if ($problems || !$measured) {
-            $message = $problems ? "Text is hard to read on a white picture:\n" . implode("\n", $problems) : 'No text was measured.';
+            $message = $problems ? "Hard to read on a white picture:\n" . implode("\n", $problems) : 'No text was measured.';
             throw new \Behat\Mink\Exception\ExpectationException($message, $session);
         }
     }
