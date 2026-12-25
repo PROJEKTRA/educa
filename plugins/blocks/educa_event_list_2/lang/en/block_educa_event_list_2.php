@@ -25,11 +25,13 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['button_text'] = 'Button text';
+$string['color'] = 'Colour of this event';
 $string['color_bg'] = 'Background colour';
 $string['color_btn'] = 'Button colour';
 $string['color_date'] = 'Date colour';
 $string['color_subtitle'] = 'Subtitle colour';
 $string['color_title'] = 'Title colour';
+$string['date'] = 'Date';
 $string['defaulttitle'] = 'Upcoming events';
 $string['educa_event_list_2:addinstance'] = 'Add a new Educa Event list 2 block';
 $string['educa_event_list_2:myaddinstance'] = 'Add a new Educa Event list 2 block to the Dashboard';

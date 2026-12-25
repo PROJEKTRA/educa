@@ -2,3 +2,9 @@
     margin-top: 1.5rem;
     text-align: center;
 }
+
+/* The colour of the line below the course title, where the editor chose one. */
+[style*="--educa-color-course-subtitle"] .educa-course__teacher,
+[style*="--educa-color-course-subtitle"] .educa-course__facts {
+    color: var(--educa-color-course-subtitle);
+}

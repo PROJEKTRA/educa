@@ -71,4 +71,17 @@ final class block_test extends \advanced_testcase {
         $this->setAdminUser();
         $this->assertIsString($this->render_block([]));
     }
+
+    /**
+     * The colour chosen in the settings reaches the block as a custom property; a value that is no colour does not.
+     */
+    public function test_own_colour(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $course = $this->getDataGenerator()->create_course();
+        $html = $this->render_block(['courses' => [$course->id], 'color_button_hover' => '#aa3300']);
+        $this->assertStringContainsString('--educa-color-button-hover: #aa3300', $html);
+        $html = $this->render_block(['courses' => [$course->id], 'color_button_hover' => 'red; x']);
+        $this->assertStringNotContainsString('--educa-color-button-hover', $html);
+    }
 }

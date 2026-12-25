@@ -30,6 +30,7 @@ $string['color_bg'] = 'Background colour';
 $string['color_button'] = 'Button colour';
 $string['color_course_card'] = 'Course card colour';
 $string['color_course_price'] = 'Course price colour';
+$string['color_course_subtitle'] = 'Colour of the line below the course title';
 $string['color_course_title'] = 'Course title colour';
 $string['color_subtitle'] = 'Subtitle colour';
 $string['color_title'] = 'Title colour';
