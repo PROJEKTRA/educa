@@ -379,20 +379,27 @@ final class theme_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $course = $this->getDataGenerator()->create_course();
-        $classes = function (string $layout, string $type) use ($course): array {
+        $classes = function (string $layout, string $type, bool $hero = false) use ($course): array {
             $page = new \moodle_page();
             $page->set_context(\context_course::instance($course->id));
             $page->set_course($course);
             $page->set_pagelayout($layout);
             $page->set_pagetype($type);
             $page->force_theme('educa');
-            return theme_educa_page_classes($page);
+            return theme_educa_page_classes($page, $hero);
         };
         $this->assertSame(['educa-band', 'educa-band-large', 'educa-coursepage-1'], $classes('course', 'course-view-topics'));
         $this->assertSame(['educa-band', 'educa-band-small'], $classes('incourse', 'mod-page-view'));
         $this->assertSame(['educa-band', 'educa-band-large', 'educa-blog-1'], $classes('standard', 'blog-index'));
         $this->assertSame(['educa-band', 'educa-band-small'], $classes('mydashboard', 'my-index'));
         $this->assertSame([], $classes('admin', 'admin-index'));
+        // A hero that opens the page takes the place of the band, but the course page keeps the picture of the course.
+        $this->assertSame([], $classes('incourse', 'mod-page-view', true));
+        $this->assertSame(['educa-blog-1'], $classes('standard', 'blog-index', true));
+        $this->assertSame(
+            ['educa-band', 'educa-band-large', 'educa-coursepage-1'],
+            $classes('course', 'course-view-topics', true)
+        );
         $this->assertSame(['educa-login-split'], $classes('login', 'login-index'));
 
         set_config('titleband', 'none', 'theme_educa');
@@ -720,6 +727,10 @@ final class theme_test extends \advanced_testcase {
         $this->assertFalse(theme_educa_opens_dark('<section data-block="html"><section data-block="educa_slider_2">'));
         $this->assertFalse(theme_educa_opens_dark('<section data-block="educa_parallax_white">'));
         $this->assertFalse(theme_educa_opens_dark(''));
+        $this->assertTrue(theme_educa_opens_hero('<section data-block="educa_hero_2"><section data-block="html">'));
+        $this->assertTrue(theme_educa_opens_hero('<section data-block="educa_slider_1_v">'));
+        $this->assertFalse(theme_educa_opens_hero('<section data-block="educa_gallery"><section data-block="educa_hero_2">'));
+        $this->assertFalse(theme_educa_opens_hero(''));
         $classes = theme_educa_header_classes(\theme_config::load('educa'), true);
         $this->assertContains('educa-bar-over', $classes);
     }

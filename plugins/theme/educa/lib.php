@@ -606,9 +606,10 @@ function theme_educa_style_number($theme, string $name, int $count): int {
  * The classes of the page that carry the styles of the login page, the title band, the blog and the course page.
  *
  * @param moodle_page $page The page.
+ * @param bool $hero Whether the page opens with a hero or a slider.
  * @return string[]
  */
-function theme_educa_page_classes($page): array {
+function theme_educa_page_classes($page, bool $hero = false): array {
     $theme = $page->theme;
     if ($page->pagelayout === 'login') {
         return [theme_educa_login_class($theme)];
@@ -617,7 +618,9 @@ function theme_educa_page_classes($page): array {
     $band = (string) ($theme->settings->titleband ?? 'large');
     // The front page and the administration have a heading of their own or need the room.
     $layouts = ['standard', 'course', 'coursecategory', 'incourse', 'mypublic', 'mycourses', 'mydashboard'];
-    if (in_array($band, ['large', 'small'], true) && in_array($page->pagelayout, $layouts, true)) {
+    // A hero takes the place of the band. The band of a course page shows the picture of the course and stays.
+    $replaced = $hero && $page->pagelayout !== 'course';
+    if (in_array($band, ['large', 'small'], true) && in_array($page->pagelayout, $layouts, true) && !$replaced) {
         // In an activity and on the dashboard the work comes first, so the band is always small there.
         $band = in_array($page->pagelayout, ['incourse', 'mydashboard'], true) ? 'small' : $band;
         $classes = ['educa-band', 'educa-band-' . $band];
@@ -1258,6 +1261,16 @@ function theme_educa_opens_dark(string $region): bool {
         return false;
     }
     return (bool) preg_match('/^educa_(slider_[1-8](_v)?|hero_[1345]|parallax(_apps|_counters|_features)?)$/', $match[1]);
+}
+
+/**
+ * Whether the full width region starts with a hero or a slider.
+ *
+ * @param string $region HTML of the region.
+ * @return bool
+ */
+function theme_educa_opens_hero(string $region): bool {
+    return (bool) preg_match('/^data-block="educa_(slider|hero)_/', (string) strstr($region, 'data-block="'));
 }
 
 /**
