@@ -102,6 +102,8 @@ final class preview_test extends \advanced_testcase {
         $this->assertStringContainsString('Typed <em>text</em>', $html);
 
         $draftid = file_get_unused_draft_itemid();
+        $block->preview(['title' => 'About us', 'image' => (string) $draftid]);
+        $this->assertStringNotContainsString('<img', $block->get_content()->text);
         get_file_storage()->create_file_from_string([
             'contextid' => \context_user::instance($USER->id)->id,
             'component' => 'user',
@@ -110,6 +112,12 @@ final class preview_test extends \advanced_testcase {
             'filepath' => '/',
             'filename' => 'waiting.png',
         ], 'picture');
+        $block = $this->instance('educa_about_1', ['title' => 'Stored']);
+        $block->preview(['title' => 'About us', 'image' => (string) $draftid, 'imagealt' => 'Waiting']);
+        $html = $block->get_content()->text;
+        $this->assertStringContainsString('/draftfile.php/', $html);
+        $this->assertStringContainsString('waiting.png', $html);
+
         $block = $this->instance('educa_contact_form', ['title' => 'Stored']);
         $block->preview(['title' => 'Contact', 'image' => (string) $draftid, 'imagealt' => 'A waiting picture']);
         $html = $block->get_content()->text;

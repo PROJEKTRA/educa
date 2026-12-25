@@ -71,6 +71,16 @@ class block_educa_about_1 extends \local_educacore\block\base {
             $imageurl = \moodle_url::make_pluginfile_url($contextid, self::COMPONENT, 'content', 0, $path, $name);
             $imageurl = $imageurl->out(false);
         }
+        if (isset($config->image)) {
+            // Only a preview holds this setting: the picture as it waits in the form, in the draft area of the editor.
+            global $USER;
+            $usercontextid = \context_user::instance($USER->id)->id;
+            $drafts = get_file_storage()->get_area_files($usercontextid, 'user', 'draft', (int) $config->image, 'id', false);
+            $draft = reset($drafts);
+            $imageurl = $draft
+                ? \moodle_url::make_draftfile_url($draft->get_itemid(), $draft->get_filepath(), $draft->get_filename())->out(false)
+                : '';
+        }
 
         $data = [
             'title' => format_string($title, true, ['context' => $this->context]),
