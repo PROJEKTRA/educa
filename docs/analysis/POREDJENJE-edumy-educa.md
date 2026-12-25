@@ -274,6 +274,55 @@ Poređenje izgleda je zapažanje na pet stranica, ne ocjena dizajna.
 - Prijavljen administrator, polaznik i nastavnik na novom commitu.
 - Educa na Moodleu 4.5, 5.0, 5.1 i 5.3 lokalno; brzina, opterećenje, sigurnost; tastatura, čitač ekrana, RTL, drugi preglednici.
 
+## Četvrta provjera: Educa postavljena kako je dizajnirana (`efb971d`, 25. 12. 2026.)
+
+U prva tri prolaza Educa je nosila stranice, boje i raspored originala. Ovdje je postavljena onako kako je zamišljena, bez izmjena koda:
+
+- Vlastite boje teme (nijedna boja nije upisana), font Figtree, bez loga (zaglavlje ispisuje naziv sajta; repozitorij nema logo).
+- Demo početna stranica "academy" iz `local/educacore/cli/demo.php`, zatim "school" i "company".
+- Sadržaj: 8 kategorija, 57 kurseva, korisnici, blog i događaji iz demoa originala, bez njegovih blokova i 25 stranica. Sive slike iz paketa proizvođača zamijenjene su s deset fotografija iz `local/educacore/demo/` (CC0 prema `README.txt`; pojedinačni izvori nisu provjereni) na kursevima i blog objavama; svaki kurs je dobio nastavnika.
+- Kratak glavni meni, četiri kolone podnožja s neutralnim tekstom, e-pošta i telefon u zaglavlju, društvene mreže, činjenice na karticama kurseva.
+
+| Provjera (1400 i 420 px, gost) | Rezultat |
+|---|---|
+| Naslovne "academy", "school", "company"; lista kurseva, kategorija, kurs, blog, prijava (8 stranica) | status 200, 0 prekršaja pristupačnosti (axe, WCAG 2 A/AA), 0 odgovora 4xx/5xx, bez vanjskih servera, bez pomjeranja na 420 px. Jedina poruka u konzoli je Moodleova o `unload` na blogu. |
+| 15 zaglavlja, 10 podnožja i 20 fontova na naslovnoj (20 kombinacija, svaka sa svojim stilovima) | svaka: 0 prekršaja, 0 grešaka, bez pomjeranja; izabrani font je učitan i primijenjen na tekst i naslove. |
+| Poseban font naslova (Playfair Display uz Figtree) | primijenjen. |
+| Google Fonts uključen (Rubik, Bitter) | fontovi primijenjeni; stranica tada zove `fonts.googleapis.com` i `fonts.gstatic.com`. Isključeno: nijedan vanjski server. |
+| Tamni način (atribut `data-bs-theme="dark"` postavljen skriptom) | stranica čitljiva; 1 prekršaj kontrasta: naslov sajta ispod blokova. |
+
+axe ne ocjenjuje tekst na slici ili prelivu: takvih elemenata je 9 do 38 po naslovnoj, zavisno od zaglavlja i podnožja.
+
+Izgled, okom (naslovne tri demo stranice gore, cijela "academy" svijetla i tamna, lista kurseva, kurs, prijava; naslovna originala za poređenje):
+
+- Naslovne izgledaju dovršeno: slika ili preliv u heroju, red prednosti, pločice kategorija, tražilica kurseva s filterima i karticama sa slikom, koraci, brojači, cjenovnik, blog sa slikama, tamno podnožje. Tri stranice se jasno razlikuju (prozirno, dvoredno i tamno zaglavlje).
+- Stavke koje sam ranije naveo kao slabije, po uzroku:
+
+| Ranije zapažanje | Uzrok |
+|---|---|
+| Roze na plavom | Moje podešavanje (boje originala). S vlastitim bojama ga nema. |
+| Ikone pogrešne ili ponovljene | Moje pravilo za izbor. Demo stranice imaju smislene ikone. |
+| Oznaka "Top Seller" na svakoj kartici | Podatak iz demoa originala (`hover_accent`), ne dizajn. |
+| Hero samo tekst i dugme | Podešavanje: demo stranice imaju sliku ili preliv; "school" ima i red prednosti u heroju. Polje za pretragu u heroju ne postoji; pretraga je u bloku `course_finder`. |
+| Red kartica umjesto jednog svjedočanstva | Miješao sam tipove blokova; nije razlika u dizajnu. |
+| Spisak 25 stranica ispod blokova | Sadržaj demoa; i original ga prikazuje na svojoj naslovnoj. |
+| Sive slike | Paket proizvođača; isto na oba sajta. |
+| Teški naslovi | Dizajn. Stvar ukusa; font i težina se mijenjaju izborom fonta. |
+| Standardne ikone umjesto crtanih | Stvarna razlika: 94 ikone Font Awesome, original ima vlastiti crtani skup. |
+| Traka s naslovom ispod blokova | Stvarno, vidi nalaz 6. |
+
+Novi nalazi (nisu popravljani):
+
+| # | Nalaz | Težina |
+|---|---|---|
+| 6 | Naslov stranice stoji ispod blokova regije pune širine: na naslovnoj se naziv sajta (`h1`) pojavljuje sam iznad podnožja, na stranicama s blokovima traka s naslovom je pri dnu. U tamnom načinu taj naslov stoji u bijelom okviru i nema dovoljan kontrast. | srednja |
+| 7 | U temi nije nađen prekidač za tamni način; stilovi postoje, ali ih posjetilac nema čime uključiti. Provjereno pretragom koda teme, ne u svim postavkama Moodlea. | srednja, ako se tamni način nudi korisnicima |
+| 8 | Stranica kursa s otvorenom lijevom ladicom: slika naslova ne ide do desnog ruba, podnožje je uže i pomjereno. Viđeno na jednom snimku. | niska |
+| 9 | Stranica prijave prikazuje Moodleov vlastiti tekst ("Welcome to Moodle", "500M users"). Tekst je iz jezgra Moodlea 5.2. | niska |
+| 10 | Prvo otvaranje nakon izmjene postavki teme stiže bez stilova teme dok se stilovi grade (zamjenski CSS). | niska |
+
+Nije provjereno: prijavljeni korisnici i kontrolna tabla, stilovi stranice kursa i bloga osim zadanih, četiri rasporeda prijave, blokovi koje demo stranice ne koriste (demo stranice koriste 24 tipa, od toga 9 od 12 novih), tastatura i čitač ekrana, drugi preglednici.
+
 ## Prijavljen administrator (na `ee11f9e`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.
