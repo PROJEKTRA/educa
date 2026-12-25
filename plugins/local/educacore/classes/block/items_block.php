@@ -588,7 +588,7 @@ abstract class items_block extends base {
         if (!in_array('', $gradient) && safe::ground($gradient[0])['scheme'] === safe::ground($gradient[1])['scheme']) {
             $data['ground'] = ['strong' => true] + safe::ground($gradient[0]);
         }
-        $data['cards'] = safe::ground($data['color_course_card'] ?? $data['color_panel_bg'] ?? '');
+        $data['cardground'] = safe::ground($data['color_course_card'] ?? $data['color_panel_bg'] ?? '');
         return $data;
     }
 
@@ -878,7 +878,7 @@ abstract class items_block extends base {
             // On a background of its own the block has the mode whose text can be read there.
             $attributes = ['data-bs-theme' => $data['ground']['scheme'] ?? 'light'];
             $classes = 'educa-own-colours';
-            foreach (['ground' => 'educa-own-ground', 'cards' => 'educa-own-cards'] as $part => $class) {
+            foreach (['ground' => 'educa-own-ground', 'cardground' => 'educa-own-cards'] as $part => $class) {
                 if (!empty($data[$part])) {
                     $strong = $data[$part]['strong'] ? " {$class}--strong" : '';
                     $classes .= " {$class} {$class}--{$data[$part]['scheme']}{$strong}";
