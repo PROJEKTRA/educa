@@ -44,15 +44,19 @@
 }
 
 /* Compact: a small picture beside the name, so that many people fit. */
-.educa-users--compact .educa-users__card {
+.educa-users.educa-users--compact .educa-users__card {
+    display: flex;
     flex-direction: row;
+    align-items: center;
     gap: 0.75rem;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0;
     text-align: start;
 }
 
-.educa-users--compact .educa-users__picture {
+.educa-users.educa-users--compact .educa-users__picture {
     flex: 0 0 3rem;
     width: 3rem;
     height: 3rem;
+    margin: 0;
+    border-radius: 50%;
 }

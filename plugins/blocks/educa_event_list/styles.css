@@ -37,3 +37,11 @@
 .educa-event-list__item[style*="--educa-color:"] {
     border-inline-start: 0.25rem solid var(--educa-color);
 }
+
+/* The title of an event without a link reads like the titles that are links. */
+.educa-event-list__item .educa-event-list__name {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--educa-color-title, var(--educa-heading, inherit));
+}

@@ -45,7 +45,7 @@
             <li class="educa-event-list__item" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}} data-educa-item>
                 {{#image}}<img class="educa-event-list__image" src="{{image}}" alt="" loading="lazy">{{/image}}
                 {{#day}}<span class="educa-event-list__day"><span>{{day}}</span><span>{{month}}</span></span>{{/day}}
-                <span>{{#link}}<a href="{{link}}">{{{title}}}</a>{{/link}}{{^link}}{{{title}}}{{/link}}{{#date}}<br><small>{{date}}</small>{{/date}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+                <span>{{#link}}<a href="{{link}}">{{{title}}}</a>{{/link}}{{^link}}<span class="educa-event-list__name">{{{title}}}</span>{{/link}}{{#date}}<br><small>{{date}}</small>{{/date}}</span> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
             </li>
         {{/items}}
     </ul>
