@@ -997,7 +997,7 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame('', theme_educa_login_dialog_html($page));
 
         set_config('loginpopup', 1, 'theme_educa');
-        \theme_config::reset_caches();
+        theme_reset_all_caches();
         $page = new \moodle_page();
         $page->set_url('/');
         $page->set_context(\context_system::instance());
@@ -1032,7 +1032,7 @@ final class theme_test extends \advanced_testcase {
     public function test_workspace_menu(): void {
         $this->resetAfterTest();
         $page = function (string $layout, string $path): \moodle_page {
-            \theme_config::reset_caches();
+            theme_reset_all_caches();
             $page = new \moodle_page();
             $page->set_url($path);
             $page->set_context(\context_system::instance());
