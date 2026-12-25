@@ -1,6 +1,6 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 25.12.2026., commit `ea2fcd2`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 25.12.2026., commit `0783cf0`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
@@ -8,9 +8,9 @@ Stanje: 25.12.2026., commit `ea2fcd2`. Ovo je radni izvještaj. Prvo izdanje jo�
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
 | Unit i integracijski testovi (PHPUnit) | 262 testa za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 88 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| End-to-end (Behat) | 98 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, 10 podnožja sa stilovima bloga, kursa i trake naslova, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
-| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 163 do 339 ms na pet verzija, bez grešaka |
+| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 177 do 293 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
 | Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
 
@@ -87,6 +87,12 @@ Stanje: 25.12.2026., commit `ea2fcd2`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 67 | Potvrda o uplati štampala se s praznom drugom stranicom, a iz tamnog načina na tamnoj podlozi sa svijetlim tekstom | srednja | pravila za štampu: crn tekst na bijelom, visina po sadržaju | korak `the Educa receipt is ready for paper`; na snimljenim stranicama 4.5 i 5.3 pada sa starim stilovima; PDF iz Chromea pregledan | zatvoren |
 | 68 | Moodle 5.3: u zaglavljima 5, 7, 8, 11 i 14 stavke glavnog menija stajale su 12 do 38 px prenisko, u zaglavlju 5 ispod plave trake; zaglavlje 13 nije imalo velika slova | srednja | visina stavki prema redu zaglavlja, pravila i za novi meni Moodlea 5.3 | `menu entry not in its line` i scenarij za šest zaglavlja; na snimljenim stranicama pada sa starim stilovima | zatvoren |
 | 69 | Glavni naslov (h1): pet hero blokova pravilo je drugi pored imena stranice, a potvrda o uplati nije imala nijedan | niska | hero blokovi koriste h2 istog izgleda, potvrda h1 | `main headings`; pada na snimljenim stranicama; izgled prije i poslije isti u pikselu | zatvoren |
+| 70 | Svijetla podnožja 3, 4, 7 i 9 u tamnom načinu: ikone mreža bile su tamne na tamnom (kontrast 1,3), a taman logo se nije vidio | srednja | svijetle ikone; svijetli logo iz postavki zamjenjuje i logo ovih podnožja | `icons of the footer in the dark mode` i PHPUnit provjera pravila za logo; provjera ikona na lokalnim stranicama pada sa starim stilovima | zatvoren |
+| 71 | Podnožje 2: tekst poziva stajao je 36 px lijevo od kolona, a na uskom prozoru s klizačem stranica se pomicala u stranu | niska | traka u boji bez jedinica širine ekrana | `call of the footer beside its columns` i `page scrolls sideways`; padaju na starim stilovima | zatvoren |
+| 72 | Podnožje 4: kontakti nisu bili po sredini kao ostatak | niska | jedno pravilo | pregled na slikama | popravljen |
+| 73 | Blog 5: naslov je dodirivao dugme; u tamnom načinu dugme je bilo podvučeno | niska | razmak i pravilo za dugme | `title of the blog touches the button`; pada na starim stilovima | zatvoren |
+| 74 | Bez trake naslova ime stranice bilo je sivo umjesto boje naslova | niska | pravilo naslovnice važi za sve stranice bez trake | pregled na slikama | popravljen |
+| 75 | Tastatura: na tamnoj gornjoj traci okvir fokusa oko loga, korisničkog menija, prekidača i dugmeta menija na telefonu bio je jedva vidljiv (kontrast 1,6 do 2,8; potrebno 3) | srednja | okvir u boji teksta trake | `weak focus` u zajedničkoj provjeri stranica; na snimljenim stranicama 4.5 i 5.3 pada sa starim stilovima | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -96,7 +102,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51712354212` na commitu `ea2fcd2` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (262 testa), Behat (88 od 88 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
+`full` run `51723528766` na commitu `0783cf0` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (262 testa), Behat (98 od 98 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
@@ -113,7 +119,7 @@ Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 | `51672827887` | testovi za nalaze 54 i 55 na kodu bez popravke | pala 3 testa na svim verzijama i 1 na starijim |
 | `51675483331` | nalazi 56 i 60 | palo 10 scenarija na 5.0 s Firefoxom, 2 na 4.5 |
 
-Provjere za nalaze 61, 62 i 63 pokrenute su nad snimljenim stranicama sa starim stilovima i tamo padaju; u CI-ju su pokrenute samo s popravkom. Za nalaze 47, 49, 50, 52, 59 i 65 test nije pokretan na kodu bez popravke. Nalazi 48, 53, 59, 64 i 66 nemaju automatski test.
+Provjere za nalaze 61, 62, 63, 70, 71, 73 i 75 pokrenute su nad snimljenim stranicama sa starim stilovima i tamo padaju; u CI-ju su pokrenute samo s popravkom. Za nalaze 47, 49, 50, 52, 59 i 65 test nije pokretan na kodu bez popravke. Nalazi 48, 53, 59, 64, 66, 72 i 74 nemaju automatski test.
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
@@ -121,11 +127,11 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 
 ## Nije testirano
 
-- Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Provjera sa stvarnim čitačem ekrana (npr. NVDA) nije urađena; na 57 snimljenih stranica po verziji provjereni su jezik, naslovi, oblasti stranice i imena kontrola. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`); ostatak stranice nije provjeren.
+- Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Provjera sa stvarnim čitačem ekrana (npr. NVDA) nije urađena; na 57 snimljenih stranica po verziji provjereni su jezik, naslovi, oblasti stranice i imena kontrola. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`). Na ostatku stranice kontrast okvira fokusa izmjeren je na snimljenim stranicama 4.5 i 5.3 (1400 i 420 px, na 5.3 i u tamnom načinu); redoslijed tipkom Tab tamo nije provjeren.
 - Stilovi blokova su provjereni samo s primjerima sadržaja i zadanim bojama; vlastite boje iz postavki mogu dati slab kontrast.
 - Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
 - Štampanje potvrde na pravom štampaču i iz Safarija (pregledani su PDF-ovi iz Chromea i Firefoxa). Svijetli logo je u svih 15 zaglavlja pregledan na snimkama Moodlea 5.3, u CI-ju samo u zadanom.
-- Nove postavke na telefonu pregledane su samo provjerom rasporeda, ne pojedinačno na snimkama.
+- Nove postavke, 10 podnožja, stilovi bloga, kursa i trake naslova na telefonu pregledani su na lokalnim kopijama snimljenih stranica, ne na stvarnom telefonu.
 - Fontovi direktno s Googlea u stvarnom pregledniku: provjereno je da se adresa pojavljuje na stranici samo uz dozvolu i da Google na nju odgovara.
 - Migracija sa starih instalacija (nije u opsegu).
 - Instalacija na stvarnom serveru korisnika.
