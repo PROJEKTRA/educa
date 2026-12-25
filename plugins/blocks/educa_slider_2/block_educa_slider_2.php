@@ -44,6 +44,8 @@ class block_educa_slider_2 extends \local_educacore\block\items_block {
                 'autoplay' => ['type' => 'select', 'options' => $this->yesno_options()],
                 'autoplay_speed' => ['type' => 'select', 'options' => $this->speed_options(), 'default' => '6'],
                 'loop' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
+                'prev' => ['type' => 'text'],
+                'next' => ['type' => 'text'],
                 'link_1_title' => ['type' => 'text'],
                 'link_1_icon' => ['type' => 'icon'],
                 'link_1_url' => ['type' => 'url'],

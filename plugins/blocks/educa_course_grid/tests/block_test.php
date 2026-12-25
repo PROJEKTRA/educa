@@ -84,4 +84,30 @@ final class block_test extends \advanced_testcase {
         $html = $this->render_block(['courses' => [$course->id], 'color_course_subtitle' => 'red; x']);
         $this->assertStringNotContainsString('--educa-color-course-subtitle', $html);
     }
+
+    /**
+     * Grouped by category, the courses stand below the safe name of their category.
+     */
+    public function test_groups_by_category(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $first = $generator->create_category(['name' => 'Arts<script>x</script>']);
+        $second = $generator->create_category(['name' => 'Sciences']);
+        $ids = [
+            $generator->create_course(['category' => $first->id])->id,
+            $generator->create_course(['category' => $second->id])->id,
+            $generator->create_course(['category' => $first->id])->id,
+        ];
+        $html = $this->render_block(['courses' => $ids, 'group' => '1']);
+        $this->assertSame(2, substr_count($html, 'educa-courses__group'));
+        $this->assertSame(2, substr_count($html, 'class="educa-grid"'));
+        $this->assertSame(3, substr_count($html, '<article'));
+        $this->assertStringNotContainsString('<script', $html);
+        $this->assertLessThan(strpos($html, 'Sciences'), strpos($html, 'Arts'));
+
+        $html = $this->render_block(['courses' => $ids]);
+        $this->assertStringNotContainsString('educa-courses__group', $html);
+        $this->assertSame(3, substr_count($html, '<article'));
+    }
 }

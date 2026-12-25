@@ -43,6 +43,8 @@ class block_educa_hero_4 extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                'form_title' => ['type' => 'text'],
+                'form_text' => ['type' => 'text'],
                 'form' => $this->form_field(),
                 'button_text' => ['type' => 'text'],
                 'button_url' => ['type' => 'url'],

@@ -88,4 +88,16 @@ final class block_test extends \advanced_testcase {
         $html = $this->render_block([$schema['count'] => '99999']);
         $this->assertSame((new \block_educa_slider_1())->max_items(), substr_count($html, 'data-educa-item'));
     }
+
+    /**
+     * Own texts for the arrows reach the row as safe attributes.
+     */
+    public function test_arrow_texts(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $html = $this->render_block(['slide_title1' => 'One', 'prev' => 'Back" onload="x', 'next' => 'Onward']);
+        $this->assertStringContainsString('data-educa-next="Onward"', $html);
+        $this->assertStringContainsString('data-educa-prev=', $html);
+        $this->assertStringNotContainsString('" onload="x', $html);
+    }
 }

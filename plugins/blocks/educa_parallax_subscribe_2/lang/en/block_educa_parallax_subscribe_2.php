@@ -29,6 +29,7 @@ $string['button_url'] = 'Button address';
 $string['color_bg'] = 'Background colour';
 $string['color_subtitle'] = 'Subtitle colour';
 $string['color_title'] = 'Title colour';
+$string['date'] = 'Count down to this date';
 $string['defaulttitle'] = 'Parallax subscribe 2';
 $string['educa_parallax_subscribe_2:addinstance'] = 'Add a new Educa Parallax subscribe 2 block';
 $string['educa_parallax_subscribe_2:myaddinstance'] = 'Add a new Educa Parallax subscribe 2 block to the Dashboard';

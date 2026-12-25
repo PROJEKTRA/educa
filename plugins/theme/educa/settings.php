@@ -245,6 +245,13 @@ if ($ADMIN->fulltree) {
         '',
         $animations
     ));
+    foreach (['buttonshape' => ['square', 'soft', 'pill'], 'cardshadow' => ['none', 'strong']] as $name => $choices) {
+        $options = ['' => $s($name . '_default')];
+        foreach ($choices as $choice) {
+            $options[$choice] = $s($name . '_' . $choice);
+        }
+        $settings->add(new admin_setting_configselect('theme_educa/' . $name, $s($name), $s($name . '_desc'), '', $options));
+    }
 
     for ($i = 1; $i <= 4; $i++) {
         $title = get_string('footertitle', 'theme_educa', $i);

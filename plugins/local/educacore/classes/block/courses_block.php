@@ -275,6 +275,20 @@ abstract class courses_block extends items_block {
         $data = parent::template_data();
         $data['cards'] = $this->course_cards($this->course_ids());
         $data['hascards'] = !empty($data['cards']);
+        $data['groups'] = [];
+        if ((string) ($this->config->group ?? '0') === '1') {
+            // One group per category, in the order in which the categories first appear among the cards.
+            foreach ($data['cards'] as $card) {
+                $id = $card['categoryid'];
+                if (!isset($data['groups'][$id])) {
+                    $category = \core_course_category::get($id, IGNORE_MISSING, true);
+                    $data['groups'][$id] = ['name' => $category ? $category->get_formatted_name() : '', 'cards' => []];
+                }
+                $data['groups'][$id]['cards'][] = $card;
+            }
+            $data['groups'] = array_values($data['groups']);
+        }
+        $data['hasgroups'] = !empty($data['groups']);
         return $data;
     }
 }

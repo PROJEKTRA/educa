@@ -1532,3 +1532,30 @@ body.educa-fx-glow {
         animation: educa-fx-loadline 0.9s ease-out both;
     }
 }
+
+// The shape of the buttons and the shadow of the cards, as chosen in the settings of the theme.
+body.educa-buttonshape-square {
+    .btn {
+        border-radius: 0;
+    }
+}
+
+body.educa-buttonshape-soft {
+    .btn {
+        border-radius: 0.375rem;
+    }
+}
+
+body.educa-buttonshape-pill {
+    .btn {
+        border-radius: 50rem;
+    }
+}
+
+body.educa-cardshadow-none {
+    --educa-lift: none;
+}
+
+body.educa-cardshadow-strong {
+    --educa-lift: 0 2rem 3.5rem -1rem rgba(3, 9, 30, 0.6);
+}
