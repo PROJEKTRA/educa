@@ -1,13 +1,13 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 25.12.2026., commit `50e8e95`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 25.12.2026., commit `295cb9c`. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 261 test za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| Unit i integracijski testovi (PHPUnit) | 262 testa za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
 | End-to-end (Behat) | 80 scenarija: dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
 | Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 163 do 339 ms na pet verzija, bez grešaka |
@@ -78,11 +78,11 @@ Stanje: 25.12.2026., commit `50e8e95`. Ovo je radni izvještaj. Prvo izdanje jo�
 | 58 | Na Moodleu 5.3 glavni meni i prekidač za uređivanje nisu koristili izabrani font | niska | font Moodleovih novih komponenti prati temu | `settings.feature` provjerava font menija; nad snimljenom stranicom pada sa starim stilovima (Noto Sans) i prolazi s novim | zatvoren |
 | 59 | Pločice na kontrolnoj tabli dodirivale su karticu ispod i nisu bile poravnate s njom | niska | razmak i poravnanje | pregled na snimkama | popravljen |
 | 60 | Provjera fontova je padala zbog skripte MathJax, koju sam Moodle učitava s cdn.jsdelivr.net | niska (test) | provjera gleda fontove i stilove, ne skripte | `settings.feature` (pao na 4.5) | zatvoren |
-| 61 | Kartice kurseva na naslovnici: Moodleovo pravilo je davalo 8 umjesto 24 px razmaka, tekst je bio uz ivicu, a slika odrezana | srednja | tema vraća svoj razmak | provjera rasporeda u Behatu (`course card without room`); pada na snimljenoj stranici sa starim stilovima | popravljen, čeka CI |
-| 62 | Naslov i sadržaj kataloga, pretrage i bloga počinjali su 23 px desno od logotipa; na telefonu je razmak bio 8, 20 ili 28 px, zavisno od stranice | niska | jedna ivica na računaru, 20 px na telefonu | `title beside the logo`, `margin of the content`; padaju sa starim stilovima | popravljen, čeka CI |
-| 63 | Redovi s tri kartice (utisci) završavali su 48 px prije desne ivice | niska | do tri kartice popunjavaju red ili stoje po sredini | `row not in the middle`; pada sa starim stilovima | popravljen, čeka CI |
+| 61 | Kartice kurseva na naslovnici: Moodleovo pravilo je davalo 8 umjesto 24 px razmaka, tekst je bio uz ivicu, a slika odrezana | srednja | tema vraća svoj razmak | provjera rasporeda u Behatu (`course card without room`); pada na snimljenoj stranici sa starim stilovima | zatvoren |
+| 62 | Naslov i sadržaj kataloga, pretrage i bloga počinjali su 23 px desno od logotipa; na telefonu je razmak bio 8, 20 ili 28 px, zavisno od stranice | niska | jedna ivica na računaru, 20 px na telefonu | `title beside the logo`, `margin of the content`; padaju sa starim stilovima | zatvoren |
+| 63 | Redovi s tri kartice (utisci) završavali su 48 px prije desne ivice | niska | do tri kartice popunjavaju red ili stoje po sredini | `row not in the middle`; pada sa starim stilovima | zatvoren |
 | 64 | Označene riječi u rezultatima pretrage slabo su se čitale u tamnom načinu (tamnotirkizna na tamnoplavoj) | srednja | oznaka u boji teme s tamnim tekstom | pregled na snimkama | popravljen |
-| 65 | Broj kurseva u kategorijama stajao je bez riječi (samo „2”) | niska | „Courses: 2”, „Kursevi: 2” | PHPUnit `test_number_of_courses_has_a_label` | popravljen, čeka CI |
+| 65 | Broj kurseva u kategorijama stajao je bez riječi (samo „2”) | niska | „Courses: 2”, „Kursevi: 2” | PHPUnit `test_number_of_courses_has_a_label` | zatvoren |
 | 66 | Sitnice u izgledu: opis je dodirivao dugme u tamnim cijenama, uvod aktivnosti stajao je po sredini široke stranice, šara u zaglavlju bila je presječena, naslovi sadržaja bili su sivi, profil je na širem telefonu imao dvije uske kolone | niska | po jedno ciljano pravilo | mjerenje i pregled na snimkama 4.5 i 5.3 | popravljen |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
@@ -93,7 +93,7 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-`full` run `51680343574` na commitu `50e8e95` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (261 test), Behat (80 od 80 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
+`full` run `51688393505` na commitu `295cb9c` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (262 testa), Behat (80 od 80 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
@@ -110,7 +110,7 @@ Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 | `51672827887` | testovi za nalaze 54 i 55 na kodu bez popravke | pala 3 testa na svim verzijama i 1 na starijim |
 | `51675483331` | nalazi 56 i 60 | palo 10 scenarija na 5.0 s Firefoxom, 2 na 4.5 |
 
-Za nalaze 47, 49, 50, 52 i 59 test nije pokretan na kodu bez popravke. Nalazi 48, 53 i 59 nemaju automatski test.
+Provjere za nalaze 61, 62 i 63 pokrenute su nad snimljenim stranicama sa starim stilovima i tamo padaju; u CI-ju su pokrenute samo s popravkom. Za nalaze 47, 49, 50, 52, 59 i 65 test nije pokretan na kodu bez popravke. Nalazi 48, 53, 59, 64 i 66 nemaju automatski test.
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
