@@ -72,6 +72,26 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The parts of the footer are written in the order in which they are seen, so the Tab key does not jump back.
+     */
+    public function test_footer_order(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        set_config('footertitle1', 'Courses', 'theme_educa');
+        set_config('social_facebook', 'https://facebook.com/projektra', 'theme_educa');
+        foreach ([1 => false, 8 => true] as $style => $columnsfirst) {
+            set_config('footerstyle', $style, 'theme_educa');
+            $html = theme_educa_footer_html(\theme_config::load('educa'));
+            $columns = strpos($html, 'educa-footer__columns');
+            $brand = strpos($html, 'educa-footer__brand');
+            $this->assertNotFalse($columns);
+            $this->assertNotFalse($brand);
+            $this->assertSame($columnsfirst, $columns < $brand, 'Footer ' . $style);
+        }
+    }
+
+    /**
      * Nothing is added to the footer while no text and no link is set.
      */
     public function test_empty_footer(): void {
