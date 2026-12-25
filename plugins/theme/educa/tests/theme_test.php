@@ -490,6 +490,16 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame($expected, theme_educa_insert_regions($page, '', '', 'C'));
         $this->assertSame('<body>T</body>', theme_educa_insert_regions('<body></body>', 'T', ''));
         $this->assertDebuggingCalled();
+
+        // On a page with a title band the title stands above the full width blocks.
+        $page = '<div id="topofscroll"><header id="page-header" class="x"><h1>N</h1></header><div id="page-content"></div></div>';
+        $expected = '<div class="main-inner educa-title-first"><header id="page-header" class="x"><h1>N</h1></header></div>T'
+            . '<div id="topofscroll"><div id="page-content"></div></div>';
+        $this->assertSame($expected, theme_educa_insert_regions($page, 'T', '', '', true));
+        // Without blocks in the region, and without a header to move, the page stays as it is.
+        $this->assertSame($page, theme_educa_insert_regions($page, '', '', '', true));
+        $plain = '<div id="topofscroll"><div id="page-content"></div></div>';
+        $this->assertSame('T' . $plain, theme_educa_insert_regions($plain, 'T', '', '', true));
     }
 
     /**
