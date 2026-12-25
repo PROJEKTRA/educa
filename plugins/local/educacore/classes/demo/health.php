@@ -32,8 +32,8 @@ class health extends page {
     private const SUN = '#ffe7a8';
     /** @var string Ground of the band for older people. */
     private const SAGE = '#c9dcd3';
-    /** @var string Ground of the cards on the coloured bands. */
-    private const PAPER = '#ffffff';
+    /** @var string Ground of every second card with a picture. */
+    private const PINE = '#3d6b62';
 
     /**
      * Settings of the Educa theme that go with the page.
@@ -117,7 +117,7 @@ class health extends page {
                 'list-check',
             ],
         ])];
-        $blocks[] = ['boxes', [
+        $blocks[] = ['shape_cards', [
             'title' => $this->t('Growing up well', 'Zdravo odrastanje'),
             'subtitle' => $this->t(
                 'For nurseries, schools and clubs: the earlier a place is healthy and safe, the longer it lasts.',
@@ -132,7 +132,7 @@ class health extends page {
                     'Ten minutes of movement in every school day, planned with the teachers.',
                     'Deset minuta kretanja u svakom školskom danu, planirano s nastavnicima.'
                 ),
-                'person-running',
+                'classroom.jpg',
             ],
             [
                 $this->t('Strong against addiction', 'Jaki protiv ovisnosti'),
@@ -140,7 +140,7 @@ class health extends page {
                     'Prevention for towns and schools, with materials for parents.',
                     'Prevencija za gradove i škole, s materijalima za roditelje.'
                 ),
-                'shield',
+                'pencil.jpg',
             ],
             [
                 $this->t('A good breakfast', 'Dobar doručak'),
@@ -148,10 +148,10 @@ class health extends page {
                     'How a nursery kitchen cooks fresh food for the same money.',
                     'Kako kuhinja vrtića za isti novac kuha svježu hranu.'
                 ),
-                'utensils',
+                'library.jpg',
             ],
         ], $courses)];
-        $blocks[] = ['boxes', [
+        $blocks[] = ['shape_cards', [
             'title' => $this->t('Living well', 'Zdrav život'),
             'subtitle' => $this->t(
                 'For neighbourhoods, associations and workplaces: health grows where people meet.',
@@ -165,7 +165,7 @@ class health extends page {
                     'Walking groups, shared gardens and a room for everyone.',
                     'Grupe za šetnju, zajednički vrtovi i prostorija za sve.'
                 ),
-                'home',
+                'meeting.jpg',
             ],
             [
                 $this->t('A calm mind at work', 'Miran um na poslu'),
@@ -173,7 +173,7 @@ class health extends page {
                     'What teams can do about stress before somebody falls ill.',
                     'Šta timovi mogu učiniti protiv stresa prije nego što se neko razboli.'
                 ),
-                'brain',
+                'desk.jpg',
             ],
             [
                 $this->t('Talking about health', 'Razgovor o zdravlju'),
@@ -181,10 +181,10 @@ class health extends page {
                     'Evenings with doctors who explain without foreign words.',
                     'Večeri s ljekarima koji objašnjavaju bez stranih riječi.'
                 ),
-                'heart-pulse',
+                'typing.jpg',
             ],
         ], $courses)];
-        $blocks[] = ['boxes', [
+        $blocks[] = ['shape_cards', [
             'title' => $this->t('Ageing well', 'Zdravo starenje'),
             'subtitle' => $this->t(
                 'For care homes and day centres: good care also looks after those who give it.',
@@ -199,7 +199,7 @@ class health extends page {
                     'Every resident is different. A course on habits, faith and family.',
                     'Svaki stanar je drugačiji. Kurs o navikama, vjeri i porodici.'
                 ),
-                'heart',
+                'stairs.jpg',
             ],
             [
                 $this->t('Strength for carers', 'Snaga za njegovatelje'),
@@ -207,7 +207,7 @@ class health extends page {
                     'Lifting, breaks and sleep: how a team stays healthy for years.',
                     'Podizanje, pauze i san: kako tim godinama ostaje zdrav.'
                 ),
-                'users',
+                'shelves.jpg',
             ],
             [
                 $this->t('Moving every day', 'Kretanje svaki dan'),
@@ -215,7 +215,7 @@ class health extends page {
                     'Simple exercises in a chair that keep people on their feet.',
                     'Jednostavne vježbe na stolici koje ljude drže na nogama.'
                 ),
-                'seedling',
+                'facade.jpg',
             ],
         ], $courses)];
         $blocks[] = ['features', [
@@ -253,17 +253,18 @@ class health extends page {
     }
 
     /**
-     * The white cards of a band, all with the same link.
+     * The cards of a band, all with the same link; their grounds take turns.
      *
-     * @param array $cards List of [title, text, icon].
+     * @param array $cards List of [title, text, picture].
      * @param string $link Address the cards lead to.
      * @return array
      */
     private function cards(array $cards, string $link): array {
+        $grounds = [[self::PLUM, self::GOLD], [self::PINE, self::SUN], [self::PLUM, self::GOLD]];
         $rows = [];
-        foreach ($cards as [$title, $body, $icon]) {
-            $rows[] = [$title, $body, $link, $icon, self::PAPER, self::PLUM];
+        foreach ($cards as $i => [$title, $body, $image]) {
+            $rows[] = [$title, $body, $link, $image, $grounds[$i % 3][0], $grounds[$i % 3][1]];
         }
-        return $this->items(['title', 'body', 'link', 'icon', 'color', 'color_icon'], $rows);
+        return $this->items(['title', 'body', 'link', 'image', 'color', 'color_shape'], $rows);
     }
 }
