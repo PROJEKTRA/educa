@@ -65,6 +65,7 @@ $string['effectbutton_press'] = 'Pritisak na rub';
 $string['effectbutton_pulse'] = 'Prstenovi koji pulsiraju';
 $string['effectbutton_ring'] = 'Kružno svjetlo sa sjajem';
 $string['effectbutton_rise'] = 'Podizanje sa sjenom';
+$string['effectbutton_sheen'] = 'Koso svjetlo koje stalno prolazi';
 $string['effectbutton_shine'] = 'Traka svjetla';
 $string['effectbutton_swipe'] = 'Sloj koji puni sa strane';
 $string['effectcardglow'] = 'Kružno svjetlo na karticama';

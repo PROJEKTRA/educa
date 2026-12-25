@@ -655,7 +655,7 @@ function theme_educa_effects(): array {
  * @return string[]
  */
 function theme_educa_button_effects(): array {
-    return ['rise', 'press', 'shine', 'swipe', 'curtain', 'circle', 'flow', 'glow', 'pulse', 'ring'];
+    return ['rise', 'press', 'shine', 'swipe', 'curtain', 'circle', 'flow', 'sheen', 'glow', 'pulse', 'ring'];
 }
 
 /**
