@@ -89,7 +89,7 @@ $educa-middle: mix($educa-start, $educa-end, 34%);
 }
 
 // Headings in the content of Moodle have the colour of the titles. The rule is weak on purpose: coloured boxes keep their own.
-.pagelayout-frontpage #page-header h1 {
+body:not(.educa-band) #page-header h1 {
     color: var(--educa-heading);
 }
 

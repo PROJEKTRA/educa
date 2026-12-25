@@ -860,7 +860,9 @@ return (function() {
         });
         found.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + (limit - 1));
     }
-    document.querySelectorAll('#page .educa-region[class*="--fullwidth"], #page .educa-footer').forEach(function(element) {
+    // Footer 9 is a box with a margin on purpose.
+    var wide = '#page .educa-region[class*="--fullwidth"], #page .educa-footer:not(.educa-footer--9)';
+    document.querySelectorAll(wide).forEach(function(element) {
         var width = element.getBoundingClientRect().width;
         if (width && width < document.getElementById('page').clientWidth - 1) {
             found.push('not as wide as the page: ' + element.className);
@@ -910,6 +912,57 @@ return (function() {
     var headings = document.querySelectorAll('h1').length;
     if (headings !== 1 && !document.querySelector('body#page-login-index')) {
         found.push('main headings: ' + headings);
+    }
+    // The footer: the call begins where the rest begins, and the icons are readable in the light and in the dark mode.
+    var call = document.querySelector('.educa-footer:not(.educa-footer--4, .educa-footer--10) .educa-footer__call-text');
+    var bar = document.querySelector('.educa-footer__bar');
+    if (call && bar && Math.abs(call.getBoundingClientRect().left - bar.getBoundingClientRect().left) > 2) {
+        found.push('call of the footer beside its columns: ' + call.getBoundingClientRect().left);
+    }
+    var root = document.documentElement;
+    var mode = root.getAttribute('data-bs-theme');
+    var still = document.createElement('style');
+    still.textContent = '* { transition: none !important; }';
+    document.head.appendChild(still);
+    var light = function(colour) {
+        return [0.2126, 0.7152, 0.0722].reduce(function(sum, weight, index) {
+            var value = colour[index] / 255;
+            return sum + weight * (value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4));
+        }, 0);
+    };
+    var parts = function(colour) {
+        var numbers = (colour.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number);
+        return numbers.length < 4 ? numbers.concat(1) : numbers;
+    };
+    (mode === null ? ['light'] : ['light', 'dark']).forEach(function(name) {
+        root.setAttribute('data-bs-theme', name);
+        document.querySelectorAll('.educa-footer__social a').forEach(function(link, index) {
+            var layers = [];
+            for (var node = link; node && index === 0; node = node.parentElement) {
+                layers.unshift(parts(window.getComputedStyle(node).backgroundColor));
+            }
+            var ground = layers.reduce(function(below, layer) {
+                return below.map(function(value, channel) {
+                    return layer[channel] * layer[3] + value * (1 - layer[3]);
+                });
+            }, [255, 255, 255]);
+            var pair = [light(ground), light(parts(window.getComputedStyle(link).color))];
+            var contrast = (Math.max.apply(null, pair) + 0.05) / (Math.min.apply(null, pair) + 0.05);
+            if (index === 0 && contrast < 3) {
+                found.push('icons of the footer in the ' + name + ' mode: contrast ' + contrast.toFixed(1));
+            }
+        });
+    });
+    if (mode === null) {
+        root.removeAttribute('data-bs-theme');
+    } else {
+        root.setAttribute('data-bs-theme', mode);
+    }
+    still.remove();
+    var title = document.querySelector('.path-blog [role="main"] > h2');
+    var add = document.querySelector('.path-blog .addbloglink a');
+    if (title && add && add.getBoundingClientRect().top - title.getBoundingClientRect().bottom < 8) {
+        found.push('title of the blog touches the button');
     }
     // The box of a comparison may scroll, but on a phone nobody would find the hidden columns.
     document.querySelectorAll('.educa-compare__scroll').forEach(function(box) {

@@ -570,7 +570,7 @@ body#page-course-search {
         background: var(--educa-brand);
         color: var(--educa-on-brand);
         font-weight: 800;
-        text-decoration: none;
+        text-decoration: none !important;
 
         &:hover {
             background: var(--educa-brand-deep);
@@ -705,7 +705,7 @@ body#page-course-search {
         gap: 0;
 
         > .addbloglink {
-            margin-bottom: 1.5rem;
+            margin-block: 1rem 1.5rem;
         }
     }
 
