@@ -52,3 +52,14 @@ Feature: Text on the backgrounds chosen for Educa blocks
     When I am on site homepage
     Then the fields of the Educa form have a visible edge
     And the Educa page has no layout or accessibility defects
+
+  Scenario: Heroes with a light title and no picture
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+      | forcelogin      | 0     |
+    And the front page shows Educa heroes with light titles and no picture
+    When I am on site homepage
+    Then I should see "Learn from anywhere"
+    And the Educa page has no layout or accessibility defects
