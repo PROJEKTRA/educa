@@ -55,10 +55,11 @@ Feature: Layout settings of Educa
     When I am on site homepage
     Then "body[class*='educa-fx-']" "css_element" should not exist
     And the following config values are set as admin:
-      | effectframe        | 1 | theme_educa |
-      | effectveil         | 1 | theme_educa |
-      | effectbuttonmotion | 1 | theme_educa |
-      | effectbuttonshine  | 1 | theme_educa |
+      | effectframe        | 1    | theme_educa |
+      | effectveil         | 1    | theme_educa |
+      | effectglow         | 1    | theme_educa |
+      | effectcardglow     | 1    | theme_educa |
+      | effectbutton       | ring | theme_educa |
     And I visit "/login/index.php"
     And the Educa buttons carry their effects
     And the Educa theme page has no layout or accessibility defects

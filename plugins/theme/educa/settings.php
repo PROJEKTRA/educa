@@ -230,10 +230,21 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
-    // Effects for pictures and buttons. They are classes of the page, so no styles have to be built again.
+    // Effects for pictures, cards, fields and buttons. They are classes of the page, so no styles have to be built again.
     foreach (theme_educa_effects() as $name) {
         $settings->add(new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s($name . '_desc'), 0));
     }
+    $animations = ['' => get_string('none')];
+    foreach (theme_educa_button_effects() as $name) {
+        $animations[$name] = $s('effectbutton_' . $name);
+    }
+    $settings->add(new admin_setting_configselect(
+        'theme_educa/effectbutton',
+        $s('effectbutton'),
+        $s('effectbutton_desc'),
+        '',
+        $animations
+    ));
 
     for ($i = 1; $i <= 4; $i++) {
         $title = get_string('footertitle', 'theme_educa', $i);

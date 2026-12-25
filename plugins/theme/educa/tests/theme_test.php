@@ -186,7 +186,7 @@ final class theme_test extends \advanced_testcase {
         }
         $expected = [
             'brandcolor', 'textfont', 'googleheadingfont', 'fontbody', 'loginbackgroundimage', 'footerbody4',
-            'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4', 'effectframe', 'effectbuttonshine',
+            'logolight', 'gradientend', 'cardprice', 'quietactivities', 'tilecolour4', 'effectframe', 'effectbutton',
         ];
         foreach (array_merge($expected, ['social_github']) as $name) {
             $this->assertContains($name, $names);
@@ -234,19 +234,26 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame([], theme_educa_effect_classes(\theme_config::load('educa')));
 
         set_config('effectframe', 1, 'theme_educa');
-        set_config('effectbuttonshine', 1, 'theme_educa');
-        $this->assertSame(['educa-fx-frame', 'educa-fx-shine'], theme_educa_effect_classes(\theme_config::load('educa')));
-
-        set_config('effectveil', 1, 'theme_educa');
-        set_config('effectbuttonmotion', 1, 'theme_educa');
-        $classes = ['educa-fx-frame', 'educa-fx-veil', 'educa-fx-motion', 'educa-fx-shine'];
+        set_config('effectglow', 1, 'theme_educa');
+        set_config('effectbutton', 'shine', 'theme_educa');
+        $classes = ['educa-fx-frame', 'educa-fx-glow', 'educa-fx-button-shine'];
         $this->assertSame($classes, theme_educa_effect_classes(\theme_config::load('educa')));
-        // Every effect has its styles, and each leaves people alone who ask for less motion.
+
+        // A value that is not one of the animations gives no class.
+        set_config('effectbutton', 'shine x" onload="', 'theme_educa');
+        $this->assertSame(['educa-fx-frame', 'educa-fx-glow'], theme_educa_effect_classes(\theme_config::load('educa')));
+
+        // Every effect has its styles and its name in both languages, and each leaves people alone who ask for less motion.
         $css = \theme_config::load('educa')->get_css_content();
-        foreach ($classes as $class) {
-            $this->assertStringContainsString('.' . $class, $css);
+        foreach (['frame', 'veil', 'cardglow', 'glow'] as $name) {
+            $this->assertStringContainsString('.educa-fx-' . $name, $css);
         }
-        $this->assertStringContainsString('prefers-reduced-motion: no-preference', $css);
+        foreach (theme_educa_button_effects() as $name) {
+            $this->assertStringContainsString('.educa-fx-button-' . $name, $css);
+            $this->assertTrue(get_string_manager()->string_exists('effectbutton_' . $name, 'theme_educa'));
+        }
+        $this->assertMatchesRegularExpression('/prefers-reduced-motion:\s*no-preference/', $css);
+        $this->assertStringContainsString('educa-fx-turn', $css);
     }
 
     /**
