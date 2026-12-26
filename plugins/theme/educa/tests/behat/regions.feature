@@ -36,6 +36,22 @@ Feature: Educa block regions
     And ".educa-title-first #page-header h1" "css_element" should exist
     And the Educa page has no layout or accessibility defects
 
+  @javascript @accessibility
+  Scenario: A hero that opens a page takes the place of the title band
+    Given the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And the following "activities" exist:
+      | activity | course | name    | idnumber |
+      | page     | WEB    | Landing | PAGE1    |
+    And the following "blocks" exist:
+      | blockname    | contextlevel    | reference | pagetypepattern | defaultregion |
+      | educa_hero_2 | Activity module | PAGE1     | mod-page-*      | fullwidth-top |
+    When I am on the "PAGE1" "page activity" page logged in as "admin"
+    Then ".educa-region--fullwidth-top" "css_element" should appear before "#page-header h1" "css_element"
+    And "body.educa-band" "css_element" should not exist
+    And the Educa page has no layout or accessibility defects
+
   @javascript
   Scenario: A block in the full width region can be configured
     Given I log in as "admin"

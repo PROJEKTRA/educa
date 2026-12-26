@@ -30,6 +30,18 @@ class core_renderer extends \theme_boost\output\core_renderer {
     /** @var bool The header lies on the opening picture of the page. */
     private $educaover = false;
 
+    /** @var bool The page opens with a hero or a slider. */
+    private $educahero = false;
+
+    /**
+     * Tell whether the page opens with a hero or a slider, which takes the place of the title band.
+     *
+     * @param bool $hero
+     */
+    public function educa_hero(bool $hero): void {
+        $this->educahero = $hero;
+    }
+
     /**
      * Let the header lie on the opening picture of the page, if its style knows that.
      *
@@ -51,7 +63,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
         }
         $classes = theme_educa_header_classes($this->page->theme, $this->educaover);
         $classes = array_merge($classes, theme_educa_effect_classes($this->page->theme));
-        $attributes = parent::body_attributes(array_merge($additionalclasses, $classes, theme_educa_page_classes($this->page)));
+        $classes = array_merge($additionalclasses, $classes, theme_educa_page_classes($this->page, $this->educahero));
+        $attributes = parent::body_attributes($classes);
         $picture = theme_educa_course_picture($this->page);
         if ($picture !== '') {
             // Moodle writes the id and the class only; the picture of the course belongs to this page alone.
