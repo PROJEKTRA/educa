@@ -42,16 +42,13 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feat/demo-content-button` | dugmad u administraciji za postavljanje i uklanjanje oglednog sadržaja, bez komandne linije (stavka 1 iz reda rada) | `local/educacore/demo.php`, `local/educacore/lang/*/local_educacore.php`, `local/educacore/tests/behat/demo_content.feature`, `local/educacore/version.php` | urađeno, pull request otvoren; isprobano u Chromeu na lokalnom Moodleu 4.5 |
-| `feat/workspace-course-pages` | radni prostor i na stranicama kursa i aktivnosti, isključen dok se ne izabere | `theme/educa/config.php`, `lib.php`, `settings.php`, `version.php`, `scss/educa/extras.scss`, `scss/educa/pages.scss`, `lang/*/theme_educa.php`, `tests/theme_test.php`, `tests/behat/*` | pushano, puna matrica u toku; pull request otvara sesija koja radi |
+| `feat/left-region` | lijeva regija za blokove (`left`), kao u originalu; naručilac je odlučio 26. 12. 2026. | `theme/educa/config.php`, `layout/drawers.php`, `lib.php` (samo `theme_educa_insert_regions`), `scss/post.scss`, `lang/*/theme_educa.php` (po jedan red), `tests/theme_test.php`, `version.php` | u radu, nacrt pull requesta otvoren |
 
 ## Red rada (naručeno, još nije započeto)
 
 Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlovima i taj upis odmah pusha.
 
-1. Ogledni sadržaj bez komandne linije: u radu, vidi "Otvoreni rad". Poslije spajanja ponovo napraviti pakete u `dist/` iz `main`.
-2. **Tamni način na svim podržanim verzijama.** Danas postoji samo na Moodleu 5.3; naručeno je i za 4.5 do 5.2. Nova funkcija, mora biti izborna. Dira `theme/educa` (SCSS, `lib.php`, `settings.php`), zato tek kad `feat/workspace-course-pages` bude spojen.
-3. **Lijeva regija za blokove.** Original ima regiju `left`, Educa je nema (ostalih pet ima). Čeka odluku naručioca.
+Sve stavke su uzete: tamni način za sve verzije radi druga sesija (nacrt pull requesta 9), lijeva regija je u tabeli gore. Ogledni sadržaj bez komandne linije i radni prostor na stranicama kursa su u `main`.
 
 ## Testna stranica naručioca (stanje 26. 12. 2026.)
 
