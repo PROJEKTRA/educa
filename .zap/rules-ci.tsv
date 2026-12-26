@@ -1,1 +1,18 @@
 # Regeln für den Scan der Wegwerfseite in moodle-ci.yml: ID<TAB>IGNORE|WARN|FAIL<TAB>Begründung
+# Alles, was hier nicht steht, sperrt.
+10021	IGNORE	Header des Webservers; auf Staging sperrt .zap/rules.tsv
+10027	IGNORE	Kommentare in Bibliotheken von Moodle und Lizenzhinweise
+10031	IGNORE	Formular "Passwort vergessen" von Moodle, Werte werden maskiert
+10037	IGNORE	Einstellung von PHP auf dem Server (expose_php)
+10038	IGNORE	CSP setzt der Betreiber; Moodle selbst braucht Inline-Skripte
+10044	IGNORE	Weiterleitung zur Anmeldung, der Text stammt aus Moodle
+10049	IGNORE	Hinweis: Seiten mit Sitzung werden nicht zwischengespeichert
+10063	IGNORE	Header des Webservers
+10094	IGNORE	Sitzungsschlüssel des eigenen Formulars, eingebettete Schrift
+10096	IGNORE	Versionsnummer in den Adressen von CSS und JS
+10109	IGNORE	Hinweis, kein Befund
+10110	IGNORE	eval in RequireJS und YUI von Moodle; eigenes JavaScript prüft CodeQL
+10111	IGNORE	Hinweis: Anmeldung erkannt
+10112	IGNORE	Hinweis: Sitzung erkannt
+90004	IGNORE	Header des Webservers
+90005	IGNORE	Header der Anfrage, den ZAP selbst nicht sendet

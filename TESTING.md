@@ -43,16 +43,16 @@ Moodle nutzt die Moodle-Konventionen: PHPUnit unter `tests/`, Behat unter `tests
 - Secrets: Schlüssel sofort beim Anbieter sperren und neu erzeugen. Aus der Historie löschen reicht nicht.
 - Abhängigkeiten (Trivy): Update einspielen. Geht das nicht, Eintrag in `.trivyignore` mit Begründung, Ticket und Ablaufdatum (`exp:JJJJ-MM-TT`).
 - Semgrep: Fund beheben. Falschmeldungen mit `nosemgrep: <regel>` und kurzer Begründung in derselben Zeile.
-- ZAP: Regeln in `.zap/rules.tsv` auf WARN oder IGNORE setzen nur mit Begründung im Kommentar.
+- ZAP: Regeln in `.zap/rules.tsv` (Staging) und `.zap/rules-ci.tsv` (Wegwerfseite in full) auf WARN oder IGNORE setzen nur mit Begründung im Kommentar.
 
 ## Einstellungen pro Repo
 
 | Variable | Zweck |
 |---|---|
-| `STAGING_URL` | Ziel für DAST und Lasttest. Ohne Wert werden beide übersprungen. |
+| `STAGING_URL` | Zusätzliches Ziel für DAST. Ohne Wert scannt full nur die Wegwerfseite, die `moodle-ci.yml` selbst aufsetzt. |
 | `E2E_BASE_URL` | optional: E2E gegen eine laufende Umgebung statt lokal gestarteter Anwendung |
 | `ZAP_ACTIVE` | `true` schaltet den aktiven ZAP-Scan ein. Nur gegen Staging, nie gegen Produktion. |
-| `ENABLE_CODEQL`, `CODEQL_LANGUAGES` | CodeQL in full. In privaten Repos nur mit GitHub Code Security. |
+| `ENABLE_CODEQL`, `CODEQL_LANGUAGES` | CodeQL in full. In öffentlichen Repos immer, in privaten nur mit GitHub Code Security. |
 | `MOODLE_MATRIX` | Moodle-Versionen und PHP-Versionen für full |
 
 Branch Protection für `main`: PR mit Review, Check `gate` als Pflicht, keine Force-Pushes. Labels `test:full` und `test:standard` anlegen.
