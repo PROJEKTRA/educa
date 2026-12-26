@@ -186,21 +186,17 @@
             });
             return values;
         };
-        let last = '';
+        // An uploaded or removed picture changes no field of the form, only the list of files shown in it.
+        const files = () => Array.from(form.querySelectorAll('.filemanager .fp-filename'), (file) => file.textContent);
+        // The frame already shows the stored block: what the form holds now is not sent, only what changes after it.
+        let last = JSON.stringify([read(), files()]);
         const check = () => {
             const values = read();
-            // An uploaded or removed picture changes no field of the form, only the list of files shown in it.
-            const files = Array.from(form.querySelectorAll('.filemanager .fp-filename'), (file) => file.textContent);
-            const now = JSON.stringify([values, files]);
+            const now = JSON.stringify([values, files()]);
             if (now === last) {
                 return;
             }
-            const first = last === '';
             last = now;
-            if (first) {
-                // The frame already shows the stored block.
-                return;
-            }
             sender.textContent = '';
             values.forEach(([name, value]) => {
                 const input = document.createElement('input');
