@@ -1,71 +1,86 @@
 # Stanje rada
 
-Jedini zajednički zapis o tome gdje je rad stao. Čita se na početku svake sesije, na bilo kojem računaru, i dopunjava na kraju svakog završenog zadatka, u istom commitu ili pull requestu kao i sam rad. Šta je testirano i s kojim rezultatom stoji u `docs/qa/QA-IZVJESTAJ-razvoj.md`; poređenje s originalom u `docs/analysis/POREDJENJE-edumy-educa.md`. Ovdje se to ne ponavlja.
+Jedini zajednički zapis o tome gdje je rad stao i kuda ide. Svaka sesija, na bilo kojem računaru, čita ga na početku s `origin/main` i dopunjava na kraju svakog završenog zadatka, u istom pull requestu kao i sam rad. Šta je testirano stoji u `docs/qa/QA-IZVJESTAJ-razvoj.md`, poređenje s originalom u `docs/analysis/POREDJENJE-edumy-educa.md`; ovdje se to ne ponavlja.
 
 Zadnja izmjena: 26. 12. 2026.
 
-## Kako se radi s dva računara
+## Smjer
 
-1. Na početku: `git fetch --prune`, zatim `git status -sb`, pa pročitati ovaj fajl s `origin/main`.
-2. Rad uvijek na novoj grani od `origin/main`. Nikad direktno na `main`, nikad `--force`.
-3. Prije početka upisati se u tabelu "Ko šta radi" (grana i fajlovi) i to odmah pushati, da druga sesija vidi.
-4. Fajlove koje druga sesija ima u tabeli ne dirati dok njena grana nije spojena.
-5. Na kraju zadatka: ažurirati ovaj fajl, pushati, otvoriti pull request. Spajanje u `main` samo na izričit zahtjev naručioca.
-6. Tek što je u `main`, postoji za obje sesije. Lokalne bilješke i memorija jedne sesije druga ne vidi.
+Cilj iz `PRODUCT.md`: sve funkcije originala postoje, identične ili bolje, rade na podržanim verzijama Moodlea, a dizajn je vlastiti i ljepši od originalnog.
 
-## Stanje
+Lista funkcija koje su originalu nedostajale je urađena. Zato je smjer sada jedan: **dovesti postojeće do prvog izdanja**, ovim redom:
 
-- `main` je na `72b65a6`: cijela tema, uređivač uživo, radni prostor, vlastitih 40 ikona, ZAP i CodeQL u punom CI-ju. Standardni CI na tom commitu je zelen (Moodle 5.3, PostgreSQL i MariaDB).
-- Puna matrica (Moodle 4.5 do 5.3) zelena je na sadržaju koji je spojen pull requestom 1 (runovi `51938411844` i `51942557051`), prije prepisivanja historije. Na samom `72b65a6` puna matrica nije pokrenuta.
-- Lista "Šta iz originala još nedostaje" u poređenju je cijela urađena. Novih funkcija s te liste nema.
+1. Spojiti otvoreni rad (tabela "Otvoreni rad").
+2. Isprobati pakete na testnoj stranici naručioca (Moodle 4.5) i popraviti što se nađe.
+3. Pregledati okom ono što je u QA izvještaju pod "Nije testirano", a može se pregledati lokalno.
+4. Riješiti otvorene odluke naručioca (lista dolje).
+5. QA izvještaj bez otvorenog kritičnog, visokog ili srednjeg nalaza, puna matrica na commitu izdanja, pa izdanje na izričit zahtjev.
+
+Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtjev, prvo ga upiše u "Otvoreni rad", da ga druga sesija vidi.
+
+## Pravila za svaku sesiju
+
+1. Na početku: `git fetch --prune`, `git status -sb`, pročitati ovaj fajl s `origin/main`.
+2. Postoji jedan red rada, ovaj fajl. Sesija uzima prvu slobodnu stavku iz "Smjera" ili ono što naručilac traži, i upisuje se u "Otvoreni rad" prije nego počne (grana i fajlovi); taj upis odmah pusha.
+3. Fajlove koje druga grana ima u tabeli ne dirati dok ta grana nije spojena.
+4. Rad uvijek na novoj grani od `origin/main`. Nikad direktno na `main`, nikad `--force`.
+5. Svaka popravka ima test koji prije pada, a poslije prolazi. Nalaz ide u QA izvještaj.
+6. Na kraju: ažurirati ovaj fajl, pushati, otvoriti pull request. Spajanje, tag, izdanje i deployment samo na izričit zahtjev naručioca.
+7. Tek što je u `main`, postoji za sve sesije. Lokalne bilješke jedne sesije druga ne vidi.
+8. Nigdje se ne spominju AI alati ni redovi o koautoru. Iz originalnog paketa se ništa ne kopira.
+
+## Stanje `main`
+
+- Sadrži: temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve" i profil, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 104).
+- Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
+- Zadnja zelena puna matrica: run `51958810067`, na sadržaju koji je spojen pull requestom 4. Tačan commit i brojevi su u prvom redu QA izvještaja.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
+
+## Otvoreni rad
+
+| Grana | Šta | Fajlovi | Stanje |
+|---|---|---|---|
+| `docs/stanje-rada` | ovaj fajl | `docs/STANJE-RADA.md` | pull request 3 otvoren |
+| `feat/demo-content` | ogledni sadržaj za demo stranicu: 4 kategorije, 12 kurseva sa slikama, 3 predavača, 6 polaznika koji se ne mogu prijaviti; `cli/demo.php --content` i `--remove-content` | `local/educacore/classes/demo/content.php`, `local/educacore/cli/demo.php`, `local/educacore/tests/demo_content_test.php`, `README.md` | pushano; testovi još nisu prošli CI |
+| `feat/workspace-course-pages` | radni prostor i na stranicama kursa (druga sesija) | upisuje sesija koja radi | u radu |
+
+## Paketi za instalaciju
+
+Prave se iz `main` u folder `dist/` (nije u gitu), po uzoru na raspored originala:
+
+- `Existing Installations/Moodle 4.5 and 5.0/` i `Existing Installations/Moodle 5.1, 5.2 and 5.3/public/`: folderi `theme`, `local` i `blocks`, raspakovani, za kopiranje u Moodle. Nastaju s `git archive origin/main plugins`.
+- `Demo Installation/Moodle 4.5/`: `demo_files.zip` (Moodle 4.5 s Educom, bez `config.php`), `educa_demo.sql` (MariaDB ili MySQL) i `moodledata.zip`. Nastaje iz čiste lokalne instalacije Moodlea 4.5: instalirati Educu, pokrenuti `cli/demo.php --content --page=academy`, očistiti sesije, dnevnike, poruke i lozinku administratora, pa izvesti bazu. Na ciljnoj stranici se poslije uvoza pokreću `admin/tool/replace` za adresu, `cli/demo.php --page=...` i `reset_password`.
+- `scripts/package-plugins.sh` pravi i po jedan zip za svaki dodatak.
+
+Demo paket je isproban na drugoj lokalnoj stranici s drugom adresom (Moodle 4.5, MariaDB, PHP 8.1, Chrome). Na MySQL-u i na pravom serveru nije.
 
 ## Historija je prepisana 26. 12. 2026.
 
-Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promijenili (`main` prije: `7e8848b`, poslije: `d7db391`).
+Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promijenili.
 
-- Checkout koji još ima stare brojeve mora prije sljedećeg commita uraditi `git fetch --prune` i postaviti grane na stanje s GitHuba, ili se klonirati iznova. Znak: `git status -sb` pokazuje granu istovremeno oko 200 commita ispred i iza.
-- Grana sa stare historije se ne pusha i ne spaja, jer vraća uklonjene redove.
-- Rezerva stanja prije prepisivanja postoji samo na računaru na kojem je urađena, izvan repozitorija.
-
-## Ko šta radi
-
-| Sesija | Grana | Šta | Fajlovi koje dira | Stanje |
-|---|---|---|---|---|
-| računar A (funkcije) | `docs/stanje-rada` | ovaj fajl | `docs/STANJE-RADA.md` | pull request otvoren |
-| računar B (testiranje, popravke, CI) | `fix/local-review` | meniji Moodlea 5.3 preko blokova, traka kurseva, meni radnog prostora ispod naslova, uređivač uživo | `theme/educa/javascript/blocks.js`, `scss/educa/extras.scss`, `scss/educa/pages.scss`, `blocks/educa_courses_slider/styles.css`, Behat testovi teme | u radu, nije spojeno |
-
-Podjela dok naručilac ne kaže drugačije: računar B testira, popravlja i vodi CI; računar A pravi nove funkcije i ne dira fajlove iz reda računara B dok `fix/local-review` nije spojen.
+- Checkout sa starim brojevima mora prije sljedećeg commita uraditi `git fetch --prune` i postaviti grane na stanje s GitHuba, ili se klonirati iznova. Znak: `git status -sb` pokazuje granu oko 200 commita ispred i iza istovremeno.
+- Grana sa stare historije se ne pusha i ne spaja. Takva je `fix/local-review-findings`; njen rad je već u `main` preko `fix/local-review`.
 
 ## Grane na GitHubu
 
-- `fix/local-review`: rad računara B, na novoj historiji. Ispravna grana.
-- `fix/local-review-findings`: raniji push istog rada na staroj historiji, nosi 25 uklonjenih redova. Ne spajati. Brisanje čeka odluku naručioca.
+- Spojene u `main`, mogu se obrisati kad naručilac kaže: `feat/fork-foundation`, `ci/dast-und-codeql`, `docs/poredjenje-iste-postavke`, `fix/korisnicki-meni-na-telefonu`, `merge/uporedba-u-fork-foundation`.
 - `check/*` (šest grana): dokazi da testovi padaju bez popravke. Ne spajaju se.
-- `feat/fork-foundation`, `ci/dast-und-codeql`, `docs/poredjenje-iste-postavke`, `fix/korisnicki-meni-na-telefonu`, `merge/uporedba-u-fork-foundation`: sve je već u `main`.
-
-## Šta je sljedeće
-
-Bez odluke naručioca može se raditi:
-
-1. Puna matrica na glavi `main`.
-2. Pregled okom na lokalnoj stranici: radni prostor na "Moji kursevi"; uređivač uživo s izborom kurseva, osoba i datuma, u kursu i na ličnoj kontrolnoj ploči; 35 vlastitih ikona koje nisu viđene u blokovima; tri varijante rasporeda (tablets left, slider full, courses slider ground); filteri kurseva po cijeni i ocjeni.
-3. Svaki nalaz: popravka uz test koji prije pada, a poslije prolazi, i upis u QA izvještaj.
+- `fix/local-review-findings`: stara historija, ne spajati.
 
 ## Otvorene odluke naručioca
 
-1. Tamni način pregledati okom: lokalna stranica je Moodle 5.2, tamni način postoji od 5.3. Nadograditi lokalnu stranicu ili ostaviti samo CI?
-2. Radni prostor i na stranicama kursa i aktivnosti, kao u originalu?
-3. Vlastite ikone: je li 40 dovoljno ili crtati još?
-4. Firefox, Safari i pravi telefon: ko testira?
-5. Pravi sadržaj zdesna nalijevo: instalirati arapski jezički paket lokalno?
-6. Alat za prenos: postoji li prava Edumy stranica ili backup za probu?
-7. Prozor za prijavu s OAuth/SSO: je li neki pružalac planiran?
-8. ZAP protiv testnog servera: postoji li adresa za `STAGING_URL`?
-9. Brisanje grane `fix/local-review-findings`.
-10. Prvo izdanje: kada i s kojim brojem.
+1. Tamni način pregledati okom: lokalna stranica za pregled je Moodle 5.2, tamni način postoji od 5.3.
+2. Vlastite ikone: je li 40 dovoljno ili crtati još?
+3. Firefox, Safari i pravi telefon: ko testira?
+4. Pravi sadržaj zdesna nalijevo: instalirati arapski jezički paket lokalno?
+5. Alat za prenos: postoji li prava Edumy stranica ili backup za probu?
+6. Prozor za prijavu s OAuth/SSO: je li neki pružalac planiran?
+7. ZAP protiv testnog servera: adresa za `STAGING_URL`.
+8. Brisanje spojenih grana i grane `fix/local-review-findings`.
+9. Prvo izdanje: kada i s kojim brojem.
 
 ## Šta svaki računar ima samo za sebe
 
-- Lokalne Moodle stranice za poređenje (original i Educa), baze i pomoćne skripte su izvan repozitorija. Na računaru A su u `C:\Projekti\PROJEKTRA\educa-lokal`. Računar B ima svoje.
+- Lokalne Moodle stranice (original i Educa), baze, pomoćne skripte i napravljeni paketi su izvan repozitorija. Svaki računar ima svoje.
+- Testna stranica naručioca: adresu i prijavu daje naručilac; sesija na njoj radi samo kad je on prijavi u pregledniku.
 - Originalni kupljeni paket nikad ne ide u git; njegove slike se nikud ne šalju.
