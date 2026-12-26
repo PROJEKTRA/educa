@@ -438,6 +438,23 @@ JS;
             $message = "The colour mode of the page is \"{$mode}\".";
             throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
         }
+        // A card in the content has the raised ground of the theme, not the grey of Moodle.
+        $script = <<<'JS'
+return (function() {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.transition = 'none';
+    document.body.appendChild(card);
+    var ground = window.getComputedStyle(card).backgroundColor;
+    card.remove();
+    return ground;
+})();
+JS;
+        $ground = $this->getSession()->evaluateScript($script);
+        if ($ground !== 'rgb(24, 37, 76)') {
+            $message = "A card in the dark mode has the ground {$ground}.";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
     }
 
     /**
