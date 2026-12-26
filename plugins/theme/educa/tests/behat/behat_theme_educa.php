@@ -907,11 +907,18 @@ return (function() {
 })();
 JS;
         foreach ([1500, 1920] as $width) {
-            // Moodle closes one of the two menus when a page loads in a narrow window.
             $this->getSession()->getDriver()->resizeWindow($width, 900);
-            $this->getSession()->reload();
-            $this->getSession()->wait(10000, "document.querySelectorAll('.drawer.show:not(.drawer-primary)').length > 1");
             $this->getSession()->wait(1000);
+            // Moodle closes one of the two menus when a page loads in a narrow window.
+            $this->getSession()->executeScript(<<<'JS'
+['left', 'right'].forEach(function(side) {
+    var button = document.querySelector('.drawer-' + side + '-toggle button');
+    if (button && !document.querySelector('.drawer-' + side + '.show:not(.drawer-primary)')) {
+        button.click();
+    }
+});
+JS);
+            $this->getSession()->wait(1500);
             $this->expect_no_problem($script);
         }
     }
