@@ -1181,7 +1181,7 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
-     * The stylesheet with the dark mode is built without a warning: Moodle ends the build on one where it shows them all.
+     * The stylesheet with the dark mode is built without a warning. The site for browser tests ends the build on the first one.
      */
     public function test_dark_stylesheet_is_built(): void {
         $this->resetAfterTest();
