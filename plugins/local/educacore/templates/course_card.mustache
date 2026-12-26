@@ -1,0 +1,69 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_educacore/course_card
+
+    A course card used by the course blocks of Educa.
+
+    Example context (json):
+    {
+        "name": "Course name",
+        "url": "https://example.org/course/view.php?id=2",
+        "image": "",
+        "description": "<p>Summary.</p>",
+        "price": "Free",
+        "enroltext": "Enrol",
+        "hover_text": "Preview course",
+        "hover_accent": "Top seller",
+        "teacher": "Ana Example",
+        "hasfacts": true,
+        "rating": "4.7 (12)",
+        "ratingtext": "Rated 4.7 out of 5 by 12 people",
+        "participants": "240 participants",
+        "activities": "18 activities"
+    }
+}}
+<article class="educa-course" data-educa-item>
+    {{#image}}
+        <a class="educa-course__media" href="{{url}}">
+            <img src="{{image}}" alt="" loading="lazy">
+            <span class="accesshide">{{{name}}}</span> {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#hover_accent}}<span class="educa-course__accent">{{{hover_accent}}}</span>{{/hover_accent}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#hover_text}}<span class="educa-course__hover">{{{hover_text}}}</span>{{/hover_text}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        </a>
+    {{/image}}
+    <div class="educa-course__body">
+        <h3 class="h5"><a href="{{url}}">{{{name}}}</a></h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#teacher}}<p class="educa-course__teacher">{{teacher}}</p>{{/teacher}}
+        {{#description}}<div class="educa-course__description">{{{description}}}</div>{{/description}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#hasfacts}}
+            <ul class="educa-course__facts list-unstyled">
+                {{#rating}}
+                    <li class="educa-course__rating">
+                        <span class="fa fa-star" aria-hidden="true"></span>
+                        <span aria-hidden="true">{{rating}}</span>
+                        <span class="accesshide">{{ratingtext}}</span>
+                    </li>
+                {{/rating}}
+                {{#participants}}<li><span class="fa fa-user" aria-hidden="true"></span> {{participants}}</li>{{/participants}}
+                {{#activities}}<li><span class="fa fa-book" aria-hidden="true"></span> {{activities}}</li>{{/activities}}
+            </ul>
+        {{/hasfacts}}
+        {{#price}}<span class="educa-course__price">{{{price}}}</span>{{/price}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#enroltext}}<a class="btn btn-primary btn-sm" href="{{url}}" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{enroltext}}}</a>{{/enroltext}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    </div>
+</article>

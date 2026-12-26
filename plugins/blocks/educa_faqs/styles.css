@@ -1,0 +1,24 @@
+.educa-faqs__panel {
+    background: var(--educa-color-panel-bg, var(--bs-body-bg, #fff));
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.educa-faqs__question {
+    cursor: pointer;
+    padding: 0.875rem 1rem;
+    font-weight: 600;
+    color: var(--educa-color-panel-title, inherit);
+}
+
+.educa-faqs__subtitle {
+    display: block;
+    font-weight: 400;
+    color: var(--educa-color-panel-subtitle, inherit);
+}
+
+.educa-faqs__answer {
+    padding: 0 1rem 1rem;
+    color: var(--educa-color-panel-body, inherit);
+}

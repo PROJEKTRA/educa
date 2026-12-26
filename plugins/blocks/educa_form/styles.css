@@ -1,0 +1,9 @@
+.educa-form__field {
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.educa-form__trap {
+    position: absolute;
+    left: -10000px;
+}

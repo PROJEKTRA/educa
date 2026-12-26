@@ -1,0 +1,10 @@
+.educa-pills__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+.educa-pills__item img {
+    width: 100%;
+    display: block;
+}

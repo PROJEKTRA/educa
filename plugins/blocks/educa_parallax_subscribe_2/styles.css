@@ -1,0 +1,30 @@
+.educa-subscribe {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: var(--educa-color-bg, transparent);
+}
+
+.educa-subscribe__title {
+    color: var(--educa-color-title, inherit);
+}
+
+.educa-subscribe__subtitle {
+    color: var(--educa-color-subtitle, inherit);
+}
+
+.educa-subscribe--parallax {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .educa-subscribe--parallax {
+        background-attachment: scroll;
+    }
+}
+
+.educa-subscribe__image {
+    max-width: 100%;
+    height: auto;
+}

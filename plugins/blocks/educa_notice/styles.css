@@ -1,0 +1,12 @@
+.educa-notice {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--educa-color-bg, transparent);
+}
+
+.educa-notice__text {
+    flex: 1;
+    margin: 0;
+}

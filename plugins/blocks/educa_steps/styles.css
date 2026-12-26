@@ -1,0 +1,17 @@
+.educa-steps__item {
+    text-align: center;
+    counter-increment: educa-step;
+}
+
+.educa-steps__item::before {
+    content: counter(educa-step);
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bs-primary, #0f6cbf);
+    color: #fff;
+    font-weight: 700;
+}

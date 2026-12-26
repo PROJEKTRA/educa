@@ -1,0 +1,14 @@
+.educa-services__item {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--bs-body-bg, #fff);
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.08);
+}
+
+.educa-services__icon {
+    font-size: 2rem;
+}
+
+.educa-services--wide .educa-grid {
+    grid-template-columns: 1fr;
+}

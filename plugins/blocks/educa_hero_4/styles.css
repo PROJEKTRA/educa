@@ -1,0 +1,31 @@
+.educa-hero-4__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+    color: var(--educa-color-features, inherit);
+}
+
+.educa-hero-4__cta {
+    margin-top: 1rem;
+}
+
+.educa-hero-4__image {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Chosen colours of the button win over those of the theme. */
+.educa-section.educa-hero-4.educa-hero-4--btn .btn-primary,
+.educa-section.educa-hero-4.educa-hero-4--btn .btn-primary:hover,
+.educa-section.educa-hero-4.educa-hero-4--btn .btn-primary:focus {
+    border-color: var(--educa-color-btn);
+    background: var(--educa-color-btn);
+    color: #fff;
+}
+
+.educa-section.educa-hero-4.educa-hero-4--btn-hover .btn-primary:hover,
+.educa-section.educa-hero-4.educa-hero-4--btn-hover .btn-primary:focus {
+    border-color: var(--educa-color-btn-hover);
+    background: var(--educa-color-btn-hover);
+    color: #fff;
+}

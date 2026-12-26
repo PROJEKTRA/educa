@@ -1,0 +1,13 @@
+.educa-partners__logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.educa-partners__logos img {
+    max-height: 4rem;
+    max-width: 100%;
+    width: auto;
+}

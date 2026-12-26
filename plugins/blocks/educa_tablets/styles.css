@@ -1,0 +1,64 @@
+.educa-tablets__tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.educa-tablets__tile {
+    display: block;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--educa-color, #f4f6f8);
+    color: var(--educa-color-body, inherit);
+    text-decoration: none;
+}
+
+.educa-tablets__tile:hover,
+.educa-tablets__tile:focus {
+    background: var(--educa-color-hover, var(--educa-color, #e8ecf0));
+    color: var(--educa-color-body-hover, var(--educa-color-body, inherit));
+}
+
+.educa-tablets__icon {
+    font-size: 2rem;
+    color: var(--educa-color-icon, inherit);
+}
+
+.educa-tablets__tile:hover .educa-tablets__icon {
+    color: var(--educa-color-icon-hover, var(--educa-color-icon, inherit));
+}
+
+.educa-tablets__title {
+    color: var(--educa-color-title, inherit);
+}
+
+.educa-tablets__tile:hover .educa-tablets__title {
+    color: var(--educa-color-title-hover, var(--educa-color-title, inherit));
+}
+
+.educa-tablets__image {
+    max-width: 100%;
+    height: auto;
+}
+
+/* The dark colour mode of Moodle 5.3: the light greys would swallow its light text. */
+[data-bs-theme="dark"] :not(.educa-own-colours) > .educa-tablets .educa-tablets__tile {
+    background: var(--educa-color, var(--bs-tertiary-bg, #2b3035));
+}
+
+[data-bs-theme="dark"] :not(.educa-own-colours) > .educa-tablets .educa-tablets__tile:hover,
+[data-bs-theme="dark"] :not(.educa-own-colours) > .educa-tablets .educa-tablets__tile:focus {
+    background: var(--educa-color-hover, var(--educa-color, var(--bs-secondary-bg, #343a40)));
+}
+
+/* The picture before the text. */
+.educa-tablets--left {
+    display: flex;
+    flex-direction: column;
+}
+
+.educa-tablets--left .educa-tablets__image {
+    order: -1;
+    align-self: center;
+    margin-bottom: 1.5rem;
+}

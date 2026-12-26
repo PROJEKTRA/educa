@@ -1,0 +1,316 @@
+// The design of Educa: tokens, text, sections and buttons. Blocks and pages build on the custom properties below.
+@font-face {
+    font-family: "Figtree";
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("[[font:theme|figtree-latin-ext.woff2]]") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4;
+}
+
+@font-face {
+    font-family: "Figtree";
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("[[font:theme|figtree-latin.woff2]]") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+$educa-glow: rgba($educa-accent, 0.9);
+
+// The settings may give both ends of the gradients.
+$educa-start: #000012 !default;
+$educa-end: mix($educa-start, $educa-brand-readable, 12%) !default;
+$educa-middle: mix($educa-start, $educa-end, 34%);
+
+:root,
+[data-bs-theme="light"],
+.educa-own-cards--light :is(.educa-course, .educa-faqs__panel) {
+    // The components of Moodle 5.3 bring a font of their own.
+    --mds-font-family-base: #{$font-family-sans-serif};
+    --bs-primary: #{$primary};
+    --bs-secondary-color: #56617a;
+    --educa-brand: #{$primary};
+    --educa-brand-deep: #{mix(#000012, $educa-brand-readable, 58%)};
+    --educa-on-brand: #{$educa-on-brand};
+    --educa-brand-text: #{$educa-brand-readable};
+    --educa-brand-soft: #{mix(#fff, $primary, 91%)};
+    --educa-accent: #{$educa-accent};
+    --educa-accent-deep: #{$educa-accent-deep};
+    --educa-on-accent: #{$educa-on-accent};
+    --educa-accent-soft: #{mix(#fff, $educa-accent, 68%)};
+    --educa-accent-ink: #{$educa-accent-deep};
+    --educa-ink: #050b1f;
+    --educa-ink-2: #11204a;
+    --educa-heading: #06122b;
+    --educa-text: #414c61;
+    --educa-line: #dde4ed;
+    --educa-mist: #{mix(#fff, $educa-accent, 86%)};
+    --educa-surface: #fff;
+    --educa-go: #0a6b60;
+    --educa-art: url("[[pix:theme|login]]");
+    --educa-radius: 0.875rem;
+    --educa-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --educa-lift: 0 1.75rem 3rem -1.5rem rgba(3, 9, 30, 0.42);
+    --educa-glow: radial-gradient(62rem 38rem at 100% 112%, #{$educa-glow}, transparent 74%);
+    --educa-hero-paint:
+        var(--educa-glow),
+        linear-gradient(108deg, #{rgba($educa-start, 0.95)}, #{rgba($educa-middle, 0.88)} 52%, #{rgba($educa-end, 0.8)});
+    --educa-panel:
+        radial-gradient(56rem 26rem at 100% 165%, #{$educa-glow}, transparent 72%),
+        linear-gradient(108deg, #{$educa-start}, #{$educa-middle} 58%, #{mix($educa-start, $educa-end, 14%)});
+    --educa-hero-solid: var(--educa-glow), linear-gradient(108deg, #{$educa-start}, #{$educa-middle} 52%, #{$educa-end});
+}
+
+[data-bs-theme="dark"],
+.educa-own-cards--dark :is(.educa-course, .educa-faqs__panel) {
+    --bs-body-bg: #0a1229;
+    --bs-body-bg-rgb: 10, 18, 41;
+    --bs-secondary-bg: #18254c;
+    // In its dark mode Moodle draws cards, dialogues and menus with this one.
+    --bs-white: #18254c;
+    --bs-tertiary-bg: #121d3e;
+    --bs-border-color: rgba(255, 255, 255, 0.17);
+    --bs-secondary-color: #a9b5c9;
+    --educa-accent-soft: #{rgba($educa-accent, 0.2)};
+    --educa-accent-ink: #{mix(#fff, $educa-accent, 30%)};
+    --educa-brand-text: #{mix(#fff, $primary, 52%)};
+    --educa-brand-soft: rgba(255, 255, 255, 0.09);
+    --educa-heading: #f3f7fd;
+    --educa-text: #c6d0e0;
+    --educa-line: rgba(255, 255, 255, 0.17);
+    --educa-mist: rgba(255, 255, 255, 0.05);
+    --educa-surface: #0f1a38;
+    --educa-go: #85ced1;
+    --educa-lift: 0 1.75rem 3rem -1.5rem #000;
+}
+
+// Links in running text are underlined: their colour alone is too close to that of the text. The rule is weak on purpose.
+:where(p, dd, .logininfo, .footer-section, .no-overflow, .text_to_html) a:where(:not(.btn, .nav-link, .aalink)),
+:where(.summary, .coursecat, .teachers, .customfields-container) a:where(:not(.btn, .nav-link, .aalink)) {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+// Headings in the content of Moodle have the colour of the titles. The rule is weak on purpose: coloured boxes keep their own.
+body:not(.educa-band) #page-header h1 {
+    color: var(--educa-heading);
+}
+
+:where(#region-main) {
+    h2,
+    h3,
+    h4 {
+        &:where(:not(.alert *, .educa-region *, [class*="bg-"] *, [class*="text-bg"] *)) {
+            color: var(--educa-heading);
+        }
+    }
+}
+
+// The words that were searched for are marked, as with a pen.
+#region-main span.highlight {
+    border-radius: 0.1875rem;
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+}
+
+// The chosen entries of a search field of Moodle: the ground is the second colour of the settings, the text was always dark.
+.badge.bg-secondary.text-dark {
+    /* stylelint-disable-next-line declaration-no-important */
+    color: var(--educa-on-accent) !important;
+}
+
+::selection {
+    background: var(--educa-accent);
+    color: var(--educa-on-accent);
+}
+
+h1,
+h2,
+h3,
+.h1,
+.h2,
+.h3 {
+    letter-spacing: -0.015em;
+}
+
+.btn {
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+// Regions. Full width regions let the backgrounds of the blocks reach the edges and keep their content in one column.
+.educa-region {
+    /* stylelint-disable-next-line length-zero-no-unit */
+    --educa-gutter: 0rem;
+    --educa-space: 2.5rem;
+    --educa-title: 1.75rem;
+}
+
+.educa-region--fullwidth-top,
+.educa-region--fullwidth-bottom {
+    --educa-gutter: max(1.25rem, calc((100% - 77.5rem) / 2));
+    --educa-space: clamp(3rem, 2rem + 3.4vw, 5rem);
+    --educa-title: clamp(1.875rem, 1.25rem + 2.2vw, 2.875rem);
+    padding: 0;
+
+    /* stylelint-disable declaration-no-important */
+    .block {
+        margin: 0 !important;
+        border-radius: 0;
+    }
+
+    .block > .card-body {
+        padding: 0 !important;
+    }
+
+    .block .card-text.content {
+        margin: 0 !important;
+    }
+
+    /* stylelint-enable declaration-no-important */
+    .block:not(.block_educa_a) > .card-body > .card-title {
+        padding: 1.5rem var(--educa-gutter) 0;
+    }
+    // Up to Moodle 5.0 the controls float beside the title and would touch the edge of the window.
+    .block > .card-body > .block-controls {
+        margin-inline-end: var(--educa-gutter);
+    }
+}
+
+.educa-region .block > .card-body > .d-flex:first-child {
+    padding-inline: 1rem;
+}
+
+// Sections: the frame of most blocks.
+.educa-section {
+    padding: var(--educa-space, 2.5rem) var(--educa-gutter, 0);
+    background: var(--educa-color-bg, transparent);
+}
+
+.educa-section__title {
+    max-width: 24ch;
+    margin: 0 auto;
+    font-size: var(--educa-title, 1.75rem);
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    text-align: center;
+    color: var(--educa-color-title, var(--educa-heading));
+}
+
+.educa-section__subtitle {
+    max-width: 56ch;
+    margin: 0.875rem auto 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--educa-color-subtitle, var(--educa-text));
+}
+
+.educa-section__title + *,
+.educa-section__subtitle + * {
+    margin-top: #{"clamp(1.75rem, 1rem + 2.5vw, 3.25rem)"};
+}
+
+.educa-section__title + .educa-section__subtitle {
+    margin-top: 0.875rem;
+}
+
+.educa-section > .h5:first-child {
+    margin-bottom: 1.25rem;
+}
+
+.educa-section h3 {
+    margin: 0;
+    color: var(--educa-heading);
+    font-weight: 800;
+    line-height: 1.28;
+}
+
+.educa-section p:last-child {
+    margin-bottom: 0;
+}
+
+.educa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(#{"min(16.5rem, 100%)"}, 1fr));
+    gap: 1.75rem;
+}
+
+.educa-courses__more,
+.educa-section > .mt-3.text-center {
+    padding-top: 1.25rem;
+    text-align: center;
+}
+
+// Buttons inside the blocks are larger than the buttons of the activities.
+.educa-section,
+.educa-hero,
+.educa-slider,
+.educa-parallax {
+    .btn:not(.btn-sm):not(.btn-link) {
+        padding: 0.8125rem 1.75rem;
+        font-weight: 800;
+    }
+}
+
+// Rows that scroll sideways. Browsers that know scroll buttons draw arrows; the others keep a slim scrollbar.
+// Up to three cards fill the row or stand in the middle of it; only more of them scroll.
+.educa-courses__track,
+.educa-blog__track,
+.educa-users__track,
+.educa-event__track,
+.educa-gallery_slider__track,
+.educa-tstmnls__track,
+.educa-parallax-testimonials__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(#{"min(18rem, 84%)"}, 23.5rem);
+    grid-template-columns: none;
+    justify-content: safe center;
+    gap: 1.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: -0.25rem;
+    padding: 0.25rem 0.25rem 1.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--educa-line) transparent;
+
+    &:where(:has(> :nth-child(3):last-child)) {
+        grid-auto-columns: minmax(#{"min(18rem, 84%)"}, 1fr);
+    }
+
+    > * {
+        scroll-snap-align: start;
+        min-width: 0;
+    }
+}
+
+// Icons of the blocks.
+.educa-features__icon,
+.educa-services__icon,
+.educa-categories__icon,
+.educa-boxes__icon,
+.educa-tablets__icon,
+.educa-dark__icon,
+.educa-parallax__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.125rem;
+    border-radius: 1.125rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background-color 0.3s, color 0.3s, transform 0.5s var(--educa-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .educa-region *,
+    .educa-footer *,
+    .navbar * {
+        transition: none;
+        animation: none;
+    }
+}

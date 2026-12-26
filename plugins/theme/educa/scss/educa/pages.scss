@@ -1,0 +1,1572 @@
+/* stylelint-disable declaration-no-important */
+
+// The pages of Moodle itself: login, course, catalogue, blog, profile and overview.
+// Login. One picture fills the window; the form stands on a sheet of its own. Moodle 5.2 changed the markup, both are covered.
+.pagelayout-login {
+    .navbar {
+        display: none;
+    }
+
+    #page-wrapper #page {
+        min-height: 100vh;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: var(--educa-ink) var(--educa-login-picture) center / cover no-repeat;
+    }
+
+    #page-content {
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    #region-main-box,
+    #region-main {
+        padding: 0;
+        margin: 0;
+    }
+
+    .login-wrapper {
+        min-height: 100vh;
+        align-items: stretch;
+        justify-content: flex-end;
+    }
+
+    #page-wrapper #page .login-layout-left {
+        background: none;
+
+        &::after {
+            content: none;
+        }
+    }
+
+    #page [role="main"] {
+        height: auto;
+    }
+
+    .login-layout-left-content {
+        margin: auto 0 0;
+        padding: 1.25rem 1.75rem;
+        border-radius: var(--educa-radius);
+        background: var(--educa-ink);
+        color: #fff;
+        font-size: 1.125rem;
+        text-align: start;
+
+        h1,
+        h2,
+        h3 {
+            color: inherit;
+            font-size: 1.75rem;
+            font-weight: 900;
+        }
+    }
+
+    .login-layout-right {
+        padding: 0;
+    }
+
+    .login-layout-right-content {
+        display: flex;
+        max-width: none;
+        margin: 0;
+    }
+
+    .login-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100% !important;
+        margin: 0;
+        padding: 3rem 1.5rem;
+        border-radius: 0;
+        background: var(--educa-surface);
+        box-shadow: none;
+    }
+
+    h1,
+    .login-heading {
+        color: var(--educa-heading);
+        font-size: #{"clamp(2rem, 1.6rem + 1.6vw, 2.75rem)"} !important;
+        font-weight: 900;
+        letter-spacing: -0.022em;
+        line-height: 1.1;
+    }
+
+    .form-label {
+        color: var(--educa-heading);
+        font-weight: 700;
+    }
+
+    .form-control {
+        min-height: 3.25rem;
+        border-radius: 0.75rem;
+        background-color: var(--educa-mist) !important;
+    }
+
+    .toggle-sensitive-btn {
+        border-radius: 0 0.75rem 0.75rem 0 !important;
+    }
+
+    .login-form-submit,
+    .login-form-submit .btn {
+        width: 100%;
+    }
+
+    .login-form-submit .btn {
+        padding: 0.8125rem;
+        font-weight: 800;
+    }
+
+    .login-identityprovider-btn {
+        min-height: 3rem;
+        border-radius: 50rem;
+    }
+
+    .login-divider {
+        border-color: var(--educa-line);
+    }
+}
+
+@media (min-width: 992px) {
+    .pagelayout-login .login-container {
+        padding-inline: #{"max(3rem, calc((50vw - 28rem) / 2))"};
+    }
+
+    .pagelayout-login .login-wrapper .login-container {
+        width: 50% !important;
+    }
+
+    .educa-login-left {
+        .login-wrapper {
+            justify-content: flex-start;
+        }
+
+        .login-layout-right {
+            order: -1;
+        }
+    }
+    // A card on the picture, in the middle or on the right.
+    .educa-login-center,
+    .educa-login-right {
+        #page-wrapper #page .login-layout-left {
+            display: none !important;
+        }
+
+        .login-layout-right {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+        // Moodle shows the instructions of the site in the panel on wide screens; without it those of the form are needed.
+        .loginform .d-lg-none {
+            display: block !important;
+        }
+
+        .login-wrapper,
+        .login-layout-right {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-layout-right-content {
+            width: auto;
+        }
+
+        .login-wrapper .login-container,
+        .login-container {
+            width: 33rem !important;
+            margin: 2rem;
+            padding: 3rem !important;
+            border-radius: 1.75rem;
+            box-shadow: 0 2.5rem 5rem -1.5rem rgba(3, 9, 30, 0.6);
+        }
+    }
+
+    .educa-login-right {
+        .login-wrapper,
+        .login-layout-right {
+            justify-content: flex-end;
+        }
+
+        .login-container {
+            margin-inline-end: 7vw !important;
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .pagelayout-login {
+        #region-main {
+            padding-top: 9rem;
+        }
+
+        .login-wrapper {
+            min-height: 0;
+        }
+
+        .login-container {
+            min-height: calc(100vh - 9rem);
+            justify-content: flex-start;
+            border-radius: 1.75rem 1.75rem 0 0;
+        }
+    }
+}
+
+// Title band: the top of the pages, from edge to edge although the content keeps its column.
+.educa-band {
+    // The menus at the sides move the content, but the band still starts at the edge of the window.
+    /* stylelint-disable-next-line length-zero-no-unit */
+    --educa-band-shift: 0rem;
+
+    // Not the page itself: beside an open drawer it is narrower than the window.
+    &,
+    #page-wrapper {
+        overflow-x: clip;
+    }
+
+    #page.drawers #topofscroll.main-inner {
+        margin-top: 0;
+        padding-top: 0;
+        background: none;
+    }
+
+    #page-header {
+        position: relative;
+        isolation: isolate;
+        max-width: none;
+        margin-bottom: 2rem;
+        padding: 1.75rem 0;
+        color: var(--educa-on-accent);
+        --bs-secondary-color: var(--educa-on-accent);
+
+        &::before,
+        &::after {
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            bottom: 0;
+            left: calc(50% - 50vw - var(--educa-band-shift));
+            width: 100vw;
+            content: "";
+        }
+
+        &::before {
+            left: calc(50% - 52vw - var(--educa-band-shift));
+            width: 104vw;
+            background: var(--educa-accent);
+        }
+
+        &::after {
+            left: auto;
+            right: calc(50% - 50vw + var(--educa-band-shift));
+            width: 38vw;
+            background: var(--educa-art) right 0 top 0 / auto 300%;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 85%);
+            mask-image: linear-gradient(90deg, transparent, #000 85%);
+            opacity: 0.9;
+        }
+
+        h1 {
+            max-width: 22ch;
+            margin: 0;
+            color: inherit;
+            font-weight: 900;
+            font-size: #{"clamp(1.625rem, 1.3rem + 1vw, 2.125rem)"};
+            line-height: 1.12;
+            letter-spacing: -0.022em;
+        }
+
+        .breadcrumb {
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .breadcrumb-item,
+        .breadcrumb-item a,
+        .breadcrumb-item::before {
+            color: inherit;
+        }
+    }
+
+    .page-context-header {
+        padding: 0;
+        margin: 0 !important;
+    }
+}
+
+@media (min-width: 992px) {
+    .educa-band:has(#page.show-drawer-left) {
+        --educa-band-shift: 7.6rem;
+    }
+
+    .educa-band:has(#page.show-drawer-right) {
+        --educa-band-shift: -8.5rem;
+    }
+
+    .educa-band:has(#page.show-drawer-left.show-drawer-right) {
+        --educa-band-shift: -0.9rem;
+    }
+}
+
+// The title band above full width blocks: its column is that of the content, without the room around it.
+// The body is named because Moodle 5.3 gives pages of limited width a margin of their own.
+body #page.drawers .main-inner.educa-title-first {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: none;
+
+    #page-header {
+        margin-bottom: 0;
+    }
+}
+
+// A front page that opens with full width blocks: the name of the site stays for screen readers, not as a lone line at the end.
+.pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) #page-header {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// The messages of Moodle stand above the full width blocks and as wide as the content.
+.educa-messages {
+    width: 100%;
+    padding: 1rem #{"max(1.25rem, calc((100% - 77.5rem) / 2))"};
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
+// When such a front page has nothing but its blocks, no empty room is left above the footer.
+.pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) {
+    /* stylelint-disable-next-line max-line-length */
+    #page.drawers #topofscroll.main-inner:not(:has([role="main"] > :not(#maincontent, br), #user-notifications > *, .secondary-navigation)) {
+        margin-block: 0;
+        padding-block: 0;
+
+        #page-content {
+            padding-bottom: 0 !important;
+        }
+
+        [role="main"] > br {
+            display: none;
+        }
+    }
+}
+
+// The tiles of the artwork are cut at their joints: two rows in the large band, one in the small one.
+.educa-band-small #page-header::after {
+    background-size: auto 600%;
+}
+
+// On a phone the title and the content share one margin.
+@media (max-width: 767.98px) {
+    #page.drawers #topofscroll.main-inner,
+    #page.drawers .main-inner.educa-title-first {
+        padding-inline: 1.25rem;
+    }
+
+    .educa-band #page-header > div {
+        padding-inline: 0;
+    }
+}
+
+@media (min-width: 768px) {
+    .educa-band #page-header > div {
+        padding-inline: 15px;
+    }
+}
+
+.educa-band-large #page-header {
+    padding: #{"clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem)"} 0;
+
+    h1 {
+        font-size: #{"clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem)"};
+    }
+}
+
+// With a picture the text is white on a dark layer.
+.educa-band-pictured #page-header {
+    color: #fff;
+    --bs-secondary-color: #d5deed;
+
+    &::before {
+        background: linear-gradient(90deg, rgba(5, 11, 31, 0.92), rgba(5, 11, 31, 0.55)), var(--educa-band-picture) center / cover;
+    }
+
+    &::after {
+        content: none;
+    }
+}
+
+.educa-band-pictured.educa-band-large #page-header {
+    padding-block: #{"clamp(3.5rem, 2rem + 5vw, 7rem)"};
+}
+
+// Course page 2: the picture stands on the right as a picture of its own.
+.educa-coursepage-2.educa-band-pictured #page-header {
+    color: var(--educa-on-accent);
+    --bs-secondary-color: var(--educa-on-accent);
+
+    &::before {
+        background: var(--educa-accent);
+    }
+
+    &::after {
+        width: 42vw;
+        background: var(--educa-band-picture) center / cover;
+        -webkit-mask-image: none;
+        mask-image: none;
+        clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+        opacity: 1;
+        content: "";
+    }
+}
+
+@media (min-width: 768px) {
+    .educa-coursepage-2.educa-band-pictured {
+        #page-header h1 {
+            max-width: calc(8vw + 24rem);
+        }
+
+        &:has(#page.show-drawer-left) #page-header h1 {
+            max-width: calc(8vw + 16rem);
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .educa-band #page-header::after {
+        width: 60vw;
+        opacity: 0.35;
+    }
+
+    .educa-coursepage-2.educa-band-pictured #page-header {
+        padding-top: calc(50vw + 1.5rem);
+
+        &::after {
+            top: 0;
+            right: calc(50% - 50vw);
+            bottom: auto;
+            width: 100vw;
+            height: 50vw;
+            clip-path: none;
+            opacity: 1;
+        }
+    }
+}
+
+// Pages with cards need more room than the reading width of Moodle.
+body:is(.path-blog, .pagelayout-coursecategory, .pagelayout-mypublic, .pagelayout-frontpage),
+body#page-course-search {
+    // 46 pixels are the padding of Moodle on both sides: the content starts below the logo.
+    #page.drawers #topofscroll,
+    #page.drawers .educa-title-first {
+        width: 100%;
+        max-width: calc(77.5rem + 46px);
+    }
+
+    .drawer.drawer-right,
+    .drawer.drawer-right.show {
+        left: auto !important;
+        right: 1rem;
+    }
+}
+
+// Blog. Every entry becomes one card: the boxes Moodle nests inside it are dissolved.
+.path-blog .blog_entry {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    padding: 1.75rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-surface);
+    color: var(--educa-text);
+    overflow: hidden;
+
+    .maincontent,
+    .maincontent > .content {
+        display: contents;
+    }
+
+    .side.options {
+        display: none;
+    }
+
+    > .header {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.875rem;
+        order: 2;
+        margin: 0 0 1rem;
+    }
+
+    > .header > * {
+        padding: 0;
+    }
+
+    .left.picture {
+        flex: none;
+        width: auto;
+        margin: 0;
+    }
+
+    .picture img,
+    .picture .userinitials {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .topic {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .subject {
+        font-size: 1.375rem;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+
+        a {
+            color: var(--educa-heading);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .author {
+        margin-top: 0.375rem;
+        font-size: 0.875rem;
+
+        a {
+            color: inherit;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+    }
+
+    .attachedimages {
+        order: 1;
+        margin: -1.75rem -1.75rem 1.5rem;
+
+        img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+    }
+
+    .no-overflow {
+        order: 3;
+    }
+
+    .tag_list,
+    .tags {
+        order: 4;
+        margin-top: 1rem;
+    }
+
+    .commands {
+        order: 5;
+        margin-top: auto;
+        padding-top: 1.25rem;
+        font-size: 0.9375rem;
+        font-weight: 700;
+
+        a {
+            color: var(--educa-brand-text);
+        }
+    }
+
+    .audience {
+        order: 6;
+        margin-top: 0.5rem;
+        padding: 0;
+        font-size: 0.8125rem;
+        text-align: start;
+    }
+
+    .maincontent .content > div:not([class]) {
+        order: 7;
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
+    }
+
+    .comment-ctrl,
+    .comment-link,
+    .mdl-left:has(.comment-link) {
+        order: 8;
+    }
+}
+
+.path-blog .addbloglink {
+    text-align: start;
+
+    a {
+        display: inline-block;
+        padding: 0.625rem 1.5rem;
+        border-radius: 2rem;
+        background: var(--educa-brand);
+        color: var(--educa-on-brand);
+        font-weight: 800;
+        text-decoration: none !important;
+
+        &:hover {
+            background: var(--educa-brand-deep);
+        }
+    }
+}
+
+.educa-blog-1,
+.educa-blog-2,
+.educa-blog-3,
+.educa-blog-4,
+.educa-blog-5,
+.educa-blog-6 {
+    #region-main [role="main"] {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(19rem, 100%)"}, 1fr));
+        gap: 1.75rem;
+
+        > :not(.blog_entry) {
+            grid-column: 1 / -1;
+            margin: 0;
+        }
+
+        > br {
+            display: none;
+        }
+    }
+    // An entry without a picture gets a part of the artwork, each a different one.
+    .blog_entry:not(:has(.attachedimages))::before {
+        order: 1;
+        flex: none;
+        margin: -1.75rem -1.75rem 1.5rem;
+        aspect-ratio: 16 / 9;
+        background: var(--educa-art) 0 0 / 60rem;
+        content: "";
+    }
+
+    .blog_entry:nth-of-type(3n + 1)::before {
+        background-position: -13.7rem -8.6rem !important;
+    }
+
+    .blog_entry:nth-of-type(3n + 2)::before {
+        background-position: -27.4rem -17.2rem !important;
+    }
+
+    .blog_entry .no-overflow .no-overflow,
+    .blog_entry .no-overflow:not(:has(.no-overflow)) {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+
+        &:focus-within {
+            display: block;
+        }
+    }
+}
+
+.educa-blog-2 {
+    #region-main [role="main"] {
+        grid-template-columns: repeat(auto-fill, minmax(#{"min(26rem, 100%)"}, 1fr));
+        gap: 2.25rem;
+    }
+
+    .blog_entry {
+        border: 0;
+        border-radius: 0;
+        background: none;
+        padding: 0;
+
+        .subject {
+            font-size: 1.75rem;
+            font-weight: 900;
+        }
+
+        .attachedimages {
+            margin: 0 0 1.5rem;
+
+            img {
+                aspect-ratio: 4 / 3;
+                border-radius: 1.5rem;
+            }
+        }
+
+        &:not(:has(.attachedimages))::before {
+            margin: 0 0 1.5rem;
+            aspect-ratio: 4 / 3;
+            border-radius: 1.5rem;
+        }
+    }
+}
+
+.educa-blog-4 {
+    #region-main [role="main"] {
+        grid-template-columns: minmax(0, 52rem);
+        justify-content: center;
+        gap: 3rem;
+    }
+
+    .blog_entry {
+        padding: 2.5rem;
+
+        .subject {
+            font-size: #{"clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)"};
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .attachedimages {
+            margin: -2.5rem -2.5rem 2rem;
+
+            img {
+                aspect-ratio: 21 / 9;
+            }
+        }
+
+        .no-overflow {
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        &:not(:has(.attachedimages))::before {
+            margin: -2.5rem -2.5rem 2rem;
+            aspect-ratio: 21 / 9;
+        }
+    }
+}
+
+.educa-blog-5 {
+    #region-main [role="main"] {
+        grid-template-columns: 1fr;
+        gap: 0;
+
+        > .addbloglink {
+            margin-block: 1rem 1.5rem;
+        }
+    }
+
+    .blog_entry {
+        padding: 1.5rem 0;
+        border-width: 0 0 1px;
+        border-radius: 0;
+        background: none;
+
+        .attachedimages {
+            display: none;
+        }
+
+        > .header {
+            margin-bottom: 0.5rem;
+        }
+
+        .no-overflow,
+        .commands,
+        .tag_list,
+        .audience {
+            margin-inline-start: 3.625rem;
+        }
+
+        .commands {
+            padding-top: 0.75rem;
+        }
+
+        &::before {
+            content: none !important;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .educa-blog-3 {
+        #region-main [role="main"] {
+            grid-template-columns: 1fr;
+        }
+
+        .blog_entry {
+            display: grid;
+            grid-template-columns: 38% 1fr;
+            grid-template-rows: auto auto auto 1fr;
+            column-gap: 2rem;
+            align-items: start;
+            min-height: 18rem;
+
+            > * {
+                grid-column: 2;
+            }
+
+            .no-overflow,
+            .tag_list,
+            .commands,
+            .audience {
+                grid-column: 2;
+            }
+
+            .attachedimages,
+            &:not(:has(.attachedimages))::before {
+                grid-column: 1;
+                grid-row: 1 / span 8;
+                align-self: stretch;
+                aspect-ratio: auto;
+                height: calc(100% + 3.5rem);
+                margin: -1.75rem 0 -1.75rem -1.75rem;
+            }
+
+            .attachedimages img {
+                height: 100%;
+                aspect-ratio: auto;
+            }
+        }
+    }
+
+    .educa-blog-6 .blog_entry:first-of-type,
+    .educa-blog-6 .addbloglink + .blog_entry {
+        grid-column: 1 / -1;
+        padding: 3rem;
+        justify-content: flex-end;
+        min-height: 30rem;
+        background: var(--educa-ink);
+        color: #dfe7f5;
+        isolation: isolate;
+        position: relative;
+
+        .subject {
+            font-size: #{"clamp(2rem, 1.4rem + 2.4vw, 3.25rem)"};
+            font-weight: 900;
+            line-height: 1.08;
+            max-width: 24ch;
+
+            a {
+                color: #fff;
+            }
+        }
+
+        .commands {
+            margin-top: 0;
+
+            a {
+                color: var(--educa-accent);
+            }
+        }
+
+        .attachedimages,
+        &:not(:has(.attachedimages))::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            margin: 0;
+            aspect-ratio: auto;
+        }
+
+        .attachedimages img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+        }
+
+        &::after {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(rgba(5, 11, 31, 0.35), rgba(5, 11, 31, 0.94));
+            content: "";
+        }
+    }
+}
+
+.educa-blog-single .blog_entry {
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 2.5rem;
+
+    .subject {
+        font-size: #{"clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)"};
+        font-weight: 900;
+        line-height: 1.1;
+    }
+
+    .attachedimages {
+        margin: -2.5rem -2.5rem 2rem;
+
+        img {
+            aspect-ratio: auto;
+            max-height: 34rem;
+        }
+    }
+
+    .no-overflow {
+        font-size: 1.125rem;
+        line-height: 1.75;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .path-blog .blog_entry {
+        padding: 1.25rem !important;
+
+        .attachedimages,
+        &:not(:has(.attachedimages))::before {
+            margin: -1.25rem -1.25rem 1.25rem !important;
+        }
+    }
+
+    .educa-blog-2,
+    .educa-blog-5 {
+        .blog_entry {
+            padding-inline: 0 !important;
+        }
+    }
+
+    .educa-blog-2 .blog_entry {
+        .attachedimages,
+        &:not(:has(.attachedimages))::before {
+            margin: 0 0 1.25rem !important;
+        }
+    }
+}
+
+// Catalogue, search and the course lists of the front page.
+.courses:is(.category-browse, .frontpage-course-list-all, .frontpage-course-list-enrolled, .course-search-result),
+.course_category_tree .courses {
+    .coursebox {
+        margin: 0 0 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+        transition: box-shadow 0.45s var(--educa-ease);
+
+        &:hover {
+            box-shadow: var(--educa-lift);
+        }
+
+        > .info {
+            gap: 0.5rem;
+        }
+
+        .coursename {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.3;
+
+            a {
+                color: var(--educa-heading);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .content > .d-flex {
+            gap: 1.5rem;
+        }
+
+        .summary,
+        .teachers,
+        .coursecat,
+        .customfields-container {
+            margin: 0.625rem 0 0;
+        }
+
+        .teachers {
+            padding: 0;
+            font-size: 0.9375rem;
+        }
+
+        .coursecat {
+            font-size: 0.875rem;
+        }
+
+        .courseimage {
+            flex: none;
+            margin: 0.75rem 0 0;
+        }
+
+        .courseimage img {
+            width: 13rem;
+            max-width: none;
+            max-height: none;
+            aspect-ratio: 16 / 10;
+            border-radius: 0.625rem;
+            object-fit: cover;
+        }
+    }
+}
+
+.course_category_tree + .courses {
+    margin-top: 2rem;
+}
+
+.course_category_tree {
+    .category > .info > .categoryname {
+        margin: 0;
+        padding: 0.75rem 0 0.75rem 1.75rem;
+        font-size: 1.25rem;
+        font-weight: 800;
+
+        a {
+            color: var(--educa-heading);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .numberofcourse {
+        font-weight: 400;
+    }
+
+    .content .category {
+        border-top: 1px solid var(--educa-line);
+    }
+}
+
+// The menus at the sides: a light card with the same edge as the other cards.
+.drawer.drawer-left,
+.drawer.drawer-right {
+    background: var(--educa-surface);
+}
+
+.pagelayout-standard,
+.limitedwidth,
+.pagelayout-mydashboard {
+    .drawer.drawer-left.show,
+    .drawer.drawer-right.show {
+        box-shadow: var(--educa-lift);
+    }
+}
+
+.courseindex {
+    .courseindex-section-title {
+        font-weight: 800;
+    }
+
+    .courseindex-item {
+        border-radius: 0.625rem;
+    }
+}
+
+// Course page. Sections and activities; the three styles differ in how they are set.
+.course-content {
+    .course-section {
+        margin-top: 1.5rem;
+    }
+
+    .sectionname a {
+        color: var(--educa-heading);
+        font-size: 1.375rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+    }
+
+    .section-item {
+        border-color: var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+    }
+
+    .course-section-header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .section-item .course-content-item-content .section-content-inner {
+        padding: 0 1.25rem 1.25rem;
+        border-top: 0;
+        background: none;
+
+        &:not(:has(.activity, .section-summary-activities, .cm_action_bar, button)) {
+            padding: 0;
+        }
+    }
+
+    .activity-item {
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--educa-line);
+        border-radius: 0.875rem;
+        background: var(--educa-color-card, var(--bs-body-bg));
+        transition: border-color 0.3s, box-shadow 0.45s var(--educa-ease);
+
+        &:hover:not(:has(.delegated-section)) {
+            border-color: var(--educa-accent);
+            background: var(--educa-surface);
+            box-shadow: var(--educa-lift);
+        }
+    }
+
+    .activity:not(:last-child) {
+        margin-bottom: 0.75rem;
+    }
+
+    .activityname a,
+    .instancename {
+        color: var(--educa-heading);
+        font-weight: 700;
+    }
+}
+
+body:not(.editing).educa-coursepage-2 .course-content {
+    .course-section {
+        margin-top: 3rem;
+    }
+
+    .section-item {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .course-section-header {
+        padding: 0 0 1rem;
+    }
+
+    .sectionname a {
+        font-size: 1.75rem;
+        font-weight: 900;
+    }
+
+    .section-item .course-content-item-content .section-content-inner {
+        padding: 0;
+
+        > ul {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(#{"min(17rem, 100%)"}, 1fr));
+            gap: 1rem;
+        }
+    }
+
+    .activity.activity {
+        display: grid;
+        margin: 0;
+    }
+
+    .activity-item {
+        padding: 1.5rem;
+        background: var(--educa-surface);
+    }
+}
+
+body:not(.editing).educa-coursepage-3 .course-content {
+    .course-section {
+        margin-top: 0;
+        border-bottom: 1px solid var(--educa-line);
+    }
+
+    .section-item {
+        border: 0;
+        border-radius: 0;
+        background: none;
+    }
+
+    .course-section-header {
+        padding: 1.25rem 0;
+    }
+
+    .sectionname a {
+        font-size: 1.25rem;
+    }
+
+    .section-item .course-content-item-content .section-content-inner {
+        padding: 0 0 1.25rem;
+    }
+
+    .activity.activity {
+        margin: 0;
+    }
+
+    .activity-item {
+        padding: 0.75rem 0.75rem;
+        border-width: 1px 0 0;
+        border-radius: 0;
+        background: none;
+
+        &:hover:not(:has(.delegated-section)) {
+            border-color: var(--educa-line);
+            background: var(--educa-mist);
+            box-shadow: none;
+        }
+    }
+}
+
+// Activities: tables and summaries as calm cards.
+.pagelayout-incourse {
+    .submissionsummarytable,
+    .quizattemptsummary,
+    .quizreviewsummary {
+        overflow: hidden;
+        border-color: var(--educa-line);
+        border-radius: var(--educa-radius);
+    }
+
+    .submissionsummarytable {
+        padding: 0 !important;
+        border: 1px solid var(--educa-line);
+
+        .generaltable {
+            margin: 0;
+
+            th,
+            td {
+                padding: 1rem 1.25rem;
+                border-width: 0 0 1px;
+            }
+
+            tr:last-child > * {
+                border-bottom: 0;
+            }
+        }
+    }
+
+    .activity-description,
+    .activity-information {
+        font-size: 1.0625rem;
+    }
+
+    .discussion-list {
+        th,
+        td {
+            padding-block: 1rem;
+        }
+    }
+
+    .forumpost,
+    .forum-post-container .forum-post-core {
+        border-radius: var(--educa-radius);
+    }
+}
+
+// The introduction stands at the edge of the content, not in the middle of a wide page.
+.path-mod #page.drawers .activity-header {
+    margin-inline: 0 !important;
+}
+
+// Moodle addresses the lists of the front page with an id and gives their cards too little room.
+#page :is(#frontpage-available-course-list, #frontpage-course-list) .coursebox {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    border-color: var(--educa-line);
+    border-radius: var(--educa-radius);
+}
+
+#page .simplesearchform.mform {
+    padding-inline: 0;
+}
+
+// Titles of lists keep their distance from the field above and the cards below.
+#page-course-search #region-main h2 {
+    margin-block: 1.75rem 1rem;
+}
+
+#frontpage-available-course-list > h2,
+#frontpage-course-list > h2,
+#page-enrol-index #region-main h2 {
+    margin-bottom: 1rem;
+}
+
+// A row of actions starts where the content starts. Rows of columns bring a margin of their own.
+#region-main .tertiary-navigation.container-fluid:not(.full-width-bottom-border):not(:has(> .row)) {
+    padding-inline: 0;
+}
+
+// Enrolment: the course as one large card.
+#page-enrol-index .generalbox.info {
+    padding: 0 !important;
+
+    .coursebox {
+        padding: 1.75rem;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+
+        .coursename {
+            margin: 0 0 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+
+            a {
+                color: var(--educa-heading);
+                text-decoration: none;
+            }
+        }
+
+        .summary {
+            margin: 0;
+            font-size: 1.0625rem;
+        }
+    }
+}
+
+#page-enrol-index {
+    .courseimage {
+        flex: 0 0 auto;
+        margin: 0 1.5rem 0 0;
+
+        img {
+            width: 18rem;
+            max-width: 100%;
+            max-height: none;
+            aspect-ratio: 16 / 10;
+            border-radius: 0.875rem;
+            object-fit: cover;
+        }
+    }
+
+    .continuebutton {
+        text-align: start;
+    }
+}
+
+@media (max-width: 767.98px) {
+    #page-enrol-index .coursebox .content > .d-flex {
+        flex-direction: column;
+    }
+
+    #page-enrol-index .courseimage {
+        margin: 0 0 1.25rem;
+
+        img {
+            width: 100%;
+        }
+    }
+}
+
+// Profile.
+.userprofile {
+    > .description {
+        max-width: 46rem;
+        margin: 0 0 2rem;
+        font-size: 1.1875rem;
+        line-height: 1.6;
+    }
+
+    .profile_tree {
+        column-gap: 1.75rem;
+    }
+
+    .node_category.card {
+        margin-bottom: 1.75rem !important;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+
+        .card-body {
+            padding: 1.75rem;
+        }
+
+        h3.lead {
+            margin-bottom: 1rem;
+            color: var(--educa-heading);
+            font-size: 1.3125rem;
+            font-weight: 800;
+        }
+
+        dt {
+            font-size: 0.875rem;
+        }
+
+        dd {
+            margin-bottom: 0.75rem;
+            color: var(--educa-heading);
+        }
+
+        li {
+            margin-top: 0.5rem;
+        }
+    }
+}
+
+.pagelayout-mypublic #page-header {
+    .page-header-image img,
+    .page-header-image .userinitials {
+        border: 0.25rem solid #fff;
+    }
+}
+
+// Text and buttons in the title band follow its colours.
+.educa-band #page-header {
+    .btn:not([class*="btn-secondary"]),
+    .header-button-group a {
+        color: inherit;
+    }
+
+    .btn-secondary {
+        border-color: transparent;
+        background: var(--educa-surface);
+        color: var(--educa-heading);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .userprofile .profile_tree {
+        column-count: 1;
+    }
+}
+
+// Dashboard and course overview.
+.pagelayout-mydashboard,
+.pagelayout-mycourses {
+    .block.card {
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+
+        > .card-body {
+            padding: 1.5rem !important;
+        }
+
+        .card-title {
+            color: var(--educa-heading);
+            font-size: 1.3125rem;
+            font-weight: 800;
+        }
+    }
+
+    .course-card,
+    .dashboard-card {
+        overflow: hidden;
+        border: 1px solid var(--educa-line);
+        border-radius: var(--educa-radius);
+        background: var(--educa-surface);
+        transition: transform 0.45s var(--educa-ease), box-shadow 0.45s var(--educa-ease);
+
+        &:hover {
+            transform: translateY(-0.25rem);
+            box-shadow: var(--educa-lift);
+        }
+
+        .card-img-top {
+            height: auto;
+            aspect-ratio: 16 / 10;
+        }
+
+        .card-footer {
+            background: none;
+        }
+
+        .coursename {
+            color: var(--educa-heading);
+            font-size: 1.0625rem;
+            font-weight: 800;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .progress {
+        height: 0.5rem;
+        border-radius: 1rem;
+        background: var(--educa-mist);
+
+        .progress-bar {
+            background: var(--educa-accent-deep);
+        }
+    }
+}
+
+// Facts of the settings on the cards of the catalogue.
+.educa-cardfacts {
+    order: 5;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--educa-line);
+}
+
+.educa-cardfacts__price {
+    margin-inline-start: auto;
+    color: var(--educa-go);
+    font-size: 1.125rem;
+    font-weight: 900;
+}
+
+// The tiles of the dashboard.
+.educa-tiles.container-fluid {
+    width: auto;
+    margin: 0 calc(var(--bs-gutter-x, 30px) * -0.5) 1.5rem;
+    padding-inline: 0;
+}
+
+// Moodle keeps its content 15 pixels from the edge on wider screens.
+@media (min-width: 768px) {
+    .educa-tiles.container-fluid {
+        margin-inline: calc(15px - var(--bs-gutter-x, 30px) * 0.5);
+    }
+}
+
+.educa-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 9rem;
+    padding: 1.375rem 1.5rem;
+    border: 1px solid var(--educa-line);
+    border-radius: var(--educa-radius);
+    background: var(--educa-tile, var(--educa-surface));
+    color: var(--educa-tile-text, var(--educa-text));
+    text-decoration: none;
+
+    .h5 {
+        margin: 0;
+        color: var(--educa-tile-text, var(--educa-heading));
+        font-weight: 800;
+    }
+
+    .d-block + .d-block {
+        margin-top: 0.25rem;
+    }
+}
+
+a.educa-tile {
+    transition: transform 0.35s var(--educa-ease), box-shadow 0.35s var(--educa-ease);
+
+    &:hover,
+    &:focus {
+        box-shadow: var(--educa-lift);
+        color: var(--educa-tile-text, var(--educa-text));
+        transform: translateY(-3px);
+    }
+}
+
+.educa-tile__icon {
+    margin-bottom: auto;
+    padding-bottom: 1rem;
+    color: var(--educa-tile-text, var(--educa-accent-ink));
+    font-size: 1.75rem;
+}
+
+// An activity without anything that distracts. A header with a row for the menu keeps it, the row would stand empty.
+.educa-quiet {
+    .educa-contacts--header {
+        display: none !important;
+    }
+
+    &:not(.educa-bar-row) .primary-navigation,
+    &:not(.educa-bar-row) .educa-tools {
+        display: none !important;
+    }
+}

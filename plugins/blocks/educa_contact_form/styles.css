@@ -1,0 +1,65 @@
+.educa-contact {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: var(--educa-color-bg, transparent);
+}
+
+.educa-contact__title {
+    color: var(--educa-color-title, inherit);
+}
+
+/* The place of the map: a note and a button first, the map itself only after the visitor asks for it. */
+.educa-contact__map {
+    display: grid;
+    place-content: center;
+    place-items: center;
+    gap: 0.75rem;
+    min-height: 20rem;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: rgba(127, 127, 127, 0.12);
+    text-align: center;
+}
+
+.educa-contact__mapnote {
+    max-width: 28rem;
+    margin: 0;
+}
+
+/* The button keeps its colours in both colour modes, as everything in a block does. */
+.educa-contact__map .btn,
+.educa-contact__map .btn:hover,
+.educa-contact__map .btn:focus {
+    border-color: #111a2e;
+    background: #111a2e;
+    color: #fff;
+}
+
+.educa-contact__map--open {
+    display: block;
+    padding: 0;
+}
+
+.educa-contact__map iframe {
+    display: block;
+    width: 100%;
+    height: 24rem;
+    border: 0;
+}
+
+/* The title of a further way of contact stands above its text. */
+.educa-contact .educa-contact__way {
+    display: block;
+}
+
+/* The picture of the block stands before the form. */
+.educa-contact__picture {
+    display: block;
+    width: 100%;
+    max-width: 44rem;
+    height: auto;
+    margin: 1.5rem auto;
+    border-radius: 0.75rem;
+}

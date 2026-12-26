@@ -1,0 +1,50 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_course_grid_7/content
+
+    Featured courses 7 block. Based on the Edumy 4.0.4 block by Cocoon.
+
+    Context variables: see local_educacore\block\courses_block::template_data().
+
+    Example context (json):
+    {
+        "title": "Courses",
+        "cards": [],
+        "hascards": false,
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+{{#hascards}}
+<section class="educa-section educa-courses educa-courses--grid7 {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{^hasgroups}}
+    <div class="educa-grid">
+        {{#cards}}{{> local_educacore/course_card}}{{/cards}}
+    </div>
+    {{/hasgroups}}
+    {{#groups}}
+        {{#name}}<h3 class="educa-courses__group">{{{name}}}</h3>{{/name}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        <div class="educa-grid">
+            {{#cards}}{{> local_educacore/course_card}}{{/cards}}
+        </div>
+    {{/groups}}
+    {{#button_link}}{{#button_text}}<p class="educa-courses__more"><a class="btn btn-primary" href="{{button_link}}" {{#color_button}}style="background: {{color_button}}; border-color: {{color_button}};"{{/color_button}}>{{{button_text}}}</a></p>{{/button_text}}{{/button_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+</section>
+{{/hascards}}

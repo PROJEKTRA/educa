@@ -1,0 +1,46 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_action_panels/content
+
+    Action panels block. Based on the Edumy 4.0.4 block by Cocoon.
+
+    Context variables: see local_educacore\block\items_block::template_data().
+
+    Example context (json):
+    {
+        "title": "Title",
+        "items": [],
+        "hasitems": false,
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+<section class="educa-section educa-action_panels {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    <div class="educa-grid">
+        {{#panel_1_title}}<div class="educa-action_panels__panel educa-action_panels__panel--1" style="background: {{panel_1_color_bg}}; color: {{panel_1_color_body}};" data-educa-item>
+            <h3 style="color: {{panel_1_color_title}};">{{{panel_1_title}}}</h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <p>{{{panel_1_text}}}</p> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#panel_1_button_url}}{{#panel_1_button_text}}<a class="btn" href="{{panel_1_button_url}}" {{{panel_1_button_target}}}>{{{panel_1_button_text}}}</a>{{/panel_1_button_text}}{{/panel_1_button_url}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        </div>{{/panel_1_title}}
+        {{#panel_2_title}}<div class="educa-action_panels__panel educa-action_panels__panel--2" style="background: {{panel_2_color_bg}}; color: {{panel_2_color_body}};" data-educa-item>
+            <h3 style="color: {{panel_2_color_title}};">{{{panel_2_title}}}</h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            <p>{{{panel_2_text}}}</p> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            {{#panel_2_button_url}}{{#panel_2_button_text}}<a class="btn" href="{{panel_2_button_url}}" {{{panel_2_button_target}}}>{{{panel_2_button_text}}}</a>{{/panel_2_button_text}}{{/panel_2_button_url}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        </div>{{/panel_2_title}}
+    </div>
+</section>

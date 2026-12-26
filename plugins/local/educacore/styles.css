@@ -1,0 +1,176 @@
+/* The icons drawn for Educa. Each is a picture used as a mask, so it takes the colour of the text like a font icon.
+   A line drawing reads smaller than a filled glyph of the same size, so it is drawn a little larger. */
+.educa-icon {
+    display: inline-block;
+    line-height: 1;
+}
+
+.educa-icon::before {
+    content: "";
+    display: inline-block;
+    width: 1.625em;
+    height: 1.625em;
+    vertical-align: -0.4em;
+    background: currentColor;
+    mask: var(--educa-icon) center / contain no-repeat;
+}
+
+.educa-icon-apple {
+    --educa-icon: url([[pix:local_educacore|icons/apple]]);
+}
+
+.educa-icon-bell {
+    --educa-icon: url([[pix:local_educacore|icons/bell]]);
+}
+
+.educa-icon-book {
+    --educa-icon: url([[pix:local_educacore|icons/book]]);
+}
+
+.educa-icon-calendar {
+    --educa-icon: url([[pix:local_educacore|icons/calendar]]);
+}
+
+.educa-icon-camera {
+    --educa-icon: url([[pix:local_educacore|icons/camera]]);
+}
+
+.educa-icon-cap {
+    --educa-icon: url([[pix:local_educacore|icons/cap]]);
+}
+
+.educa-icon-certificate {
+    --educa-icon: url([[pix:local_educacore|icons/certificate]]);
+}
+
+.educa-icon-chart {
+    --educa-icon: url([[pix:local_educacore|icons/chart]]);
+}
+
+.educa-icon-chat {
+    --educa-icon: url([[pix:local_educacore|icons/chat]]);
+}
+
+.educa-icon-check {
+    --educa-icon: url([[pix:local_educacore|icons/check]]);
+}
+
+.educa-icon-clock {
+    --educa-icon: url([[pix:local_educacore|icons/clock]]);
+}
+
+.educa-icon-compass {
+    --educa-icon: url([[pix:local_educacore|icons/compass]]);
+}
+
+.educa-icon-drop {
+    --educa-icon: url([[pix:local_educacore|icons/drop]]);
+}
+
+.educa-icon-flag {
+    --educa-icon: url([[pix:local_educacore|icons/flag]]);
+}
+
+.educa-icon-flask {
+    --educa-icon: url([[pix:local_educacore|icons/flask]]);
+}
+
+.educa-icon-folder {
+    --educa-icon: url([[pix:local_educacore|icons/folder]]);
+}
+
+.educa-icon-gift {
+    --educa-icon: url([[pix:local_educacore|icons/gift]]);
+}
+
+.educa-icon-globe {
+    --educa-icon: url([[pix:local_educacore|icons/globe]]);
+}
+
+.educa-icon-headphones {
+    --educa-icon: url([[pix:local_educacore|icons/headphones]]);
+}
+
+.educa-icon-heart {
+    --educa-icon: url([[pix:local_educacore|icons/heart]]);
+}
+
+.educa-icon-home {
+    --educa-icon: url([[pix:local_educacore|icons/home]]);
+}
+
+.educa-icon-laptop {
+    --educa-icon: url([[pix:local_educacore|icons/laptop]]);
+}
+
+.educa-icon-leaf {
+    --educa-icon: url([[pix:local_educacore|icons/leaf]]);
+}
+
+.educa-icon-lightbulb {
+    --educa-icon: url([[pix:local_educacore|icons/lightbulb]]);
+}
+
+.educa-icon-mail {
+    --educa-icon: url([[pix:local_educacore|icons/mail]]);
+}
+
+.educa-icon-map-pin {
+    --educa-icon: url([[pix:local_educacore|icons/map-pin]]);
+}
+
+.educa-icon-music {
+    --educa-icon: url([[pix:local_educacore|icons/music]]);
+}
+
+.educa-icon-open-book {
+    --educa-icon: url([[pix:local_educacore|icons/open-book]]);
+}
+
+.educa-icon-pencil {
+    --educa-icon: url([[pix:local_educacore|icons/pencil]]);
+}
+
+.educa-icon-people {
+    --educa-icon: url([[pix:local_educacore|icons/people]]);
+}
+
+.educa-icon-person {
+    --educa-icon: url([[pix:local_educacore|icons/person]]);
+}
+
+.educa-icon-phone {
+    --educa-icon: url([[pix:local_educacore|icons/phone]]);
+}
+
+.educa-icon-play {
+    --educa-icon: url([[pix:local_educacore|icons/play]]);
+}
+
+.educa-icon-search {
+    --educa-icon: url([[pix:local_educacore|icons/search]]);
+}
+
+.educa-icon-shield {
+    --educa-icon: url([[pix:local_educacore|icons/shield]]);
+}
+
+.educa-icon-star {
+    --educa-icon: url([[pix:local_educacore|icons/star]]);
+}
+
+.educa-icon-sun {
+    --educa-icon: url([[pix:local_educacore|icons/sun]]);
+}
+
+.educa-icon-target {
+    --educa-icon: url([[pix:local_educacore|icons/target]]);
+}
+
+.educa-icon-trophy {
+    --educa-icon: url([[pix:local_educacore|icons/trophy]]);
+}
+
+.educa-icon-video {
+    --educa-icon: url([[pix:local_educacore|icons/video]]);
+}

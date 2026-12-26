@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<libraries>
+    <library>
+        <location>fonts/atkinson-hyperlegible-next-latin.woff2</location>
+        <name>Atkinson Hyperlegible Next</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/atkinson-hyperlegible-next</repository>
+        <copyrights>
+            <copyright>2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/dm-sans-latin.woff2</location>
+        <name>DM Sans</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/dm-fonts</repository>
+        <copyrights>
+            <copyright>2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/dosis-latin.woff2</location>
+        <name>Dosis</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/dosis-vf</repository>
+        <copyrights>
+            <copyright>2011 The Dosis Project Authors (https://github.com/googlefonts/dosis-vf)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/figtree-latin.woff2</location>
+        <name>Figtree</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/erikdkennedy/figtree</repository>
+        <copyrights>
+            <copyright>2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/inter-latin.woff2</location>
+        <name>Inter</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.2</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/rsms/inter</repository>
+        <copyrights>
+            <copyright>2016 The Inter Project Authors (https://github.com/rsms/inter)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/lato-latin-400.woff2</location>
+        <name>Lato</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/google/fonts</repository>
+        <copyrights>
+            <copyright>2010-2011 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato".</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/lato-latin-ext-400.woff2</location>
+        <name>Lato 2</name>
+        <description>Letters the older Lato does not have, such as those of Bosnian, as complete WOFF2 files (from lato-font 3.0.0).</description>
+        <version>2.015</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://www.latofonts.com</repository>
+        <copyrights>
+            <copyright>2011-2015 tyPoland Lukasz Dziedzic, with Reserved Font Name "Lato"</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/lexend-latin.woff2</location>
+        <name>Lexend</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/lexend</repository>
+        <copyrights>
+            <copyright>2019 The Lexend Project Authors (https://github.com/googlefonts/lexend)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/lora-latin.woff2</location>
+        <name>Lora</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/cyrealtype/Lora-Cyrillic</repository>
+        <copyrights>
+            <copyright>2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora"</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/manrope-latin.woff2</location>
+        <name>Manrope</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.2</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/manrope</repository>
+        <copyrights>
+            <copyright>2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/maven-pro-latin.woff2</location>
+        <name>Maven Pro</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/m4rc1e/mavenproFont</repository>
+        <copyrights>
+            <copyright>2011 The Maven Pro Project Authors (https://github.com/m4rc1e/mavenproFont), with Reserved Font Name "Maven Pro"</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/montserrat-latin.woff2</location>
+        <name>Montserrat</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/JulietaUla/Montserrat</repository>
+        <copyrights>
+            <copyright>2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/nunito-latin.woff2</location>
+        <name>Nunito</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>3.602</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/nunito</repository>
+        <copyrights>
+            <copyright>2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/onest-latin.woff2</location>
+        <name>Onest</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.2</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/simpals/onest</repository>
+        <copyrights>
+            <copyright>2021 The Onest Project Authors (https://github.com/simpals/onest)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/open-sans-latin.woff2</location>
+        <name>Open Sans</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/opensans</repository>
+        <copyrights>
+            <copyright>2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/oxygen-latin-400.woff2</location>
+        <name>Oxygen</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/google/fonts</repository>
+        <copyrights>
+            <copyright>2012, Vernon Adams (vern@newtypography.co.uk), with Reserved Font Names 'Oxygen'</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/playfair-display-latin.woff2</location>
+        <name>Playfair Display</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/clauseggers/Playfair-Display</repository>
+        <copyrights>
+            <copyright>2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/plus-jakarta-sans-latin.woff2</location>
+        <name>Plus Jakarta Sans</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/tokotype/PlusJakartaSans</repository>
+        <copyrights>
+            <copyright>2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/poppins-latin-400.woff2</location>
+        <name>Poppins</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/itfoundry/Poppins</repository>
+        <copyrights>
+            <copyright>2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/raleway-latin.woff2</location>
+        <name>Raleway</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/google/fonts</repository>
+        <copyrights>
+            <copyright>2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway".</copyright>
+        </copyrights>
+    </library>
+    <library>
+        <location>fonts/roboto-latin.woff2</location>
+        <name>Roboto</name>
+        <description>Font for texts and headings, as WOFF2 files for Latin and extended Latin (from Fontsource).</description>
+        <version>5.3.1</version>
+        <license>OFL</license>
+        <licenseversion>1.1</licenseversion>
+        <repository>https://github.com/googlefonts/roboto-classic</repository>
+        <copyrights>
+            <copyright>2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)</copyright>
+        </copyrights>
+    </library>
+</libraries>

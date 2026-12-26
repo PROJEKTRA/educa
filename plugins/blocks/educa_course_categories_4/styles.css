@@ -1,0 +1,28 @@
+.educa-categories__card {
+    display: block;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--educa-color, var(--bs-body-bg, #fff));
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.08);
+}
+
+.educa-categories__card:hover,
+.educa-categories__card:focus {
+    background: var(--educa-color-bfbg-hover, var(--educa-color-hover, var(--educa-color, var(--bs-body-bg, #fff))));
+}
+
+.educa-categories__icon {
+    font-size: 2rem;
+}
+
+.educa-dark .educa-categories__card {
+    background: var(--educa-color, rgba(255, 255, 255, 0.06));
+}
+
+.educa-dark .educa-categories__card:hover,
+.educa-dark .educa-categories__card:focus {
+    color: inherit;
+    background: var(--educa-color-bfbg-hover, var(--educa-color-hover, var(--educa-color, rgba(255, 255, 255, 0.12))));
+}

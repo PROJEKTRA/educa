@@ -1,0 +1,9 @@
+.educa-timeline__item {
+    padding: 0 0 1.5rem 1.5rem;
+    border-left: 2px solid currentcolor;
+}
+
+.educa-timeline__item img {
+    max-width: 100%;
+    height: auto;
+}

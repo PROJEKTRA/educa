@@ -1,0 +1,65 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_educa_contact_form/content
+
+    Contact block. Based on the Edumy 4.0.4 block by Cocoon.
+
+    Context variables: see local_educacore\block\items_block::template_data().
+
+    Example context (json):
+    {
+        "title": "Title",
+        "items": [],
+        "hasitems": false,
+        "cssclass": "",
+        "inlinestyle": ""
+    }
+}}
+<section class="educa-section educa-contact {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+    {{#title}}<h2 class="educa-contact__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#subtitle}}<p>{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{#hasways}}
+    <ul class="educa-contact__ways list-unstyled">
+        {{#address}}
+            <li>
+                <span class="fa fa-map-marker" aria-hidden="true"></span>
+                <div>{{{address}}}{{#map_url}}<a href="{{map_url}}" rel="noopener noreferrer" target="_blank">{{#str}}showmap, block_educa_contact_form{{/str}}</a>{{/map_url}}</div> {{! Cleaned with format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            </li>
+        {{/address}}
+        {{#phone}}<li><span class="fa fa-phone" aria-hidden="true"></span>{{#phoneurl}}<a href="{{phoneurl}}">{{{phone}}}</a>{{/phoneurl}}{{^phoneurl}}{{{phone}}}{{/phoneurl}}</li>{{/phone}} {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#email}}<li><span class="fa fa-envelope" aria-hidden="true"></span>{{#emailurl}}<a href="{{emailurl}}">{{{email}}}</a>{{/emailurl}}{{^emailurl}}{{{email}}}{{/emailurl}}</li>{{/email}} {{! Cleaned with format_string in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        {{#items}}
+            <li>
+                {{#icon}}<span class="{{icon}}" aria-hidden="true"></span>{{/icon}}
+                <div>{{#title}}<strong class="educa-contact__way">{{{title}}}</strong>{{/title}}{{{body}}}</div> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            </li>
+        {{/items}}
+    </ul>
+    {{/hasways}}
+    {{#mapembed}}
+    <div class="educa-contact__map" data-educa-map="{{mapembed}}" data-educa-map-title="{{#str}}maptitle, block_educa_contact_form{{/str}}">
+        <p class="educa-contact__mapnote">{{#str}}mapnote, block_educa_contact_form{{/str}}</p>
+        <a class="btn" href="{{maplink}}" rel="noopener noreferrer" target="_blank">{{#str}}mapload, block_educa_contact_form{{/str}}</a>
+    </div>
+    {{/mapembed}}
+    {{#image}}<img class="educa-contact__picture" src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
+    {{#hasform}}{{#form}}{{> local_educacore/form }}{{/form}}{{/hasform}}
+    {{^hasform}}
+        {{#contacturl}}<a class="btn btn-primary" href="{{contacturl}}">{{#button_text}}{{{button_text}}}{{/button_text}}{{^button_text}}{{#str}}contactus, block_educa_contact_form{{/str}}{{/button_text}}</a>{{/contacturl}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{/hasform}}
+</section>

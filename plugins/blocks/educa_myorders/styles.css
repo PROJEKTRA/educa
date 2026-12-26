@@ -1,0 +1,75 @@
+.educa-orders {
+    width: 100%;
+}
+
+.educa-receipt {
+    max-width: 48rem;
+    margin: 2rem auto;
+}
+
+.educa-receipt__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.educa-receipt__head img {
+    display: block;
+    max-width: 14rem;
+    max-height: 4rem;
+    margin-bottom: 0.5rem;
+}
+
+.educa-receipt dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.educa-receipt dd {
+    margin: 0;
+}
+
+.educa-receipt td:last-child,
+.educa-receipt th:last-child {
+    text-align: end;
+    white-space: nowrap;
+}
+
+/* On paper: always dark text on white, also from the dark mode, and no empty second page. */
+@media print {
+    .educa-receipt__print {
+        display: none;
+    }
+
+    html:has(#page-blocks-educa_myorders-receipt) {
+        height: auto;
+        background: #fff;
+        color-scheme: light;
+    }
+
+    #page-blocks-educa_myorders-receipt,
+    #page-blocks-educa_myorders-receipt :has(.educa-receipt) {
+        height: auto;
+        min-height: 0;
+        margin-top: 0;
+        padding-top: 0;
+        background: #fff;
+    }
+
+    #page-blocks-educa_myorders-receipt .educa-receipt,
+    #page-blocks-educa_myorders-receipt .educa-receipt h1,
+    #page-blocks-educa_myorders-receipt .educa-receipt .table > :not(caption) > * > * {
+        border-color: #999;
+        background: none;
+        color: #000;
+    }
+
+    #page-blocks-educa_myorders-receipt .educa-receipt {
+        max-width: none;
+        margin: 0;
+    }
+}

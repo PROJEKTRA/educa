@@ -1,0 +1,11 @@
+.educa-price_tables__item {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+.educa-price_tables__price {
+    font-size: 2rem;
+    font-weight: 700;
+}

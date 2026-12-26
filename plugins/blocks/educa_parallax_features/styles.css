@@ -1,0 +1,29 @@
+.educa-parallax {
+    position: relative;
+    padding: 5rem 1rem;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--educa-color-title, #fff);
+    text-align: center;
+    background-color: var(--educa-color-bg, #0b1b2b);
+    box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .educa-parallax {
+        background-attachment: scroll;
+    }
+}
+.educa-parallax__icon {
+    font-size: 2rem;
+    color: var(--educa-color-icon, currentColor);
+}
+
+.educa-parallax__item:hover .educa-parallax__icon {
+    color: var(--educa-color-hover, var(--educa-color-icon, currentColor));
+}
+
+.educa-parallax h3 a {
+    color: inherit;
+}

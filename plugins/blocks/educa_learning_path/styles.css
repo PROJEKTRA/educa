@@ -1,0 +1,11 @@
+.educa-path__step {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.educa-path__number {
+    flex: none;
+    width: 2.5rem;
+    font-weight: 700;
+}

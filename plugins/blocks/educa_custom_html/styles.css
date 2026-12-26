@@ -1,0 +1,14 @@
+.educa-html--border,
+.educa-html--shadow {
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--bs-body-bg, #fff);
+}
+
+.educa-html--border {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.educa-html--shadow {
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.12);
+}
