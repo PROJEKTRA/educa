@@ -282,7 +282,6 @@
 
         // "Bulk actions" of the course editor: its blue is made for the ground of the page, not for that of the band.
         .bulkEnable {
-            /* stylelint-disable-next-line declaration-no-important */
             color: inherit !important;
         }
 
@@ -1059,7 +1058,6 @@ body#page-course-search {
 
 // Moodle 5.3 places an open menu beside the reading width of the content. Full width blocks reach further: there the
 // menus stay at the edges of the window, as in the versions before, and cover no block.
-/* stylelint-disable declaration-no-important */
 @media (min-width: 992px) {
     body:has(#page > :is(.educa-region--fullwidth-top, .educa-region--fullwidth-bottom)) {
         .drawer.drawer-left.show {
@@ -1072,7 +1070,6 @@ body#page-course-search {
         }
     }
 }
-/* stylelint-enable declaration-no-important */
 
 .pagelayout-standard,
 .limitedwidth,
