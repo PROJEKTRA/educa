@@ -153,9 +153,9 @@ jobs:
           artifact-name: sbom.spdx.json
           upload-release-assets: false
 
-  # CodeQL ist in privaten Repos nur mit GitHub Code Security nutzbar. Aktivieren über Variable ENABLE_CODEQL=true.
+  # CodeQL ist in öffentlichen Repos frei. In privaten nur mit GitHub Code Security, dort über Variable ENABLE_CODEQL=true.
   codeql:
-    if: inputs.tier == 'full' && vars.ENABLE_CODEQL == 'true'
+    if: inputs.tier == 'full' && (vars.ENABLE_CODEQL == 'true' || !github.event.repository.private)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -171,4 +171,13 @@ jobs:
           languages: ${{ vars.CODEQL_LANGUAGES || 'javascript-typescript' }}
           build-mode: none
           queries: security-extended
-      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      - id: analyze
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      # Die Analyse allein meldet Funde nur im Tab "Security"; hier sperren sie.
+      - name: Funde sperren
+        env:
+          SARIF: ${{ steps.analyze.outputs.sarif-output }}
+        run: |
+          count=$(cat "$SARIF"/*.sarif | jq -s '[.[].runs[].results[]] | length')
+          echo "CodeQL: $count Funde"
+          [ "$count" -eq 0 ]
