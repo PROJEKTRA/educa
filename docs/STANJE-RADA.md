@@ -77,13 +77,13 @@ Demo paket je isproban na drugoj lokalnoj stranici s drugom adresom (Moodle 4.5,
 Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promijenili.
 
 - Checkout sa starim brojevima mora prije sljedećeg commita uraditi `git fetch --prune` i postaviti grane na stanje s GitHuba, ili se klonirati iznova. Znak: `git status -sb` pokazuje granu oko 200 commita ispred i iza istovremeno.
-- Grana sa stare historije se ne pusha i ne spaja. Takva je `fix/local-review-findings`; njen rad je već u `main` preko `fix/local-review`.
+- Grana sa stare historije se ne pusha i ne spaja.
 
 ## Grane na GitHubu
 
-- Spojene u `main`, mogu se obrisati kad naručilac kaže: `feat/fork-foundation`, `ci/dast-und-codeql`, `docs/poredjenje-iste-postavke`, `fix/korisnicki-meni-na-telefonu`, `merge/uporedba-u-fork-foundation`.
-- `check/*` (šest grana): dokazi da testovi padaju bez popravke. Ne spajaju se.
-- `fix/local-review-findings`: stara historija, ne spajati.
+- `main` je jedina trajna grana. Uz nju postoje samo grane otvorenog rada iz tabele gore.
+- Spojene grane i grana sa stare historije (`fix/local-review-findings`) obrisane su 26. 12. 2026. na zahtjev naručioca; sav njihov sadržaj je u `main`. Grana pull requesta se briše čim je spojen.
+- `check/*` (šest grana): dokazi da testovi padaju bez popravke. Ne spajaju se i ostaju dok naručilac ne kaže drugačije.
 
 ## Otvorene odluke naručioca
 
@@ -94,7 +94,7 @@ Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promij
 5. Alat za prenos: postoji li prava Edumy stranica ili backup za probu?
 6. Prozor za prijavu s OAuth/SSO: je li neki pružalac planiran?
 7. ZAP protiv testnog servera: adresa za `STAGING_URL`.
-8. Brisanje spojenih grana i grane `fix/local-review-findings`.
+8. Grane `check/*`: zadržati kao dokaz ili obrisati?
 9. Prvo izdanje: kada i s kojim brojem.
 
 ## Šta svaki računar ima samo za sebe
