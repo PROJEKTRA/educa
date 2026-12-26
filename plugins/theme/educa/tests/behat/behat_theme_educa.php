@@ -1757,11 +1757,16 @@ return (function() {
     if (title && add && add.getBoundingClientRect().top - title.getBoundingClientRect().bottom < 8) {
         found.push('title of the blog touches the button');
     }
-    // The box of a comparison may scroll, but on a phone nobody would find the hidden columns.
+    // The box of a comparison may scroll, but on a phone nobody would find the hidden columns. The window of a browser
+    // does not get as narrow as a phone, so the box does.
     document.querySelectorAll('.educa-compare__scroll').forEach(function(box) {
+        if (window.innerWidth < 576) {
+            box.style.width = '280px';
+        }
         if (box.scrollWidth > box.clientWidth + 1) {
             found.push('comparison cut off: ' + box.scrollWidth + ' > ' + box.clientWidth);
         }
+        box.style.width = '';
     });
     document.querySelectorAll('.block img[src]').forEach(function(image) {
         // Ask the server: a picture that waits for scrolling, or is still on its way, says nothing by itself.

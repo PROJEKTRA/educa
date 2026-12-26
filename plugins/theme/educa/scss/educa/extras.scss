@@ -907,7 +907,8 @@
             border-top: 0;
         }
 
-        .btn {
+        // As specific as the rule for all buttons of a section, whose padding made the buttons overlap.
+        .btn:not(.btn-sm):not(.btn-link) {
             padding: 0.5rem 0.625rem;
             font-size: 0.875rem;
             white-space: normal;
