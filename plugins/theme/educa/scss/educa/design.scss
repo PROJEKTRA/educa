@@ -112,6 +112,11 @@ body:not(.educa-band) #page-header h1 {
     color: var(--educa-on-accent);
 }
 
+// The chosen entries of a search field of Moodle: the ground is the second colour of the settings, the text was always dark.
+.badge.bg-secondary.text-dark {
+    color: var(--educa-on-accent) !important;
+}
+
 ::selection {
     background: var(--educa-accent);
     color: var(--educa-on-accent);
