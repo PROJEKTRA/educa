@@ -31,9 +31,9 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 
 ## Stanje `main`
 
-- Sadrži: ovaj zapis, ogledni sadržaj (`cli/demo.php --content`), temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve" i profil, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 104).
+- Sadrži: ovaj zapis, ogledni sadržaj (dugmad u administraciji ili `cli/demo.php --content`), temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve", profil, stranice kursa i aktivnosti, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 107).
 - Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
-- Zadnja zelena puna matrica: run `51958810067`, na sadržaju koji je spojen pull requestom 4. Tačan commit i brojevi su u prvom redu QA izvještaja.
+- Zadnja zelena puna matrica: run `51958810067`, na sadržaju koji je spojen pull requestom 4. Tačan commit i brojevi su u prvom redu QA izvještaja. Pull requestovi 5, 7 i 8 su spojeni prije nego što je njihova puna matrica bila gotova; puna matrica na `main` (`e6ad515`) je pokrenuta 26. 12. 2026. i još traje.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
 
 ## Otvoreni rad
@@ -42,16 +42,16 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feat/demo-content-button` | dugmad u administraciji za postavljanje i uklanjanje oglednog sadržaja, bez komandne linije (stavka 1 iz reda rada) | `local/educacore/demo.php`, `local/educacore/lang/*/local_educacore.php`, `local/educacore/tests/behat/demo_content.feature`, `local/educacore/version.php` | urađeno, pull request otvoren; isprobano u Chromeu na lokalnom Moodleu 4.5 |
-| `feat/workspace-course-pages` | radni prostor i na stranicama kursa i aktivnosti, isključen dok se ne izabere | `theme/educa/config.php`, `lib.php`, `settings.php`, `version.php`, `scss/educa/extras.scss`, `scss/educa/pages.scss`, `lang/*/theme_educa.php`, `tests/theme_test.php`, `tests/behat/*` | pushano, puna matrica u toku; pull request otvara sesija koja radi |
+| `feat/dark-mode-all-versions` | tamni način i na Moodleu 4.5 do 5.2, izborno (stavka 2 iz reda rada) | `theme/educa` (`lib.php`, `settings.php`, `version.php`, `scss/educa/*`, `lang/*/theme_educa.php`, `templates` i `javascript` po potrebi, testovi) | u radu, pull request kao nacrt |
 
 ## Red rada (naručeno, još nije započeto)
 
 Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlovima i taj upis odmah pusha.
 
-1. Ogledni sadržaj bez komandne linije: u radu, vidi "Otvoreni rad". Poslije spajanja ponovo napraviti pakete u `dist/` iz `main`.
-2. **Tamni način na svim podržanim verzijama.** Danas postoji samo na Moodleu 5.3; naručeno je i za 4.5 do 5.2. Nova funkcija, mora biti izborna. Dira `theme/educa` (SCSS, `lib.php`, `settings.php`), zato tek kad `feat/workspace-course-pages` bude spojen.
+1. **Paketi iz `main`.** Ogledni sadržaj ima dugmad u administraciji i spojen je; pakete u `dist/` ponovo napraviti kad puna matrica na `main` bude zelena.
+2. Tamni način na svim podržanim verzijama: u radu, vidi "Otvoreni rad".
 3. **Lijeva regija za blokove.** Original ima regiju `left`, Educa je nema (ostalih pet ima). Čeka odluku naručioca.
+4. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
 
 ## Testna stranica naručioca (stanje 26. 12. 2026.)
 
