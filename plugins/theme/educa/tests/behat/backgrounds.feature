@@ -53,6 +53,24 @@ Feature: Text on the backgrounds chosen for Educa blocks
     Then the fields of the Educa form have a visible edge
     And the Educa page has no layout or accessibility defects
 
+  Scenario: A visitor sends a form and sees the answer without scrolling
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+      | forcelogin      | 0     |
+    And the front page shows an Educa newsletter form on the background "#f9fafc"
+    And I am on site homepage
+    When I set the field "Your email" to "visitor@example.com"
+    And I press "Send"
+    Then I should see "Thank you, your message was sent." in the ".educa-messages" "css_element"
+    And ".educa-messages" "css_element" should appear before ".educa-region--fullwidth-top" "css_element"
+    And the Educa page has no layout or accessibility defects
+    And I log in as "admin"
+    And I visit "/local/projektra_formbuilder/manage.php"
+    And I click on "Submissions" "link" in the "Newsletter" "table_row"
+    And I should see "visitor@example.com"
+
   Scenario: Heroes with a light title and no picture
     Given the following config values are set as admin:
       | theme           | educa |
