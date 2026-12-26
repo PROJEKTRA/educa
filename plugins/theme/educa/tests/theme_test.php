@@ -31,7 +31,7 @@ final class theme_test extends \advanced_testcase {
      */
     public function test_frontpage_regions(): void {
         $theme = \theme_config::load('educa');
-        $expected = ['side-pre', 'fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom'];
+        $expected = ['side-pre', 'fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'left'];
         $this->assertSame($expected, $theme->layouts['frontpage']['regions']);
         $this->assertSame('side-pre', $theme->layouts['frontpage']['defaultregion']);
         $this->assertArrayHasKey('login', $theme->layouts);
@@ -569,6 +569,12 @@ final class theme_test extends \advanced_testcase {
         $this->assertSame($page, theme_educa_insert_regions($page, '', '', '', true));
         $plain = '<div id="topofscroll"><div id="page-content"></div></div>';
         $this->assertSame('T' . $plain, theme_educa_insert_regions($plain, 'T', '', '', true));
+
+        // The left region is the first element inside the content, so it can stand beside the main region.
+        $page = '<div id="page-content" class="pb-3"><div id="region-main-box"></div></div>';
+        $expected = 'C<div id="page-content" class="pb-3">L<div id="region-main-box"></div></div>';
+        $this->assertSame($expected, theme_educa_insert_regions($page, '', '', 'C', false, 'L'));
+        $this->assertSame($page, theme_educa_insert_regions($page, '', '', '', false, ''));
     }
 
     /**

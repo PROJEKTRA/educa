@@ -37,6 +37,7 @@ $work = $quiet ? '' : theme_educa_work_html($PAGE);
 $fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom')
     . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
 $fullwidthbottom .= theme_educa_login_dialog_html($PAGE) . theme_educa_liveedit_html($PAGE);
+$left = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'left');
 $hero = theme_educa_opens_hero($fullwidthtop);
 $OUTPUT->educa_hero($hero);
 // Moodle shows its messages in the content, which would be far below the blocks.
@@ -48,5 +49,12 @@ $OUTPUT->educa_header_over($over && theme_educa_opens_dark($fullwidthtop));
 ob_start();
 require($CFG->dirroot . '/theme/boost/layout/drawers.php');
 $titlefirst = in_array('educa-band', theme_educa_page_classes($PAGE, $hero), true);
-$html = theme_educa_insert_regions(ob_get_clean(), $messages . $fullwidthtop, $fullwidthbottom, $tiles . $work, $titlefirst);
+$html = theme_educa_insert_regions(
+    ob_get_clean(),
+    $messages . $fullwidthtop,
+    $fullwidthbottom,
+    $tiles . $work,
+    $titlefirst,
+    $left
+);
 echo theme_educa_insert_header($html, theme_educa_strip_html($PAGE->theme), theme_educa_header_tools($PAGE->theme));

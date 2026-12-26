@@ -356,6 +356,7 @@ function theme_educa_messages_html($output): string {
  * @param string $bottom Region shown above the footer.
  * @param string $content Shown between the title band and the page content.
  * @param bool $titlefirst Whether the title of the page stands above the top region, as on pages with a title band.
+ * @param string $left Region shown beside the main region, as the first element of the page content.
  * @return string
  */
 function theme_educa_insert_regions(
@@ -363,7 +364,8 @@ function theme_educa_insert_regions(
     string $top,
     string $bottom,
     string $content = '',
-    bool $titlefirst = false
+    bool $titlefirst = false,
+    string $left = ''
 ): string {
     if ($titlefirst && $top !== '') {
         // The title band opens the page and the full width blocks follow it, not the other way round.
@@ -375,7 +377,12 @@ function theme_educa_insert_regions(
             $html = substr_replace($html, '', $start, $length);
         }
     }
-    $places = ['<div id="topofscroll"' => $top, '<div id="page-content"' => $content, '<footer id="page-footer"' => $bottom];
+    $places = [
+        '<div id="topofscroll"' => $top,
+        '<div id="page-content"' => $content,
+        '<div id="region-main-box"' => $left,
+        '<footer id="page-footer"' => $bottom,
+    ];
     foreach ($places as $anchor => $region) {
         if ($region === '') {
             continue;
