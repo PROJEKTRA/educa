@@ -9,6 +9,7 @@ Feature: The pages of Moodle in the look of Educa
       | theme            | educa |
       | defaulthomepage  | 0     |
       | enablemyhome     | 1     |
+      | enablemycourses  | 1     |
       | forcelogin       | 0     |
       | enablecompletion | 1     |
       | bloglevel        | 5     |

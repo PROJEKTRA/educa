@@ -53,17 +53,29 @@ Feature: Educa block regions
     And the Educa page has no layout or accessibility defects
 
   @javascript
-  Scenario: The open menu of a course covers no full width block, and its editor can read the title band
+  Scenario: The open menus of a course cover no full width block
     Given the following "courses" exist:
       | fullname | shortname |
       | Web      | WEB       |
     And the following "blocks" exist:
       | blockname     | contextlevel | reference | pagetypepattern | defaultregion |
       | educa_about_1 | Course       | WEB       | course-view-*   | fullwidth-top |
-    And I am on the "WEB" "course" page logged in as "admin"
+      | online_users  | Course       | WEB       | course-view-*   | side-pre      |
+    When I am on the "WEB" "course" page logged in as "admin"
     Then the open menus cover no Educa block
-    And I turn editing mode on
-    And the bulk actions can be read on the Educa title band
+
+  @javascript
+  Scenario: The editor of a course can read the bulk actions on a title band in a colour of its own
+    Given the following config values are set as admin:
+      | brandcolor     | #2441e7 | theme_educa |
+      | secondarycolor | #ff1053 | theme_educa |
+    And the Educa theme caches are reset
+    And the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And I am on the "WEB" "course" page logged in as "admin"
+    When I turn editing mode on
+    Then the bulk actions can be read on the Educa title band
 
   @javascript
   Scenario: A row of courses on a ground of its own keeps the margin of the page and its colour

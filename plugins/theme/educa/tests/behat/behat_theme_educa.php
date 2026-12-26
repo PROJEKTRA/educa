@@ -886,7 +886,7 @@ JS;
     }
 
     /**
-     * Fails when an open menu at the side lies over the full width blocks, or when no menu is open.
+     * Fails when an open menu at the side lies over the full width blocks, or when one of the two menus is not open.
      *
      * @Then /^the open menus cover no Educa block$/
      */
@@ -903,11 +903,14 @@ return (function() {
             found.push(menu.id + ' covers ' + Math.round(covered) + ' pixels of the blocks at ' + window.innerWidth);
         }
     });
-    return menus.length ? found.join('; ') : 'no menu is open';
+    return menus.length > 1 ? found.join('; ') : menus.length + ' menus are open in place of 2';
 })();
 JS;
-        foreach ([1400, 1920] as $width) {
+        foreach ([1500, 1920] as $width) {
+            // Moodle closes one of the two menus when a page loads in a narrow window.
             $this->getSession()->getDriver()->resizeWindow($width, 900);
+            $this->getSession()->reload();
+            $this->getSession()->wait(10000, "document.querySelectorAll('.drawer.show:not(.drawer-primary)').length > 1");
             $this->getSession()->wait(1000);
             $this->expect_no_problem($script);
         }
@@ -932,8 +935,12 @@ return (function() {
             return sum + [0.2126, 0.7152, 0.0722][index] * value;
         }, 0.05);
     };
+    var band = window.getComputedStyle(document.getElementById('page-header'), '::before').backgroundColor;
+    if (/^rgba/.test(band)) {
+        return 'the title band has no colour of its own: ' + band;
+    }
     var text = light(window.getComputedStyle(link).color);
-    var ground = light(window.getComputedStyle(document.getElementById('page-header'), '::before').backgroundColor);
+    var ground = light(band);
     var contrast = Math.max(text, ground) / Math.min(text, ground);
     return contrast < 4.5 ? 'contrast of the bulk actions: ' + contrast.toFixed(2) : '';
 })();
@@ -1001,8 +1008,13 @@ JS;
         $this->getSession()->wait(1000);
         $this->expect_no_problem(<<<'JS'
 return (function() {
-    var menu = document.querySelector('.educa-work__rail').getBoundingClientRect().left;
-    var title = document.querySelector('#page-header h1').getBoundingClientRect().left;
+    var rail = document.querySelector('.educa-work__rail');
+    var heading = document.querySelector('#page-header h1');
+    if (!rail || !heading) {
+        return (rail ? 'no title' : 'no menu of the workspace') + ' on ' + window.location.pathname;
+    }
+    var menu = rail.getBoundingClientRect().left;
+    var title = heading.getBoundingClientRect().left;
     return Math.abs(menu - title) > 2 ? 'the menu starts at ' + menu + ', the title at ' + title : '';
 })();
 JS);
