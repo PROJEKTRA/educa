@@ -673,6 +673,8 @@ abstract class items_block extends base {
         if (!in_array('', $gradient) && safe::ground($gradient[0])['scheme'] === safe::ground($gradient[1])['scheme']) {
             $data['ground'] = ['strong' => true] + safe::ground($gradient[0]);
         }
+        // On a white page such a title has a contrast below three.
+        $data['lighttitle'] = !empty($data['color_title']) && safe::luminance($data['color_title']) > 0.3;
         $data['cardground'] = safe::ground($data['color_course_card'] ?? $data['color_panel_bg'] ?? '');
         return $data;
     }

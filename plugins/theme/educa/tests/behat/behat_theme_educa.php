@@ -73,6 +73,74 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Shows the newsletter block with a form on the front page.
+     *
+     * @Given /^the front page shows an Educa newsletter form on the background "(?P<colour>#[0-9a-f]{6})"$/
+     *
+     * @param string $colour Background of the block.
+     */
+    public function the_front_page_shows_a_newsletter_form(string $colour): void {
+        global $DB;
+
+        $form = \local_projektra_formbuilder\manager::create_form('Newsletter', 'email|email|Your email|1');
+        $record = testing_util::get_data_generator()->create_block('educa_subscribe', [
+            'parentcontextid' => \context_system::instance()->id,
+            'pagetypepattern' => 'site-index',
+            'defaultregion' => 'fullwidth-top',
+        ]);
+        $config = (object) ['title' => 'Newsletter', 'form' => $form, 'color_bg' => $colour];
+        $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+    }
+
+    /**
+     * Shows the heroes without a setting for their background, with a light title and no picture.
+     *
+     * @Given the front page shows Educa heroes with light titles and no picture
+     */
+    public function the_front_page_shows_heroes_with_light_titles(): void {
+        global $DB;
+
+        $colours = ['color_title' => '#ffffff', 'color_subtitle' => '#ffffff', 'color_features' => '#ffffff'];
+        $form = \local_projektra_formbuilder\manager::create_form('Newsletter', 'email|email|Your email|1');
+        foreach (['educa_hero_4' => ['form' => $form], 'educa_hero_7' => []] as $name => $settings) {
+            $record = testing_util::get_data_generator()->create_block($name, [
+                'parentcontextid' => \context_system::instance()->id,
+                'pagetypepattern' => 'site-index',
+                'defaultregion' => 'fullwidth-top',
+            ]);
+            $texts = ['title' => 'Learn from anywhere', 'subtitle' => 'At your own pace', 'items' => 1, 'title1' => 'Design'];
+            $config = (object) ($settings + $texts + $colours);
+            $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+        }
+    }
+
+    /**
+     * Fails when the edge of a form field does not stand out from the field.
+     *
+     * @Then /^the fields of the Educa form have a visible edge$/
+     */
+    public function the_fields_have_a_visible_edge(): void {
+        $script = <<<'JS'
+return Array.from(document.querySelectorAll('.educa-form__form .form-control')).map(function(field) {
+    var style = window.getComputedStyle(field);
+    return [style.borderTopColor, style.backgroundColor].map(function(colour) {
+        return colour.match(/[\d.]+/g).map(Number);
+    });
+});
+JS;
+        $fields = $this->getSession()->evaluateScript($script);
+        if (!$fields) {
+            throw new \Behat\Mink\Exception\ExpectationException('There is no form field on the page.', $this->getSession());
+        }
+        foreach ($fields as [$edge, $ground]) {
+            if (($edge[3] ?? 1) < 1 || $this->contrast($edge, $ground) < 3) {
+                $message = 'Edge of a field: ' . json_encode($edge) . ' on ' . json_encode($ground);
+                throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+            }
+        }
+    }
+
+    /**
      * Saves a picture and the markup of the window, when the environment names a folder for the pictures.
      *
      * @Then /^I save an Educa screenshot "(?P<name>[a-z0-9_]+)" of "(?P<width>\d+)" by "(?P<height>\d+)" pixels$/
@@ -1042,6 +1110,15 @@ return (function() {
     if (footer && footer.getClientRects().length && !footer.innerText.trim()) {
         return shown + ', and an empty footer';
     }
+    // Since Moodle 5.0 the switch for editing stands right before the contacts.
+    var editing = document.querySelector('.navbar.fixed-top .editmode-switch-form');
+    var contacts = document.querySelector('.educa-contacts--header');
+    if (editing && contacts && editing.getClientRects().length && contacts.getClientRects().length) {
+        var room = contacts.getBoundingClientRect().left - editing.getBoundingClientRect().right;
+        if (room > -1 && room < 8) {
+            return shown + ', ' + Math.round(room) + ' pixels beside the switch for editing';
+        }
+    }
     // The button keeps its own text colour in a coloured footer.
     var buttons = ['header', 'footer'].map(function(place) {
         var button = document.querySelector('.educa-contacts--' + place + ' .educa-contacts__button');
@@ -1191,6 +1268,32 @@ return (function() {
         if (line.height > 2 && line.top >= blocks.getBoundingClientRect().bottom - 1) {
             found.push('title of the page below the full width blocks');
         }
+    }
+    var first = document.querySelector('#page > .educa-title-first');
+    if (first && first.getBoundingClientRect().top - document.getElementById('page').getBoundingClientRect().top > 1) {
+        found.push('empty room above the title band');
+    }
+    // Beside an open drawer the title band and the footer still reach the edges of the window. Footer 9 is a box on purpose.
+    if (document.querySelector('#page:is(.show-drawer-left, .show-drawer-right)') && window.innerWidth > 991) {
+        // The scrollbar of Firefox floats over the edge of the page and would be found there instead of the page.
+        var bare = document.createElement('style');
+        bare.textContent = '* { scrollbar-width: none !important; }';
+        document.head.appendChild(bare);
+        var edge = document.documentElement.clientWidth - 2;
+        var place = [window.scrollX, window.scrollY];
+        document.querySelectorAll('.educa-band #page-header, #page > .educa-footer:not(.educa-footer--9)').forEach(function(part) {
+            part.scrollIntoView({block: 'center', behavior: 'instant'});
+            var box = part.getBoundingClientRect();
+            [2, edge].forEach(function(x) {
+                var hit = document.elementFromPoint(x, (Math.max(box.top, 0) + Math.min(box.bottom, window.innerHeight)) / 2);
+                if (box.height > 1 && hit && !part.contains(hit) && !hit.closest('.drawer, .drawer-toggles, .btn-footer-popover')) {
+                    var other = hit.tagName + '#' + hit.id + '.' + hit.className;
+                    found.push('cut off beside the drawer: ' + (part.id || part.className) + ' at ' + x + ', there is ' + other);
+                }
+            });
+        });
+        window.scrollTo({left: place[0], top: place[1], behavior: 'instant'});
+        bare.remove();
     }
     // The footer: the call begins where the rest begins, and the icons are readable in the light and in the dark mode.
     var call = document.querySelector('.educa-footer:not(.educa-footer--4, .educa-footer--10) .educa-footer__call-text');

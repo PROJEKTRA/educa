@@ -217,9 +217,9 @@
     /* stylelint-disable-next-line length-zero-no-unit */
     --educa-band-shift: 0rem;
 
+    // Not the page itself: beside an open drawer it is narrower than the window.
     &,
-    #page-wrapper,
-    #page {
+    #page-wrapper {
         overflow-x: clip;
     }
 
@@ -308,7 +308,8 @@
 }
 
 // The title band above full width blocks: its column is that of the content, without the room around it.
-#page.drawers .main-inner.educa-title-first {
+// The body is named because Moodle 5.3 gives pages of limited width a margin of their own.
+body #page.drawers .main-inner.educa-title-first {
     margin-top: 0;
     margin-bottom: 0;
     padding-top: 0;

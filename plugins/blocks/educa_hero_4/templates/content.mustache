@@ -30,7 +30,7 @@
         "inlinestyle": ""
     }
 }}
-<section class="educa-section educa-hero-4{{#color_btn}} educa-hero-4--btn{{/color_btn}}{{#color_btn_hover}} educa-hero-4--btn-hover{{/color_btn_hover}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-section educa-hero-4{{^image}}{{#lighttitle}} educa-hero-dark{{/lighttitle}}{{/image}}{{#color_btn}} educa-hero-4--btn{{/color_btn}}{{#color_btn_hover}} educa-hero-4--btn-hover{{/color_btn_hover}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#image}}<img class="educa-hero-4__image" src="{{image}}" alt="{{imagealt}}" loading="lazy">{{/image}}
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

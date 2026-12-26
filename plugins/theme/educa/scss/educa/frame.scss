@@ -78,6 +78,11 @@
     }
 }
 
+// Moodle leaves no room between the switch for editing and what follows it.
+.editmode-switch-form + .educa-contacts--header {
+    margin-inline-start: 0.75rem;
+}
+
 @media (max-width: 1499.98px) {
     .educa-contacts--header .educa-contacts__text {
         position: absolute;
@@ -747,6 +752,26 @@
 
     .educa-footer__columns li {
         padding: 0.3125rem 0;
+    }
+}
+
+// Beside an open drawer the ground of the footer still reaches the edges of the window. Footer 9 is a box on purpose.
+@media (min-width: 992px) {
+    #page-wrapper:has(> #page:is(.show-drawer-left, .show-drawer-right)) {
+        overflow-x: clip;
+    }
+
+    #page:is(.show-drawer-left, .show-drawer-right) > .educa-footer:not(.educa-footer--9) {
+        position: relative;
+        isolation: isolate;
+
+        &::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0 -50vw;
+            background: inherit;
+            content: "";
+        }
     }
 }
 

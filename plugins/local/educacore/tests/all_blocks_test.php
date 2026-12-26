@@ -559,4 +559,21 @@ final class all_blocks_test extends \advanced_testcase {
         $gradient = ['color_gradient_start' => '#fff3cd', 'color_gradient_end' => '#ffffff', 'title' => 'Hello', 'body' => 'Text'];
         $this->assertStringContainsString('educa-own-ground--light', $html('educa_hero_1', $gradient));
     }
+
+    /**
+     * Heroes without a setting for their background bring a dark one for a light title, unless they show a picture.
+     */
+    public function test_heroes_bring_a_dark_ground_for_a_light_title(): void {
+        $this->resetAfterTest();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        foreach (['educa_hero_4', 'educa_hero_7'] as $name) {
+            foreach (['#ffffff' => true, '#10204a' => false, '#c2185b' => false, '' => false] as $colour => $expected) {
+                $config = (object) ['title' => 'Hello', 'color_title' => $colour];
+                $record = $this->getDataGenerator()->create_block($name, ['configdata' => base64_encode(serialize($config))]);
+                $html = block_instance($name, $record, $page)->get_content()->text;
+                $this->assertSame($expected, strpos($html, 'educa-hero-dark') !== false, "{$name} {$colour}");
+            }
+        }
+    }
 }
