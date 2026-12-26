@@ -1,18 +1,18 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 26.12.2026., commit `27bcb1a`. Na tom commitu su zeleni standardni run `51867807891` (Moodle 5.3, PostgreSQL i MariaDB) i puna matrica `51867827917` (Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaki na PostgreSQL i MariaDB; PHPUnit, Behat, provjere koda i sigurnosni poslovi osim DAST i CodeQL, koji su preskočeni). Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 26.12.2026., commit `bd3d1a2`. Na tom commitu je zelena puna matrica, run `51895175973` (Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaki na PostgreSQL i MariaDB; PHPUnit, Behat, provjere koda i svi sigurnosni poslovi, prvi put i ZAP i CodeQL). Preskočen je samo ZAP protiv testnog servera, jer `STAGING_URL` nije zadan. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
 | Vrsta testa | Šta pokriva | Stanje |
 |---|---|---|
 | Statičke provjere (phplint, phpcs, phpdoc, validate, savepoints, mustache), Grunt | tema, lokalni dodaci, svi blokovi | prolaze |
-| Unit i integracijski testovi (PHPUnit) | 264 testa za sve dodatke (123 dodatka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
-| End-to-end (Behat) | 110 scenarija: tekst na bijelim slikama, svih 120 blokova na tamnoj i jarkoj podlozi, dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, 10 podnožja sa stilovima bloga, kursa i trake naslova, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
+| Unit i integracijski testovi (PHPUnit) | 296 testova za sve dodatke (125 dodataka); među njima renderovanje svih 120 blokova, XSS i pristupačna imena, učinak svake postavke, posluživanje slika, backup i vraćanje kursa, linkovi, izbor osobe | prolaze na svih deset kombinacija |
+| End-to-end (Behat) | 121 scenarij, među njima slanje forme od posjetioca do administratora: tekst na bijelim slikama, svih 120 blokova na tamnoj i jarkoj podlozi, dodavanje i podešavanje blokova (i kao nastavnik), regije, postavke teme, zaglavlje i podnožje, fontovi, katalog, mirne aktivnosti, pločice, potvrda o uplati i njen izgled na papiru, logo i slika zaglavlja, meni u šest zaglavlja, 10 podnožja sa stilovima bloga, kursa i trake naslova, vlastiti fontovi i pozadine, tri demo stranice, stranice Moodlea na računaru i telefonu, svi blokovi s primjerima na naslovnici kao posjetilac | prolaze (Chrome na PostgreSQL, Firefox na MariaDB) |
 | Pristupačnost i raspored (axe, u Behatu) | stranice sa svim blokovima, po šest; širine 420 i 1400: bez vodoravnog pomicanja, svaka slika se preuzima sa servera; isto za sve blokove u tamnom načinu Moodlea 5.3 te za prijavu, listu kurseva na naslovnici i gornju traku | prolazi |
-| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 138 do 236 ms na pet verzija, bez grešaka |
+| Performanse | broj upita nad bazom za kartice kurseva; test opterećenja naslovnice s temom i deset blokova (k6, 8 korisnika, 1 minuta, p95 ispod 2 s) | prolazi; p95 odgovora 137 do 253 ms na pet verzija, bez grešaka |
 | Instalacijski paketi | `scripts/test-package.sh`: svaka arhiva je ispravan ZIP s folderom dodatka na vrhu | prolazi |
-| Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image | prolaze; DAST/ZAP nije pokrenut (nema `STAGING_URL`) |
+| Sigurnosni testovi | Semgrep, Gitleaks, Trivy, SBOM, image, CodeQL (JavaScript), ZAP pasivno na privremenom sajtu s temom, blokovima i formom | prolaze; CodeQL 0 nalaza; ZAP 0 upozorenja uz 17 izuzetih pravila, svako s razlogom u `.zap/rules-ci.tsv` |
 
 ## Nalazi
 
@@ -109,6 +109,11 @@ Stanje: 26.12.2026., commit `27bcb1a`. Na tom commitu su zeleni standardni run `
 | 89 | Uređivač uživo na Moodleu 5.3: stranica pregleda javljala je upozorenje "Undefined array key data-block", jer blok nije predala prikazu s nazivom (run `51859271287`) | srednja | stranica pregleda predaje naziv i broj bloka | Behat scenarij uređivača uživo u CI-ju | zatvoren; zeleno u runovima `51867807891` i `51867827917` |
 | 90 | Uređivač uživo: izmjena upisana u prvih 1,5 s nakon otvaranja nije se nikad pojavila u pregledu (run `51864274413`) | srednja | polazno stanje forme pamti se odmah pri otvaranju | isti Behat scenarij; lokalno u pregledniku: izmjena upisana odmah se vidi, bez suvišnih osvježavanja, ništa spremljeno nakon odustajanja | zatvoren; zeleno u runovima `51867807891` i `51867827917` |
 | 91 | Dva bosanska teksta ista kao engleski (`field_iconown`, `liveedit_tablet`); test radnog prostora očekivao atribute drugim redom | niska | tekstovi prevedeni; test ispravljen | `language_test`, `theme_test` zeleni u runu `51864274413` | zatvoren |
+| 92 | Behat na Moodleu 5.3 s Firefoxom povremeno je prolazio tek iz drugog pokušaja: poslije "Save changes" Moodle učita stranicu oko pola sekunde kasnije, a do tada stara izgleda spremna | niska (test) | korak koji čeka novu stranicu | dva puna runa bez ponavljanja (`51884041501`, `51886147174`) | zatvoren; zeleno i u runu `51895175973` |
+| 93 | Poslije slanja forme poruka je stajala ispod svih blokova pune širine, na naslovnoj oko 6700 px niže, pa je posjetilac nije vidio | srednja | poruke stoje iznad blokova pune širine | `theme_test`, novi scenarij; lokalno 12 stranica s formom na 1400 i 420 px | zatvoren; run `51895175973` |
+| 94 | Neispravna adresa u obaveznom polju javljena je kao prazno polje | niska | greška adrese se ne prepisuje | `definition_test`; ista provjera lokalno pada bez popravke | zatvoren; run `51895175973` |
+| 95 | Tamni način Moodlea 5.3: kartice i prozori na sivoj podlozi izvan palete teme, veze u zaglavlju kartice s kontrastom 4,33 | niska | tamna paleta postavlja i `--bs-white` | provjera u koraku za tamni način; lokalno tri prijave prije, nijedna poslije | zatvoren; run `51895175973` |
+| 96 | Najduži posao u CI-ju trajao je 41,5 od dozvoljenih 45 minuta | niska (CI) | granica 60 minuta | bez testa | zatvoren |
 
 Napomena o privatnosti: MathJax dolazi s vanjskog servera zbog Moodleove zadane postavke, ne zbog teme. Ko to ne želi, mijenja adresu ili isključuje filter u Administracija > Dodaci > Filteri > MathJax.
 
@@ -147,7 +152,8 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 
 - Izgled: dizajn je nakon ocjene od 24.12.2026. urađen iznova i pregledan na snimkama (desktop, telefon, tamni način); naručilac ga još nije potvrdio. Provjera sa stvarnim čitačem ekrana (npr. NVDA) nije urađena; na 57 snimljenih stranica po verziji provjereni su jezik, naslovi, oblasti stranice i imena kontrola. Tipkom Tab je provjereno da je svaka kontrola blokova dostupna; provjera vidljivog fokusa dokazano hvata sakriven fokus (run `51628327246`). Na ostatku stranice kontrast okvira fokusa izmjeren je na snimljenim stranicama 4.5 i 5.3 (1400 i 420 px, na 5.3 i u tamnom načinu). Tipkom Tab je na tim stranicama, u svih 15 zaglavlja i 10 podnožja dostupna svaka vidljiva kontrola; u CI-ju se to provjerava na blogu i stranici kursa sa svakim podnožjem. U zaglavljima 5, 7 i 14 redoslijed je logo, glavni meni, alati, iako alati stoje iznad menija; to je Moodleov redoslijed.
 - Stilovi blokova su provjereni samo s primjerima sadržaja. Tekst na izabranoj podlozi bira tema, ali ako urednik izabere i boju teksta, ona ostaje takva i kad je kontrast slab. Kod preljeva iz svijetle u tamnu boju, koji urednik sam izabere, kontrast nije mjeren.
-- Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji); ZAP/DAST.
+- Opterećenje na stvarnom serveru i s mnogo korisnika (CI mjeri samo naslovnicu na privremenoj instalaciji).
+- Aktivno ZAP skeniranje (napad) i skeniranje kao prijavljen korisnik ili na stvarnom serveru. ZAP u CI-ju samo posmatra stranice koje vidi gost.
 - Štampanje potvrde na pravom štampaču i iz Safarija (pregledani su PDF-ovi iz Chromea i Firefoxa). Svijetli logo je u svih 15 zaglavlja pregledan na snimkama Moodlea 5.3, u CI-ju samo u zadanom.
 - Nove postavke, 10 podnožja, stilovi bloga, kursa i trake naslova na telefonu pregledani su na lokalnim kopijama snimljenih stranica, ne na stvarnom telefonu.
 - Fontovi direktno s Googlea nisu dio CI-ja. Ručno je provjereno: servis odgovara na adrese za Inter, Figtree, Lobster (samo jedna debljina) i par Source Sans 3 / Playfair Display, a taj par se u Chromeu učitava s bosanskim slovima, podebljano i kurzivom.
