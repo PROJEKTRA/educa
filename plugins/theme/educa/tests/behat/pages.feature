@@ -82,6 +82,20 @@ Feature: The pages of Moodle in the look of Educa
     Then the menu of the Educa workspace starts below the title
     And the Educa theme page has no layout or accessibility defects
 
+  Scenario: A course and its activity as a workspace
+    Given the following config values are set as admin:
+      | workcourse | 1 | theme_educa |
+    And the Educa theme caches are reset
+    When I am on the "WEB" "course" page logged in as "student1"
+    Then the menu of the Educa workspace leaves room for the content
+    And I save an Educa screenshot "page_workcourse" of "1400" by "1800" pixels
+    And I save an Educa screenshot "phone_workcourse" of "420" by "1800" pixels
+    And the Educa theme page has no layout or accessibility defects
+    And I am on the "Your first page" "assign activity" page
+    And the menu of the Educa workspace leaves room for the content
+    And I save an Educa screenshot "page_workactivity" of "1400" by "1800" pixels
+    And the Educa theme page has no layout or accessibility defects
+
   Scenario Outline: Styles of the footer, the blog, the title band and the course page
     Given the following config values are set as admin:
       | footerstyle     | <footer>                                                   | theme_educa |

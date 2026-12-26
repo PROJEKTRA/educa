@@ -942,12 +942,13 @@ return (function() {
             return sum + [0.2126, 0.7152, 0.0722][index] * value;
         }, 0.05);
     };
-    var band = window.getComputedStyle(document.getElementById('page-header'), '::before').backgroundColor;
-    if (/^rgba/.test(band)) {
-        return 'the title band has no colour of its own: ' + band;
+    // The link stands on the artwork of the band, so only a ground of its own makes it readable everywhere.
+    var own = window.getComputedStyle(link).backgroundColor;
+    if (/^rgba/.test(own)) {
+        return 'the bulk actions stand on the artwork without a ground of their own: ' + own;
     }
     var text = light(window.getComputedStyle(link).color);
-    var ground = light(band);
+    var ground = light(own);
     var contrast = Math.max(text, ground) / Math.min(text, ground);
     return contrast < 4.5 ? 'contrast of the bulk actions: ' + contrast.toFixed(2) : '';
 })();
@@ -1025,6 +1026,66 @@ return (function() {
     return Math.abs(menu - title) > 2 ? 'the menu starts at ' + menu + ', the title at ' + title : '';
 })();
 JS);
+    }
+
+    /**
+     * Fails when the menu of the workspace lies under a menu of Moodle, over the content, or leaves too little of it, and
+     * when the button of a menu stands on the title.
+     *
+     * @Then /^the menu of the Educa workspace leaves room for the content$/
+     */
+    public function the_workspace_menu_leaves_room(): void {
+        $open = <<<'JS'
+(function(wanted) {
+    var button = document.querySelector('.drawer-left-toggle button');
+    var menu = document.querySelector('.drawer-left.show:not(.drawer-primary)');
+    if (wanted !== !!menu) {
+        (wanted ? button : menu.querySelector('.drawertoggle')).click();
+    }
+})
+JS;
+        $script = <<<'JS'
+return (function(width) {
+    var rail = document.querySelector('.educa-work__rail');
+    if (!rail) {
+        return 'no menu of the workspace on ' + window.location.pathname;
+    }
+    var place = window.innerWidth + ' pixels: ';
+    var box = rail.getBoundingClientRect();
+    var content = document.getElementById('region-main').getBoundingClientRect();
+    var menu = document.querySelector('.drawer-left.show:not(.drawer-primary)');
+    var beside = box.right <= content.left + 1 && box.top < content.bottom;
+    var found = [];
+    if (!beside && box.bottom > content.top + 1) {
+        found.push(place + 'the menu lies over the content');
+    }
+    if (content.width < width) {
+        found.push(place + 'only ' + Math.round(content.width) + ' pixels are left for the content');
+    }
+    if (menu && menu.getBoundingClientRect().right > box.left + 1) {
+        found.push(place + 'the menu of Moodle covers the one of the workspace');
+    }
+    var range = document.createRange();
+    range.selectNodeContents(document.querySelector('#page-header h1'));
+    var title = range.getBoundingClientRect();
+    document.querySelectorAll('.drawer-toggles button').forEach(function(button) {
+        var at = button.getBoundingClientRect();
+        if (at.width && at.left < title.right && at.right > title.left && at.top < title.bottom && at.bottom > title.top) {
+            found.push(place + 'the button of a menu stands on the title');
+        }
+    });
+    return found.join('; ');
+})
+JS;
+        // Width of the window, whether the index of the course is open, least width of the content.
+        foreach ([[1400, false, 640], [1400, true, 560], [1100, false, 560], [1100, true, 560], [420, false, 340]] as $case) {
+            [$width, $wanted, $least] = $case;
+            $this->getSession()->getDriver()->resizeWindow($width, 900);
+            $this->getSession()->wait(1000);
+            $this->getSession()->executeScript($open . '(' . json_encode($wanted) . ');');
+            $this->getSession()->wait(1500);
+            $this->expect_no_problem($script . '(' . $least . ');');
+        }
     }
 
     /**
