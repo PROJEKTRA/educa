@@ -422,15 +422,11 @@ JS;
     }
 
     /**
-     * Fails when Moodle offers a dark mode and the page is not in it: the checks that follow would prove nothing.
+     * Fails when the page is not in the dark mode: the checks that follow would prove nothing.
      *
-     * @Then /^the Educa page is dark where Moodle has a dark mode$/
+     * @Then /^the Educa page is dark$/
      */
     public function the_educa_page_is_dark(): void {
-        global $CFG;
-        if ((int) $CFG->branch < 503) {
-            return;
-        }
         $script = "return document.documentElement.getAttribute('data-bs-theme') || " .
             "document.body.getAttribute('data-bs-theme') || '';";
         $mode = $this->getSession()->evaluateScript($script);
@@ -458,15 +454,108 @@ JS;
     }
 
     /**
+     * Fails when the page is not in the light mode.
+     *
+     * @Then /^the Educa page is light$/
+     */
+    public function the_educa_page_is_light(): void {
+        $look = $this->getSession()->evaluateScript("return document.documentElement.getAttribute('data-bs-theme') + ' ' + " .
+            "window.getComputedStyle(document.body).backgroundColor;");
+        if (!preg_match('/^light rgb\((\d+)/', $look, $match) || (int) $match[1] < 240) {
+            throw new \Behat\Mink\Exception\ExpectationException("The page is: {$look}.", $this->getSession());
+        }
+    }
+
+    /**
+     * Chooses a colour mode in the menu of Moodle 5.3 or of Educa.
+     *
+     * @When /^I choose the colour mode "(light|dark|auto)"$/
+     * @param string $mode The mode.
+     */
+    public function i_choose_the_colour_mode(string $mode): void {
+        $entry = ":is([data-educa-mode=\"{$mode}\"], [data-action=\"set-colourmode\"][data-colourmode=\"{$mode}\"])";
+        foreach ([':is(.colourmodemenu, .educa-colourmode) .dropdown-toggle', $entry] as $selector) {
+            $this->getSession()->executeScript('document.querySelector(' . json_encode($selector) . ').click();');
+            $this->getSession()->wait(1000);
+        }
+        $this->wait_for_pending_js();
+    }
+
+    /**
+     * Fails when the button of the colour modes has too little contrast to the bar at the top.
+     *
+     * @Then /^the menu with the colour modes can be seen$/
+     */
+    public function the_colour_mode_menu_can_be_seen(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var button = document.querySelector('.navbar :is(.colourmodemenu, .educa-colourmode) .dropdown-toggle');
+    if (!button) {
+        return 'There is no menu with the colour modes.';
+    }
+    var light = function(colour) {
+        return colour.match(/[\d.]+/g).slice(0, 3).map(function(part) {
+            part /= 255;
+            return part <= 0.04045 ? part / 12.92 : Math.pow((part + 0.055) / 1.055, 2.4);
+        }).reduce(function(sum, part, index) {
+            return sum + part * [0.2126, 0.7152, 0.0722][index];
+        }, 0.05);
+    };
+    var text = window.getComputedStyle(button).color;
+    var ground = window.getComputedStyle(document.querySelector('.navbar.fixed-top')).backgroundColor;
+    var contrast = light(text) / light(ground);
+    contrast = contrast < 1 ? 1 / contrast : contrast;
+    return contrast < 4.5 ? 'The button has the colour ' + text + ' on ' + ground + ', contrast ' + contrast.toFixed(2) : '';
+})();
+JS);
+    }
+
+    /**
+     * Fails when the question mark of the help button has the colour of the button.
+     *
+     * @Then /^the question mark of the help button can be seen$/
+     */
+    public function the_help_button_can_be_seen(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var button = document.querySelector('.btn-footer-popover');
+    if (!button) {
+        return 'There is no help button.';
+    }
+    var parts = function(colour) {
+        return colour.match(/[\d.]+/g).slice(0, 3).map(Number);
+    };
+    var ground = window.getComputedStyle(button).backgroundColor;
+    var mark = window.getComputedStyle(button.querySelector('i, svg, img')).color;
+    var apart = parts(ground).reduce(function(sum, part, index) {
+        return sum + Math.abs(part - parts(mark)[index]);
+    }, 0);
+    return apart < 300 ? 'The question mark is ' + mark + ' on ' + ground : '';
+})();
+JS);
+    }
+
+    /**
+     * Fails when a category that can be opened shows one of the dark arrows of Moodle.
+     *
+     * @Then /^the arrows of the course categories can be seen$/
+     */
+    public function the_category_arrows_can_be_seen(): void {
+        $this->expect_no_problem(<<<'JS'
+return Array.prototype.map.call(document.querySelectorAll('.category.with_children > .info > .categoryname'), function(name) {
+    return window.getComputedStyle(name).backgroundImage;
+}).filter(function(picture) {
+    return picture.indexOf('light-arrow') < 0;
+}).join(', ');
+JS);
+    }
+
+    /**
      * Fails when a block with colours of its own looks different in the dark mode than in the light mode.
      *
      * @Then /^the Educa blocks with chosen colours look the same in both colour modes$/
      */
     public function chosen_colours_look_the_same_in_both_modes(): void {
-        global $CFG;
-        if ((int) $CFG->branch < 503) {
-            return;
-        }
         $script = <<<'JS'
 return (function() {
     var still = document.createElement('style');
@@ -1698,6 +1787,8 @@ JS;
                 $defects[] = "At {$width} pixels: {$found}";
             }
         }
+        // The script gave the focus back to a control. Its hint fades in, and half faded it has no contrast.
+        $this->getSession()->wait(500);
         try {
             $this->execute('behat_accessibility::run_axe_validation_for_tags', ['', '']);
         } catch (\Exception $e) {

@@ -1137,4 +1137,111 @@ final class theme_test extends \advanced_testcase {
         $this->setGuestUser();
         $this->assertSame('', theme_educa_work_html($page('course', $course)));
     }
+
+    /**
+     * The dark mode for a Moodle without colour modes is off until it is chosen, and Moodle's own one is left alone.
+     */
+    public function test_dark_mode_is_optional(): void {
+        global $CFG, $PAGE;
+        $this->resetAfterTest();
+        $this->setUser($this->getDataGenerator()->create_user());
+        $theme = \theme_config::load('educa');
+        $this->assertSame('', theme_educa_colour_mode($theme));
+        $this->assertSame('', theme_educa_dark_scss($theme));
+        $this->assertSame('a { color: #000; }', theme_educa_dark_css('a { color: #000; }', $theme));
+
+        $theme->settings->darkmode = 'dark';
+        $on = !theme_educa_core_has_colour_modes();
+        $this->assertSame((int) $CFG->branch < 503, $on);
+        $this->assertSame($on ? 'dark' : '', theme_educa_colour_mode($theme));
+        $this->assertSame($on, theme_educa_dark_scss($theme) !== '');
+        $this->assertSame($on, in_array('darkmode', theme_educa_setting_tabs()['general'], true));
+
+        // What a person chose comes first, and nonsense does not count.
+        set_user_preference('theme_educa_colourmode', 'light');
+        $this->assertSame($on ? 'light' : '', theme_educa_colour_mode($theme));
+        set_user_preference('theme_educa_colourmode', 'purple');
+        $this->assertSame($on ? 'dark' : '', theme_educa_colour_mode($theme));
+        set_user_preference('theme_educa_colourmode', 'auto');
+
+        $PAGE->set_url('/');
+        $PAGE->set_context(\context_system::instance());
+        $PAGE->force_theme('educa');
+        $PAGE->theme->settings->darkmode = 'dark';
+        $output = $PAGE->get_renderer('core');
+        $this->assertSame($on, strpos($output->htmlattributes(), 'data-educa-colourmode="auto"') !== false);
+        $menu = theme_educa_colour_mode_menu($PAGE);
+        $this->assertSame($on ? 3 : 0, substr_count($menu, 'role="menuitemradio"'));
+        $this->assertSame($on ? 1 : 0, substr_count($menu, 'aria-checked="true"'));
+
+        // Without an account nobody can keep a choice; the setting decides.
+        $this->setUser(null);
+        $this->assertSame('', theme_educa_colour_mode_menu($PAGE));
+        $this->assertSame($on ? 'dark' : '', theme_educa_colour_mode($theme));
+    }
+
+    /**
+     * The colours of Moodle become properties with the same colour as a fallback, so the light mode stays as it is.
+     */
+    public function test_dark_styles(): void {
+        \theme_config::load('educa');
+        $css = '.card { color: #212529; background: #fff; border: 1px solid #dee2e6; }'
+            . '.alert { background-color: #fcefdc; }'
+            . '.btn-warning { color: #212529; background-color: #f0ad4e; }'
+            . '.arrow { background: #fff url("data:image/svg+xml;utf8,%3csvg fill=\'#fff\'/%3e") no-repeat; }'
+            . '.hint { color: rgba(0, 0, 0, 0.5); }'
+            . '.main { color: var(--bs-primary); }'
+            . '.wrong { color: #ca3120; } .deep { background: #dcdcdc; }'
+            . '.btn { --bs-btn-bg: #e9ecef; --bs-btn-color: #000; }'
+            . ':root { --bs-white: #fff; }'
+            . '@media (min-width: 1px) { .inner { color: black; } }'
+            . '.educa-box { color: #212529; }'
+            . '.educa-dark-start { color: inherit; } .after { color: #212529; }';
+        $dark = (new dark_styles())->convert($css);
+
+        $this->assertStringContainsString('.card { color: var(--educa-dark-fg-212529, #212529);', $dark);
+        $this->assertStringContainsString('background: var(--educa-dark-bg-fff, #fff);', $dark);
+        $this->assertStringContainsString('border: 1px solid var(--educa-dark-line-dee2e6, #dee2e6);', $dark);
+        $this->assertStringContainsString('.alert { background-color: var(--educa-dark-bg-fcefdc, #fcefdc);', $dark);
+        $this->assertStringContainsString('.hint { color: var(--educa-dark-fg-rgba-0-0-0-0-5, rgba(0, 0, 0, 0.5));', $dark);
+        $this->assertStringContainsString('.main { color: var(--educa-dark-fg-primary, var(--bs-primary));', $dark);
+        $this->assertStringContainsString('--bs-btn-bg: var(--educa-dark-bg-e9ecef, #e9ecef);', $dark);
+        $this->assertStringContainsString('.inner { color: var(--educa-dark-fg-black, black);', $dark);
+        // Dark text on a yellow button, the inside of a picture, the values of the whole page and the styles of Educa stay.
+        $this->assertStringContainsString('.btn-warning { color: #212529; background-color: #f0ad4e; }', $dark);
+        $this->assertStringContainsString('.arrow { background: var(--educa-dark-bg-fff, #fff) url(', $dark);
+        $this->assertStringContainsString("utf8,%3csvg fill='#fff'/%3e", $dark);
+        $this->assertStringContainsString(':root { --bs-white: #fff; }', $dark);
+        $this->assertStringContainsString('.educa-box { color: #212529; }', $dark);
+        $this->assertStringContainsString('.after { color: #212529; }', $dark);
+
+        // With the fallbacks put in and without the definitions at its end it is the stylesheet of before.
+        $light = substr($dark, 0, strpos($dark, "\n[data-bs-theme=\"dark\"]{"));
+        $light = preg_replace('/var\(--educa-dark-[a-z0-9-]+, ((?:[^()]|\([^()]*\))+)\)/', '$1', $light);
+        $this->assertSame($css, $light);
+
+        // Every text can be read on every ground.
+        preg_match_all('/--educa-dark-(bg|fg)-[a-z0-9-]+:(#[0-9a-f]{6});/', $dark, $values, PREG_SET_ORDER);
+        $this->assertGreaterThan(5, count($values));
+        foreach ($values as [, $kind, $ground]) {
+            foreach ($values as [, $other, $text]) {
+                if ($kind === 'bg' && $other === 'fg') {
+                    $contrast = (theme_educa_luminance($text) + 0.05) / (theme_educa_luminance($ground) + 0.05);
+                    $this->assertGreaterThan(4.5, $contrast, "{$text} on {$ground}");
+                }
+            }
+        }
+    }
+
+    /**
+     * The colour mode a person chose is part of the export of their data.
+     */
+    public function test_colour_mode_is_exported(): void {
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        set_user_preference('theme_educa_colourmode', 'dark', $user);
+        \theme_educa\privacy\provider::export_user_preferences($user->id);
+        $writer = \core_privacy\local\request\writer::with_context(\context_system::instance());
+        $this->assertSame('dark', $writer->get_user_preferences('theme_educa')->theme_educa_colourmode->value);
+    }
 }
