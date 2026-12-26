@@ -69,7 +69,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.tier != 'docs'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -194,6 +194,74 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # Passiver ZAP-Scan einer Wegwerfseite mit Theme, Blöcken und Formular. Braucht kein STAGING_URL.
+  dast:
+    needs: plan
+    if: needs.plan.outputs.tier == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: repo
+          persist-credentials: false
+      - id: neu
+        run: echo "$MOODLE_MATRIX" | jq -r '.[0] | "branch=\(.branch)", "php=\(.php[0])"' >> "$GITHUB_OUTPUT"
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ steps.neu.outputs.php }}
+          extensions: pgsql, zip, gd, intl, soap, sodium
+          ini-values: max_input_vars=5000, opcache.enable_cli=1, opcache.jit=disable
+          coverage: none
+      - name: moodle-plugin-ci einrichten
+        run: |
+          composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
+          echo "$(cd ci/bin; pwd)" >> "$GITHUB_PATH"
+          echo "$(cd ci/vendor/bin; pwd)" >> "$GITHUB_PATH"
+          sudo locale-gen en_AU.UTF-8
+          echo "NVM_DIR=$HOME/.nvm" >> "$GITHUB_ENV"
+      - name: Plugins sammeln, die mit dem Theme installiert werden
+        run: |
+          mkdir extra
+          cp -r repo/plugins/local/* repo/plugins/blocks/* extra/
+      - name: Moodle installieren
+        run: moodle-plugin-ci install --plugin ./repo/plugins/theme/educa --extra-plugins ./extra --db-host=127.0.0.1 --no-init
+        env:
+          DB: pgsql
+          MOODLE_BRANCH: ${{ steps.neu.outputs.branch }}
+      - name: Seite mit Theme, Blöcken und Formular starten
+        env:
+          BASE_URL: http://127.0.0.1:8123
+          PHP_CLI_SERVER_WORKERS: '8'
+        run: |
+          web=moodle; [ -d moodle/public ] && web=moodle/public
+          sed -i "s|^\$CFG->wwwroot.*|\$CFG->wwwroot = '$BASE_URL';|" moodle/config.php
+          (cd moodle && php admin/cli/install_database.php --agree-license --fullname=Scan --shortname=scan \
+            --adminpass="Aa1!$(openssl rand -hex 16)" --adminemail=admin@example.com > /dev/null)
+          (cd moodle && php "$GITHUB_WORKSPACE/repo/tests/perf/seed.php")
+          php -S 127.0.0.1:8123 -t "$web" > php-server.log 2>&1 &
+          curl -fsSL --retry 10 --retry-connrefused -o front.html "$BASE_URL/"
+          # Ohne Blöcke und Formular würde der Scan nichts über das Theme aussagen.
+          grep -q educa-region--fullwidth-top front.html
+          grep -q projektra_formbuilder/submit.php front.html
+      - name: ZAP passiv (Baseline)
+        uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
+        with:
+          target: http://127.0.0.1:8123
+          rules_file_name: repo/.zap/rules-ci.tsv
+          allow_issue_writing: false
+          fail_action: true
+          cmd_options: '-a -m 5'
+
   security:
     needs: plan
     uses: ./.github/workflows/security.yml
@@ -206,7 +274,7 @@ jobs:
 
   gate:
     if: always()
-    needs: [plan, moodle, security]
+    needs: [plan, moodle, dast, security]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
