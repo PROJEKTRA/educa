@@ -9,6 +9,7 @@ Feature: The pages of Moodle in the look of Educa
       | theme            | educa |
       | defaulthomepage  | 0     |
       | enablemyhome     | 1     |
+      | enablemycourses  | 1     |
       | forcelogin       | 0     |
       | enablecompletion | 1     |
       | bloglevel        | 5     |
@@ -71,6 +72,15 @@ Feature: The pages of Moodle in the look of Educa
       | mycourses | /my/courses.php   |
       | profile   | /user/profile.php |
       | blog      | /blog/index.php   |
+
+  Scenario: My courses as a workspace
+    Given the following config values are set as admin:
+      | workdashboard | 1 | theme_educa |
+    And the Educa theme caches are reset
+    And I log in as "student1"
+    When I visit "/my/courses.php"
+    Then the menu of the Educa workspace starts below the title
+    And the Educa theme page has no layout or accessibility defects
 
   Scenario Outline: Styles of the footer, the blog, the title band and the course page
     Given the following config values are set as admin:

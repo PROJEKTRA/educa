@@ -166,6 +166,13 @@
         if (bar && getComputedStyle(bar).position === 'fixed') {
             pane.style.top = Math.round(bar.getBoundingClientRect().bottom) + 'px';
         }
+        // The preview stays in view as well: a field reached with the keyboard stops below it, not behind it.
+        const keepClear = () => {
+            const covered = (parseFloat(getComputedStyle(pane).top) || 0) + pane.offsetHeight + 16;
+            document.documentElement.style.scrollPaddingTop = Math.min(covered, window.innerHeight - 120) + 'px';
+        };
+        new ResizeObserver(keepClear).observe(pane);
+        window.addEventListener('resize', keepClear);
 
         const sender = document.createElement('form');
         sender.method = 'post';

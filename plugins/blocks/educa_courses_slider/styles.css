@@ -21,5 +21,5 @@
 .educa-courses.educa-courses--ground {
     padding: 3rem 1.5rem;
     border-radius: 1.5rem;
-    background: rgba(127, 127, 127, 0.1);
+    background: var(--educa-color-bg, rgba(127, 127, 127, 0.1));
 }

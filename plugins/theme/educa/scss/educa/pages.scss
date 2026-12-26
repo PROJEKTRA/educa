@@ -280,6 +280,11 @@
             font-weight: 700;
         }
 
+        // "Bulk actions" of the course editor: its blue is made for the ground of the page, not for that of the band.
+        .bulkEnable {
+            color: inherit !important;
+        }
+
         .breadcrumb-item,
         .breadcrumb-item a,
         .breadcrumb-item::before {
@@ -1049,6 +1054,21 @@ body#page-course-search {
 .drawer.drawer-left,
 .drawer.drawer-right {
     background: var(--educa-surface);
+}
+
+// Moodle 5.3 places an open menu beside the reading width of the content. Full width blocks reach further: there the
+// menus stay at the edges of the window, as in the versions before, and cover no block.
+@media (min-width: 992px) {
+    body:has(#page > :is(.educa-region--fullwidth-top, .educa-region--fullwidth-bottom)) {
+        .drawer.drawer-left.show {
+            left: 0 !important;
+        }
+
+        .drawer.drawer-right.show {
+            right: 0;
+            left: auto !important;
+        }
+    }
 }
 
 .pagelayout-standard,

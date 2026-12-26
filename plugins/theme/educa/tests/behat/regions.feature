@@ -53,6 +53,41 @@ Feature: Educa block regions
     And the Educa page has no layout or accessibility defects
 
   @javascript
+  Scenario: The open menus of a course cover no full width block
+    Given the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And the following "blocks" exist:
+      | blockname     | contextlevel | reference | pagetypepattern | defaultregion |
+      | educa_about_1 | Course       | WEB       | course-view-*   | fullwidth-top |
+      | online_users  | Course       | WEB       | course-view-*   | side-pre      |
+    When I am on the "WEB" "course" page logged in as "admin"
+    Then the open menus cover no Educa block
+
+  @javascript
+  Scenario: The editor of a course can read the bulk actions on a title band in a colour of its own
+    Given the following config values are set as admin:
+      | brandcolor     | #2441e7 | theme_educa |
+      | secondarycolor | #ff1053 | theme_educa |
+    And the Educa theme caches are reset
+    And the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And I am on the "WEB" "course" page logged in as "admin"
+    When I turn editing mode on
+    Then the bulk actions can be read on the Educa title band
+
+  @javascript
+  Scenario: A row of courses on a ground of its own keeps the margin of the page and its colour
+    Given the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And the front page shows Educa course sliders, one on the ground "#ffe08a"
+    And I log in as "admin"
+    When I am on site homepage
+    Then the Educa course sliders share one margin, and the ground is "rgb(255, 224, 138)"
+
+  @javascript
   Scenario: A block in the full width region can be configured
     Given I log in as "admin"
     And I am on site homepage
@@ -77,6 +112,7 @@ Feature: Educa block regions
     And I switch to "educa-liveedit-frame" iframe
     And I should see "Typed in the live editor"
     And I switch to the main frame
+    And no field that has the focus is behind the Educa preview
     And I press "Cancel"
     And I should not see "Typed in the live editor"
 
