@@ -21,7 +21,7 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 ## Pravila za svaku sesiju
 
 1. Na početku: `git fetch --prune`, `git status -sb`, pročitati ovaj fajl s `origin/main`. Isto stoji u fajlu s pravilima u korijenu repozitorija, koji svaka sesija učita sama.
-2. Postoji jedan red rada, ovaj fajl. Sesija uzima prvu slobodnu stavku iz "Smjera" ili ono što naručilac traži, i upisuje se u "Otvoreni rad" prije nego počne (grana i fajlovi); taj upis odmah pusha.
+2. Postoji jedan red rada, ovaj fajl. Prije uzimanja stavke pogledati i `gh pr list` i nove grane na GitHubu (`git branch -r`): upis na tuđoj grani se u `main` ne vidi. Sesija uzima prvu slobodnu stavku iz "Smjera" ili ono što naručilac traži, upisuje se u "Otvoreni rad" (grana i fajlovi), taj upis odmah pusha i odmah otvara pull request kao nacrt (draft). Otvoren nacrt je znak da je stavka zauzeta; ko zatekne tuđi nacrt za istu stavku, svoju granu ostavlja i uzima sljedeću.
 3. Fajlove koje druga grana ima u tabeli ne dirati dok ta grana nije spojena.
 4. Rad uvijek na novoj grani od `origin/main`. Nikad direktno na `main`, nikad `--force`.
 5. Svaka popravka ima test koji prije pada, a poslije prolazi. Nalaz ide u QA izvještaj.
@@ -42,7 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feat/demo-content-button` | dugmad u administraciji za postavljanje i uklanjanje oglednog sadržaja, bez komandne linije (stavka 1 iz reda rada) | `local/educacore/demo.php`, `local/educacore/lang/*/local_educacore.php`, `local/educacore/tests/behat/demo_content.feature`, `local/educacore/version.php` | u radu |
+| `feat/demo-content-button` | dugmad u administraciji za postavljanje i uklanjanje oglednog sadržaja, bez komandne linije (stavka 1 iz reda rada) | `local/educacore/demo.php`, `local/educacore/lang/*/local_educacore.php`, `local/educacore/tests/behat/demo_content.feature`, `local/educacore/version.php` | urađeno, pull request otvoren; isprobano u Chromeu na lokalnom Moodleu 4.5 |
 | `feat/workspace-course-pages` | radni prostor i na stranicama kursa i aktivnosti, isključen dok se ne izabere | `theme/educa/config.php`, `lib.php`, `settings.php`, `version.php`, `scss/educa/extras.scss`, `scss/educa/pages.scss`, `lang/*/theme_educa.php`, `tests/theme_test.php`, `tests/behat/*` | pushano, puna matrica u toku; pull request otvara sesija koja radi |
 
 ## Red rada (naručeno, još nije započeto)
