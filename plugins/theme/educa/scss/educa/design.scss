@@ -67,6 +67,8 @@ $educa-middle: mix($educa-start, $educa-end, 34%);
     --bs-body-bg: #0a1229;
     --bs-body-bg-rgb: 10, 18, 41;
     --bs-secondary-bg: #18254c;
+    // In its dark mode Moodle draws cards, dialogues and menus with this one.
+    --bs-white: #18254c;
     --bs-tertiary-bg: #121d3e;
     --bs-border-color: rgba(255, 255, 255, 0.17);
     --bs-secondary-color: #a9b5c9;
