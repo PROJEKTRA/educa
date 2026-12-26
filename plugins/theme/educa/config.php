@@ -48,8 +48,9 @@ $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
 $THEME->activityheaderconfig = ['notitle' => true];
 
-// Layouts that offer the Educa block regions. All others are inherited from Boost.
-$regions = ['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre'];
+// Layouts that offer the Educa block regions. All others are inherited from Boost. The drawer comes first: Moodle puts the
+// navigation of a quiz, the media of a lesson and the clock of an assignment into the first region of the page.
+$regions = ['side-pre', 'fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom'];
 $layouts = [
     'standard' => [],
     'course' => ['langmenu' => true],
