@@ -74,6 +74,23 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * The end of the page, with the scripts of the theme deferred.
+     *
+     * Moodle writes them right before the drawer of the messages and starts the messages without waiting for that drawer. As
+     * long as such a script loads, the drawer is not in the page yet and the messages stay dead.
+     *
+     * @return string
+     */
+    public function footer() {
+        $footer = parent::footer();
+        $url = $this->page->theme->javascript_url(false);
+        if (!$url) {
+            return $footer;
+        }
+        return str_replace('<script src="' . $url->out() . '"', '<script defer src="' . $url->out() . '"', $footer);
+    }
+
+    /**
      * The heading of the page: catalogue, search and blog get their own name instead of the name of the site.
      *
      * @param array|null $headerinfo Heading, user and context, as Boost takes them.

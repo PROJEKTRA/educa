@@ -26,12 +26,14 @@ namespace theme_educa;
  */
 final class theme_test extends \advanced_testcase {
     /**
-     * The front page layout offers all regions.
+     * The front page layout offers all regions. The drawer comes first: Moodle puts the navigation of a quiz, the media of
+     * a lesson and the clock of an assignment into the first region of the page.
      */
     public function test_frontpage_regions(): void {
         $theme = \theme_config::load('educa');
-        $expected = ['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre'];
+        $expected = ['side-pre', 'fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom'];
         $this->assertSame($expected, $theme->layouts['frontpage']['regions']);
+        $this->assertSame('side-pre', $theme->layouts['frontpage']['defaultregion']);
         $this->assertArrayHasKey('login', $theme->layouts);
     }
 
@@ -1094,5 +1096,45 @@ final class theme_test extends \advanced_testcase {
 
         $this->setGuestUser();
         $this->assertSame('', theme_educa_work_html($page('mydashboard', '/my/')));
+    }
+
+    /**
+     * The pages of a course and its activities show the menu of the person only where that is switched on, and never to
+     * guests, in a quiet activity or on the pages of the site itself.
+     */
+    public function test_workspace_menu_in_courses(): void {
+        $this->resetAfterTest();
+        $course = $this->getDataGenerator()->create_course();
+        $user = $this->getDataGenerator()->create_and_enrol($course, 'student');
+        $page = function (string $layout, \stdClass $course): \moodle_page {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/view.php', ['id' => $course->id]);
+            $page->set_course($course);
+            $page->set_pagelayout($layout);
+            $page->force_theme('educa');
+            return $page;
+        };
+        $this->setUser($user);
+        set_config('workdashboard', 1, 'theme_educa');
+        $this->assertSame('', theme_educa_work_html($page('course', $course)));
+        $this->assertNotContains('educa-work', theme_educa_page_classes($page('incourse', $course)));
+
+        set_config('workcourse', 1, 'theme_educa');
+        foreach (['course', 'incourse'] as $layout) {
+            $this->assertStringContainsString(fullname($user), theme_educa_work_html($page($layout, $course)));
+            $classes = theme_educa_page_classes($page($layout, $course));
+            $this->assertContains('educa-work', $classes);
+            $this->assertContains('educa-work--course', $classes);
+        }
+        $this->assertSame('', theme_educa_work_html($page('incourse', get_site())));
+
+        set_config('quietactivities', 'all', 'theme_educa');
+        $this->assertSame('', theme_educa_work_html($page('incourse', $course)));
+        $this->assertNotContains('educa-work', theme_educa_page_classes($page('incourse', $course)));
+        $this->assertNotSame('', theme_educa_work_html($page('course', $course)));
+
+        $this->setGuestUser();
+        $this->assertSame('', theme_educa_work_html($page('course', $course)));
     }
 }
