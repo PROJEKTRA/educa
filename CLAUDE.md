@@ -11,7 +11,7 @@ Ovaj fajl čita svaka sesija, na svakom računaru, čim otvori repozitorij.
 ## Jedna linija razvoja
 
 - Jedina linija je `main`. Rad se radi na kratkoj grani od `origin/main` i vraća se u `main` pull requestom.
-- Prije početka: upisati granu i fajlove u tabelu "Otvoreni rad" u `docs/STANJE-RADA.md` i taj upis odmah pushati.
+- Prije početka: pogledati `gh pr list` i `git branch -r`, da stavku nije već uzela druga sesija. Zatim upisati granu i fajlove u tabelu "Otvoreni rad" u `docs/STANJE-RADA.md`, taj upis odmah pushati i odmah otvoriti pull request kao nacrt. Otvoren nacrt znači da je stavka zauzeta.
 - Fajlove koje druga grana ima u toj tabeli ne dirati dok ta grana nije spojena.
 - Na kraju zadatka: dopuniti `docs/STANJE-RADA.md` u istom pull requestu kao i rad.
 - Što nije u `main`, druga sesija ne vidi. Lokalne bilješke nisu zajedničko stanje.

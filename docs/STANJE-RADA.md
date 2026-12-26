@@ -21,7 +21,7 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 ## Pravila za svaku sesiju
 
 1. Na početku: `git fetch --prune`, `git status -sb`, pročitati ovaj fajl s `origin/main`. Isto stoji u fajlu s pravilima u korijenu repozitorija, koji svaka sesija učita sama.
-2. Postoji jedan red rada, ovaj fajl. Sesija uzima prvu slobodnu stavku iz "Smjera" ili ono što naručilac traži, i upisuje se u "Otvoreni rad" prije nego počne (grana i fajlovi); taj upis odmah pusha.
+2. Postoji jedan red rada, ovaj fajl. Prije uzimanja stavke pogledati i `gh pr list` i nove grane na GitHubu (`git branch -r`): upis na tuđoj grani se u `main` ne vidi. Sesija uzima prvu slobodnu stavku iz "Smjera" ili ono što naručilac traži, upisuje se u "Otvoreni rad" (grana i fajlovi), taj upis odmah pusha i odmah otvara pull request kao nacrt (draft). Otvoren nacrt je znak da je stavka zauzeta; ko zatekne tuđi nacrt za istu stavku, svoju granu ostavlja i uzima sljedeću.
 3. Fajlove koje druga grana ima u tabeli ne dirati dok ta grana nije spojena.
 4. Rad uvijek na novoj grani od `origin/main`. Nikad direktno na `main`, nikad `--force`.
 5. Svaka popravka ima test koji prije pada, a poslije prolazi. Nalaz ide u QA izvještaj.
@@ -31,7 +31,7 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 
 ## Stanje `main`
 
-- Sadrži: ovaj zapis, temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve" i profil, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 104).
+- Sadrži: ovaj zapis, ogledni sadržaj (`cli/demo.php --content`), temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve" i profil, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 104).
 - Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
 - Zadnja zelena puna matrica: run `51958810067`, na sadržaju koji je spojen pull requestom 4. Tačan commit i brojevi su u prvom redu QA izvještaja.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
@@ -42,14 +42,14 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feat/demo-content` | ogledni sadržaj za demo stranicu: 4 kategorije, 12 kurseva sa slikama, 3 predavača, 6 polaznika koji se ne mogu prijaviti; `cli/demo.php --content` i `--remove-content` | `local/educacore/classes/demo/content.php`, `local/educacore/cli/demo.php`, `local/educacore/tests/demo_content_test.php`, `README.md` | pull request 5; naručilac je odobrio spajanje kad puna matrica bude zelena |
+| `feat/demo-content-button` | dugmad u administraciji za postavljanje i uklanjanje oglednog sadržaja, bez komandne linije (stavka 1 iz reda rada) | `local/educacore/demo.php`, `local/educacore/lang/*/local_educacore.php`, `local/educacore/tests/behat/demo_content.feature`, `local/educacore/version.php` | urađeno, pull request otvoren; isprobano u Chromeu na lokalnom Moodleu 4.5 |
 | `feat/workspace-course-pages` | radni prostor i na stranicama kursa i aktivnosti, isključen dok se ne izabere | `theme/educa/config.php`, `lib.php`, `settings.php`, `version.php`, `scss/educa/extras.scss`, `scss/educa/pages.scss`, `lang/*/theme_educa.php`, `tests/theme_test.php`, `tests/behat/*` | pushano, puna matrica u toku; pull request otvara sesija koja radi |
 
 ## Red rada (naručeno, još nije započeto)
 
 Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlovima i taj upis odmah pusha.
 
-1. **Ogledni sadržaj bez komandne linije.** Dugme na stranici "Educa demo početna stranica" u administraciji koje poziva `local_educacore\demo\content::install` i `remove`, da radi i na serveru bez pristupa komandnoj liniji. Poslije toga ponovo napraviti pakete u `dist/` iz `main`. Dira `local/educacore/demo.php` i jezičke fajlove; čeka da `feat/demo-content` bude spojen.
+1. Ogledni sadržaj bez komandne linije: u radu, vidi "Otvoreni rad". Poslije spajanja ponovo napraviti pakete u `dist/` iz `main`.
 2. **Tamni način na svim podržanim verzijama.** Danas postoji samo na Moodleu 5.3; naručeno je i za 4.5 do 5.2. Nova funkcija, mora biti izborna. Dira `theme/educa` (SCSS, `lib.php`, `settings.php`), zato tek kad `feat/workspace-course-pages` bude spojen.
 3. **Lijeva regija za blokove.** Original ima regiju `left`, Educa je nema (ostalih pet ima). Čeka odluku naručioca.
 
@@ -77,13 +77,13 @@ Demo paket je isproban na drugoj lokalnoj stranici s drugom adresom (Moodle 4.5,
 Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promijenili.
 
 - Checkout sa starim brojevima mora prije sljedećeg commita uraditi `git fetch --prune` i postaviti grane na stanje s GitHuba, ili se klonirati iznova. Znak: `git status -sb` pokazuje granu oko 200 commita ispred i iza istovremeno.
-- Grana sa stare historije se ne pusha i ne spaja. Takva je `fix/local-review-findings`; njen rad je već u `main` preko `fix/local-review`.
+- Grana sa stare historije se ne pusha i ne spaja.
 
 ## Grane na GitHubu
 
-- Spojene u `main`, mogu se obrisati kad naručilac kaže: `feat/fork-foundation`, `ci/dast-und-codeql`, `docs/poredjenje-iste-postavke`, `fix/korisnicki-meni-na-telefonu`, `merge/uporedba-u-fork-foundation`.
-- `check/*` (šest grana): dokazi da testovi padaju bez popravke. Ne spajaju se.
-- `fix/local-review-findings`: stara historija, ne spajati.
+- `main` je jedina trajna grana. Uz nju postoje samo grane otvorenog rada iz tabele gore.
+- Spojene grane i grana sa stare historije (`fix/local-review-findings`) obrisane su 26. 12. 2026. na zahtjev naručioca; sav njihov sadržaj je u `main`. Grana pull requesta se briše čim je spojen.
+- `check/*` (šest grana): dokazi da testovi padaju bez popravke. Ne spajaju se i ostaju dok naručilac ne kaže drugačije.
 
 ## Otvorene odluke naručioca
 
@@ -94,7 +94,7 @@ Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promij
 5. Alat za prenos: postoji li prava Edumy stranica ili backup za probu?
 6. Prozor za prijavu s OAuth/SSO: je li neki pružalac planiran?
 7. ZAP protiv testnog servera: adresa za `STAGING_URL`.
-8. Brisanje spojenih grana i grane `fix/local-review-findings`.
+8. Grane `check/*`: zadržati kao dokaz ili obrisati?
 9. Prvo izdanje: kada i s kojim brojem.
 
 ## Šta svaki računar ima samo za sebe
