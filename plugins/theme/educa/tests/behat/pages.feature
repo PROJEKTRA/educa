@@ -126,6 +126,14 @@ Feature: The pages of Moodle in the look of Educa
     Then ".navbar .usermenu .realuser" "css_element" should exist
     And the Educa theme page has no layout or accessibility defects
 
+  Scenario: Chosen entries of a search field are readable on a dark second colour
+    Given the following config values are set as admin:
+      | secondarycolor | #12305c | theme_educa |
+    And the Educa theme caches are reset
+    When I am on the "WEB" "course editing" page logged in as "admin"
+    Then ".form-autocomplete-selection .badge" "css_element" should exist
+    And the Educa theme page has no layout or accessibility defects
+
   Scenario Outline: Pages of a course
     When I am on the "<object>" "<type>" page logged in as "student1"
     Then I save an Educa screenshot "page_<name>" of "1400" by "1800" pixels
