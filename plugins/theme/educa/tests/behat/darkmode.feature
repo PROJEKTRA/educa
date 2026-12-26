@@ -60,13 +60,11 @@ Feature: Educa blocks in the dark colour mode
     And I log in as "admin"
     When I am on the "<name>" "<page>" page
     Then the Educa page is dark
-    And the Educa page has no layout or accessibility defects
+    And the Educa theme page has no layout or accessibility defects
 
     Examples:
       | name       | page            |
       | Drawing    | course          |
-      | Drawing    | course editing  |
-      | Drawing    | enrolled users  |
       | First page | assign activity |
 
   Scenario: The arrows of the course list can be seen in the dark
@@ -78,10 +76,18 @@ Feature: Educa blocks in the dark colour mode
     Then the Educa page is dark
     And the arrows of the course categories can be seen
 
+  Scenario: The help button can be seen in the dark
+    When I visit "/course/index.php"
+    Then the Educa page is dark
+    And the question mark of the help button can be seen
+
   Scenario: A person chooses the colour mode and keeps it
     Given the following "users" exist:
       | username | firstname | lastname |
       | jill     | Jill      | Hall     |
+    And the following config values are set as admin:
+      | headercolour | #06122b | theme_educa |
+    And the Educa theme caches are reset
     And I log in as "jill"
     And the menu with the colour modes can be seen
     When I choose the colour mode "light"

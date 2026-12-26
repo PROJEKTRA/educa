@@ -46,6 +46,11 @@
         background-color: var(--bs-tertiary-bg) !important;
     }
 
+    // Labels keep dark text on this light grey. The help button and boxes have the text of the page.
+    .bg-secondary:where(:not(.text-dark)) {
+        background-color: #2a3a6b !important;
+    }
+
     .text-dark:where(:not([class*="bg-"]), .bg-light, .bg-white) {
         color: var(--bs-body-color) !important;
     }
@@ -53,7 +58,12 @@
     // Bootstrap 4 writes colour and arrow of a list into one line.
     .custom-select {
         background-color: var(--bs-white);
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23dee2e6' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
+        background-image: url("[[pix:theme|light-arrow-list]]");
+    }
+
+    // Pictures of one colour are black. Those with colours of their own stay as they are.
+    img:is(.icon[src*="/t/"], .icon[src*="/e/"], .icon[src*="/a/"], .icon[src*="/i/group"], [src*="/i/unflagged"]) {
+        filter: invert(1);
     }
 
     @each $name in ("primary", "success", "info", "warning", "danger") {

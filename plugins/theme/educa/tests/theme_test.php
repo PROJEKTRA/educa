@@ -1232,4 +1232,16 @@ final class theme_test extends \advanced_testcase {
             }
         }
     }
+
+    /**
+     * The colour mode a person chose is part of the export of their data.
+     */
+    public function test_colour_mode_is_exported(): void {
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        set_user_preference('theme_educa_colourmode', 'dark', $user);
+        \theme_educa\privacy\provider::export_user_preferences($user->id);
+        $writer = \core_privacy\local\request\writer::with_context(\context_system::instance());
+        $this->assertSame('dark', $writer->get_user_preferences('theme_educa')->theme_educa_colourmode->value);
+    }
 }

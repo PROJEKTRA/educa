@@ -511,6 +511,31 @@ JS);
     }
 
     /**
+     * Fails when the question mark of the help button has the colour of the button.
+     *
+     * @Then /^the question mark of the help button can be seen$/
+     */
+    public function the_help_button_can_be_seen(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var button = document.querySelector('.btn-footer-popover');
+    if (!button) {
+        return 'There is no help button.';
+    }
+    var parts = function(colour) {
+        return colour.match(/[\d.]+/g).slice(0, 3).map(Number);
+    };
+    var ground = window.getComputedStyle(button).backgroundColor;
+    var mark = window.getComputedStyle(button.querySelector('i, svg, img')).color;
+    var apart = parts(ground).reduce(function(sum, part, index) {
+        return sum + Math.abs(part - parts(mark)[index]);
+    }, 0);
+    return apart < 300 ? 'The question mark is ' + mark + ' on ' + ground : '';
+})();
+JS);
+    }
+
+    /**
      * Fails when a category that can be opened shows one of the dark arrows of Moodle.
      *
      * @Then /^the arrows of the course categories can be seen$/
@@ -520,7 +545,7 @@ JS);
 return Array.prototype.map.call(document.querySelectorAll('.category.with_children > .info > .categoryname'), function(name) {
     return window.getComputedStyle(name).backgroundImage;
 }).filter(function(picture) {
-    return picture.indexOf('dee2e6') < 0;
+    return picture.indexOf('light-arrow') < 0;
 }).join(', ');
 JS);
     }

@@ -791,6 +791,17 @@
     }
 }
 
+// The menu with the colour modes, that of Moodle 5.3 and that of Educa: a button of Boost has the colour of the text of the page.
+.navbar.fixed-top :is(.colourmodemenu, .educa-colourmode) .dropdown-toggle {
+    color: inherit;
+
+    &:focus-visible {
+        outline: 2px solid currentcolor;
+        outline-offset: -2px;
+        box-shadow: none;
+    }
+}
+
 // The blue ring of Boost is hardly seen on a dark top bar.
 .navbar.fixed-top .navbar-brand:focus-visible,
 .navbar.fixed-top .navbar-toggler:focus-visible,
