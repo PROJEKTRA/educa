@@ -27,9 +27,18 @@ define('CLI_SCRIPT', true);
 require(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 
+use local_educacore\demo\content;
 use local_educacore\demo\installer;
 
-$defaults = ['page' => '', 'lang' => 'en', 'keep-settings' => false, 'remove' => false, 'help' => false];
+$defaults = [
+    'page' => '',
+    'lang' => 'en',
+    'keep-settings' => false,
+    'remove' => false,
+    'content' => false,
+    'remove-content' => false,
+    'help' => false,
+];
 [$options, $unknown] = cli_get_params($defaults, ['h' => 'help']);
 if ($unknown) {
     cli_error(get_string('cliunknowoption', 'core_admin', implode("\n  ", $unknown)));
@@ -39,6 +48,22 @@ if ($options['remove']) {
     cli_writeln('The demo home page has been removed.');
     exit(0);
 }
+if ($options['remove-content']) {
+    \core\session\manager::set_user(get_admin());
+    content::remove();
+    cli_writeln('The sample categories, courses and people have been removed.');
+    exit(0);
+}
+if ($options['content'] && !$options['help']) {
+    // Before the page, so that its blocks find categories and courses.
+    \core\session\manager::set_user(get_admin());
+    $numbers = content::install($options['lang']);
+    cli_writeln("Sample content: {$numbers['categories']} categories, {$numbers['courses']} courses, "
+        . "{$numbers['teachers']} teachers and {$numbers['learners']} learners.");
+    if ($options['page'] === '') {
+        exit(0);
+    }
+}
 if ($options['help'] || !isset(installer::PAGES[$options['page']])) {
     cli_writeln('Puts a demo home page on the front page of the site.
 
@@ -47,6 +72,9 @@ Options:
   --lang=CODE       en or bs, English by default
   --keep-settings   Leave the settings of the theme and of the front page alone
   --remove          Remove the demo page and put the settings back
+  --content         Add sample categories, courses with pictures, teachers and learners (they cannot log in);
+                    with --page the content comes first, alone it is all that is added
+  --remove-content  Remove the sample categories, courses and people
   -h, --help        This text');
     exit($options['help'] ? 0 : 1);
 }
