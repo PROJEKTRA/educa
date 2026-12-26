@@ -53,7 +53,7 @@ Feature: Adding an Educa block
     And I turn editing mode on
     And I configure the "<title>" block
     And I set the field "config_title" to "Saved title"
-    And I press "Save changes"
+    And I save the settings of the Educa block
     When I configure the "<title>" block
     Then the field "config_title" matches value "Saved title"
 
@@ -85,7 +85,7 @@ Feature: Adding an Educa block
       | config_title  | Why Educa |
       | config_title1 | Quick     |
       | config_icon1  | book      |
-    And I press "Save changes"
+    And I save the settings of the Educa block
     When I turn editing mode off
     Then I should see "Quick" in the ".educa-region--fullwidth-top" "css_element"
     And the page should meet accessibility standards

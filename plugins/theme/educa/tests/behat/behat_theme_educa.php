@@ -280,6 +280,29 @@ JS;
     }
 
     /**
+     * Saves the settings of a block and waits for the new page.
+     *
+     * Moodle closes the dialogue and loads the page again. In between, the old page has no work left and looks ready,
+     * so the next step would begin on a page that is about to go.
+     *
+     * @When /^I save the settings of the Educa block$/
+     */
+    public function i_save_the_settings_of_the_educa_block(): void {
+        $this->getSession()->executeScript('window.educaOldPage = true;');
+        $this->execute('behat_forms::press_button', ['Save changes']);
+        $this->spin(
+            function ($context): bool {
+                $script = "return !window.educaOldPage && document.readyState === 'complete';";
+                return (bool) $context->getSession()->evaluateScript($script);
+            },
+            [],
+            self::get_extended_timeout(),
+            new \Behat\Mink\Exception\ExpectationException('The page did not load again after saving.', $this->getSession())
+        );
+        $this->wait_for_pending_js();
+    }
+
+    /**
      * The same checks for a page of Moodle that shows no block: sideways scrolling and accessibility violations.
      *
      * @Then /^the Educa theme page has no layout or accessibility defects$/
