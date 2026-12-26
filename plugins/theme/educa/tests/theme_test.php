@@ -1168,7 +1168,7 @@ final class theme_test extends \advanced_testcase {
         $PAGE->set_context(\context_system::instance());
         $PAGE->force_theme('educa');
         $PAGE->theme->settings->darkmode = 'dark';
-        $output = $PAGE->get_renderer('core');
+        $output = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
         $this->assertSame($on, strpos($output->htmlattributes(), 'data-educa-colourmode="auto"') !== false);
         $menu = theme_educa_colour_mode_menu($PAGE);
         $this->assertSame($on ? 3 : 0, substr_count($menu, 'role="menuitemradio"'));
@@ -1178,6 +1178,28 @@ final class theme_test extends \advanced_testcase {
         $this->setUser(null);
         $this->assertSame('', theme_educa_colour_mode_menu($PAGE));
         $this->assertSame($on ? 'dark' : '', theme_educa_colour_mode($theme));
+    }
+
+    /**
+     * The stylesheet with the dark mode is built without a warning: Moodle ends the build on one where it shows them all.
+     */
+    public function test_dark_stylesheet_is_built(): void {
+        $this->resetAfterTest();
+        $theme = \theme_config::load('educa');
+        $theme->settings->darkmode = 'dark';
+        $warnings = [];
+        set_error_handler(function (int $level, string $text, string $file, int $line) use (&$warnings): bool {
+            $warnings[] = "{$text} in {$file}:{$line}";
+            return true;
+        }, E_WARNING | E_NOTICE | E_USER_WARNING | E_USER_NOTICE);
+        try {
+            $css = $theme->get_css_content();
+        } finally {
+            restore_error_handler();
+        }
+        $this->assertSame([], array_unique($warnings));
+        $this->assertStringContainsString('.educa-footer', $css);
+        $this->assertSame(!theme_educa_core_has_colour_modes(), strpos($css, '--educa-dark-bg-fff:') !== false);
     }
 
     /**

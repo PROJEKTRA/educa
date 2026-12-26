@@ -24,8 +24,9 @@
     --bs-link-hover-color: #{mix(#fff, $primary, 74%)};
 }
 
-// White is a raised surface in the dark, but these are the page itself. The attribute adds no weight.
-:where([data-bs-theme="dark"]) {
+// White is a raised surface in the dark, but these are the page itself. The attribute adds no weight. The compiler of Moodle
+// raises a warning for an attribute directly in :where(), hence the double negation.
+:where(:not(:not([data-bs-theme="dark"]))) {
     body,
     #page.drawers,
     #page.drawers .main-inner,
@@ -62,7 +63,11 @@
     }
 
     // Pictures of one colour are black. Those with colours of their own stay as they are.
-    img:is(.icon[src*="/t/"], .icon[src*="/e/"], .icon[src*="/a/"], .icon[src*="/i/group"], [src*="/i/unflagged"]) {
+    img.icon[src*="/t/"],
+    img.icon[src*="/e/"],
+    img.icon[src*="/a/"],
+    img.icon[src*="/i/group"],
+    img[src*="/i/unflagged"] {
         filter: invert(1);
     }
 
