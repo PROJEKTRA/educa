@@ -119,6 +119,13 @@ Feature: The pages of Moodle in the look of Educa
       | 9      | 3    | large | 3      |
       | 10     | 4    | small | 2      |
 
+  Scenario: The top bar of an administrator who is logged in as somebody else
+    Given I am on the "student1" "user > profile" page logged in as "admin"
+    When I follow "Log in as"
+    And I visit "/blog/index.php"
+    Then ".navbar .usermenu .realuser" "css_element" should exist
+    And the Educa theme page has no layout or accessibility defects
+
   Scenario Outline: Pages of a course
     When I am on the "<object>" "<type>" page logged in as "student1"
     Then I save an Educa screenshot "page_<name>" of "1400" by "1800" pixels
