@@ -16,3 +16,4 @@
 10112	IGNORE	Hinweis: Sitzung erkannt
 90004	IGNORE	Header des Webservers
 90005	IGNORE	Header der Anfrage, den ZAP selbst nicht sendet
+110009	IGNORE	Meldet /lib/ in Webadressen von Moodle; echte Pfade prüft moodle-ci.yml vor dem Scan
