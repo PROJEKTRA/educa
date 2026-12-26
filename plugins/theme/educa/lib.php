@@ -29,7 +29,144 @@
  * @return string
  */
 function theme_educa_get_main_scss_content($theme) {
-    return theme_boost_get_main_scss_content($theme) . theme_educa_get_styles();
+    // Between the two, as if Boost had these rules itself: the styles of Educa replace them where they need to.
+    return theme_boost_get_main_scss_content($theme) . theme_educa_dark_scss($theme) . theme_educa_get_styles();
+}
+
+/**
+ * Whether Moodle brings light and dark colour modes of its own, as it does since version 5.3.
+ *
+ * @return bool
+ */
+function theme_educa_core_has_colour_modes(): bool {
+    return class_exists('\theme_boost\colour_mode');
+}
+
+/**
+ * The colour mode of the page on a Moodle without colour modes of its own.
+ *
+ * @param theme_config $theme The theme.
+ * @return string One of light, dark and auto; empty when the setting is off or Moodle has colour modes itself.
+ */
+function theme_educa_colour_mode($theme): string {
+    $modes = ['light', 'dark', 'auto'];
+    $mode = (string) ($theme->settings->darkmode ?? '');
+    if (!in_array($mode, $modes, true) || theme_educa_core_has_colour_modes()) {
+        return '';
+    }
+    $chosen = isloggedin() && !isguestuser() ? get_user_preferences('theme_educa_colourmode') : null;
+    return in_array($chosen, $modes, true) ? $chosen : $mode;
+}
+
+/**
+ * The styles that make the pages of Moodle dark, for a Moodle that has none itself.
+ *
+ * @param theme_config $theme The theme.
+ * @return string Empty when the setting is off.
+ */
+function theme_educa_dark_scss($theme): string {
+    if (empty($theme->settings->darkmode) || theme_educa_core_has_colour_modes()) {
+        return '';
+    }
+    return file_get_contents(__DIR__ . '/scss/educa/dark.scss') . "\n";
+}
+
+/**
+ * Called by Moodle with the complete stylesheet: the colours of Moodle and its plugins follow the colour mode.
+ *
+ * @param string $css The stylesheet.
+ * @param theme_config $theme The theme.
+ * @return string Unchanged when the setting is off.
+ */
+function theme_educa_dark_css($css, $theme) {
+    return theme_educa_dark_scss($theme) === '' ? $css : (new \theme_educa\dark_styles())->convert($css);
+}
+
+/**
+ * The menu with the colour modes, for people who can keep their choice.
+ *
+ * @param moodle_page $page The page.
+ * @return string
+ */
+function theme_educa_colour_mode_menu($page): string {
+    global $CFG;
+    $current = theme_educa_colour_mode($page->theme);
+    if ($current === '' || !isloggedin() || isguestuser()) {
+        return '';
+    }
+    $entries = '';
+    $icons = ['light' => 'fa-sun', 'dark' => 'fa-moon', 'auto' => 'fa-circle-half-stroke'];
+    foreach ($icons as $mode => $icon) {
+        $glyph = html_writer::tag('i', '', ['class' => "icon fa {$icon} fa-fw me-2", 'aria-hidden' => 'true']);
+        $entries .= html_writer::tag('button', $glyph . get_string('colourmode_' . $mode, 'theme_educa'), [
+            'type' => 'button',
+            'class' => 'dropdown-item' . ($mode === $current ? ' active' : ''),
+            'role' => 'menuitemradio',
+            'aria-checked' => $mode === $current ? 'true' : 'false',
+            'data-educa-mode' => $mode,
+            'data-educa-icon' => $icon,
+        ]);
+    }
+    // Moodle 4.5 has Bootstrap 4, which knows other names.
+    [$toggle, $end] = (int) $CFG->branch < 500 ? ['data-toggle', 'right'] : ['data-bs-toggle', 'end'];
+    $glyph = html_writer::tag('i', '', ['class' => "icon fa {$icons[$current]} fa-fw m-0", 'aria-hidden' => 'true']);
+    $button = html_writer::tag('button', $glyph, [
+        'type' => 'button',
+        'id' => 'educa-colourmode-toggle',
+        'class' => 'btn dropdown-toggle',
+        'aria-haspopup' => 'true',
+        'aria-expanded' => 'false',
+        'aria-label' => get_string('colourmode', 'theme_educa'),
+        'title' => get_string('colourmode', 'theme_educa'),
+        $toggle => 'dropdown',
+    ]);
+    $menu = html_writer::div($entries, 'dropdown-menu dropdown-menu-' . $end, [
+        'role' => 'menu',
+        'aria-labelledby' => 'educa-colourmode-toggle',
+    ]);
+    $page->requires->js_amd_inline(<<<'JS'
+require(['core_user/repository'], function(repository) {
+    var root = document.documentElement;
+    var menu = document.querySelector('.educa-colourmode');
+    if (!menu) {
+        return;
+    }
+    menu.addEventListener('click', function(event) {
+        var chosen = event.target.closest('[data-educa-mode]');
+        if (!chosen) {
+            return;
+        }
+        var mode = chosen.getAttribute('data-educa-mode');
+        var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        root.setAttribute('data-educa-colourmode', mode);
+        root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+        menu.querySelectorAll('[data-educa-mode]').forEach(function(entry) {
+            entry.classList.toggle('active', entry === chosen);
+            entry.setAttribute('aria-checked', entry === chosen ? 'true' : 'false');
+        });
+        menu.querySelector('.dropdown-toggle .icon').className = 'icon fa ' + chosen.getAttribute('data-educa-icon') + ' fa-fw m-0';
+        repository.setUserPreference('theme_educa_colourmode', mode);
+    });
+});
+JS);
+    return html_writer::div($button . $menu, 'dropdown educa-colourmode d-flex align-items-center');
+}
+
+/**
+ * The preferences of a user that this theme keeps.
+ *
+ * @return array[]
+ */
+function theme_educa_user_preferences(): array {
+    return [
+        'theme_educa_colourmode' => [
+            'type' => PARAM_ALPHA,
+            'null' => NULL_NOT_ALLOWED,
+            'default' => 'light',
+            'choices' => ['light', 'dark', 'auto'],
+            'permissioncallback' => [core_user::class, 'is_current_user'],
+        ],
+    ];
 }
 
 /**
@@ -875,6 +1012,8 @@ function theme_educa_setting_tabs(): array {
     return [
         'general' => array_merge(
             ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
+            // From Moodle 5.3 on the colour modes are a setting of Boost.
+            theme_educa_core_has_colour_modes() ? [] : ['darkmode'],
             theme_educa_effects(),
             ['effectbutton', 'buttonshape', 'cardshadow']
         ),

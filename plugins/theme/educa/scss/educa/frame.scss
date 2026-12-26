@@ -780,6 +780,15 @@
     .navbar.fixed-top .usermenu .usertext {
         display: none !important;
     }
+
+    // The name of the site needs the room more than this arrow does.
+    .educa-colourmode .dropdown-toggle {
+        padding-inline: 0.375rem;
+
+        &::after {
+            display: none;
+        }
+    }
 }
 
 // The blue ring of Boost is hardly seen on a dark top bar.

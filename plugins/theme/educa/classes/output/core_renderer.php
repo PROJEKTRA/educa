@@ -52,6 +52,45 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
+     * Attributes of the html element, with the colour mode where Moodle has none itself.
+     *
+     * @return string
+     */
+    public function htmlattributes() {
+        $mode = theme_educa_colour_mode($this->page->theme);
+        if ($mode === '') {
+            return parent::htmlattributes();
+        }
+        $theme = $mode === 'dark' ? 'dark' : 'light';
+        return parent::htmlattributes() . " data-bs-theme=\"{$theme}\" data-educa-colourmode=\"{$mode}\"";
+    }
+
+    /**
+     * The head of the page. Only the browser knows the colours of the device, so a script asks before anything is painted.
+     *
+     * @return string
+     */
+    public function standard_head_html() {
+        $html = parent::standard_head_html();
+        if (theme_educa_colour_mode($this->page->theme) === '') {
+            return $html;
+        }
+        return $html . \html_writer::script(<<<'JS'
+(function() {
+    var root = document.documentElement;
+    var device = window.matchMedia('(prefers-color-scheme: dark)');
+    var follow = function() {
+        if (root.getAttribute('data-educa-colourmode') === 'auto') {
+            root.setAttribute('data-bs-theme', device.matches ? 'dark' : 'light');
+        }
+    };
+    follow();
+    device.addEventListener('change', follow);
+})();
+JS);
+    }
+
+    /**
      * Attributes of the body, with the classes of the header style.
      *
      * @param array|string $additionalclasses
@@ -147,12 +186,13 @@ class core_renderer extends \theme_boost\output\core_renderer {
     }
 
     /**
-     * Contact links and the button of the settings, ahead of the icons of the top bar.
+     * Contact links, the button of the settings and the colour modes, ahead of the icons of the top bar.
      *
      * @return string
      */
     public function navbar_plugin_output() {
-        return theme_educa_contacts_html($this->page->theme, 'header') . parent::navbar_plugin_output();
+        return theme_educa_contacts_html($this->page->theme, 'header') . theme_educa_colour_mode_menu($this->page)
+            . parent::navbar_plugin_output();
     }
 
     /**

@@ -1,0 +1,64 @@
+/* stylelint-disable declaration-no-important */
+// The dark colour mode for Moodle 4.5 to 5.2, which have none of their own. Only part of the stylesheet when the setting is on.
+// The colours written into the rules of Moodle are converted by theme_educa\dark_styles; this file has what is left. The rule
+// below marks where the styles of Moodle end.
+.educa-dark-start {
+    color: inherit;
+}
+
+// A light block inside a dark page.
+[data-bs-theme="dark"] [data-bs-theme="light"] {
+    --bs-white: #fff;
+    --bs-body-bg: #fff;
+    --bs-body-color: #{$body-color};
+    --bs-secondary-bg: #{$gray-200};
+    --bs-tertiary-bg: #{$gray-100};
+    --bs-border-color: #{$gray-300};
+}
+
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+    --bs-body-color: #dee2e6;
+    --bs-link-color: #{mix(#fff, $primary, 58%)};
+    --bs-link-color-rgb: #{red(mix(#fff, $primary, 58%))}, #{green(mix(#fff, $primary, 58%))}, #{blue(mix(#fff, $primary, 58%))};
+    --bs-link-hover-color: #{mix(#fff, $primary, 74%)};
+}
+
+// White is a raised surface in the dark, but these are the page itself. The attribute adds no weight.
+:where([data-bs-theme="dark"]) {
+    body,
+    #page.drawers,
+    #page.drawers .main-inner,
+    #region-main,
+    .secondary-navigation,
+    .secondary-navigation .navigation,
+    .moremenu .nav-tabs,
+    .moremenu .nav-link {
+        background-color: var(--bs-body-bg);
+    }
+
+    // The helpers of Bootstrap 5 take their colours from properties that others use as well.
+    .bg-white {
+        background-color: var(--bs-white) !important;
+    }
+
+    .bg-light {
+        background-color: var(--bs-tertiary-bg) !important;
+    }
+
+    .text-dark:where(:not([class*="bg-"]), .bg-light, .bg-white) {
+        color: var(--bs-body-color) !important;
+    }
+
+    // Bootstrap 4 writes colour and arrow of a list into one line.
+    .custom-select {
+        background-color: var(--bs-white);
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%23dee2e6' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
+    }
+
+    @each $name in ("primary", "success", "info", "warning", "danger") {
+        .text-#{$name} {
+            color: mix(#fff, map-get($theme-colors, $name), 55%) !important;
+        }
+    }
+}
