@@ -454,7 +454,7 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 
 Postavke bez mjesta u Educi, najčešće: varijanta izgleda (`style`), grupisanje kurseva (`group`), boje dugmeta za upis i pri prelasku mišem, zaobljenost dugmeta, naslov i tekst iznad forme (`hero_4`, `parallax_subscribe*`), brojači i mapa u `contact_form`, boje pojedinih događaja, ručni slajdovi u `featured_posts`.
 
-Nije testirano u ovom prolazu: slanje formi, tamni način, ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru). Prijavljeni korisnici su provjereni naknadno, 26. 12. 2026., samo na Educi: 19 stranica kao administrator i 16 kao korisnik, na 1400 i 420 px. Osim nalaza 16 i 17 preostale prijave axe-a su na dijelovima samog Moodlea (poruke, vremenska linija, kartice i polja administracije).
+Nije testirano u ovom prolazu: slanje formi, tamni način na telefonu, ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru). Prijavljeni korisnici su provjereni naknadno, 26. 12. 2026., samo na Educi: 19 stranica kao administrator i 16 kao korisnik, na 1400 i 420 px. Osim nalaza 16 i 17 preostale prijave axe-a su na dijelovima samog Moodlea (poruke, vremenska linija, kartice i polja administracije). Tamni način je provjeren naknadno, 26. 12. 2026., samo na Educi na 5.3 i na 1400 px: 21 stranica, 10 kao gost i 11 kao administrator, kontrast u oba načina. Jedina prijava je Moodleov popis dozvoljenih vrsta datoteka u postavkama kursa (uvijek taman tekst); tema tu nije mijenjana.
 
 ## Prijavljen administrator (na `ee11f9e`)
 
