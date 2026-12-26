@@ -874,6 +874,174 @@ JS;
     }
 
     /**
+     * Fails with the text a script finds; an empty text is a pass.
+     *
+     * @param string $script Script that returns the problems.
+     */
+    private function expect_no_problem(string $script): void {
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem !== '') {
+            throw new \Behat\Mink\Exception\ExpectationException((string) $problem, $this->getSession());
+        }
+    }
+
+    /**
+     * Fails when an open menu at the side lies over the full width blocks, or when no menu is open.
+     *
+     * @Then /^the open menus cover no Educa block$/
+     */
+    public function the_open_menus_cover_no_block(): void {
+        $script = <<<'JS'
+return (function() {
+    var blocks = document.querySelector('.educa-region--fullwidth-top').getBoundingClientRect();
+    var found = [];
+    var menus = document.querySelectorAll('.drawer.show:not(.drawer-primary)');
+    menus.forEach(function(menu) {
+        var box = menu.getBoundingClientRect();
+        var covered = Math.min(box.right, blocks.right) - Math.max(box.left, blocks.left);
+        if (covered > 1) {
+            found.push(menu.id + ' covers ' + Math.round(covered) + ' pixels of the blocks at ' + window.innerWidth);
+        }
+    });
+    return menus.length ? found.join('; ') : 'no menu is open';
+})();
+JS;
+        foreach ([1400, 1920] as $width) {
+            $this->getSession()->getDriver()->resizeWindow($width, 900);
+            $this->getSession()->wait(1000);
+            $this->expect_no_problem($script);
+        }
+    }
+
+    /**
+     * Fails when the link "Bulk actions" of the course editor does not stand out from the title band.
+     *
+     * @Then /^the bulk actions can be read on the Educa title band$/
+     */
+    public function the_bulk_actions_can_be_read(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var link = document.querySelector('.educa-band #page-header .bulkEnable');
+    if (!link) {
+        return 'no link for bulk actions in the title band';
+    }
+    var light = function(colour) {
+        return colour.match(/[\d.]+/g).slice(0, 3).reduce(function(sum, part, index) {
+            var value = part / 255;
+            value = value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+            return sum + [0.2126, 0.7152, 0.0722][index] * value;
+        }, 0.05);
+    };
+    var text = light(window.getComputedStyle(link).color);
+    var ground = light(window.getComputedStyle(document.getElementById('page-header'), '::before').backgroundColor);
+    var contrast = Math.max(text, ground) / Math.min(text, ground);
+    return contrast < 4.5 ? 'contrast of the bulk actions: ' + contrast.toFixed(2) : '';
+})();
+JS);
+    }
+
+    /**
+     * Shows two course sliders on the front page: the plain one, and one on a ground of its own in a chosen colour.
+     *
+     * @Given /^the front page shows Educa course sliders, one on the ground "(?P<colour>#[0-9a-f]{6})"$/
+     *
+     * @param string $colour Background of the second block.
+     */
+    public function the_front_page_shows_course_sliders(string $colour): void {
+        global $DB;
+
+        foreach ([[], ['style' => 'ground', 'color_bg' => $colour]] as $settings) {
+            $record = testing_util::get_data_generator()->create_block('educa_courses_slider', [
+                'parentcontextid' => \context_system::instance()->id,
+                'pagetypepattern' => 'site-index',
+                'defaultregion' => 'fullwidth-top',
+            ]);
+            $config = (object) (['title' => 'New courses'] + $settings);
+            $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $record->id]);
+        }
+    }
+
+    /**
+     * Fails when the row on a ground of its own starts elsewhere than the plain row, or has not the chosen colour.
+     *
+     * @Then /^the Educa course sliders share one margin, and the ground is "(?P<colour>rgb\([0-9, ]+\))"$/
+     *
+     * @param string $colour Expected background.
+     */
+    public function the_course_sliders_share_one_margin(string $colour): void {
+        $script = <<<'JS'
+return (function(expected) {
+    var ground = document.querySelector('.educa-courses--ground');
+    var plain = document.querySelector('.educa-courses:not(.educa-courses--ground)');
+    var style = window.getComputedStyle(ground);
+    var margin = window.getComputedStyle(plain).paddingLeft;
+    var found = [];
+    if (style.paddingLeft !== margin) {
+        found.push('margin ' + style.paddingLeft + ' in place of ' + margin);
+    }
+    if (parseFloat(style.borderTopLeftRadius)) {
+        found.push('round corners at the edge of the window');
+    }
+    if (style.backgroundColor !== expected) {
+        found.push('background ' + style.backgroundColor + ' in place of ' + expected);
+    }
+    return found.join('; ');
+})
+JS;
+        $this->expect_no_problem($script . '(' . json_encode($colour) . ');');
+    }
+
+    /**
+     * Fails when the menu of the workspace does not start below the title of the page.
+     *
+     * @Then /^the menu of the Educa workspace starts below the title$/
+     */
+    public function the_workspace_menu_starts_below_the_title(): void {
+        $this->getSession()->getDriver()->resizeWindow(1400, 900);
+        $this->getSession()->wait(1000);
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var menu = document.querySelector('.educa-work__rail').getBoundingClientRect().left;
+    var title = document.querySelector('#page-header h1').getBoundingClientRect().left;
+    return Math.abs(menu - title) > 2 ? 'the menu starts at ' + menu + ', the title at ' + title : '';
+})();
+JS);
+    }
+
+    /**
+     * Goes through the settings form from its end to its start, as with Shift and Tab. Fails when a field that has
+     * the focus is behind the preview of the live editor.
+     *
+     * @Then /^no field that has the focus is behind the Educa preview$/
+     */
+    public function no_field_is_behind_the_preview(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var preview = document.querySelector('.educa-liveedit');
+    var fields = Array.from(document.querySelectorAll('form.mform input, form.mform select, form.mform button'));
+    var hidden = [];
+    var root = document.documentElement;
+    var before = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, root.scrollHeight);
+    fields = fields.filter(function(field) {
+        return field.getClientRects().length && !field.disabled;
+    }).reverse();
+    fields.forEach(function(field) {
+        field.focus();
+        var box = field.getBoundingClientRect();
+        var cover = preview.getBoundingClientRect();
+        if (document.activeElement === field && box.top >= cover.top && box.bottom <= cover.bottom) {
+            hidden.push(field.name || field.id);
+        }
+    });
+    root.style.scrollBehavior = before;
+    return hidden.length ? hidden.length + ' of ' + fields.length + ' fields behind the preview: ' + hidden.slice(0, 5) : '';
+})();
+JS);
+    }
+
+    /**
      * Records a payment of the administrator for a course.
      *
      * @Given /^the administrator has paid "(?P<amount>\d+)" for the Educa course "(?P<shortname>[^"]*)"$/

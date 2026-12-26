@@ -53,6 +53,29 @@ Feature: Educa block regions
     And the Educa page has no layout or accessibility defects
 
   @javascript
+  Scenario: The open menu of a course covers no full width block, and its editor can read the title band
+    Given the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And the following "blocks" exist:
+      | blockname     | contextlevel | reference | pagetypepattern | defaultregion |
+      | educa_about_1 | Course       | WEB       | course-view-*   | fullwidth-top |
+    And I am on the "WEB" "course" page logged in as "admin"
+    Then the open menus cover no Educa block
+    And I turn editing mode on
+    And the bulk actions can be read on the Educa title band
+
+  @javascript
+  Scenario: A row of courses on a ground of its own keeps the margin of the page and its colour
+    Given the following "courses" exist:
+      | fullname | shortname |
+      | Web      | WEB       |
+    And the front page shows Educa course sliders, one on the ground "#ffe08a"
+    And I log in as "admin"
+    When I am on site homepage
+    Then the Educa course sliders share one margin, and the ground is "rgb(255, 224, 138)"
+
+  @javascript
   Scenario: A block in the full width region can be configured
     Given I log in as "admin"
     And I am on site homepage
@@ -77,6 +100,7 @@ Feature: Educa block regions
     And I switch to "educa-liveedit-frame" iframe
     And I should see "Typed in the live editor"
     And I switch to the main frame
+    And no field that has the focus is behind the Educa preview
     And I press "Cancel"
     And I should not see "Typed in the live editor"
 
