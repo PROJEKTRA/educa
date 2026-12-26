@@ -22,7 +22,7 @@ The theme and all blocks speak English and Bosnian.
 
 The folders in `plugins/theme`, `plugins/local` and `plugins/blocks` go into the folders of the same name in Moodle (from 5.1 inside `public/`). `scripts/package-plugins.sh` makes the ZIP files, one for each plugin and one for all, in `dist/`.
 
-A finished home page to start with: *Site administration > Appearance > Educa demo home page*. It can be removed there again.
+A finished home page to start with: *Site administration > Appearance > Educa demo home page*. It can be removed there again. Sample categories, courses with pictures, teachers and learners (who cannot log in) come from the command line: `php local/educacore/cli/demo.php --content`, and go away with `--remove-content`.
 
 ## Documentation
 
@@ -59,7 +59,7 @@ Tema i svi blokovi govore engleski i bosanski.
 
 Folderi iz `plugins/theme`, `plugins/local` i `plugins/blocks` idu u istoimene foldere Moodlea (od verzije 5.1 unutar `public/`). `scripts/package-plugins.sh` pravi ZIP fajlove, jedan po dodatku i jedan zajednički, u folder `dist/`.
 
-Gotova početna stranica za početak: *Administracija stranice > Izgled > Educa demo početna stranica*. Tu se može i ukloniti.
+Gotova početna stranica za početak: *Administracija stranice > Izgled > Educa demo početna stranica*. Tu se može i ukloniti. Ogledne kategorije, kursevi sa slikama, predavači i polaznici (koji se ne mogu prijaviti) dodaju se s komandne linije: `php local/educacore/cli/demo.php --content`, a uklanjaju s `--remove-content`.
 
 ## Dokumentacija
 
