@@ -924,6 +924,12 @@
         background: var(--educa-color-bg, var(--educa-mist));
     }
 
+    // The ground of this row reaches the edges of the window: its cards start where those of the other blocks do.
+    .educa-courses--ground {
+        padding: var(--educa-space) var(--educa-gutter);
+        border-radius: 0;
+    }
+
     .educa-timeline:not([style*="--educa-color-bg"]) {
         --educa-heading: #fff;
         --educa-text: #c9d5e8;
@@ -1748,6 +1754,8 @@ body.educa-preview {
     .educa-work__rail {
         float: inline-start;
         width: 16rem;
+        // The room Moodle leaves around the content: the menu starts below the title of the page.
+        margin-inline-start: 15px;
 
         ul {
             display: block;
