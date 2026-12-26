@@ -42,7 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feat/left-region` | lijeva regija za blokove (`left`), kao u originalu; naručilac je odlučio 26. 12. 2026. | `theme/educa/config.php`, `layout/drawers.php`, `lib.php` (samo `theme_educa_insert_regions`), `scss/post.scss`, `lang/*/theme_educa.php` (po jedan red), `tests/theme_test.php`, `version.php` | u radu, nacrt pull requesta otvoren |
+| `feat/left-region` | lijeva regija za blokove (`left`), kao u originalu; naručilac je odlučio 26. 12. 2026. | `theme/educa/config.php`, `layout/drawers.php`, `lib.php` (samo `theme_educa_insert_regions`), `scss/post.scss`, `lang/*/theme_educa.php` (po jedan red), `tests/theme_test.php`, `version.php` | urađeno, pull request 10; pregledano u Chromeu na lokalnom Moodleu 4.5 (1400 i 420 px, posjetilac i uređivanje); na Moodleu 5.x i zdesna nalijevo samo CI |
 
 ## Red rada (naručeno, još nije započeto)
 

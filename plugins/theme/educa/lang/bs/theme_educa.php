@@ -212,6 +212,7 @@ $string['region-above-content'] = 'Iznad sadržaja';
 $string['region-below-content'] = 'Ispod sadržaja';
 $string['region-fullwidth-bottom'] = 'Puna širina, dno';
 $string['region-fullwidth-top'] = 'Puna širina, vrh';
+$string['region-left'] = 'Lijevo od sadržaja';
 $string['region-side-pre'] = 'Sa strane';
 $string['secondarycolor'] = 'Sekundarna boja';
 $string['secondarycolor_desc'] = 'Boja sekundarnih dugmadi i elemenata.';

@@ -21,6 +21,30 @@
     padding: 1rem 0;
 }
 
+// The left region stands beside the main region from the width of a tablet in landscape; below that it comes first.
+.educa-region--left {
+    padding: 1rem 0;
+}
+
+@media (min-width: 992px) {
+    #page-content:has(> .educa-region--left) {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+
+        > .educa-region--left {
+            flex: 0 0 18rem;
+            max-width: 18rem;
+            min-width: 0;
+        }
+
+        > #region-main-box {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+    }
+}
+
 // Shared structure of the Educa content blocks (block_educa_*).
 // Zero specificity: the styles of a block are loaded before the theme and must still be able to replace these.
 :where(.educa-section) {
