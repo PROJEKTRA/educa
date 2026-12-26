@@ -525,6 +525,23 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * A message of Moodle is written once; without one there is no empty box.
+     */
+    public function test_messages(): void {
+        global $CFG, $PAGE;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $PAGE->set_url('/');
+        $output = $PAGE->get_renderer('core', null, RENDERER_TARGET_GENERAL);
+        $this->assertSame('', theme_educa_messages_html($output));
+        \core\notification::success('It was sent');
+        $html = theme_educa_messages_html($output);
+        $this->assertStringContainsString('<div class="educa-messages">', $html);
+        $this->assertStringContainsString('It was sent', $html);
+        $this->assertSame('', theme_educa_messages_html($output));
+    }
+
+    /**
      * Full width regions are placed before the content and before the footer.
      */
     public function test_insert_regions(): void {

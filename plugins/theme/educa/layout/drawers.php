@@ -37,13 +37,16 @@ $work = $quiet ? '' : theme_educa_work_html($PAGE);
 $fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom')
     . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
 $fullwidthbottom .= theme_educa_login_dialog_html($PAGE) . theme_educa_liveedit_html($PAGE);
-// While the page is edited, the tools of the blocks need the place at the top.
-$OUTPUT->educa_header_over($PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_editing() && theme_educa_opens_dark($fullwidthtop));
 $hero = theme_educa_opens_hero($fullwidthtop);
 $OUTPUT->educa_hero($hero);
+// Moodle shows its messages in the content, which would be far below the blocks.
+$messages = $fullwidthtop === '' ? '' : theme_educa_messages_html($OUTPUT);
+// While the page is edited, the tools of the blocks need the place at the top. A message needs it as well.
+$over = $PAGE->pagelayout === 'frontpage' && !$PAGE->user_is_editing() && $messages === '';
+$OUTPUT->educa_header_over($over && theme_educa_opens_dark($fullwidthtop));
 
 ob_start();
 require($CFG->dirroot . '/theme/boost/layout/drawers.php');
 $titlefirst = in_array('educa-band', theme_educa_page_classes($PAGE, $hero), true);
-$html = theme_educa_insert_regions(ob_get_clean(), $fullwidthtop, $fullwidthbottom, $tiles . $work, $titlefirst);
+$html = theme_educa_insert_regions(ob_get_clean(), $messages . $fullwidthtop, $fullwidthbottom, $tiles . $work, $titlefirst);
 echo theme_educa_insert_header($html, theme_educa_strip_html($PAGE->theme), theme_educa_header_tools($PAGE->theme));

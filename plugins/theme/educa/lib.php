@@ -330,6 +330,22 @@ function theme_educa_region_html($output, $page, string $region): string {
 }
 
 /**
+ * The messages that wait for the user, such as the answer after a form was sent.
+ *
+ * Moodle shows every message once, so its own place in the content stays empty after this.
+ *
+ * @param core_renderer $output Renderer of the page.
+ * @return string Empty without a message.
+ */
+function theme_educa_messages_html($output): string {
+    $html = '';
+    foreach (\core\notification::fetch() as $message) {
+        $html .= $output->render_from_template($message->get_template_name(), $message->export_for_template($output));
+    }
+    return $html === '' ? '' : html_writer::div($html, 'educa-messages');
+}
+
+/**
  * Places the full width regions into the page built by Boost.
  *
  * The Boost templates differ between Moodle versions, so they are not copied.

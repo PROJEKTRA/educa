@@ -333,6 +333,16 @@ body #page.drawers .main-inner.educa-title-first {
     white-space: nowrap;
 }
 
+// The messages of Moodle stand above the full width blocks and as wide as the content.
+.educa-messages {
+    width: 100%;
+    padding: 1rem #{"max(1.25rem, calc((100% - 77.5rem) / 2))"};
+
+    > :last-child {
+        margin-bottom: 0;
+    }
+}
+
 // When such a front page has nothing but its blocks, no empty room is left above the footer.
 .pagelayout-frontpage:not(.editing):has(#page > .educa-region--fullwidth-top) {
     /* stylelint-disable-next-line max-line-length */
