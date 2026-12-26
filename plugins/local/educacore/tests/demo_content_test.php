@@ -101,6 +101,8 @@ final class demo_content_test extends \advanced_testcase {
         content::install('en');
         $users = $DB->get_records_select('user', $DB->sql_like('idnumber', '?'), [content::MARK . '%']);
         $this->assertCount(9, $users);
+        // Moodle 5.3 writes the browser of a refused login into its log; a test has no browser.
+        $_SERVER['HTTP_USER_AGENT'] = 'phpunit';
         foreach ($users as $user) {
             $this->assertSame('nologin', $user->auth);
             $this->assertStringEndsWith('@example.com', $user->email);
