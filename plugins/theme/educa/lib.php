@@ -898,7 +898,8 @@ function theme_educa_setting_tabs(): array {
         'pages' => array_merge(
             [
                 'loginposition', 'loginpopup', 'liveeditor', 'loginbackgroundimage', 'blogstyle', 'blogbyline',
-                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'worksticky', 'workhead',
+                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'workcourse', 'worksticky',
+                'workhead',
             ],
             $tiles
         ),
