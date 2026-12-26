@@ -1687,7 +1687,7 @@ body.educa-preview {
     }
 }
 
-// The workspace: the dashboard and the profile with the menu of the person at the side.
+// The workspace: the dashboard, the profile and the pages of a course with the menu of the person at the side.
 .educa-work__rail {
     margin: 0 0 1.5rem;
     border: 1px solid var(--educa-line);
@@ -1750,7 +1750,8 @@ body.educa-preview {
     }
 }
 
-@include media-breakpoint-up(lg) {
+// The menu stands beside the content.
+@mixin educa-work-side {
     .educa-work__rail {
         float: inline-start;
         width: 16rem;
@@ -1772,18 +1773,38 @@ body.educa-preview {
         display: flex;
     }
 
-    body.educa-work #page-content {
+    #page-content {
         margin-inline-start: 17.5rem;
     }
 
     // The menu takes its room beside the content, not out of it.
-    body.educa-work.limitedwidth #page.drawers .main-inner {
+    &.limitedwidth #page.drawers .main-inner {
         max-width: 70rem;
     }
 
-    body.educa-work #topofscroll::after {
+    #topofscroll::after {
         content: "";
         display: block;
         clear: both;
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    body.educa-work:not(.educa-work--course),
+    body.educa-work--course:has(#page:not(.show-drawer-left, .show-drawer-right)) {
+        @include educa-work-side;
+    }
+}
+
+// Each open menu of Moodle needs the room of about 300 pixels; without it the menu of the person is a row above the content.
+@media (min-width: 1360px) {
+    body.educa-work--course:has(#page:not(.show-drawer-left.show-drawer-right)) {
+        @include educa-work-side;
+    }
+}
+
+@media (min-width: 1680px) {
+    body.educa-work--course {
+        @include educa-work-side;
     }
 }

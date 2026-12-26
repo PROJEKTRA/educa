@@ -280,9 +280,11 @@
             font-weight: 700;
         }
 
-        // "Bulk actions" of the course editor: its blue is made for the ground of the page, not for that of the band.
+        // "Bulk actions" of the course editor: its blue is made for the ground of the page, not for that of the band. It
+        // stands on the artwork or the picture of the band and brings its own ground.
         .bulkEnable {
-            color: inherit !important;
+            background: var(--educa-accent);
+            color: var(--educa-on-accent) !important;
         }
 
         .breadcrumb-item,
@@ -1057,9 +1059,11 @@ body#page-course-search {
 }
 
 // Moodle 5.3 places an open menu beside the reading width of the content. Full width blocks reach further: there the
-// menus stay at the edges of the window, as in the versions before, and cover no block.
+// menus stay at the edges of the window, as in the versions before, and cover no block. The menu of the workspace needs
+// the same place.
 @media (min-width: 992px) {
-    body:has(#page > :is(.educa-region--fullwidth-top, .educa-region--fullwidth-bottom)) {
+    body:has(#page > :is(.educa-region--fullwidth-top, .educa-region--fullwidth-bottom)),
+    body.educa-work--course {
         .drawer.drawer-left.show {
             left: 0 !important;
         }
@@ -1067,6 +1071,19 @@ body#page-course-search {
         .drawer.drawer-right.show {
             right: 0;
             left: auto !important;
+        }
+    }
+
+    // Their buttons as well: beside the reading width they would stand on the title of the wider workspace.
+    body.educa-work--course .drawer-toggles {
+        .drawer-left-toggle {
+            right: auto;
+            left: 0;
+        }
+
+        .drawer-right-toggle {
+            right: 0;
+            left: auto;
         }
     }
 }

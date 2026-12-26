@@ -651,6 +651,9 @@ function theme_educa_page_classes($page, bool $hero = false): array {
     }
     if (theme_educa_is_workspace($page)) {
         $classes[] = 'educa-work';
+        if (in_array($page->pagelayout, ['course', 'incourse'], true)) {
+            $classes[] = 'educa-work--course';
+        }
     }
     if (strpos((string) $page->pagetype, 'blog-') === 0) {
         $single = optional_param('entryid', 0, PARAM_INT) || $page->pagetype !== 'blog-index';
@@ -1366,7 +1369,8 @@ function theme_educa_header_tools($theme): string {
 }
 
 /**
- * Whether the page is shown as a workspace: the dashboard and the profile with the menu of the person at the side.
+ * Whether the page is shown as a workspace, with the menu of the person at the side: the dashboard, the profile, and the
+ * pages of a course and its activities.
  *
  * @param moodle_page $page The page.
  * @return bool
@@ -1378,6 +1382,10 @@ function theme_educa_is_workspace($page): bool {
     $settings = $page->theme->settings;
     if (in_array($page->pagelayout, ['mydashboard', 'mycourses'], true)) {
         return !empty($settings->workdashboard);
+    }
+    if (in_array($page->pagelayout, ['course', 'incourse'], true)) {
+        // The pages of the site itself are no course, and a quiet activity leaves out everything beside the work.
+        return !empty($settings->workcourse) && $page->course->id != SITEID && !theme_educa_is_quiet($page);
     }
     return $page->pagelayout === 'mypublic' && !empty($settings->workprofile);
 }

@@ -202,6 +202,7 @@ if ($ADMIN->fulltree) {
         new admin_setting_configcheckbox('theme_educa/liveeditor', $s('liveeditor'), $s('liveeditor_desc'), 1),
         new admin_setting_configcheckbox('theme_educa/workdashboard', $s('workdashboard'), $s('workdashboard_desc'), 0),
         new admin_setting_configcheckbox('theme_educa/workprofile', $s('workprofile'), $s('workprofile_desc'), 0),
+        new admin_setting_configcheckbox('theme_educa/workcourse', $s('workcourse'), $s('workcourse_desc'), 0),
         new admin_setting_configcheckbox('theme_educa/worksticky', $s('worksticky'), $s('worksticky_desc'), 1),
         new admin_setting_configselect('theme_educa/workhead', $s('workhead'), $s('workhead_desc'), 'gradient', [
             'gradient' => $s('workhead_gradient'),
