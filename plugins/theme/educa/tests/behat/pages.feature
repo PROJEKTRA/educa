@@ -96,6 +96,32 @@ Feature: The pages of Moodle in the look of Educa
     And I save an Educa screenshot "page_workactivity" of "1400" by "1800" pixels
     And the Educa theme page has no layout or accessibility defects
 
+  Scenario: The navigation of a quiz stands in the drawer of the blocks
+    Given the following "activities" exist:
+      | activity | name             | course | idnumber | section |
+      | quiz     | Words of the web | WEB    | words    | 2       |
+    And the following "question categories" exist:
+      | contextlevel    | reference | name  |
+      | Activity module | words     | Words |
+    And the following "questions" exist:
+      | questioncategory | qtype     | name     | questiontext                                 |
+      | Words            | truefalse | Contrast | Dark text on a light ground is easy to read. |
+    And quiz "Words of the web" contains the following questions:
+      | question | page |
+      | Contrast | 1    |
+    And user "student1" has started an attempt at quiz "Words of the web"
+    When I am on the "Words of the web > student1 > Attempt 1 > 1" "mod_quiz > attempt view" page logged in as "student1"
+    Then "#mod_quiz_navblock" "css_element" should exist in the ".drawer-right" "css_element"
+    And I save an Educa screenshot "page_quizattempt" of "1400" by "1200" pixels
+    And I save an Educa screenshot "phone_quizattempt" of "420" by "1200" pixels
+    And the Educa theme page has no layout or accessibility defects
+
+  Scenario: The scripts of the theme do not hold up the page
+    # Moodle starts its messages before their drawer is in the page when a script in between comes late.
+    When I log in as "student1"
+    Then "script[src*='/theme/javascript.php']" "css_element" should exist
+    And "script[src*='/theme/javascript.php']:not([defer])" "css_element" should not exist
+
   Scenario Outline: Styles of the footer, the blog, the title band and the course page
     Given the following config values are set as admin:
       | footerstyle     | <footer>                                                   | theme_educa |

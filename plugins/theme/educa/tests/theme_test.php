@@ -26,12 +26,14 @@ namespace theme_educa;
  */
 final class theme_test extends \advanced_testcase {
     /**
-     * The front page layout offers all regions.
+     * The front page layout offers all regions. The drawer comes first: Moodle puts the navigation of a quiz, the media of
+     * a lesson and the clock of an assignment into the first region of the page.
      */
     public function test_frontpage_regions(): void {
         $theme = \theme_config::load('educa');
-        $expected = ['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre'];
+        $expected = ['side-pre', 'fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom'];
         $this->assertSame($expected, $theme->layouts['frontpage']['regions']);
+        $this->assertSame('side-pre', $theme->layouts['frontpage']['defaultregion']);
         $this->assertArrayHasKey('login', $theme->layouts);
     }
 
