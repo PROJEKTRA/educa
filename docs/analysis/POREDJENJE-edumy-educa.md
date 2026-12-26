@@ -436,6 +436,7 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 | 8 | Uz otvorenu ladicu slika naslova i podnožje kursa nisu išli do ruba prozora (nalaz iz ranijeg prolaza, potvrđen i na 5.3): `#page` je uži od prozora i sam je odsijecao traku. | niska | Odsijeca se tek na `#page-wrapper`, a podloga podnožja ide do rubova. Provjereno na 1400 px s lijevom, desnom, obje i bez ladice, te bez trake. Provjera je dodana u zajednički korak za izgled stranice. |
 | 14 | Traka s naslovom je stajala i iznad heroja ili slajdera; u originalu heroj zamjenjuje traku. | odluka o dizajnu (25. 12. 2026.: heroj zamjenjuje traku) | Kad je prvi blok pune širine heroj ili slajder, stranica nema traku, a naslov stoji neposredno iznad njenog sadržaja. Stranica kursa zadržava traku sa slikom kursa. Provjereno na 25 stranica: 16 s herojem se promijenilo, 9 ostalih nije. Testovi klasa stranice i scenario s redoslijedom. |
 | 15 | Prekidač za uređivanje dodirivao je kontakte u zaglavlju (razmak 0 piksela na svim širinama računara). Vidljivo samo korisnicima koji smiju uređivati, zato ga snimci gosta nisu pokazali. | niska | Razmak od 0,75rem u `frame.scss`. Provjera u koraku za kontakte u zaglavlju prije ispravke pada, poslije prolazi; mjereno od 992 do 1920 piksela bez preklapanja. |
+| 16 | Kad je administrator prijavljen kao drugi korisnik, tekst "You are logged in as …" je na telefonu bio širi od zaglavlja: meni korisnika je bio odsječen, a stranica s providnim zaglavljem se pomjerala ustranu. Moodle tekst tu želi sakriti, ali ga njegova klasa `d-flex` poništi. | niska | Pravilo u `frame.scss` ispod 576 piksela; dvije slike korisnika ostaju. Provjera menija je dodana u zajednički korak za izgled stranice i novi scenario. Lokalno na 5.3 prije ispravke pada na telefonskim širinama, poslije prolazi od 320 do 1400 piksela. |
 
 ### Vidljive razlike uz iste postavke
 
@@ -452,7 +453,7 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 
 Postavke bez mjesta u Educi, najčešće: varijanta izgleda (`style`), grupisanje kurseva (`group`), boje dugmeta za upis i pri prelasku mišem, zaobljenost dugmeta, naslov i tekst iznad forme (`hero_4`, `parallax_subscribe*`), brojači i mapa u `contact_form`, boje pojedinih događaja, ručni slajdovi u `featured_posts`.
 
-Nije testirano u ovom prolazu: prijavljeni korisnici, slanje formi, tamni način, ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru).
+Nije testirano u ovom prolazu: slanje formi, tamni način, ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru). Prijavljeni korisnici su provjereni naknadno, 26. 12. 2026., samo na Educi: 19 stranica kao administrator i 16 kao korisnik, na 1400 i 420 px. Osim nalaza 16 preostale prijave axe-a su na dijelovima samog Moodlea (poruke, vremenska linija, kartice i polja administracije).
 
 ## Prijavljen administrator (na `ee11f9e`)
 

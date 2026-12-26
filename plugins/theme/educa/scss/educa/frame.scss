@@ -775,6 +775,13 @@
     }
 }
 
+// "You are logged in as" is wider than the bar of a phone. Moodle hides it there, but its own class d-flex is stronger.
+@media (max-width: 575.98px) {
+    .navbar.fixed-top .usermenu .usertext {
+        display: none !important;
+    }
+}
+
 // The blue ring of Boost is hardly seen on a dark top bar.
 .navbar.fixed-top .navbar-brand:focus-visible,
 .navbar.fixed-top .navbar-toggler:focus-visible,

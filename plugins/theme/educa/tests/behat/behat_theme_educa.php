@@ -1206,6 +1206,11 @@ return (function() {
         });
         found.push('page scrolls sideways: ' + document.documentElement.scrollWidth + ' > ' + (limit - 1));
     }
+    // A bar that stays in the window hides what is too wide instead of making the page scroll.
+    var person = document.querySelector('.navbar.fixed-top .usermenu');
+    if (person && (person.getBoundingClientRect().right > limit || person.getBoundingClientRect().left < -1)) {
+        found.push('user menu cut off: ' + Math.round(person.getBoundingClientRect().right) + ' > ' + (limit - 1));
+    }
     // Footer 9 is a box with a margin on purpose.
     var wide = '#page .educa-region[class*="--fullwidth"], #page .educa-footer:not(.educa-footer--9)';
     document.querySelectorAll(wide).forEach(function(element) {
