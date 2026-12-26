@@ -1,16 +1,16 @@
 # Poređenje: Edumy 4.0.4 i Educa (lokalno, 24. i 25. 12. 2026.)
 
-Educa commit: `ee11f9e` (prvi i drugi prolaz) i `efb971d` (treći prolaz, 25. 12. 2026.). Oba sajta su instalirana lokalno, s istim demo sadržajem, i otvorena kao gost u Chromeu (Playwright) na širinama 1400 i 420 px.
+Educa commit: `4ba2cf7` (prvi i drugi prolaz) i `c67e4b4` (treći prolaz, 25. 12. 2026.). Oba sajta su instalirana lokalno, s istim demo sadržajem, i otvorena kao gost u Chromeu (Playwright) na širinama 1400 i 420 px.
 
-**Zaključak (treći prolaz, `efb971d`):** Većina razlika iz drugog prolaza je zatvorena i to je provjereno na stranicama: forme u blokovima (jedna je i poslana), cijena i korpa, red veza ispod slajdera, strelice karusela, broj polaznika na karticama, slike blog objava, sekcije od ruba do ruba, čitljiva tamna stranica. Educa je i dalje tehnički čistija (28 prema 1437 prekršaja pristupačnosti, bez vanjskih servera). Ostaje kraći spisak razlika (tabela "Šta i dalje nedostaje" u trećem prolazu), a tri tipa blokova s podacima demoa ne prikazuju ništa. Cilj "sve funkcije originala, identične ili bolje" time **još nije potpuno dostignut**; da li je dizajn ljepši od originalnog ostaje odluka naručioca, jer je okom pregledano samo pet stranica.
+**Zaključak (treći prolaz, `c67e4b4`):** Većina razlika iz drugog prolaza je zatvorena i to je provjereno na stranicama: forme u blokovima (jedna je i poslana), cijena i korpa, red veza ispod slajdera, strelice karusela, broj polaznika na karticama, slike blog objava, sekcije od ruba do ruba, čitljiva tamna stranica. Educa je i dalje tehnički čistija (28 prema 1437 prekršaja pristupačnosti, bez vanjskih servera). Ostaje kraći spisak razlika (tabela "Šta i dalje nedostaje" u trećem prolazu), a tri tipa blokova s podacima demoa ne prikazuju ništa. Cilj "sve funkcije originala, identične ili bolje" time **još nije potpuno dostignut**; da li je dizajn ljepši od originalnog ostaje odluka naručioca, jer je okom pregledano samo pet stranica.
 
-Zaključak prva dva prolaza (`ee11f9e`), radi poređenja: Urađena su dva prolaza: Educa bez podešavanja i Educa podešena kao što bi to uradio administrator. U oba je Educa tehnički čistija (pristupačnost, bez vanjskih servera, manje zahtjeva). Podešena Educa prikazuje sadržaj u 92 od 96 tipova blokova iz demoa, ali joj nedostaje niz funkcija originala (forme u blokovima, cijena i korpa, karuseli, ocjene na karticama, slike blog objava) i na pregledanim stranicama izgleda skromnije. Cilj iz `PRODUCT.md` ("identično ili bolje, dizajn ljepši od originalnog") **nije dostignut**.
+Zaključak prva dva prolaza (`4ba2cf7`), radi poređenja: Urađena su dva prolaza: Educa bez podešavanja i Educa podešena kao što bi to uradio administrator. U oba je Educa tehnički čistija (pristupačnost, bez vanjskih servera, manje zahtjeva). Podešena Educa prikazuje sadržaj u 92 od 96 tipova blokova iz demoa, ali joj nedostaje niz funkcija originala (forme u blokovima, cijena i korpa, karuseli, ocjene na karticama, slike blog objava) i na pregledanim stranicama izgleda skromnije. Cilj iz `PRODUCT.md` ("identično ili bolje, dizajn ljepši od originalnog") **nije dostignut**.
 
 Ograničenje koje važi za prvi prolaz (odjeljci do "Drugi prolaz"): Edumy je radio s gotovim podešavanjima teme iz demoa proizvođača, a Educa bez ikakvih podešavanja teme (zaglavlje, podnožje, boje, logo). Postavke blokova su prenesene samo tamo gdje se ime postavke poklapa.
 
 ## Stanje nakon poređenja (dopuna, 24. 12. 2026.)
 
-Tekst ispod opisuje commit `ee11f9e`. Od tada je dizajn urađen iznova, a razlike iz tabele "Šta Educa nema ni kad je podešena" su riješene u kodu. Poređenje dvaju sajtova jedan uz drugi ponovljeno je 25. 12. 2026. na commitu `efb971d`; rezultati su u odjeljku "Treći prolaz". Brojevi u odjeljcima prije njega opisuju `ee11f9e`.
+Tekst ispod opisuje commit `4ba2cf7`. Od tada je dizajn urađen iznova, a razlike iz tabele "Šta Educa nema ni kad je podešena" su riješene u kodu. Poređenje dvaju sajtova jedan uz drugi ponovljeno je 25. 12. 2026. na commitu `c67e4b4`; rezultati su u odjeljku "Treći prolaz". Brojevi u odjeljcima prije njega opisuju `4ba2cf7`.
 
 | Ranija razlika | Danas u kodu |
 |---|---|
@@ -186,9 +186,9 @@ Slabije od originala:
 - **Slabije:** funkcije iz tabele i izgled na pregledanim stranicama. Cilj "dizajn ljepši od originalnog" nije dostignut.
 - **Za migraciju:** boje `rgb()`/`rgba()` treba pretvarati u heks (211 vrijednosti u demou), a ikone se ne mogu prenijeti jedan na jedan.
 
-## Treći prolaz: Educa na `efb971d` (25. 12. 2026.)
+## Treći prolaz: Educa na `c67e4b4` (25. 12. 2026.)
 
-Kod dodataka je uzet iz commita `efb971d` (`git archive`), stari dodaci su obrisani, prazan sajt je nadograđen (`admin/cli/upgrade.php`, bez grešaka, 120 blokova) i demo sadržaj je unesen iznova. Edumy nije mijenjan. Educa radi na Moodleu 5.2.6; CI projekta radi na 5.3.
+Kod dodataka je uzet iz commita `c67e4b4` (`git archive`), stari dodaci su obrisani, prazan sajt je nadograđen (`admin/cli/upgrade.php`, bez grešaka, 120 blokova) i demo sadržaj je unesen iznova. Edumy nije mijenjan. Educa radi na Moodleu 5.2.6; CI projekta radi na 5.3.
 
 Podešeno drugačije nego u drugom prolazu, jer nova verzija to nudi:
 
@@ -200,7 +200,7 @@ Podešeno drugačije nego u drugom prolazu, jer nova verzija to nudi:
 - Ikone: Educa nudi 94 ikone; i dalje su birane pravilom po ključnoj riječi (131 ikona), pa izbor ikona na snimcima nije mjerilo.
 - Sadržaj: 4 upisa polaznika iz demoa, 3 od 4 slike blog objava (četvrtog fajla nema u paketu proizvođača) i cijena 49 USD na prvom kursu kao upis uz plaćanje. Original cijenu upisuje kao tekst u blok, pa kartica tog kursa na Educi pokazuje cijenu, a na originalu ne.
 
-| Mjera (31 stranica, 1400 px) | Edumy | Educa, drugi prolaz (`ee11f9e`) | Educa, treći prolaz (`efb971d`) |
+| Mjera (31 stranica, 1400 px) | Edumy | Educa, drugi prolaz (`4ba2cf7`) | Educa, treći prolaz (`c67e4b4`) |
 |---|---|---|---|
 | Stranice sa statusom 200 | 31 | 31 | 31 |
 | Tipovi blokova sa sadržajem (od 96) | 96 | 92 | 93 |
@@ -223,7 +223,7 @@ Podešeno drugačije nego u drugom prolazu, jer nova verzija to nudi:
 
 ### Razlike iz drugog prolaza, provjerene na stranici
 
-| Ranija razlika | Stanje na `efb971d` |
+| Ranija razlika | Stanje na `c67e4b4` |
 |---|---|
 | Forma u bloku | Zatvoreno. Forme se prikazuju u svih pet blokova; forma biltena na naslovnoj je poslana kao gost i zapisana (poruka "Thank you, your message was sent."). Ostale forme nisu slane. Naslov, tekst i ikona iznad forme u `hero_4` te naslov forme u `parallax_subscribe*` nemaju polje. |
 | Mapa, brojači i kartice s adresom u `contact_form` | Djelimično. Adresa, telefon i e-pošta s ikonama i veza "Show on the map" postoje; mape u stranici, četiri brojača i slike nema. |
@@ -249,7 +249,7 @@ Podešeno drugačije nego u drugom prolazu, jer nova verzija to nudi:
 - 292 postavke demoa nemaju mjesto: pored redova iz tabele, zaobljenost dugmadi, grupisanje kurseva po kategoriji (`group`), tekstovi strelica, sjena, recenzije instruktora, datum u `parallax_subscribe`.
 - Alat za migraciju postavki sa starog sajta i dalje ne postoji; prenos je ovdje rađen vlastitom skriptom.
 
-### Izgled na `efb971d`
+### Izgled na `c67e4b4`
 
 Pregledano okom na 1400 px: naslovna, "Home 10", "Home 13" (uz original), "Contact Us", stranica kursa; "Home 10" na 420 px. Ostalih 26 stranica nije pregledano okom.
 
@@ -274,7 +274,7 @@ Poređenje izgleda je zapažanje na pet stranica, ne ocjena dizajna.
 - Prijavljen administrator, polaznik i nastavnik na novom commitu.
 - Educa na Moodleu 4.5, 5.0, 5.1 i 5.3 lokalno; brzina, opterećenje, sigurnost; tastatura, čitač ekrana, RTL, drugi preglednici.
 
-## Četvrta provjera: Educa postavljena kako je dizajnirana (`efb971d`, 25. 12. 2026.)
+## Četvrta provjera: Educa postavljena kako je dizajnirana (`c67e4b4`, 25. 12. 2026.)
 
 U prva tri prolaza Educa je nosila stranice, boje i raspored originala. Ovdje je postavljena onako kako je zamišljena, bez izmjena koda:
 
@@ -405,7 +405,7 @@ Lokalno provjereno (Moodle 5.2, Chrome, 1400 i 420 px) na probnoj stranici s 18 
 
 ## Peti prolaz: iste postavke na oba sajta, Educa na Moodleu 5.3 (25. 12. 2026.)
 
-Rađeno na drugom računaru, neovisno o prethodnim prolazima: Edumy 4.0.4 na Moodleu 4.0.1 i Educa 0.4.7 (`49a3ab9` s popravkama ispod) na Moodleu 5.3.2+. Oba sajta rade samo lokalno i stoje jedan pored drugog na jednoj stranici, kao snimak i uživo.
+Rađeno na drugom računaru, neovisno o prethodnim prolazima: Edumy 4.0.4 na Moodleu 4.0.1 i Educa 0.4.7 (`3fcad19` s popravkama ispod) na Moodleu 5.3.2+. Oba sajta rade samo lokalno i stoje jedan pored drugog na jednoj stranici, kao snimak i uživo.
 
 Šta je izjednačeno: 8 kategorija, 58 kurseva, 25 stranica, 4 blog objave s oznakama, 124 komentara, događaji, korisnici, 186 Educinih blokova na istim mjestima, boje, fontovi, meni, zaglavlje 1, podnožje 1, kontakt, društvene mreže i pristup gosta. Od postavki blokova upisano je 2079, 206 nema mjesto u Educi, a 499 se ne koristi ni u originalu (stavke iznad izabranog broja i postavke karusela).
 
@@ -459,7 +459,7 @@ Postavke bez mjesta u Educi, najčešće: varijanta izgleda (`style`), grupisanj
 
 Nije testirano u ovom prolazu: ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru). Prijavljeni korisnici su provjereni naknadno, 26. 12. 2026., samo na Educi: 19 stranica kao administrator i 16 kao korisnik, na 1400 i 420 px. Osim nalaza 16 i 17 preostale prijave axe-a su na dijelovima samog Moodlea (poruke, vremenska linija, kartice i polja administracije). Tamni način je provjeren naknadno, 26. 12. 2026., samo na Educi na 5.3 i na 1400 px: 21 stranica, 10 kao gost i 11 kao administrator, kontrast u oba načina. Jedina prijava je Moodleov popis dozvoljenih vrsta datoteka u postavkama kursa (uvijek taman tekst); tema tu nije mijenjana. Slanje formi je provjereno naknadno, 26. 12. 2026., samo na Educi i kao gost: prva forma na svakoj od 12 stranica koje je imaju (nalazi 18 i 19). Tamni način na širini telefona (390 px) provjeren je istog dana na 5.3, u Chromeu, ne na stvarnom telefonu: sve demo stranice kao gost i 14 stranica kao administrator, kontrast i bočno pomicanje. Našao je nalaz 20. Preostale prijave na stranicama Home 9, 11 i 13 do 17 iste su u svijetlom načinu i dolaze od boja prepisanih iz demoa. Pregled ocjena se pomiče ustranu, a stranica s porukama na telefonu ima uzak stupac (širina iz Moodleovog šablona); tema ih ne mijenja.
 
-## Prijavljen administrator (na `ee11f9e`)
+## Prijavljen administrator (na `4ba2cf7`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.
 
