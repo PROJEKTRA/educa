@@ -1,6 +1,6 @@
 # QA izvještaj: razvojna faza (nije izvještaj izdanja)
 
-Stanje: 26.12.2026., commit `bd3d1a2`. Na tom commitu je zelena puna matrica, run `51895175973` (Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaki na PostgreSQL i MariaDB; PHPUnit, Behat, provjere koda i svi sigurnosni poslovi, prvi put i ZAP i CodeQL). Preskočen je samo ZAP protiv testnog servera, jer `STAGING_URL` nije zadan. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
+Stanje: 26.12.2026., commit `207909f`. Na tom commitu je zelena puna matrica, run `51895175973` (Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaki na PostgreSQL i MariaDB; PHPUnit, Behat, provjere koda i svi sigurnosni poslovi, prvi put i ZAP i CodeQL). Preskočen je samo ZAP protiv testnog servera, jer `STAGING_URL` nije zadan. Ovo je radni izvještaj. Prvo izdanje još ne postoji, pa se nijedan dio ne smije prikazivati kao spreman za produkciju.
 
 ## Šta se provjerava (GitHub Actions)
 
@@ -123,9 +123,9 @@ Uređivačka polja (editor) blokova u sistemskom ili kursnom kontekstu ne čiste
 
 ## Stanje CI-ja
 
-**Stanje 25. 12. 2026. (grana `feat/fork-foundation`):** od `aee4ba6` je dodano mnogo toga (efekti, četvrta demo stranica, dva nova bloka i funkcije iz pregleda "Šta iz originala još nedostaje"). Nijedan run na tim izmjenama još nije prošao u cijelosti. Run `51840450255` (standardni, `d15ff10`): pale su statičke provjere (tri predugačka reda), PHPUnit (1 test) i Behat (3 od 114 scenarija); to su nalazi 81 do 83 i popravljeni su. Puna matrica na ovim izmjenama nije pokrenuta do kraja. Tekst ispod opisuje posljednje potpuno zeleno stanje.
+**Stanje 25. 12. 2026. (grana `feat/fork-foundation`):** od `4f66d9e` je dodano mnogo toga (efekti, četvrta demo stranica, dva nova bloka i funkcije iz pregleda "Šta iz originala još nedostaje"). Nijedan run na tim izmjenama još nije prošao u cijelosti. Run `51840450255` (standardni, `9c52186`): pale su statičke provjere (tri predugačka reda), PHPUnit (1 test) i Behat (3 od 114 scenarija); to su nalazi 81 do 83 i popravljeni su. Puna matrica na ovim izmjenama nije pokrenuta do kraja. Tekst ispod opisuje posljednje potpuno zeleno stanje.
 
-`full` run `51770758873` na commitu `aee4ba6` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (264 testa), Behat (110 od 110 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
+`full` run `51770758873` na commitu `4f66d9e` prošao je na svih deset kombinacija: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3, svaka s PostgreSQL-om i MariaDB-om (PHP 8.1 do 8.4). Prošli su instalacija, statičke provjere, Grunt, PHPUnit (264 testa), Behat (110 od 110 scenarija), test opterećenja (na PostgreSQL poslovima) te Semgrep, Gitleaks, Trivy, SBOM i image provjera. CodeQL i DAST su preskočeni. Instalacijski paket je napravljen iz istog commita; kasnije izmjene su samo u dokumentaciji.
 
 Testovi su provjereni i obrnuto, na kodu bez popravki, i tada su padali:
 
