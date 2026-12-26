@@ -103,7 +103,8 @@ class definition {
                 $value = \core_text::substr($value, 0, self::MAXLENGTH);
             }
             if ($field['required'] && ($value === '' || ($field['type'] === 'checkbox' && $value === '0'))) {
-                $errors[$name] = 'required';
+                // A wrong address is not a missing one.
+                $errors[$name] ??= 'required';
             }
             $values[$name] = $value;
         }

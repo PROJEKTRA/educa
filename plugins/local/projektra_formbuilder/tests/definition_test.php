@@ -90,4 +90,15 @@ final class definition_test extends \advanced_testcase {
         [, $errors] = definition::validate($fields, ['name' => ['x']]);
         $this->assertArrayHasKey('name', $errors);
     }
+
+    /**
+     * A wrong address in a required field is called wrong, not missing.
+     */
+    public function test_wrong_address_in_a_required_field(): void {
+        $fields = definition::parse('email|mail|Mail|1');
+        [, $errors] = definition::validate($fields, ['mail' => 'ana@firma']);
+        $this->assertSame(['mail' => 'invalidemail'], $errors);
+        [, $errors] = definition::validate($fields, ['mail' => '']);
+        $this->assertSame(['mail' => 'required'], $errors);
+    }
 }
