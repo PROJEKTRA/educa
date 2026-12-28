@@ -46,11 +46,15 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 ## Red rada (naručeno, još nije započeto)
 
-Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlovima i taj upis odmah pusha.
+Uzima se odozgo. Prije uzimanja pogledati `gh pr list` i `git branch -r`; ko uzme stavku, upiše je u "Otvoreni rad" i odmah otvori nacrt pull requesta.
 
-1. Paketi iz `main`: završeno 28. 12. 2026. (`aca2f5d`), vidi "Paketi za instalaciju".
-2. Tamni način na svim podržanim verzijama i lijeva regija: završeno, u `main`.
-3. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
+Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari. Nijedna nije započeta, koda nema ni na jednoj grani. Mjerilo naručioca: "state of the art" tema.
+
+1. **Podvlačenje u glavnom meniju.** Stavke u gornjoj traci ("Startseite", "Mehr") su podvučene, a aktivna stavka uz to ima i bijelu crtu ispod sebe, dakle dvije oznake odjednom. Naručilac pita je li podvlačenje najbolji način. Prijedlog: u glavnom meniju bez podvlačenja; aktivna stavka se označava crtom (i `aria-current`), podvlačenje samo na prelazak mišem i fokus; podvlačenje ostaje za veze u tekstu. Uzrok podvlačenja nije nađen; pravila glavnog menija su u `theme/educa/scss/educa/frame.scss` (od reda 27), pravilo za veze u tekstu u `design.scss` (red 120) i ono izuzima `.nav-link`. Provjeriti na Moodleu 4.5, gdje je viđeno, i na 5.x.
+2. **Padajući meni "Mehr".** Izgleda neuredno: stavke su predaleko jedna od druge, uvlaka je neujednačena (kvačica aktivne stavke pomjera tekst), ispod zadnje stavke je prazan prostor. Treba ga oblikovati kao ostale menije teme. Uz popravku ide scenarij koji mjeri razmake.
+3. **Opcije pristupačnosti.** Nova funkcija, mora biti izborna (isključena dok se ne izabere). Naručilac nije naveo sadržaj; prijedlog: meni u gornjoj traci s veličinom teksta, jačim kontrastom, podvlačenjem svih veza, manje pokreta i čitljivijim pismom, zapamćeno po korisniku (posjetiocu u pregledniku). Prije gradnje potvrditi s naručiocem koje opcije želi.
+
+Naručilac je uz to naveo zbirku alata `https://github.com/topics/reverse-engineer-anything` "ako zatreba". Nije korištena. Za originalni kupljeni paket i dalje važi: ponašanje se smije gledati, ništa se ne kopira.
 
 ## Testna stranica naručioca (stanje 28. 12. 2026.)
 
