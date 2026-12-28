@@ -243,7 +243,9 @@ Feature: Layout settings of Educa
     And the Educa receipt is ready for paper
 
   Scenario: Counters count up only when the effect is switched on
-    Given the front page shows an Educa counter of "6,500"
+    Given the following config values are set as admin:
+      | forcelogin | 0 |
+    And the front page shows an Educa counter of "6,500"
     When I am on site homepage
     Then I should see "6,500" in the ".educa-simple_counters" "css_element"
     And "[data-educa-count] span" "css_element" should not exist
@@ -254,7 +256,9 @@ Feature: Layout settings of Educa
     And the Educa page has no layout or accessibility defects
 
   Scenario: Category cards show a picture when the setting asks for it
-    Given the Educa courses have pictures
+    Given the following config values are set as admin:
+      | forcelogin | 0 |
+    And the Educa courses have pictures
     And the front page shows Educa category cards with pictures
     When I am on site homepage
     Then ".educa-categories__card--picture img.educa-categories__picture" "css_element" should exist
