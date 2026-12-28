@@ -43,6 +43,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
 | nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11) i ikone demo stranice (12) su spojeni | | |
+| `fix/white-picture-check` | nestabilna provjera teksta na bijelim slikama (nalaz 104), samo test | `theme/educa/tests/behat/behat_theme_educa.php`, QA izvještaj | nacrt pull requesta |
 
 ## Red rada (naručeno, još nije započeto)
 
