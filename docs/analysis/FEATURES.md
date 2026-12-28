@@ -469,7 +469,7 @@ Napomene o blokovima:
 
 ## 5. Layouti i regije
 
-**Educa (stanje 22.12.2026.):** regije `fullwidth-top`, `above-content`, `below-content`, `fullwidth-bottom` i `side-pre` postoje; `left` ne postoji (Boost ima jednu bočnu ladicu). Ostali layouti su Boostovi.
+**Educa (stanje 22.12.2026.):** regije `fullwidth-top`, `above-content`, `below-content`, `fullwidth-bottom` i `side-pre` postoje; `left` postoji od 28.12.2026. (pull request 10). Ostali layouti su Boostovi.
 
 Regije (R): `fullwidth-top`, `fullwidth-bottom`, `above-content`, `below-content`, `left`, `side-pre`. Zadana regija je `side-pre` (login: `below-content`).
 

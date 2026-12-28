@@ -37,6 +37,7 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_user_preference('theme_educa_profileviews', 'privacy:metadata:preference:profileviews');
+        $collection->add_user_preference('theme_educa_colourmode', 'privacy:metadata:preference:colourmode');
         $collection->add_external_location_link('googlefonts', [
             'ip' => 'privacy:metadata:googlefonts:ip',
         ], 'privacy:metadata:googlefonts');
@@ -44,7 +45,7 @@ class provider implements
     }
 
     /**
-     * Exports the preference of a user.
+     * Exports the preferences of a user.
      *
      * @param int $userid The user.
      */
@@ -53,6 +54,11 @@ class provider implements
         if ($views !== null) {
             $description = get_string('privacy:metadata:preference:profileviews', 'theme_educa');
             writer::export_user_preference('theme_educa', 'theme_educa_profileviews', $views, $description);
+        }
+        $mode = get_user_preferences('theme_educa_colourmode', null, $userid);
+        if ($mode !== null) {
+            $description = get_string('privacy:metadata:preference:colourmode', 'theme_educa');
+            writer::export_user_preference('theme_educa', 'theme_educa_colourmode', $mode, $description);
         }
     }
 }

@@ -85,6 +85,37 @@ $educa-middle: mix($educa-start, $educa-end, 34%);
     --educa-lift: 0 1.75rem 3rem -1.5rem #000;
 }
 
+// The arrows of Moodle at categories, folders and menus are dark pictures.
+[data-bs-theme="dark"] {
+    .course_category_tree .category.with_children > .info > .categoryname,
+    .path-mod-assign.jsenabled .mod-assign-history-link-open,
+    .block_navigation .block_tree [aria-expanded="true"]:not(.emptybranch),
+    .block_settings .block_tree [aria-expanded="true"]:not(.emptybranch),
+    .block_private_files [role="treeitem"][aria-expanded="true"] > p,
+    .foldertree [role="treeitem"][aria-expanded="true"] > p::before {
+        background-image: url("[[pix:theme|light-arrow-open]]");
+    }
+
+    .course_category_tree .category.with_children.collapsed > .info > .categoryname,
+    .path-mod-assign.jsenabled .mod-assign-history-link-closed,
+    .block_navigation .block_tree [aria-expanded="false"]:not(.emptybranch),
+    .block_settings .block_tree [aria-expanded="false"]:not(.emptybranch),
+    .block_private_files [role="treeitem"][aria-expanded="false"] > p,
+    .foldertree [role="treeitem"][aria-expanded="false"] > p::before {
+        background-image: url("[[pix:theme|light-arrow-closed]]");
+    }
+
+    &[dir="rtl"] {
+        .course_category_tree .category.with_children.collapsed > .info > .categoryname,
+        .block_navigation .block_tree [aria-expanded="false"]:not(.emptybranch),
+        .block_settings .block_tree [aria-expanded="false"]:not(.emptybranch),
+        .block_private_files [role="treeitem"][aria-expanded="false"] > p,
+        .foldertree [role="treeitem"][aria-expanded="false"] > p::before {
+            background-image: url("[[pix:theme|light-arrow-closed-rtl]]");
+        }
+    }
+}
+
 // Links in running text are underlined: their colour alone is too close to that of the text. The rule is weak on purpose.
 :where(p, dd, .logininfo, .footer-section, .no-overflow, .text_to_html) a:where(:not(.btn, .nav-link, .aalink)),
 :where(.summary, .coursecat, .teachers, .customfields-container) a:where(:not(.btn, .nav-link, .aalink)) {
