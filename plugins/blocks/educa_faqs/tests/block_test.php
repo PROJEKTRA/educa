@@ -82,4 +82,26 @@ final class block_test extends \advanced_testcase {
         $html = $this->render_block([$schema['count'] => '99999']);
         $this->assertSame((new \block_educa_faqs())->max_items(), substr_count($html, 'data-educa-item'));
     }
+
+    /**
+     * All questions are closed until the setting opens the first one or all of them; another value opens none.
+     */
+    public function test_open_questions(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        require_once($CFG->dirroot . '/blocks/educa_faqs/block_educa_faqs.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $config = ['slidesnumber' => '3', 'faq_title1' => 'First', 'faq_title2' => 'Second', 'faq_title3' => 'Third'];
+        $open = 'data-educa-item open>';
+        $this->assertSame(0, substr_count($this->render_block($config), $open));
+        $this->assertSame(0, substr_count($this->render_block($config + ['open_items' => 'second']), $open));
+        $this->assertSame(3, substr_count($this->render_block($config + ['open_items' => 'all']), $open));
+
+        $html = $this->render_block($config + ['open_items' => 'first']);
+        $this->assertSame(1, substr_count($html, $open));
+        $this->assertLessThan(strpos($html, 'First'), strpos($html, $open));
+        $this->assertSame(3, substr_count($html, 'data-educa-item'));
+    }
 }

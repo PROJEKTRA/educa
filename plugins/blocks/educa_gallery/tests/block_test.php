@@ -46,4 +46,42 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_gallery');
         $this->assertIsString(block_instance('educa_gallery', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * Renders the block with the given configuration.
+     *
+     * @param array $config Block configuration.
+     * @return string
+     */
+    private function render_block(array $config): string {
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $record = $this->getDataGenerator()->create_block('educa_gallery', [
+            'parentcontextid' => \context_system::instance()->id,
+            'configdata' => base64_encode(serialize((object) $config)),
+        ]);
+        return block_instance('educa_gallery', $record, $page)->get_content()->text;
+    }
+
+    /**
+     * A chosen number of pictures side by side is a class of the grid; without a choice, or with one that is not
+     * offered, the mosaic of the theme stays.
+     */
+    public function test_columns(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        foreach (['1', '2', '3', '4', '6'] as $columns) {
+            $this->assertStringContainsString(
+                'class="educa-gallery__pictures educa-gallery__pictures--' . $columns . '"',
+                $this->render_block(['title' => 'Pictures', 'columns' => $columns])
+            );
+        }
+        foreach ([[], ['columns' => ''], ['columns' => '5'], ['columns' => '3" onload="x']] as $config) {
+            $html = $this->render_block(['title' => 'Pictures'] + $config);
+            $this->assertStringContainsString('class="educa-gallery__pictures"', $html);
+            $this->assertStringNotContainsString('educa-gallery__pictures--', $html);
+            $this->assertStringNotContainsString('onload', $html);
+        }
+    }
 }

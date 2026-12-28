@@ -1296,6 +1296,25 @@
     }
 }
 
+// A chosen number of pictures side by side: an even grid instead of the mosaic. Two side by side on a phone.
+@each $count in (1, 2, 3, 4, 6) {
+    .educa-gallery__pictures--#{$count} {
+        grid-template-columns: repeat(#{min($count, 2)}, minmax(0, 1fr));
+
+        a:first-child {
+            grid-area: auto;
+        }
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(#{$count}, minmax(0, 1fr));
+        }
+    }
+}
+
+.educa-gallery__pictures--1 {
+    grid-auto-rows: auto;
+}
+
 .educa-gallery_slider__track img {
     height: 20rem;
     border-radius: 1.25rem;

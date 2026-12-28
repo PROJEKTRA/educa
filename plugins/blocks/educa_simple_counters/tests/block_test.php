@@ -46,4 +46,24 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_simple_counters');
         $this->assertIsString(block_instance('educa_simple_counters', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * Every number is marked for the script that counts it up, and stands in the page as it was typed.
+     */
+    public function test_numbers_are_marked_for_counting(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $config = (object) ['counter_1' => '6,500', 'counter_1_text' => 'Students', 'counter_3' => '42'];
+        $record = $this->getDataGenerator()->create_block('educa_simple_counters', [
+            'parentcontextid' => \context_system::instance()->id,
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+        $html = block_instance('educa_simple_counters', $record, $page)->get_content()->text;
+        $this->assertSame(2, substr_count($html, 'data-educa-count'));
+        $this->assertStringContainsString('data-educa-count>6,500', $html);
+        $this->assertStringContainsString('data-educa-count>42', $html);
+    }
 }

@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['columns'] = 'Pictures side by side';
+$string['columns_auto'] = 'As many as fit, the first one large';
 $string['defaulttitle'] = 'Gallery';
 $string['educa_gallery:addinstance'] = 'Add a new Educa Gallery block';
 $string['educa_gallery:myaddinstance'] = 'Add a new Educa Gallery block to the Dashboard';

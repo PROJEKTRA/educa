@@ -1272,4 +1272,26 @@ final class theme_test extends \advanced_testcase {
         $writer = \core_privacy\local\request\writer::with_context(\context_system::instance());
         $this->assertSame('dark', $writer->get_user_preferences('theme_educa')->theme_educa_colourmode->value);
     }
+
+    /**
+     * Counters count up only when their effect is switched on, and it leaves people alone who ask for less motion.
+     */
+    public function test_counters_that_count_up_are_an_effect(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertContains('effectcount', theme_educa_effects());
+        $this->assertNotContains('educa-fx-count', theme_educa_effect_classes(\theme_config::load('educa')));
+
+        set_config('effectcount', 1, 'theme_educa');
+        $this->assertContains('educa-fx-count', theme_educa_effect_classes(\theme_config::load('educa')));
+        $this->assertStringContainsString('.educa-fx-count', \theme_config::load('educa')->get_css_content());
+        $this->assertTrue(get_string_manager()->string_exists('effectcount', 'theme_educa'));
+        $this->assertTrue(get_string_manager()->string_exists('effectcount_desc', 'theme_educa'));
+
+        // The script touches the numbers only on a page with the class of the effect.
+        $script = file_get_contents($CFG->dirroot . '/theme/educa/javascript/blocks.js');
+        $this->assertStringContainsString('body.educa-fx-count [data-educa-count]', $script);
+        $this->assertStringContainsString('(prefers-reduced-motion: reduce)', $script);
+    }
 }

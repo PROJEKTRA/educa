@@ -189,6 +189,7 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Vlastite ikone: sve 40 pregledano na listu i u 22 vrste blokova na Moodleu 5.3 (1400 px svijetli i tamni način, 420 px tamni način). Safari stariji od 15.4 ne poznaje svojstvo `mask` bez prefiksa i tamo bi ikona bila puni kvadrat.
 - Kontakt blok: dodatni načini kontakta pregledani su lokalno (1400 i 420 px); slika ispred forme nije pregledana okom, a forma nema zaštitu od neželjenih poruka vanjskim servisom (reCAPTCHA iz originala nije prenesena).
 - Prozor za prijavu: isproban s ručnom prijavom; s vanjskim načinima prijave (OAuth, SSO) i s menadžerom lozinki nije.
+- Nove funkcije od 28. 12. 2026. (grana `feature/edumy-parity-review`): brojači koji odbrojavaju, stupci galerije i otvoreno pitanje u čestim pitanjima pregledani su lokalno u Chromeu na Moodleu 5.2, samo na 1024 px i u svijetlom načinu. Za njih je napisano pet jediničnih testova i jedan scenarij u pregledniku; nisu pokrenuti, jer lokalno nema PHPUnita ni Behata, a GitHub tokom rada nije bio dostupan. Dok ih CI ne pokrene na svih pet verzija, ove funkcije se ne smatraju testiranim.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 

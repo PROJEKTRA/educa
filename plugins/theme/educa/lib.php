@@ -815,7 +815,7 @@ function theme_educa_page_classes($page, bool $hero = false): array {
  * @return string[]
  */
 function theme_educa_effects(): array {
-    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow', 'effectloadline'];
+    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow', 'effectloadline', 'effectcount'];
 }
 
 /**

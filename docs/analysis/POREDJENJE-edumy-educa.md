@@ -459,6 +459,54 @@ Postavke bez mjesta u Educi, najčešće: varijanta izgleda (`style`), grupisanj
 
 Nije testirano u ovom prolazu: ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru). Prijavljeni korisnici su provjereni naknadno, 26. 12. 2026., samo na Educi: 19 stranica kao administrator i 16 kao korisnik, na 1400 i 420 px. Osim nalaza 16 i 17 preostale prijave axe-a su na dijelovima samog Moodlea (poruke, vremenska linija, kartice i polja administracije). Tamni način je provjeren naknadno, 26. 12. 2026., samo na Educi na 5.3 i na 1400 px: 21 stranica, 10 kao gost i 11 kao administrator, kontrast u oba načina. Jedina prijava je Moodleov popis dozvoljenih vrsta datoteka u postavkama kursa (uvijek taman tekst); tema tu nije mijenjana. Slanje formi je provjereno naknadno, 26. 12. 2026., samo na Educi i kao gost: prva forma na svakoj od 12 stranica koje je imaju (nalazi 18 i 19). Tamni način na širini telefona (390 px) provjeren je istog dana na 5.3, u Chromeu, ne na stvarnom telefonu: sve demo stranice kao gost i 14 stranica kao administrator, kontrast i bočno pomicanje. Našao je nalaz 20. Preostale prijave na stranicama Home 9, 11 i 13 do 17 iste su u svijetlom načinu i dolaze od boja prepisanih iz demoa. Pregled ocjena se pomiče ustranu, a stranica s porukama na telefonu ima uzak stupac (širina iz Moodleovog šablona); tema ih ne mijenja.
 
+## Šesti prolaz: polje po polje (28. 12. 2026.)
+
+Educa: `main` (`6eae048`) s izmjenama grane `feature/edumy-parity-review`, lokalno na Moodleu 5.2. Original: Edumy 4.0.4 na Moodleu 4.1, lokalno.
+
+Šta je upoređeno:
+
+- Imena postavki u formama svih 107 blokova originala s poljima 122 Educina bloka (popis polja je izvezen iz sadašnjeg koda). Većina imena koja se ne poklapaju su ista postavka pod drugim imenom; pregledano je ručno 36 blokova s najviše razlika.
+- Postavke teme iz inventara (`FEATURES.md`, odjeljak 4) pročitane su uz popis postavki koje Educa sada ima. Nova razlika nije uočena, ali popis nije prolažen stavku po stavku na stranici.
+- Otvorene razlike iz petog prolaza, svaka u sadašnjem kodu.
+
+Šta nije urađeno: stranice nisu ponovo snimljene jedna uz drugu. Mreža računara je tokom prolaza ispadala (lokalne veze su čekale 10 do 30 sekundi, GitHub nije bio dostupan), pa je original gledan kroz svoje forme i spremljene postavke demoa, a Educa na jednoj lokalnoj stranici.
+
+### Nedostajalo je i urađeno u ovom prolazu
+
+| Funkcija originala | Vlastita verzija u Educi |
+|---|---|
+| Brojači odbrojavaju do svoje vrijednosti | Postavka teme "Brojači koji odbrojavaju" (isključena dok se ne izabere), za `simple_counters`, `parallax_counters` i `live_counters`. Broj jednom odbroji od nule kad dođe u vidno polje. Stranica uvijek nosi pravi broj: bez skripte se vidi on, čitač ekrana čita njega, a osobama koje traže manje pokreta ništa se ne pomjera. Znak između hiljada i tekst uz broj ostaju ("6,500", "896.673+"); broj koji nije cijeli ("4.5", "24/7") se ne dira. |
+| Broj slika u redu galerije (1, 2, 3, 4 ili 6) | Polje "Slika u jednom redu" u bloku `gallery`. Bez izbora ostaje sadašnji mozaik s prvom velikom slikom; s izborom je mreža ravnomjerna, na telefonu najviše dvije slike u redu. Alat za prenos prenosi izbor s originala. |
+| Prvo pitanje otvoreno (viđeno u petom prolazu) | Polje "Otvoreno kad se stranica učita" u bloku `faqs`: nijedno pitanje (kao do sada), prvo ili sva. |
+
+Lokalno provjereno u Chromeu na Moodleu 5.2, širina 1024 px, svijetli način: brojač je uhvaćen usred odbrojavanja (6,407 pa 6,500), "4.5" je ostao netaknut, prvo pitanje je otvoreno, galerija ima tri jednaka stupca, bez bočnog pomicanja. Novi testovi (pet jediničnih i jedan scenarij u pregledniku) su napisani, ali u ovom prolazu nisu pokrenuti: lokalno nema PHPUnita ni Behata, a CI nije bio dostupan.
+
+### Šta i dalje nedostaje (provjereno u kodu)
+
+| Razlika | Stanje | Prijedlog |
+|---|---|---|
+| Slika kategorije u `course_categories` i `course_categories_4` | Educa prikazuje obojenu pločicu. Original uzima prvu sliku iz opisa kategorije, a ako je nema, sliku prvog kursa u kategoriji | Sljedeće za gradnju: izbor "Slika kategorije" u oba bloka, s tamnim slojem da naziv ostane čitljiv |
+| `featured_event`: slika lijevo, tekst desno | Educa ima sliku, ali samo velike kartice jednu ispod druge | Varijanta izgleda u bloku |
+| Radni prostor "samo za upisane" | Meni radnog prostora vide svi prijavljeni osim gostiju | Izbor uz postavku `workcourse` |
+| Zaštita formi od neželjenih poruka (reCAPTCHA u originalu) | Nema je | Odluka naručioca: Moodleov reCAPTCHA, vlastita zamka bez vanjskog servisa, ili oboje |
+| Lista svih kurseva: kategorije sa slikama | Nije ponovo gledano | Pregledati kad obje stranice budu dostupne |
+| Bočna kolona stalno vidljiva | Od pull requesta 10 postoji lijeva regija; desna je i dalje ladica. Nije ponovo gledano | Pregledati na stranici kursa i bloga |
+
+### Imena postavki koja još treba pogledati
+
+Ova imena postoje u formama originala, a u Educi polje tog imena ne postoji. Nije provjereno šta svako od njih mijenja na stranici, ni da li Educa isto već radi drugačije:
+
+- `style` u `contact_form` (i `map_style`), `event_slider`, `steps`, `steps_dark`, `simple_counters`, `tstmnls_2` do `tstmnls_6`, `parallax_features`, `parallax_testimonials`, `course_categories_3` i `course_categories_5`.
+- `child_categories` u `cf_paid` i `cf_rating`; `overrides` u `course_intro` i `course_instructor`; `rating` i `reviews` u `course_instructor`.
+- `profile_views` i boja tačkica karusela u `users_slider_round`; `box_shadow` u `subscribe`; `arrow_style` u `slider_1` do `slider_3`.
+
+### Nije testirano u šestom prolazu
+
+- Poređenje stranica jedna uz drugu, telefon, tamni način i Moodle 4.5 do 5.1 i 5.3 za tri nove funkcije.
+- Novi testovi nisu pokrenuti (vidi gore).
+- Forme blokova nisu spremane kroz preglednik; nova polja su upisana skriptom i prikazana.
+- Polaznik i nastavnik, 11 tipova blokova koje demo ne koristi i četiri tipa koji bez podataka ne prikazuju ništa nisu ponovo gledani.
+
 ## Prijavljen administrator (na `4ba2cf7`)
 
 Na oba sajta: prijava, kontrolna tabla i administracija sajta se učitavaju bez JavaScript grešaka. Forma za postavke bloka "Slider style 1" se otvara (Edumy 91 polje, Educa 62). Ništa nije sačuvano kroz formu.

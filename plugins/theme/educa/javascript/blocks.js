@@ -14,9 +14,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * The countdown, the notice that can be closed and the course finder.
+ * The countdown, the notice that can be closed, the course finder and the counters that count up.
  *
- * Without this script the countdown shows the days, the notice stays and the finder shows all its courses.
+ * Without this script the countdown shows the days, the notice stays, the finder shows all its courses and the
+ * counters show their numbers.
  *
  * @copyright  2026 PROJEKTRA
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -105,6 +106,74 @@
         }));
         tools.hidden = false;
         filter();
+    };
+
+    // The parts of a counter: text before the number, its digits with the sign between thousands, and text after it.
+    // Null for anything that is not a whole number, e.g. "4.5" or "24/7": such a figure is left as it is.
+    const readCount = (text) => {
+        const match = text.match(/^(\D*)(\d(?:[\d.,'\u00a0\u202f ]*\d)?)(\D*)$/);
+        if (!match) {
+            return null;
+        }
+        const groups = match[2].split(/\D/);
+        const signs = match[2].replace(/\d/g, '');
+        const grouped = groups.length > 1;
+        if (grouped && (new Set(signs).size > 1 || groups[0].length > 3 || groups.slice(1).some((group) => group.length !== 3))) {
+            return null;
+        }
+        const end = Number(groups.join(''));
+        if (!Number.isSafeInteger(end) || end < 2) {
+            return null;
+        }
+        return {before: match[1], after: match[3], end: end, sign: grouped ? signs[0] : ''};
+    };
+
+    // Counts a number up once, when it comes into view. Readers of the screen keep the real number the whole time.
+    const startCount = (figure, watcher) => {
+        const count = figure.children.length ? null : readCount(figure.textContent.trim());
+        if (!count) {
+            return;
+        }
+        const write = (value) => count.before
+            + String(value).replace(/\B(?=(\d{3})+$)/g, count.sign) + count.after;
+        const real = document.createElement('span');
+        real.className = 'sr-only visually-hidden';
+        real.textContent = figure.textContent;
+        const shown = document.createElement('span');
+        shown.setAttribute('aria-hidden', 'true');
+        shown.textContent = write(0);
+        figure.replaceChildren(real, shown);
+        figure.educaCount = () => {
+            const length = 1600;
+            let first = null;
+            const step = (now) => {
+                first = first === null ? now : first;
+                const part = Math.min((now - first) / length, 1);
+                // Fast at first, slow at the end.
+                shown.textContent = write(Math.round(count.end * (1 - Math.pow(1 - part, 3))));
+                if (part < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+        watcher.observe(figure);
+    };
+
+    // Only when the setting is on, and never for people who ask their device for less motion.
+    const startCounts = () => {
+        const figures = document.querySelectorAll('body.educa-fx-count [data-educa-count]');
+        if (!figures.length || typeof window.IntersectionObserver !== 'function'
+                || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+        const watcher = new window.IntersectionObserver((entries) => {
+            entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+                watcher.unobserve(entry.target);
+                entry.target.educaCount();
+            });
+        }, {threshold: 0.4});
+        figures.forEach((figure) => startCount(figure, watcher));
     };
 
     // The map of the contact block: nothing is loaded from the map service until the visitor presses the button.
@@ -249,6 +318,7 @@
         document.querySelectorAll('[data-educa-countdown]').forEach(startCountdown);
         document.querySelectorAll('[data-educa-notice]').forEach(startNotice);
         document.querySelectorAll('[data-educa-finder]').forEach(startFinder);
+        startCounts();
     };
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', start);

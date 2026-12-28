@@ -24,6 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['columns'] = 'Slika u jednom redu';
+$string['columns_auto'] = 'Koliko stane, prva velika';
 $string['defaulttitle'] = 'Galerija';
 $string['educa_gallery:addinstance'] = 'Dodaj novi Educa blok: Galerija';
 $string['educa_gallery:myaddinstance'] = 'Dodaj novi Educa blok: Galerija na Nadzornu ploču';

@@ -93,6 +93,47 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Shows a counter block with one number on the front page.
+     *
+     * @Given /^the front page shows an Educa counter of "(?P<number>[^"]+)"$/
+     *
+     * @param string $number The number as it is typed into the block.
+     */
+    public function the_front_page_shows_a_counter(string $number): void {
+        $config = (object) ['title' => 'In numbers', 'counter_1' => $number, 'counter_1_text' => 'Students'];
+        testing_util::get_data_generator()->create_block('educa_simple_counters', [
+            'parentcontextid' => \context_system::instance()->id,
+            'pagetypepattern' => 'site-index',
+            'defaultregion' => 'fullwidth-top',
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+    }
+
+    /**
+     * Fails when the counter does not count up to its number, or when a screen reader would not get the real number.
+     *
+     * @Then /^the Educa counter counts up to "(?P<number>[^"]+)"$/
+     *
+     * @param string $number The number the counter has to end on.
+     */
+    public function the_educa_counter_counts_up(string $number): void {
+        $figure = "document.querySelector('.educa-simple_counters [data-educa-count]')";
+        $real = $this->getSession()->evaluateScript("return $figure.firstElementChild.textContent.trim();");
+        if ($real !== $number) {
+            throw new \Behat\Mink\Exception\ExpectationException("The real number is '$real'.", $this->getSession());
+        }
+        $hidden = $this->getSession()->evaluateScript("return $figure.lastElementChild.getAttribute('aria-hidden');");
+        if ($hidden !== 'true') {
+            throw new \Behat\Mink\Exception\ExpectationException('The counting number is read aloud.', $this->getSession());
+        }
+        $done = $this->getSession()->wait(6000, "$figure.lastElementChild.textContent === " . json_encode($number));
+        if (!$done) {
+            $shown = $this->getSession()->evaluateScript("return $figure.lastElementChild.textContent;");
+            throw new \Behat\Mink\Exception\ExpectationException("The counter stopped at '$shown'.", $this->getSession());
+        }
+    }
+
+    /**
      * Shows the heroes without a setting for their background, with a light title and no picture.
      *
      * @Given the front page shows Educa heroes with light titles and no picture

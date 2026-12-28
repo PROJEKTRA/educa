@@ -241,3 +241,14 @@ Feature: Layout settings of Educa
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "options_receipt" of "1000" by "900" pixels
     And the Educa receipt is ready for paper
+
+  Scenario: Counters count up only when the effect is switched on
+    Given the front page shows an Educa counter of "6,500"
+    When I am on site homepage
+    Then I should see "6,500" in the ".educa-simple_counters" "css_element"
+    And "[data-educa-count] span" "css_element" should not exist
+    And the following config values are set as admin:
+      | effectcount | 1 | theme_educa |
+    And I am on site homepage
+    And the Educa counter counts up to "6,500"
+    And the Educa page has no layout or accessibility defects

@@ -42,7 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feature/edumy-parity-review` | Potpuni pregled funkcija Edumyja i Educe (stavka 4 iz reda rada; naručilac je 28. 12. 2026. tražio da počne): ponovljeno poređenje na sadašnjem `main`, spisak onoga što nedostaje, pa gradnja toga s testom | `docs/analysis/POREDJENJE-edumy-educa.md`, `docs/qa/QA-IZVJESTAJ-razvoj.md`; fajlovi dodataka se upisuju ovdje čim spisak bude gotov | nacrt, u toku |
+| `feature/edumy-parity-review` | Potpuni pregled funkcija Edumyja i Educe (stavka 4 iz reda rada; naručilac je 28. 12. 2026. tražio da počne): ponovljeno poređenje na sadašnjem `main`, spisak onoga što nedostaje, pa gradnja toga s testom | `docs/analysis/POREDJENJE-edumy-educa.md`, `docs/qa/QA-IZVJESTAJ-razvoj.md`; tema: `lib.php`, `javascript/blocks.js`, `scss/educa/blocks.scss`, `scss/educa/extras.scss`, `lang`, `tests`; blokovi `educa_faqs`, `educa_gallery`, `educa_simple_counters`, `educa_parallax_counters`, `educa_live_counters`; `local/educacore/classes/migration/edumy.php` | nacrt: šesti prolaz poređenja upisan, tri funkcije napravljene (brojači koji odbrojavaju, stupci galerije, otvoreno pitanje). Novi testovi još nisu pokrenuti u CI-ju |
 | nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11), ikone demo stranice (12), zapis o paketima (13) i provjera teksta na bijelim slikama (14) su spojeni | | |
 
 ## Red rada (naručeno, još nije započeto)
@@ -55,7 +55,7 @@ Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari.
 2. **Padajući meni "Mehr".** Izgleda neuredno: stavke su predaleko jedna od druge, uvlaka je neujednačena (kvačica aktivne stavke pomjera tekst), ispod zadnje stavke je prazan prostor. Treba ga oblikovati kao ostale menije teme. Uz popravku ide scenarij koji mjeri razmake.
 3. **Opcije pristupačnosti.** Nova funkcija, mora biti izborna (isključena dok se ne izabere). Naručilac nije naveo sadržaj; prijedlog: meni u gornjoj traci s veličinom teksta, jačim kontrastom, podvlačenjem svih veza, manje pokreta i čitljivijim pismom, zapamćeno po korisniku (posjetiocu u pregledniku). Prije gradnje potvrditi s naručiocem koje opcije želi.
 
-4. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
+4. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026.; započet 28. 12. 2026. na grani `feature/edumy-parity-review`: šesti prolaz u `docs/analysis/POREDJENJE-edumy-educa.md` nabraja šta je urađeno, šta i dalje nedostaje i koja imena postavki još treba pogledati; prvo sljedeće je slika kategorije u blokovima kategorija): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
 
 Naručilac je uz to naveo zbirku alata `https://github.com/topics/reverse-engineer-anything` "ako zatreba". Nije korištena. Za originalni kupljeni paket i dalje važi: ponašanje se smije gledati, ništa se ne kopira.
 

@@ -468,6 +468,11 @@
     letter-spacing: -0.03em;
 }
 
+// Counters that count up: digits of one width, so the number does not shake while it grows.
+.educa-fx-count [data-educa-count] {
+    font-variant-numeric: tabular-nums;
+}
+
 .educa-live__label {
     margin-top: 0.5rem;
     font-weight: 700;

@@ -42,6 +42,11 @@ class block_educa_faqs extends \local_educacore\block\items_block {
             'defaultcount' => 4,
             'block' => [
                 'title' => ['type' => 'text'],
+                'open_items' => ['type' => 'select', 'options' => [
+                    '' => get_string('open_none', 'block_educa_faqs'),
+                    'first' => get_string('open_first', 'block_educa_faqs'),
+                    'all' => get_string('open_all', 'block_educa_faqs'),
+                ]],
                 'color_bg' => ['type' => 'colour'],
                 'color_title' => ['type' => 'colour'],
                 'color_panel_bg' => ['type' => 'colour'],
@@ -55,5 +60,19 @@ class block_educa_faqs extends \local_educacore\block\items_block {
                 'faq_html' => ['type' => 'editor'],
             ],
         ];
+    }
+
+    /**
+     * Data for the template: marks the questions that are open when the page loads.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        foreach ($data['items'] as $index => $item) {
+            $first = $data['open_items'] === 'first' && $index === 0;
+            $data['items'][$index]['isopen'] = $first || $data['open_items'] === 'all';
+        }
+        return $data;
     }
 }
