@@ -66,10 +66,11 @@ class block_educa_course_categories extends \local_educacore\block\items_block {
      */
     protected function template_data(): array {
         $data = parent::template_data();
-        if ($data['picture'] !== 'category') {
+        if ($data['picture'] === '') {
             return $data;
         }
-        $pictures = self::category_pictures(array_column($data['categories'], 'id'));
+        $ids = array_column($data['categories'], 'id');
+        $pictures = self::category_pictures($ids) + ($data['picture'] === 'stock' ? self::stock_pictures($ids) : []);
         foreach ($data['categories'] as $index => $card) {
             $data['categories'][$index]['image'] = $pictures[$card['id']] ?? '';
         }

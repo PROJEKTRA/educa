@@ -72,7 +72,8 @@ final class block_test extends \advanced_testcase {
         $page->set_url('/');
         $config = ['category1' => $category->id, 'category2' => $bare->id, 'items' => '2'];
         $render = [];
-        foreach (['with' => ['picture' => 'category'], 'without' => []] as $key => $more) {
+        $choices = ['with' => ['picture' => 'category'], 'stock' => ['picture' => 'stock'], 'without' => []];
+        foreach ($choices as $key => $more) {
             $record = $generator->create_block('educa_course_categories_4', [
                 'parentcontextid' => \context_system::instance()->id,
                 'configdata' => base64_encode(serialize((object) ($config + $more))),
@@ -82,6 +83,8 @@ final class block_test extends \advanced_testcase {
         $this->assertSame(2, substr_count($render['with'], 'data-educa-item'));
         $this->assertSame(1, substr_count($render['with'], '<img class="educa-categories__picture"'));
         $this->assertStringContainsString('/coursecat/description/design.png', $render['with']);
+        $this->assertSame(2, substr_count($render['stock'], '<img class="educa-categories__picture"'));
+        $this->assertSame(1, substr_count($render['stock'], '/local/educacore/demo/'));
         $this->assertSame(2, substr_count($render['without'], 'data-educa-item'));
         $this->assertStringNotContainsString('<img', $render['without']);
     }

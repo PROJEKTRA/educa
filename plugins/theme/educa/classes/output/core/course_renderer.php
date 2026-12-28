@@ -66,7 +66,8 @@ class course_renderer extends \core_course_renderer {
         $source = '\local_educacore\block\items_block';
         if (is_callable([$source, 'category_pictures'])) {
             $ids = array_keys($coursecat->get_children($chelper->get_categories_display_options()));
-            $this->educapictures = $source::category_pictures($ids);
+            // A category without a picture of its own gets one of the stock photos of the plugin.
+            $this->educapictures = $source::category_pictures($ids) + $source::stock_pictures($ids);
         }
         $content = parent::coursecat_subcategories($chelper, $coursecat, $depth);
         return $content === '' ? '' : html_writer::div($content, 'educa-categories educa-categorylist');

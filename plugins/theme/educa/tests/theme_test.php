@@ -1140,14 +1140,17 @@ final class theme_test extends \advanced_testcase {
         set_config('categorycards', 1, 'theme_educa');
         $html = $list();
         $this->assertStringContainsString('class="educa-categories educa-categorylist"', $html);
-        $this->assertSame(1, substr_count($html, 'educa-categories__card educa-categories__card--picture'));
-        $this->assertStringContainsString('/course/overviewfiles/cover.png', $html);
+        // The category with a course picture shows that one; the three without get a stock photo each.
+        $this->assertSame(4, substr_count($html, 'educa-categories__card educa-categories__card--picture'));
+        $this->assertSame(1, substr_count($html, '/course/overviewfiles/cover.png'));
+        $this->assertSame(3, substr_count($html, '/local/educacore/demo/'));
         $this->assertStringContainsString('categoryid=' . $bare->id, $html);
         $this->assertStringContainsString('Courses: 2', $html);
         $this->assertStringContainsString('Courses: 0', $html);
         // The name is cleaned, a hidden category is marked, and a category inside another one gets no card here.
         $this->assertStringNotContainsString('<b>one</b>', $html);
-        $this->assertStringContainsString('educa-categories__card dimmed" data-categoryid="' . $hidden->id, $html);
+        $card = 'educa-categories__card educa-categories__card--picture dimmed" data-categoryid="' . $hidden->id;
+        $this->assertStringContainsString($card, $html);
         $this->assertStringNotContainsString('data-categoryid="' . $inside->id . '"', $html);
 
         // Somebody who may not see hidden categories gets no card for one.

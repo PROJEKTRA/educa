@@ -94,6 +94,7 @@ $string['field_noform'] = 'Bez obrasca';
 $string['field_picture'] = 'Slika na karticama';
 $string['field_picturecategory'] = 'Slika kategorije, a ako je nema, slika jednog njenog kursa';
 $string['field_picturenone'] = 'Bez slike, boja';
+$string['field_picturestock'] = 'Slika kategorije ili jednog njenog kursa, a ako je nema, fotografija iz paketa';
 $string['field_posts_age'] = 'Samo objave iz posljednjih';
 $string['field_posts_number'] = 'Broj objava';
 $string['field_prev'] = 'Tekst strelice nazad';

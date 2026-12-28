@@ -851,7 +851,25 @@ abstract class items_block extends base {
         return [
             '' => get_string('field_picturenone', 'local_educacore'),
             'category' => get_string('field_picturecategory', 'local_educacore'),
+            'stock' => get_string('field_picturestock', 'local_educacore'),
         ];
+    }
+
+    /**
+     * A stock photo for each of some categories, for those that have no picture of their own. The photos are the
+     * ones of this plugin (see demo/README.txt), and a category always gets the same one.
+     *
+     * @param int[] $ids Category ids.
+     * @return string[] Address of the photo by category id.
+     */
+    public static function stock_pictures(array $ids): array {
+        $names = ['classroom', 'desk', 'facade', 'group', 'library', 'meeting', 'pencil', 'shelves', 'stairs', 'typing'];
+        $pictures = [];
+        foreach (array_filter(array_map('intval', $ids)) as $id) {
+            $name = $names[$id % count($names)];
+            $pictures[$id] = (new \moodle_url('/local/educacore/demo/' . $name . '.jpg'))->out(false);
+        }
+        return $pictures;
     }
 
     /**

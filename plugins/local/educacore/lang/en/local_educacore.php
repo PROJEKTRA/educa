@@ -94,6 +94,7 @@ $string['field_noform'] = 'No form';
 $string['field_picture'] = 'Picture on the cards';
 $string['field_picturecategory'] = 'Picture of the category, or else of one of its courses';
 $string['field_picturenone'] = 'No picture, a colour';
+$string['field_picturestock'] = 'Picture of the category or of one of its courses, or else a stock photo';
 $string['field_posts_age'] = 'Only entries of the last';
 $string['field_posts_number'] = 'Number of entries';
 $string['field_prev'] = 'Text of the arrow back';

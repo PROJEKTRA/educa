@@ -101,7 +101,8 @@ final class block_test extends \advanced_testcase {
         $page->set_url('/');
         $config = ['categories' => [$own->id, $bycourse->id, $bare->id], 'body' => '1'];
         $render = [];
-        $choices = ['with' => ['picture' => 'category'], 'without' => [], 'wrong' => ['picture' => 'x" onload="y']];
+        $choices = ['with' => ['picture' => 'category'], 'stock' => ['picture' => 'stock'], 'without' => [],
+            'wrong' => ['picture' => 'x" onload="y']];
         foreach ($choices as $key => $more) {
             $record = $generator->create_block('educa_course_categories', [
                 'parentcontextid' => \context_system::instance()->id,
@@ -118,6 +119,13 @@ final class block_test extends \advanced_testcase {
         // A hidden course lends no picture, and the picture of the category comes before that of a course.
         $this->assertStringNotContainsString('hidden.png', $render['with']);
         $this->assertStringNotContainsString('other.png', $render['with']);
+
+        // With stock photos the category without a picture gets one, and the others keep their own.
+        $this->assertSame(3, substr_count($render['stock'], '<img class="educa-categories__picture"'));
+        $this->assertSame(1, substr_count($render['stock'], '/local/educacore/demo/'));
+        $this->assertStringContainsString('/coursecat/description/design.png', $render['stock']);
+        $this->assertStringContainsString('/course/overviewfiles/cover.png', $render['stock']);
+        $this->assertStringNotContainsString('/local/educacore/demo/', $render['with']);
 
         foreach (['without', 'wrong'] as $key) {
             $this->assertSame(3, substr_count($render[$key], 'data-educa-item'));
