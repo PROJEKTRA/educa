@@ -42,6 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
+| `feature/edumy-parity-review` | Potpuni pregled funkcija Edumyja i Educe (stavka 4 iz reda rada; naručilac je 28. 12. 2026. tražio da počne): ponovljeno poređenje na sadašnjem `main`, spisak onoga što nedostaje, pa gradnja toga s testom | `docs/analysis/POREDJENJE-edumy-educa.md`, `docs/qa/QA-IZVJESTAJ-razvoj.md`; fajlovi dodataka se upisuju ovdje čim spisak bude gotov | nacrt, u toku |
 | nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11), ikone demo stranice (12), zapis o paketima (13) i provjera teksta na bijelim slikama (14) su spojeni | | |
 
 ## Red rada (naručeno, još nije započeto)
