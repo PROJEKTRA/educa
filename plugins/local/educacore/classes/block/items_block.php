@@ -879,7 +879,10 @@ abstract class items_block extends base {
      * @return string Address of the photo.
      */
     public static function stock_picture(int $id, int $shift = 0): string {
-        $names = ['classroom', 'desk', 'facade', 'group', 'library', 'meeting', 'pencil', 'shelves', 'stairs', 'typing'];
+        $names = [
+            'beakers', 'camera', 'campus', 'classroom', 'code', 'desk', 'drawing', 'facade', 'graduation', 'group',
+            'library', 'meeting', 'pencil', 'reading', 'screens', 'shelves', 'stairs', 'statistics', 'typing', 'wireframes',
+        ];
         $name = $names[(abs($id) + abs($shift)) % count($names)];
         return (new \moodle_url('/local/educacore/demo/' . $name . '.jpg'))->out(false);
     }

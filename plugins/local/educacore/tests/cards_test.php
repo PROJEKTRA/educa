@@ -85,6 +85,25 @@ final class cards_test extends \advanced_testcase {
     }
 
     /**
+     * Every stock photo that can be chosen is a file of the plugin and is named with its source.
+     */
+    public function test_stock_photos_exist(): void {
+        global $CFG;
+
+        $folder = $CFG->dirroot . '/local/educacore/demo/';
+        $sources = file_get_contents($folder . 'README.txt');
+        $names = [];
+        for ($id = 0; $id < 60; $id++) {
+            $names[basename(\local_educacore\block\items_block::stock_picture($id))] = true;
+        }
+        $this->assertCount(20, $names);
+        foreach (array_keys($names) as $name) {
+            $this->assertFileExists($folder . $name);
+            $this->assertStringContainsString("\n" . $name . "\n    Author: ", $sources);
+        }
+    }
+
+    /**
      * An entry shows its own picture, other attachments are not shown, and the number of entries can be chosen.
      */
     public function test_blog_entries_show_their_picture(): void {
