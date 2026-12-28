@@ -240,6 +240,13 @@ class edumy {
                     $config['columns'] = ['0' => '1', '1' => '2', '2' => '3', '3' => '4', '4' => '6'][$position] ?? '';
                 }
                 break;
+            case 'simple_counters':
+                // The original has the numbers at the start of the line (0) or in the middle (1).
+                if (isset($config['style'])) {
+                    $config['align'] = (string) (is_scalar($config['style']) ? $config['style'] : '') === '1' ? 'center' : '';
+                    unset($config['style']);
+                }
+                break;
             case 'featured_event':
                 // The original always puts the picture beside the text.
                 $config['layout'] = 'side';

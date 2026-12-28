@@ -24,6 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['align'] = 'Numbers and texts';
+$string['align_center'] = 'In the middle';
+$string['align_left'] = 'At the start of the line';
 $string['counter_1'] = 'Number 1';
 $string['counter_1_after'] = 'Number 1: sign after it';
 $string['counter_1_icon'] = 'Number 1: icon';

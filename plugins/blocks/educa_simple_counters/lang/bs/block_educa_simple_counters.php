@@ -24,6 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['align'] = 'Brojevi i tekstovi';
+$string['align_center'] = 'U sredini';
+$string['align_left'] = 'Na početku reda';
 $string['counter_1'] = 'Broj 1';
 $string['counter_1_after'] = 'Broj 1: znak iza broja';
 $string['counter_1_icon'] = 'Broj 1: ikona';

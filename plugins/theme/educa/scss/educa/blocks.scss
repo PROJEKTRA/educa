@@ -634,6 +634,10 @@
     }
 }
 
+.educa-simple_counters--center .educa-simple_counters__item {
+    text-align: center;
+}
+
 .educa-simple_counters__item {
     padding-top: 1.5rem;
     border-top: 4px solid var(--educa-accent);
@@ -1151,7 +1155,8 @@
 @media (min-width: 992px) {
     .educa-region--fullwidth-top .educa-featured-event:has(.educa-event__image),
     .educa-region--fullwidth-bottom .educa-featured-event:has(.educa-event__image),
-    .educa-featured-event--side:has(.educa-event__image) {
+    .educa-region--above-content .educa-featured-event--side:has(.educa-event__image),
+    .educa-region--below-content .educa-featured-event--side:has(.educa-event__image) {
         display: grid;
         grid-template-columns: 1fr 1fr;
         column-gap: 4rem;
@@ -1175,9 +1180,10 @@
         }
     }
 
-    // Beside the text in a narrow region too: the picture takes the smaller part, as the region has less room.
-    // The rule of the full width regions above is more specific and keeps its own measures.
-    .educa-featured-event--side:has(.educa-event__image) {
+    // Beside the text above and below the content too: the picture takes the smaller part, as there is less room.
+    // The drawer and the left column are too narrow for it, so the picture stays above the text there.
+    .educa-region--above-content .educa-featured-event--side:has(.educa-event__image),
+    .educa-region--below-content .educa-featured-event--side:has(.educa-event__image) {
         grid-template-columns: 5fr 7fr;
         column-gap: 2rem;
 

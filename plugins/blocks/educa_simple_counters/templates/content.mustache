@@ -30,7 +30,7 @@
         "inlinestyle": ""
     }
 }}
-<section class="educa-section educa-simple_counters {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
+<section class="educa-section educa-simple_counters{{#align}} educa-simple_counters--{{align}}{{/align}} {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#counter_1}}<div class="educa-simple_counters__item" data-educa-item>{{#counter_1_icon}}<span class="{{counter_1_icon}}" aria-hidden="true"></span>{{/counter_1_icon}}<div class="educa-simple_counters__figure" data-educa-count>{{{counter_1}}}{{{counter_1_after}}}</div><p>{{{counter_1_text}}}</p></div>{{/counter_1}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}

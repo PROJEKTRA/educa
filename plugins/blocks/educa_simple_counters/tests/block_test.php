@@ -65,5 +65,18 @@ final class block_test extends \advanced_testcase {
         $this->assertSame(2, substr_count($html, 'data-educa-count'));
         $this->assertStringContainsString('data-educa-count>6,500', $html);
         $this->assertStringContainsString('data-educa-count>42', $html);
+        $this->assertStringNotContainsString('educa-simple_counters--', $html);
+
+        // Numbers in the middle are a class of the block; a value that is not offered changes nothing.
+        foreach (['center' => true, 'right' => false] as $align => $marked) {
+            $config->align = $align;
+            $record = $this->getDataGenerator()->create_block('educa_simple_counters', [
+                'parentcontextid' => \context_system::instance()->id,
+                'configdata' => base64_encode(serialize($config)),
+            ]);
+            $html = block_instance('educa_simple_counters', $record, $page)->get_content()->text;
+            $this->assertSame($marked, str_contains($html, 'educa-simple_counters educa-simple_counters--center '));
+            $this->assertStringNotContainsString('educa-simple_counters--right', $html);
+        }
     }
 }
