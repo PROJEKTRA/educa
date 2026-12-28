@@ -49,6 +49,11 @@ class block_educa_featured_event extends \local_educacore\block\items_block {
                 'button_link' => ['type' => 'url'],
                 'image' => ['type' => 'image'],
                 'imagealt' => ['type' => 'text'],
+                // Empty keeps the picture above the text in a narrow region; 'side' puts it beside the text there too.
+                'layout' => ['type' => 'select', 'options' => [
+                    '' => get_string('layout_auto', 'block_educa_featured_event'),
+                    'side' => get_string('layout_side', 'block_educa_featured_event'),
+                ]],
             ],
         ];
     }

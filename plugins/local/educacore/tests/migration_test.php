@@ -113,6 +113,10 @@ final class migration_test extends \advanced_testcase {
             $converted = edumy::convert('gallery', ['columns' => (string) $position], $columns, 0)[0];
             $this->assertSame($pictures, $converted['columns']);
         }
+
+        // The featured event of the original always has the picture beside the text.
+        $layout = ['block' => ['title' => ['type' => 'text'], 'layout' => ['type' => 'select']], 'item' => []];
+        $this->assertSame('side', edumy::convert('featured_event', ['title' => 'Open day'], $layout, 0)[0]['layout']);
     }
 
     /**

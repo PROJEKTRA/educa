@@ -240,6 +240,10 @@ class edumy {
                     $config['columns'] = ['0' => '1', '1' => '2', '2' => '3', '3' => '4', '4' => '6'][$position] ?? '';
                 }
                 break;
+            case 'featured_event':
+                // The original always puts the picture beside the text.
+                $config['layout'] = 'side';
+                break;
             case 'contact_form':
                 $move('feature_1_subtitle', 'address');
                 $move('feature_2_subtitle', 'phone');

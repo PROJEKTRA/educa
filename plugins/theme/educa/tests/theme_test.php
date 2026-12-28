@@ -1142,6 +1142,17 @@ final class theme_test extends \advanced_testcase {
 
         $this->setGuestUser();
         $this->assertSame('', theme_educa_work_html($page('course', $course)));
+
+        // Only for people enrolled, where that is chosen: a person who is logged in but not enrolled gets no menu.
+        $visitor = $this->getDataGenerator()->create_user();
+        $this->setUser($visitor);
+        $this->assertStringContainsString(fullname($visitor), theme_educa_work_html($page('course', $course)));
+        set_config('workenrolled', 1, 'theme_educa');
+        $this->assertSame('', theme_educa_work_html($page('course', $course)));
+        $this->assertNotContains('educa-work', theme_educa_page_classes($page('course', $course)));
+        $this->setUser($user);
+        $this->assertStringContainsString(fullname($user), theme_educa_work_html($page('course', $course)));
+        $this->assertContains('educa-work', theme_educa_page_classes($page('course', $course)));
     }
 
     /**

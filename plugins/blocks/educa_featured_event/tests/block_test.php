@@ -46,4 +46,29 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_featured_event');
         $this->assertIsString(block_instance('educa_featured_event', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * The choice of picture beside the text is a class of the block; without it, or with a value that is not offered,
+     * the block stays as it was.
+     */
+    public function test_picture_beside_the_text(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $render = function (array $config) use ($page): string {
+            $record = $this->getDataGenerator()->create_block('educa_featured_event', [
+                'parentcontextid' => \context_system::instance()->id,
+                'configdata' => base64_encode(serialize((object) (['title' => 'Open day'] + $config))),
+            ]);
+            return block_instance('educa_featured_event', $record, $page)->get_content()->text;
+        };
+        $this->assertStringContainsString('educa-featured-event educa-featured-event--side ', $render(['layout' => 'side']));
+        foreach ([[], ['layout' => ''], ['layout' => 'wide'], ['layout' => 'side" onload="x']] as $config) {
+            $html = $render($config);
+            $this->assertStringNotContainsString('educa-featured-event--', $html);
+            $this->assertStringNotContainsString('onload', $html);
+        }
+    }
 }

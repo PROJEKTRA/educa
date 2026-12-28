@@ -1044,8 +1044,8 @@ function theme_educa_setting_tabs(): array {
         'pages' => array_merge(
             [
                 'loginposition', 'loginpopup', 'liveeditor', 'loginbackgroundimage', 'blogstyle', 'blogbyline',
-                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'workcourse', 'worksticky',
-                'workhead',
+                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'workcourse', 'workenrolled',
+                'worksticky', 'workhead',
             ],
             $tiles
         ),
@@ -1532,7 +1532,11 @@ function theme_educa_is_workspace($page): bool {
     }
     if (in_array($page->pagelayout, ['course', 'incourse'], true)) {
         // The pages of the site itself are no course, and a quiet activity leaves out everything beside the work.
-        return !empty($settings->workcourse) && $page->course->id != SITEID && !theme_educa_is_quiet($page);
+        if (empty($settings->workcourse) || $page->course->id == SITEID || theme_educa_is_quiet($page)) {
+            return false;
+        }
+        // Where the setting asks for it, only people enrolled in the course get the menu.
+        return empty($settings->workenrolled) || is_enrolled(context_course::instance($page->course->id), null, '', true);
     }
     return $page->pagelayout === 'mypublic' && !empty($settings->workprofile);
 }
