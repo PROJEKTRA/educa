@@ -70,7 +70,7 @@ final class block_test extends \advanced_testcase {
         $generator->create_module('label', ['course' => $course->id]);
 
         $html = $this->render_block([]);
-        preg_match_all('~__number">([^<]*)</strong>\s*<span class="educa-live__label">([^<]*)<~', $html, $found);
+        preg_match_all('~__number"[^>]*>([^<]*)</strong>\s*<span class="educa-live__label">([^<]*)<~', $html, $found);
         $expected = ['Participants' => '3', 'Courses' => '1', 'Teachers' => '1', 'Activities' => '1'];
         $this->assertSame($expected, array_combine($found[2], $found[1]));
         $this->assertStringNotContainsString('Teachers', $this->render_block(['show_teachers' => '0']));
