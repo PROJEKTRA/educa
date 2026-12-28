@@ -38,6 +38,11 @@
         background-color: var(--bs-body-bg);
     }
 
+    // Bootstrap 5 gives a card the ground of the page. Moodle 5.3 raises it, and so do the styles of Moodle 4.5.
+    .card {
+        --bs-card-bg: var(--bs-white);
+    }
+
     // The helpers of Bootstrap 5 take their colours from properties that others use as well.
     .bg-white {
         background-color: var(--bs-white) !important;
