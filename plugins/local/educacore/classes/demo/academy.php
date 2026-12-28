@@ -90,7 +90,8 @@ class academy extends page {
                 'Odaberite oblast i pogledajte sve što nudi.'
             ),
             'button_text' => $this->t('All courses', 'Svi kursevi'),
-        ], ['palette', 'chart-line', 'code', 'language', 'briefcase', 'camera', 'calculator', 'heart-pulse']));
+            // The first four go with the categories of the sample content.
+        ], ['briefcase', 'code', 'language', 'heart-pulse', 'palette', 'chart-line', 'camera', 'calculator']));
         $blocks[] = ['course_finder', [
             'title' => $this->t('Find your course', 'Pronađite svoj kurs'),
             'subtitle' => $this->t(
