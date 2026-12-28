@@ -52,18 +52,18 @@ Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlov
 2. Tamni način na svim podržanim verzijama i lijeva regija: završeno, u `main`.
 3. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
 
-## Testna stranica naručioca (stanje 26. 12. 2026.)
+## Testna stranica naručioca (stanje 28. 12. 2026.)
 
-Moodle 4.5 s Educom 0.4.7 i svih 125 dodataka. Podešeno kroz preglednik, pod prijavom naručioca:
+Moodle 4.5 s kodom iz `main` (`7ffe08c`, verzija teme `2026123009`); fajlove je kopirao naručilac. Podešeno kroz preglednik, pod prijavom naručioca:
 
-- Početna stranica "Akademija" (9 blokova) sa zaglavljem i podnožjem teme; 4 kategorije i 12 kurseva `DEMO-01` do `DEMO-12`, napravljeni Moodleovim učitavanjem kurseva iz CSV-a, bez slika i bez predavača (zato stavka 1 u redu rada).
-- Uključeno: svih pet efekata, animacija dugmeta "flow", radni prostor na kontrolnoj ploči i profilu, prozor za prijavu, dugme za povratak na vrh, kategorija i datum na stranici kursa, broj polaznika i datum izmjene na karticama.
-- Na istom serveru je i tema druge firme. Zbog nje adresa stranice s postavkama Educe preusmjerava drugdje; postavke Educe se tamo mijenjaju preko pretrage postavki u administraciji. Uzrok nije istraživan, ta tema nije dio ovog projekta i ne dira se.
-- Pregledano: početna stranica, kontrolna ploča, stranica kategorije, način uređivanja (ručke za prevlačenje blokova postoje, pet regija su odredišta). Nije pregledano: prozor za prijavu kao posjetilac, uređivač uživo, stranica kursa, profil, telefon, samo prevlačenje mišem.
+- Ogledni sadržaj dodan dugmetom u administraciji: 4 kategorije, 12 kurseva sa slikama, 3 predavača, 6 polaznika. Dvanaest ranije ručno napravljenih kurseva bez slika je prije toga obrisano. Početna stranica "Akademija" (9 blokova) postavljena iznova.
+- Uključeno: svih pet efekata, animacija dugmeta "flow", radni prostor na kontrolnoj ploči, profilu i stranicama kursa, tamni način ("svijetlo dok neko ne izabere", prekidač u gornjoj traci), prozor za prijavu, dugme za povratak na vrh, kategorija i datum na stranici kursa, broj polaznika i datum izmjene na karticama.
+- Postavke Educe se tamo mijenjaju preko pretrage postavki u administraciji; ranije je adresa stranice s postavkama preusmjeravala drugdje zbog teme druge firme na istom serveru. Ta tema nije dio ovog projekta i ne dira se.
+- Pregledano 28. 12.: početna stranica, stranica kategorije (slike, predavač, broj polaznika), stranica kursa s menijem radnog prostora; bez prelijevanja i bez grešaka skripti. Nije pregledano: tamni način okom, lijeva regija s blokom, prozor za prijavu kao posjetilac, uređivač uživo, profil, telefon, samo prevlačenje mišem.
 
 ## Paketi za instalaciju
 
-Zadnji paketi su napravljeni 28. 12. 2026. iz `main` (`aca2f5d`). Poslije svake promjene koda u `main` prave se iznova. Prave se iz `main` u folder `dist/` (nije u gitu), po uzoru na raspored originala:
+Zadnji paketi su napravljeni 28. 12. 2026. iz `main` (`aca2f5d` na jednom računaru, `7ffe08c` na drugom; razlika je samo u jednom fajlu testa). Poslije svake promjene koda u `main` prave se iznova. Prave se iz `main` u folder `dist/` (nije u gitu), po uzoru na raspored originala:
 
 - `Existing Installations/Moodle 4.5 and 5.0/` i `Existing Installations/Moodle 5.1, 5.2 and 5.3/public/`: folderi `theme`, `local` i `blocks`, raspakovani, za kopiranje u Moodle. Nastaju s `git archive origin/main plugins`.
 - `Demo Installation/Moodle 4.5/`: `demo_files.zip` (Moodle 4.5 s Educom, bez `config.php`), `educa_demo.sql` (MariaDB ili MySQL) i `moodledata.zip`. Nastaje iz čiste lokalne instalacije Moodlea 4.5: instalirati Educu, pokrenuti `cli/demo.php --content --page=academy`, očistiti sesije, dnevnike, poruke i lozinku administratora, pa izvesti bazu. Iz baze se brišu i oznaka stranice (`siteidentifier`), tajna za izvoz kalendara (`calendar_exportsalt`) i putanja `geoip2file`, da ih kopije ne dijele. Na ciljnoj stranici se poslije uvoza pokreću `admin/tool/replace` za adresu, `cfg.php --name=calendar_exportsalt --set=<slučajan tekst>`, `cli/demo.php --page=...` i `reset_password`.
