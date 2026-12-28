@@ -136,6 +136,9 @@
         }
         const write = (value) => count.before
             + String(value).replace(/\B(?=(\d{3})+$)/g, count.sign) + count.after;
+        // A long number can take two lines in a narrow column. The room it needs is kept while it counts, so nothing
+        // below it moves.
+        figure.style.minHeight = figure.getBoundingClientRect().height + 'px';
         const real = document.createElement('span');
         real.className = 'sr-only visually-hidden';
         real.textContent = figure.textContent;
@@ -153,6 +156,8 @@
                 shown.textContent = write(Math.round(count.end * (1 - Math.pow(1 - part, 3))));
                 if (part < 1) {
                     window.requestAnimationFrame(step);
+                } else {
+                    figure.style.minHeight = '';
                 }
             };
             window.requestAnimationFrame(step);

@@ -479,7 +479,9 @@ Educa: `main` (`6eae048`) s izmjenama grane `feature/edumy-parity-review`, lokal
 | Broj slika u redu galerije (1, 2, 3, 4 ili 6) | Polje "Slika u jednom redu" u bloku `gallery`. Bez izbora ostaje sadašnji mozaik s prvom velikom slikom; s izborom je mreža ravnomjerna, na telefonu najviše dvije slike u redu. Alat za prenos prenosi izbor s originala. |
 | Prvo pitanje otvoreno (viđeno u petom prolazu) | Polje "Otvoreno kad se stranica učita" u bloku `faqs`: nijedno pitanje (kao do sada), prvo ili sva. |
 
-Lokalno provjereno u Chromeu na Moodleu 5.2, širina 1024 px, svijetli način: brojač je uhvaćen usred odbrojavanja (6,407 pa 6,500), "4.5" je ostao netaknut, prvo pitanje je otvoreno, galerija ima tri jednaka stupca, bez bočnog pomicanja. Novi testovi (pet jediničnih i jedan scenarij u pregledniku) su napisani, ali u ovom prolazu nisu pokrenuti: lokalno nema PHPUnita ni Behata, a CI nije bio dostupan.
+Na originalu je izmjereno (stranica "FAQ", dva bloka `cocoon_faqs`): u svakom bloku je prvo pitanje otvoreno, ostala zatvorena.
+
+Lokalno provjereno u Chromeu na Moodleu 5.2, svijetli način, širine 1400, 1024 i 420 px: brojač odbrojava (na 1400 px uhvaćen usred odbrojavanja), visina bloka se pri tome ne mijenja, "4.5" ostaje netaknut, prvo pitanje je otvoreno, galerija ima tri jednaka stupca (na 420 px dva), bez bočnog pomicanja i bez grešaka skripte. Uz traženo manje pokreta brojevi se ne diraju. Novi testovi (pet jediničnih i jedan scenarij u pregledniku) su napisani, ali u ovom prolazu nisu pokrenuti: lokalno nema PHPUnita ni Behata, a CI nije bio dostupan.
 
 ### Šta i dalje nedostaje (provjereno u kodu)
 

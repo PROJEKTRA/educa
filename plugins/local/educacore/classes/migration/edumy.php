@@ -235,8 +235,9 @@ class edumy {
                 break;
             case 'gallery':
                 // The original stores the position of the choice, not the number of pictures side by side.
-                if (isset($config['columns']) && is_scalar($config['columns'])) {
-                    $config['columns'] = ['1', '2', '3', '4', '6'][(int) $config['columns']] ?? '';
+                if (isset($config['columns'])) {
+                    $position = is_scalar($config['columns']) ? (string) $config['columns'] : '';
+                    $config['columns'] = ['0' => '1', '1' => '2', '2' => '3', '3' => '4', '4' => '6'][$position] ?? '';
                 }
                 break;
             case 'contact_form':

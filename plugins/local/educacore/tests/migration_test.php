@@ -105,6 +105,14 @@ final class migration_test extends \advanced_testcase {
         $this->assertSame('', edumy::convert('parallax', ['style' => '1'], $style, 0)[0]['style']);
         $this->assertSame('teal', edumy::convert('programs', ['style2' => 'box4'], $style, 0)[0]['style2']);
         $this->assertSame('', edumy::convert('programs', ['style2' => 'x" onload="y'], $style, 0)[0]['style2']);
+
+        // The gallery of the original stores the position of the choice, Educa the number of pictures side by side.
+        $columns = ['block' => ['columns' => ['type' => 'select']], 'item' => []];
+        $positions = ['0' => '1', '1' => '2', '2' => '3', '3' => '4', '4' => '6', '5' => '', 'x' => '', '' => ''];
+        foreach ($positions as $position => $pictures) {
+            $converted = edumy::convert('gallery', ['columns' => (string) $position], $columns, 0)[0];
+            $this->assertSame($pictures, $converted['columns']);
+        }
     }
 
     /**
