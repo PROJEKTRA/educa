@@ -767,8 +767,18 @@ JS;
             $session->wait(1000);
             $position = 0;
             do {
-                $view = json_decode($session->evaluateScript(str_replace('POSITION', (string) $position, $look)));
-                $picture = imagecreatefromstring($session->getDriver()->getScreenshot());
+                $script = str_replace('POSITION', (string) $position, $look);
+                $texts = $session->evaluateScript($script);
+                // A page that moved between the measurement and the picture is measured again.
+                for ($try = 0; $try < 5; $try++) {
+                    $before = $texts;
+                    $picture = imagecreatefromstring($session->getDriver()->getScreenshot());
+                    $texts = $session->evaluateScript($script);
+                    if ($texts === $before) {
+                        break;
+                    }
+                }
+                $view = json_decode($texts);
                 $scale = imagesx($picture) / $view->width;
                 foreach ($view->texts as [$name, $colour, $contrast, $points]) {
                     $weak = 0;
