@@ -54,6 +54,8 @@ Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari.
 2. **Padajući meni "Mehr".** Izgleda neuredno: stavke su predaleko jedna od druge, uvlaka je neujednačena (kvačica aktivne stavke pomjera tekst), ispod zadnje stavke je prazan prostor. Treba ga oblikovati kao ostale menije teme. Uz popravku ide scenarij koji mjeri razmake.
 3. **Opcije pristupačnosti.** Nova funkcija, mora biti izborna (isključena dok se ne izabere). Naručilac nije naveo sadržaj; prijedlog: meni u gornjoj traci s veličinom teksta, jačim kontrastom, podvlačenjem svih veza, manje pokreta i čitljivijim pismom, zapamćeno po korisniku (posjetiocu u pregledniku). Prije gradnje potvrditi s naručiocem koje opcije želi.
 
+4. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
+
 Naručilac je uz to naveo zbirku alata `https://github.com/topics/reverse-engineer-anything` "ako zatreba". Nije korištena. Za originalni kupljeni paket i dalje važi: ponašanje se smije gledati, ništa se ne kopira.
 
 ## Testna stranica naručioca (stanje 28. 12. 2026.)
