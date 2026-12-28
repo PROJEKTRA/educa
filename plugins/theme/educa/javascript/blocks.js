@@ -140,7 +140,8 @@
         // below it moves.
         figure.style.minHeight = figure.getBoundingClientRect().height + 'px';
         const real = document.createElement('span');
-        real.className = 'sr-only visually-hidden';
+        // Moodle's own class for text only a screen reader gets: it exists in every supported version.
+        real.className = 'accesshide';
         real.textContent = figure.textContent;
         const shown = document.createElement('span');
         shown.setAttribute('aria-hidden', 'true');

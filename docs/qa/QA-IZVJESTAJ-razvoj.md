@@ -196,6 +196,7 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Brojači u sredini (`simple_counters`, 28. 12. 2026.): lokalno izmjereno samo poravnanje na 1400 px; jedinični test i test alata za prenos pokreće samo CI.
 - Nijedno novo polje od 28. 12. 2026. (stupci galerije, otvoreno pitanje, slika na karticama kategorija, raspored događaja, poravnanje brojača) nije upisano kroz formu bloka: postavke su u lokalnoj provjeri upisane skriptom u bazu. Forme svih blokova gradi ista klasa iz opisa polja.
 - Nalaz iz CI-ja 28. 12. 2026.: oznaka za odbrojavanje na broju u `live_counters` oborila je postojeći test `block_educa_live_counters\block_test::test_numbers`, jer je test tražio tačan početak oznake. Blok je radio ispravno; ispravljen je obrazac u testu. Ozbiljnost: niska.
+- Nalazi iz CI-ja 28. 12. 2026. na novim scenarijima u pregledniku: (1) oba scenarija su otvarala naslovnu dok probni sajt traži prijavu, pa blokova nije bilo na stranici; scenariji sada prvo isključuju obaveznu prijavu. (2) Brojač koji odbrojava je pravi broj skrivao klasom `sr-only`, koju Moodle 5.3 prijavljuje kao zastarjelu (isti nalaz kao broj 20); sada koristi Moodleovu klasu `accesshide`. Ozbiljnost: niska. Scenarij za brojače je test koji je prije popravke pao.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 
