@@ -2,7 +2,7 @@
 
 Jedini zajednički zapis o tome gdje je rad stao i kuda ide. Svaka sesija, na bilo kojem računaru, čita ga na početku s `origin/main` i dopunjava na kraju svakog završenog zadatka, u istom pull requestu kao i sam rad. Šta je testirano stoji u `docs/qa/QA-IZVJESTAJ-razvoj.md`, poređenje s originalom u `docs/analysis/POREDJENJE-edumy-educa.md`; ovdje se to ne ponavlja.
 
-Zadnja izmjena: 26. 12. 2026.
+Zadnja izmjena: 28. 12. 2026.
 
 ## Smjer
 
@@ -33,7 +33,7 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 
 - Sadrži: ovaj zapis, ogledni sadržaj (dugmad u administraciji ili `cli/demo.php --content`), temu sa šest regija za blokove (i lijevom, kao u originalu), 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve", profil, stranice kursa i aktivnosti, tamni način na svim verzijama (na 4.5 do 5.2 izborno), vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 115).
 - Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
-- Zadnja zelena puna matrica: run `52279630770` na `main` (`aca2f5d`, sadrži pull requestove 9 do 12). Puni run na `main` (`e6ad515`, `51981432805`) pao je samo na Moodleu 4.5 na jednom scenariju; to je bila greška u testu (nalaz 111), popravljena u pull requestu 9 i 11.
+- Zadnja zelena puna matrica: run `52279630770` na `main` (`aca2f5d`, sadrži pull requestove 9 do 12). Poslije toga su se mijenjali samo dokumenti i jedan korak u testu (nalaz 104); puna matrica s tim korakom je zelena, run `52288702661` (`faf3f4f`). Puni run na `main` (`e6ad515`, `51981432805`) pao je samo na Moodleu 4.5 na jednom scenariju; to je bila greška u testu (nalaz 111), popravljena u pull requestu 9 i 11.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
 
 ## Otvoreni rad
@@ -42,8 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11) i ikone demo stranice (12) su spojeni | | |
-| `fix/white-picture-check` | nestabilna provjera teksta na bijelim slikama (nalaz 104), samo test | `theme/educa/tests/behat/behat_theme_educa.php`, QA izvještaj | nacrt pull requesta |
+| nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11), ikone demo stranice (12), zapis o paketima (13) i provjera teksta na bijelim slikama (14) su spojeni | | |
 
 ## Red rada (naručeno, još nije započeto)
 
