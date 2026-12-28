@@ -278,4 +278,4 @@ Feature: Layout settings of Educa
     Then "Design" "link" should exist in the ".educa-categorylist" "css_element"
     And ".educa-categorylist .educa-categories__card--picture img" "css_element" should exist
     And ".collapsible-actions" "css_element" should not be visible
-    And the Educa page has no layout or accessibility defects
+    And the Educa theme page has no layout or accessibility defects
