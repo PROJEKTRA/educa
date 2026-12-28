@@ -191,6 +191,8 @@ A clear aqua over deep navy, with one saturated blue for action. The values abov
 
 `[data-bs-theme="dark"]` changes the roles, not the components. The page becomes #0a1229 and surfaces #0f1a38, headings #f3f7fd, text #c6d0e0. Lines are white at 17%, mist is white at 5%, soft aqua is the accent at 20%. Aqua Splash itself stays unchanged. Blue text lightens to #85b2ff, aqua ink to #aadddf, and Price Green gives way to aqua. A block for which an editor chose colours of its own stays in light mode inside a dark page.
 
+Moodle 5.3 brings the switch itself. On Moodle 4.5 to 5.2 it belongs to the theme and stays off until the setting "Dark mode" is chosen. The colours written into Moodle's own rules are converted when the stylesheet is built (`classes/dark_styles.php`), `scss/educa/dark.scss` holds what is left, and the light mode keeps every colour. New styles of Educa need no conversion: they use the role tokens. The text editor stays light.
+
 ### Colours of the site
 
 - The main colour is Moodle's `$primary`; the second colour sets `$educa-accent`. Deep, soft and mist tones, the gradients and the glow follow by mixing, never by hand.

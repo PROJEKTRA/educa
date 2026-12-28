@@ -283,6 +283,17 @@ if ($ADMIN->fulltree) {
         ));
     }
 
+    if (!theme_educa_core_has_colour_modes()) {
+        $field = new admin_setting_configselect('theme_educa/darkmode', $s('darkmode'), $s('darkmode_desc'), '', [
+            '' => $s('darkmode_off'),
+            'light' => $s('darkmode_light'),
+            'auto' => $s('darkmode_auto'),
+            'dark' => $s('darkmode_dark'),
+        ]);
+        $field->set_updatedcallback('theme_reset_all_caches');
+        $settings->add($field);
+    }
+
     // One page with tabs in place of one long page.
     $all = [];
     foreach ($settings->settings as $setting) {

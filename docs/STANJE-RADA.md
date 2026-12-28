@@ -31,9 +31,9 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 
 ## Stanje `main`
 
-- Sadrži: ovaj zapis, ogledni sadržaj (`cli/demo.php --content`), temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve" i profil, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 104).
+- Sadrži: ovaj zapis, ogledni sadržaj (dugmad u administraciji ili `cli/demo.php --content`), temu sa šest regija za blokove (i lijevom, kao u originalu), 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve", profil, stranice kursa i aktivnosti, tamni način na svim verzijama (na 4.5 do 5.2 izborno), vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 114).
 - Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
-- Zadnja zelena puna matrica: run `51958810067`, na sadržaju koji je spojen pull requestom 4. Tačan commit i brojevi su u prvom redu QA izvještaja.
+- Zadnja zelena puna matrica: run `52262985180` na commitu `a49ef7e` (grana `feat/dark-mode-all-versions`, pull request 9, sadrži i pull requestove 10 i 11). Puni run na `main` (`e6ad515`, `51981432805`) pao je samo na Moodleu 4.5 na jednom scenariju; to je bila greška u testu (nalaz 111), popravljena u istom pull requestu.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
 
 ## Otvoreni rad
@@ -42,13 +42,15 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feat/left-region` | lijeva regija za blokove (`left`), kao u originalu; naručilac je odlučio 26. 12. 2026. | `theme/educa/config.php`, `layout/drawers.php`, `lib.php` (samo `theme_educa_insert_regions`), `scss/post.scss`, `lang/*/theme_educa.php` (po jedan red), `tests/theme_test.php`, `version.php` | urađeno, pull request 10; pregledano u Chromeu na lokalnom Moodleu 4.5 (1400 i 420 px, posjetilac i uređivanje); na Moodleu 5.x i zdesna nalijevo samo CI |
+| nema | tamni način (pull request 9), lijeva regija (10) i popravka testa (11) su spojeni | | |
 
 ## Red rada (naručeno, još nije započeto)
 
 Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlovima i taj upis odmah pusha.
 
-Sve stavke su uzete: tamni način za sve verzije radi druga sesija (nacrt pull requesta 9), lijeva regija je u tabeli gore. Ogledni sadržaj bez komandne linije i radni prostor na stranicama kursa su u `main`.
+1. **Paketi iz `main`.** Ogledni sadržaj ima dugmad u administraciji i spojen je; pakete u `dist/` ponovo napraviti iz `main` poslije pull requesta 9.
+2. Tamni način na svim podržanim verzijama i lijeva regija: završeno, u `main`.
+3. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
 
 ## Testna stranica naručioca (stanje 26. 12. 2026.)
 
@@ -84,7 +86,7 @@ Iz prvih 25 commita uklonjen je red o koautoru. Svi brojevi commita su se promij
 
 ## Otvorene odluke naručioca
 
-1. Tamni način pregledati okom: lokalna stranica za pregled je Moodle 5.2, tamni način postoji od 5.3.
+1. Tamni način: pregledan je okom na 4.5, 5.2 i 5.3. Hoće li na testnoj stranici naručioca biti uključen i s kojim početnim izborom?
 2. Vlastite ikone: je li 40 dovoljno ili crtati još?
 3. Firefox, Safari i pravi telefon: ko testira?
 4. Pravi sadržaj zdesna nalijevo: instalirati arapski jezički paket lokalno?
