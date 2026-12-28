@@ -33,7 +33,7 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 
 - Sadrži: ovaj zapis, ogledni sadržaj (dugmad u administraciji ili `cli/demo.php --content`), temu sa šest regija za blokove (i lijevom, kao u originalu), 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve", profil, stranice kursa i aktivnosti, tamni način na svim verzijama (na 4.5 do 5.2 izborno), vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 115).
 - Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
-- Zadnja zelena puna matrica: run `52262985180` na commitu `a49ef7e` (grana `feat/dark-mode-all-versions`, pull request 9, sadrži i pull requestove 10 i 11). Puni run na `main` (`e6ad515`, `51981432805`) pao je samo na Moodleu 4.5 na jednom scenariju; to je bila greška u testu (nalaz 111), popravljena u istom pull requestu.
+- Zadnja zelena puna matrica: run `52279630770` na `main` (`aca2f5d`, sadrži pull requestove 9 do 12). Puni run na `main` (`e6ad515`, `51981432805`) pao je samo na Moodleu 4.5 na jednom scenariju; to je bila greška u testu (nalaz 111), popravljena u pull requestu 9 i 11.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
 
 ## Otvoreni rad
@@ -48,7 +48,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlovima i taj upis odmah pusha.
 
-1. **Paketi iz `main`.** Ogledni sadržaj ima dugmad u administraciji i spojen je; pakete u `dist/` ponovo napraviti iz `main` poslije pull requesta 12.
+1. Paketi iz `main`: završeno 28. 12. 2026. (`aca2f5d`), vidi "Paketi za instalaciju".
 2. Tamni način na svim podržanim verzijama i lijeva regija: završeno, u `main`.
 3. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
 
@@ -63,13 +63,13 @@ Moodle 4.5 s Educom 0.4.7 i svih 125 dodataka. Podešeno kroz preglednik, pod pr
 
 ## Paketi za instalaciju
 
-Paketi napravljeni 26. 12. 2026. sadrže i kod s grane `feat/demo-content` prije spajanja; poslije spajanja se prave iznova. Prave se iz `main` u folder `dist/` (nije u gitu), po uzoru na raspored originala:
+Zadnji paketi su napravljeni 28. 12. 2026. iz `main` (`aca2f5d`). Poslije svake promjene koda u `main` prave se iznova. Prave se iz `main` u folder `dist/` (nije u gitu), po uzoru na raspored originala:
 
 - `Existing Installations/Moodle 4.5 and 5.0/` i `Existing Installations/Moodle 5.1, 5.2 and 5.3/public/`: folderi `theme`, `local` i `blocks`, raspakovani, za kopiranje u Moodle. Nastaju s `git archive origin/main plugins`.
 - `Demo Installation/Moodle 4.5/`: `demo_files.zip` (Moodle 4.5 s Educom, bez `config.php`), `educa_demo.sql` (MariaDB ili MySQL) i `moodledata.zip`. Nastaje iz čiste lokalne instalacije Moodlea 4.5: instalirati Educu, pokrenuti `cli/demo.php --content --page=academy`, očistiti sesije, dnevnike, poruke i lozinku administratora, pa izvesti bazu. Iz baze se brišu i oznaka stranice (`siteidentifier`), tajna za izvoz kalendara (`calendar_exportsalt`) i putanja `geoip2file`, da ih kopije ne dijele. Na ciljnoj stranici se poslije uvoza pokreću `admin/tool/replace` za adresu, `cfg.php --name=calendar_exportsalt --set=<slučajan tekst>`, `cli/demo.php --page=...` i `reset_password`.
 - `scripts/package-plugins.sh` pravi i po jedan zip za svaki dodatak.
 
-Demo paket je isproban na drugoj lokalnoj stranici s drugom adresom (Moodle 4.5, MariaDB, PHP 8.1, Chrome). Na MySQL-u i na pravom serveru nije.
+Demo paket od 28. 12. 2026. je po ovim koracima instaliran u praznu bazu s drugom adresom (Moodle 4.5, MariaDB, PHP 8.4, Chrome) i pregledan kao posjetilac (1400 i 390 px) i kao administrator. PHP 8.4 je noviji od onoga što Moodle 4.5 zvanično podržava, pa je lokalno provjera okruženja prilagođena; u paketu je originalna. Na MySQL-u i na pravom serveru nije isproban. Pri prvoj prijavi administratora Moodle jednom traži da se potvrdi adresa za poruke bez odgovora.
 
 ## Historija je prepisana 26. 12. 2026.
 
