@@ -34,6 +34,73 @@ class course_renderer extends \core_course_renderer {
     /** @var string[] The facts of the courses, ready for output, by course id. */
     private $educafacts = [];
 
+    /** @var string[] Addresses of the pictures of the categories shown as cards, by category id. */
+    private $educapictures = [];
+
+    /**
+     * Whether the categories of this page are shown as cards: on the list of all courses and on the page of a
+     * category, where the setting asks for it.
+     *
+     * @return bool
+     */
+    private function educa_category_cards(): bool {
+        return !empty($this->page->theme->settings->categorycards)
+            && strpos((string) $this->page->pagetype, 'course-index') === 0;
+    }
+
+    /**
+     * The categories inside a category. As cards, the pictures of all of them are read together first.
+     *
+     * @param \coursecat_helper $chelper Display options.
+     * @param \core_course_category $coursecat The category they are in.
+     * @param int $depth Depth of the category in the tree.
+     * @return string
+     */
+    protected function coursecat_subcategories(\coursecat_helper $chelper, $coursecat, $depth) {
+        global $CFG;
+
+        if ($depth !== 0 || !$this->educa_category_cards()) {
+            return parent::coursecat_subcategories($chelper, $coursecat, $depth);
+        }
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        $source = '\local_educacore\block\items_block';
+        if (is_callable([$source, 'category_pictures'])) {
+            $ids = array_keys($coursecat->get_children($chelper->get_categories_display_options()));
+            $this->educapictures = $source::category_pictures($ids);
+        }
+        $content = parent::coursecat_subcategories($chelper, $coursecat, $depth);
+        return $content === '' ? '' : html_writer::div($content, 'educa-categories educa-categorylist');
+    }
+
+    /**
+     * One category in the list. As a card it is a link with the name, the number of courses and, where there is one,
+     * the picture of the category.
+     *
+     * @param \coursecat_helper $chelper Display options.
+     * @param \core_course_category $coursecat The category.
+     * @param int $depth Depth of the category in the tree.
+     * @return string
+     */
+    protected function coursecat_category(\coursecat_helper $chelper, $coursecat, $depth) {
+        if ($depth !== 1 || !$this->educa_category_cards()) {
+            return parent::coursecat_category($chelper, $coursecat, $depth);
+        }
+        $picture = $this->educapictures[(int) $coursecat->id] ?? '';
+        $card = '';
+        if ($picture !== '') {
+            $card .= html_writer::empty_tag('img', [
+                'class' => 'educa-categories__picture', 'src' => $picture, 'alt' => '', 'loading' => 'lazy',
+            ]);
+        }
+        $card .= html_writer::tag('h3', $coursecat->get_formatted_name(), ['class' => 'h5']);
+        $count = $coursecat->get_courses_count(['recursive' => true]);
+        $card .= html_writer::span(get_string('categorycourses', 'theme_educa', $count));
+        $classes = 'educa-categories__card' . ($picture !== '' ? ' educa-categories__card--picture' : '')
+            . ($coursecat->visible ? '' : ' dimmed');
+        $url = new \moodle_url('/course/index.php', ['categoryid' => $coursecat->id]);
+        return html_writer::link($url, $card, ['class' => $classes, 'data-categoryid' => $coursecat->id]);
+    }
+
     /**
      * Reads the facts of all courses of a list together, not one by one.
      *

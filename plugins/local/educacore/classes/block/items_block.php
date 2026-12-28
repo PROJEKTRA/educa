@@ -863,7 +863,7 @@ abstract class items_block extends base {
      * @param int[] $ids Category ids.
      * @return string[] Address of the picture by category id; a category without a picture is left out.
      */
-    protected static function category_pictures(array $ids): array {
+    public static function category_pictures(array $ids): array {
         global $DB;
 
         $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));

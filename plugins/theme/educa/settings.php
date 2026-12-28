@@ -210,6 +210,7 @@ if ($ADMIN->fulltree) {
             'plain' => $s('workhead_plain'),
         ]),
         new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 1),
+        new admin_setting_configcheckbox('theme_educa/categorycards', $s('categorycards'), $s('categorycards_desc'), 0),
         $style('course', 3),
         $style('blog', 6),
         new admin_setting_configcheckbox('theme_educa/blogbyline', $s('blogbyline'), $s('blogbyline_desc'), 1),

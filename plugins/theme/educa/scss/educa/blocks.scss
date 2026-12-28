@@ -90,6 +90,24 @@
     transition: transform 0.9s var(--educa-ease);
 }
 
+// The categories of the list of all courses as cards, where the setting asks for it. The list of Moodle that opens
+// is not there then, so its link to open everything is left out.
+.educa-categorylist .subcategories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(14.5rem, 100%)"}, 1fr));
+    gap: 1.375rem;
+    margin-bottom: 2rem;
+
+    > .paging,
+    > nav {
+        grid-column: 1 / -1;
+    }
+}
+
+.course_category_tree:has(.educa-categorylist) > .collapsible-actions {
+    display: none;
+}
+
 .block_educa_course_categories_2 .educa-categories__card,
 .block_educa_course_categories_3 .educa-categories__card {
     border: 1px solid var(--educa-line);

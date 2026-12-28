@@ -264,3 +264,18 @@ Feature: Layout settings of Educa
     Then ".educa-categories__card--picture img.educa-categories__picture" "css_element" should exist
     And I should see "Courses: 3" in the ".educa-categories__card--picture" "css_element"
     And the Educa page has no layout or accessibility defects
+
+  Scenario: The list of all courses shows the categories as cards
+    Given the following config values are set as admin:
+      | forcelogin | 0 |
+    And the following config values are set as admin:
+      | categorycards | 1 | theme_educa |
+    And the following "categories" exist:
+      | name   | category | idnumber |
+      | Design | 0        | DES      |
+    And the Educa courses have pictures
+    When I am on course index
+    Then "Design" "link" should exist in the ".educa-categorylist" "css_element"
+    And ".educa-categorylist .educa-categories__card--picture img" "css_element" should exist
+    And ".collapsible-actions" "css_element" should not be visible
+    And the Educa page has no layout or accessibility defects

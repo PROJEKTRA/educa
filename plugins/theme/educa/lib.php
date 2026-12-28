@@ -1038,8 +1038,8 @@ function theme_educa_setting_tabs(): array {
         ),
         'social' => array_map(fn($name) => 'social_' . $name, array_keys(theme_educa_social_networks())),
         'courses' => [
-            'coursestyle', 'coursegrid', 'cardprice', 'cardrating', 'cardparticipants', 'cardupdated', 'showcoursecategory',
-            'showcoursestart', 'activitynavigation', 'quietactivities',
+            'coursestyle', 'coursegrid', 'categorycards', 'cardprice', 'cardrating', 'cardparticipants', 'cardupdated',
+            'showcoursecategory', 'showcoursestart', 'activitynavigation', 'quietactivities',
         ],
         'pages' => array_merge(
             [

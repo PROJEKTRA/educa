@@ -1105,6 +1105,59 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The list of all courses shows its categories as cards with their pictures only where the setting asks for it.
+     */
+    public function test_categories_as_cards(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $generator = $this->getDataGenerator();
+        $design = $generator->create_category(['name' => 'Design <b>one</b>']);
+        $bare = $generator->create_category(['name' => 'Health']);
+        $hidden = $generator->create_category(['name' => 'Archive', 'visible' => 0]);
+        $inside = $generator->create_category(['name' => 'Inside', 'parent' => $design->id]);
+        $course = $generator->create_course(['category' => $design->id]);
+        $generator->create_course(['category' => $design->id]);
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_course::instance($course->id)->id, 'component' => 'course', 'filearea' => 'overviewfiles',
+            'itemid' => 0, 'filepath' => '/', 'filename' => 'cover.png',
+        ], $png);
+        $list = function (): string {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/index.php');
+            $page->set_context(\context_system::instance());
+            $page->set_pagetype('course-index');
+            $page->force_theme('educa');
+            return $page->get_renderer('core', 'course')->course_category(0);
+        };
+
+        $html = $list();
+        $this->assertStringNotContainsString('educa-categories__card', $html);
+        $this->assertStringContainsString('collapsible-actions', $html);
+
+        set_config('categorycards', 1, 'theme_educa');
+        $html = $list();
+        $this->assertStringContainsString('class="educa-categories educa-categorylist"', $html);
+        $this->assertSame(1, substr_count($html, 'educa-categories__card educa-categories__card--picture'));
+        $this->assertStringContainsString('/course/overviewfiles/cover.png', $html);
+        $this->assertStringContainsString('categoryid=' . $bare->id, $html);
+        $this->assertStringContainsString('Courses: 2', $html);
+        $this->assertStringContainsString('Courses: 0', $html);
+        // The name is cleaned, a hidden category is marked, and a category inside another one gets no card here.
+        $this->assertStringNotContainsString('<b>one</b>', $html);
+        $this->assertStringContainsString('educa-categories__card dimmed" data-categoryid="' . $hidden->id, $html);
+        $this->assertStringNotContainsString('data-categoryid="' . $inside->id . '"', $html);
+
+        // Somebody who may not see hidden categories gets no card for one.
+        $this->setGuestUser();
+        $html = $list();
+        $this->assertStringContainsString('data-categoryid="' . $bare->id . '"', $html);
+        $this->assertStringNotContainsString('data-categoryid="' . $hidden->id . '"', $html);
+    }
+
+    /**
      * The pages of a course and its activities show the menu of the person only where that is switched on, and never to
      * guests, in a quiet activity or on the pages of the site itself.
      */
