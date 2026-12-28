@@ -16,6 +16,7 @@
 
 namespace local_educacore;
 
+use local_educacore\demo\academy;
 use local_educacore\demo\content;
 
 /**
@@ -67,6 +68,29 @@ final class demo_content_test extends \advanced_testcase {
         // A second call adds nothing.
         $this->assertSame($numbers, content::install('en'));
         $this->assertSame(12, $DB->count_records_select('course', $like, [$mark]));
+    }
+
+    /**
+     * The start page of the academy gives every sample category an icon that goes with its subject.
+     */
+    public function test_icons_go_with_the_categories(): void {
+        global $DB;
+
+        content::install('en');
+        $like = $DB->sql_like('idnumber', '?');
+        $categories = $DB->get_records_select_menu('course_categories', $like, [content::MARK . '%'], 'sortorder', 'id, name');
+        $blocks = array_column((new academy('en', array_keys($categories)))->blocks(), 1, 0);
+        $icons = [];
+        for ($i = 1; $i <= 4; $i++) {
+            $icons[$categories[$blocks['course_categories_3']['category' . $i]]] = $blocks['course_categories_3']['icon' . $i];
+        }
+        $expected = [
+            'Business and management' => 'briefcase',
+            'Digital skills' => 'code',
+            'Languages and communication' => 'language',
+            'Health and wellbeing' => 'heart-pulse',
+        ];
+        $this->assertSame($expected, $icons);
     }
 
     /**
