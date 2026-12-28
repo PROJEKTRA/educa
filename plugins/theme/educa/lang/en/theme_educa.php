@@ -212,6 +212,7 @@ $string['region-above-content'] = 'Above content';
 $string['region-below-content'] = 'Below content';
 $string['region-fullwidth-bottom'] = 'Full width, bottom';
 $string['region-fullwidth-top'] = 'Full width, top';
+$string['region-left'] = 'Left of the content';
 $string['region-side-pre'] = 'Side';
 $string['secondarycolor'] = 'Secondary colour';
 $string['secondarycolor_desc'] = 'The colour of secondary buttons and elements.';

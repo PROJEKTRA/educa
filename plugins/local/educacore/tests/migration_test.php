@@ -108,6 +108,21 @@ final class migration_test extends \advanced_testcase {
     }
 
     /**
+     * A block in the left region of the original stays in the left region.
+     */
+    public function test_left_region_is_kept(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $id = $this->old_block('cocoon_boxes', ['title' => 'On the left'], 'left');
+        edumy::migrate(true);
+        $record = $DB->get_record('block_instances', ['id' => $id]);
+        $this->assertSame('educa_boxes', $record->blockname);
+        $this->assertSame('left', $record->defaultregion);
+    }
+
+    /**
      * Without the order to change, nothing changes; with it the block becomes an Educa block that shows its content.
      */
     public function test_blocks_are_changed_only_when_asked(): void {
@@ -116,7 +131,8 @@ final class migration_test extends \advanced_testcase {
         $this->setAdminUser();
 
         $config = ['title' => 'Carried<script>x</script> over', 'feature_1_title' => 'First box', 'color_bg' => 'rgb(10, 20, 30)'];
-        $id = $this->old_block('cocoon_boxes', $config, 'left');
+        // A region that Educa does not have: the block goes to the drawer.
+        $id = $this->old_block('cocoon_boxes', $config, 'user-notif');
         $unknown = $this->old_block('cocoon_no_such_block', ['title' => 'Stays']);
         $before = $DB->get_record('block_instances', ['id' => $id]);
 

@@ -35,7 +35,7 @@ class edumy {
     private const PREFIX = 'cocoon_';
 
     /** @var string[] Regions of the Educa layouts; a block in any other region goes to the side. */
-    private const REGIONS = ['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre'];
+    private const REGIONS = ['fullwidth-top', 'above-content', 'below-content', 'fullwidth-bottom', 'side-pre', 'left'];
 
     /** @var array Layout choices that were numbers: block => [old value => new value]. */
     private const STYLES = [
