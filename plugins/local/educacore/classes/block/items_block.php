@@ -789,6 +789,7 @@ abstract class items_block extends base {
         $rows = $DB->get_records_select('post', $select, $params, 'created DESC, id DESC', $fields, 0, max(1, min(12, $limit)));
         $images = self::blog_images(array_keys($rows));
         $posts = [];
+        $stock = self::stock_enabled();
         foreach ($rows as $row) {
             $summary = format_text($row->summary, $row->summaryformat, ['context' => $systemcontext]);
             $posts[] = [
@@ -796,7 +797,7 @@ abstract class items_block extends base {
                 'summary' => shorten_text(html_to_text($summary, 0, false), 160),
                 'url' => (new \moodle_url('/blog/index.php', ['entryid' => $row->id]))->out(false),
                 'date' => userdate($row->created, get_string('strftimedaydate', 'langconfig')),
-                'image' => $images[$row->id] ?? '',
+                'image' => $images[$row->id] ?? ($stock ? self::stock_picture((int) $row->id, 6) : ''),
             ];
         }
         return $posts;
@@ -863,13 +864,34 @@ abstract class items_block extends base {
      * @return string[] Address of the photo by category id.
      */
     public static function stock_pictures(array $ids): array {
-        $names = ['classroom', 'desk', 'facade', 'group', 'library', 'meeting', 'pencil', 'shelves', 'stairs', 'typing'];
         $pictures = [];
         foreach (array_filter(array_map('intval', $ids)) as $id) {
-            $name = $names[$id % count($names)];
-            $pictures[$id] = (new \moodle_url('/local/educacore/demo/' . $name . '.jpg'))->out(false);
+            $pictures[$id] = self::stock_picture($id);
         }
         return $pictures;
+    }
+
+    /**
+     * One of the stock photos of this plugin (see demo/README.txt). The same number always gives the same photo.
+     *
+     * @param int $id Number of the thing the photo is for: a category, a course, a blog entry.
+     * @param int $shift Moves the choice on, so that a course and a category with the same number differ.
+     * @return string Address of the photo.
+     */
+    public static function stock_picture(int $id, int $shift = 0): string {
+        $names = ['classroom', 'desk', 'facade', 'group', 'library', 'meeting', 'pencil', 'shelves', 'stairs', 'typing'];
+        $name = $names[(abs($id) + abs($shift)) % count($names)];
+        return (new \moodle_url('/local/educacore/demo/' . $name . '.jpg'))->out(false);
+    }
+
+    /**
+     * Whether the site asks for a stock photo where a course or a blog entry has no picture of its own. The switch
+     * is a setting of the Educa theme.
+     *
+     * @return bool
+     */
+    public static function stock_enabled(): bool {
+        return !empty(get_config('theme_educa', 'stockphotos'));
     }
 
     /**

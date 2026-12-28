@@ -1105,6 +1105,60 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * Stock photos fill the places without a picture only where the setting asks for them, and a picture of the
+     * course itself always comes first.
+     */
+    public function test_stock_photos_where_a_picture_is_missing(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_category();
+        $bare = $generator->create_course(['category' => $category->id, 'fullname' => 'Bare course']);
+        $own = $generator->create_course(['category' => $category->id, 'fullname' => 'Own course']);
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_course::instance($own->id)->id, 'component' => 'course', 'filearea' => 'overviewfiles',
+            'itemid' => 0, 'filepath' => '/', 'filename' => 'cover.png',
+        ], $png);
+        $catalogue = function () use ($category): string {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/index.php', ['categoryid' => $category->id]);
+            $page->set_context(\context_coursecat::instance($category->id));
+            $page->force_theme('educa');
+            return $page->get_renderer('core', 'course')->course_category($category->id);
+        };
+        $coursepage = function (\stdClass $course): \moodle_page {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/view.php', ['id' => $course->id]);
+            $page->set_course($course);
+            $page->set_pagelayout('course');
+            $page->force_theme('educa');
+            return $page;
+        };
+
+        $html = $catalogue();
+        $this->assertSame(1, substr_count($html, 'class="courseimage"'));
+        $this->assertStringNotContainsString('/local/educacore/demo/', $html);
+        $this->assertSame('', theme_educa_course_picture($coursepage($bare)));
+        $this->assertSame('', theme_educa_stock_picture($coursepage($bare)->theme, 2));
+
+        set_config('stockphotos', 1, 'theme_educa');
+        $html = $catalogue();
+        $this->assertSame(2, substr_count($html, 'class="courseimage"'));
+        $this->assertSame(1, substr_count($html, '/local/educacore/demo/'));
+        $this->assertStringContainsString('/course/overviewfiles/cover.png', $html);
+        $this->assertStringContainsString('/local/educacore/demo/', theme_educa_course_picture($coursepage($bare)));
+        $this->assertStringContainsString('cover.png', theme_educa_course_picture($coursepage($own)));
+        // The title band of the other pages gets a photo too, and with it the dark layer for its text.
+        $page = $coursepage($bare);
+        $this->assertStringContainsString('/local/educacore/demo/', theme_educa_stock_picture($page->theme, 2));
+        $this->assertStringContainsString('--educa-band-picture: url("', theme_educa_get_setting_scss($page->theme));
+    }
+
+    /**
      * The list of all courses shows its categories as cards with their pictures only where the setting asks for it.
      */
     public function test_categories_as_cards(): void {

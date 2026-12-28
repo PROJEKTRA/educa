@@ -785,7 +785,8 @@ function theme_educa_page_classes($page, bool $hero = false): array {
         $band = in_array($page->pagelayout, ['incourse', 'mydashboard'], true) ? 'small' : $band;
         $classes = ['educa-band', 'educa-band-' . $band];
         $plain = $page->pagelayout === 'course' && theme_educa_style_number($theme, 'coursestyle', 3) === 3;
-        $picture = theme_educa_course_picture($page) !== '' || $theme->setting_file_url('headingimage', 'headingimage');
+        $picture = theme_educa_course_picture($page) !== '' || $theme->setting_file_url('headingimage', 'headingimage')
+            || theme_educa_stock_picture($theme, 2) !== '';
         if ($picture && !$plain) {
             $classes[] = 'educa-band-pictured';
         }
@@ -897,7 +898,27 @@ function theme_educa_course_picture($page): string {
         return '';
     }
     $picture = \core_course\external\course_summary_exporter::get_course_image($page->course);
+    $picture = $picture ?: theme_educa_stock_picture($page->theme, (int) $page->course->id, 3);
     return $picture ? str_replace(["'", '\\'], ['%27', '%5C'], (string) $picture) : '';
+}
+
+/**
+ * A stock photo for a place that has no picture of its own, where the setting asks for stock photos.
+ *
+ * @param theme_config $theme The theme.
+ * @param int $id Number of the thing the photo is for; the same number always gives the same photo.
+ * @param int $shift Moves the choice on, so that a course and a category with the same number differ.
+ * @return string Address of the photo; empty without the setting or without the photos of local_educacore.
+ */
+function theme_educa_stock_picture($theme, int $id, int $shift = 0): string {
+    global $CFG;
+
+    if (empty($theme->settings->stockphotos)) {
+        return '';
+    }
+    require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+    $source = '\local_educacore\block\items_block';
+    return is_callable([$source, 'stock_picture']) ? $source::stock_picture($id, $shift) : '';
 }
 
 /**
@@ -1029,7 +1050,8 @@ function theme_educa_setting_tabs(): array {
         ],
         'header' => [
             'headerstyle', 'headercolour', 'logolight', 'logoheight', 'primarymenu', 'categorymenu', 'headeremail',
-            'headerphone', 'headerctatext', 'headerctaurl', 'titleband', 'headingimage', 'hidebreadcrumb', 'breadcrumbcaps',
+            'headerphone', 'headerctatext', 'headerctaurl', 'titleband', 'headingimage', 'stockphotos', 'hidebreadcrumb',
+            'breadcrumbcaps',
         ],
         'footer' => array_merge(
             ['footerstyle', 'footercolour', 'footerlogo', 'footercall'],
@@ -1185,7 +1207,8 @@ function theme_educa_get_setting_scss($theme): string {
         $scss .= ".educa-footer a:not(.btn), .educa-footer a:not(.btn):hover { color: {$text}; "
             . "text-decoration: underline; }\n";
     }
-    $image = $theme->setting_file_url('headingimage', 'headingimage');
+    // Without a picture of its own the band gets a stock photo, where the setting asks for stock photos.
+    $image = $theme->setting_file_url('headingimage', 'headingimage') ?: theme_educa_stock_picture($theme, 2);
     if (!empty($image)) {
         // Read by the title band, which lays a dark layer over it. Pages without a band stay as they are.
         $scss .= "body { --educa-band-picture: url(\"{$image}\"); }\n";

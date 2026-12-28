@@ -120,6 +120,25 @@ class course_renderer extends \core_course_renderer {
     }
 
     /**
+     * The pictures and files of a course in a list. A course without a picture gets a stock photo, where the setting
+     * asks for stock photos.
+     *
+     * @param \core_course_list_element $course The course.
+     * @return string
+     */
+    protected function course_overview_files(\core_course_list_element $course): string {
+        $content = parent::course_overview_files($course);
+        if (strpos($content, 'class="courseimage"') !== false) {
+            return $content;
+        }
+        $picture = theme_educa_stock_picture($this->page->theme, (int) $course->id, 3);
+        if ($picture === '') {
+            return $content;
+        }
+        return html_writer::div(html_writer::empty_tag('img', ['src' => $picture, 'alt' => '']), 'courseimage') . $content;
+    }
+
+    /**
      * Content of a course in a list, followed by its facts.
      *
      * @param \coursecat_helper $chelper Display options.

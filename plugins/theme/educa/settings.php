@@ -150,6 +150,7 @@ if ($ADMIN->fulltree) {
             'none' => $s('titleband_none'),
         ]),
         $picture,
+        new admin_setting_configcheckbox('theme_educa/stockphotos', $s('stockphotos'), $s('stockphotos_desc'), 0),
         $footerlogo,
         $logo,
         new admin_setting_configtext('theme_educa/logoheight', $s('logoheight'), $s('logoheight_desc'), '', $height),
