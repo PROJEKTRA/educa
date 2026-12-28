@@ -978,6 +978,27 @@ JS;
     }
 
     /**
+     * Shows the cards of all course categories on the front page, with the picture of each category.
+     *
+     * @Given the front page shows Educa category cards with pictures
+     */
+    public function the_front_page_shows_category_cards_with_pictures(): void {
+        global $DB;
+        $config = (object) [
+            'title' => 'Categories',
+            'categories' => $DB->get_fieldset_select('course_categories', 'id', '1 = 1'),
+            'picture' => 'category',
+            'body' => '1',
+        ];
+        testing_util::get_data_generator()->create_block('educa_course_categories', [
+            'parentcontextid' => \context_system::instance()->id,
+            'pagetypepattern' => 'site-index',
+            'defaultregion' => 'fullwidth-top',
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+    }
+
+    /**
      * Gives a course a price and a rating by the administrator.
      *
      * @Given /^the Educa course "(?P<shortname>[^"]*)" costs "(?P<cost>\d+)" and is rated "(?P<rating>[1-5])"$/

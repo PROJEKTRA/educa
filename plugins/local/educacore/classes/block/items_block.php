@@ -835,10 +835,88 @@ abstract class items_block extends base {
             return [];
         }
         return [
+            'id' => (int) $category->id,
             'name' => $category->get_formatted_name(),
             'url' => (new \moodle_url('/course/index.php', ['categoryid' => $category->id]))->out(false),
             'count' => $category->get_courses_count(['recursive' => true]),
         ];
+    }
+
+    /**
+     * No picture or the picture of the category: the choice of the blocks with category cards.
+     *
+     * @return array
+     */
+    protected function picture_options(): array {
+        return [
+            '' => get_string('field_picturenone', 'local_educacore'),
+            'category' => get_string('field_picturecategory', 'local_educacore'),
+        ];
+    }
+
+    /**
+     * A picture for each of some categories: the first picture of its description, or else of one of its visible courses.
+     *
+     * Two queries read the pictures of all categories together. Moodle serves them, and only to people who may see
+     * the category or the course.
+     *
+     * @param int[] $ids Category ids.
+     * @return string[] Address of the picture by category id; a category without a picture is left out.
+     */
+    protected static function category_pictures(array $ids): array {
+        global $DB;
+
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        if (!$ids) {
+            return [];
+        }
+        $pictures = [];
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $sql = "SELECT f.id, x.instanceid AS category, f.contextid, f.filepath, f.filename
+                  FROM {context} x
+                  JOIN {files} f ON f.contextid = x.id AND f.component = :component AND f.filearea = :area
+                 WHERE x.contextlevel = :level AND x.instanceid $insql AND f.filename <> :folder
+                       AND " . $DB->sql_like('f.mimetype', ':mime') . "
+              ORDER BY f.filepath, f.filename";
+        $params += ['component' => 'coursecat', 'area' => 'description', 'level' => CONTEXT_COURSECAT, 'folder' => '.',
+            'mime' => 'image/%'];
+        foreach ($DB->get_records_sql($sql, $params) as $file) {
+            $url = \moodle_url::make_pluginfile_url(
+                $file->contextid,
+                'coursecat',
+                'description',
+                null,
+                $file->filepath,
+                $file->filename
+            );
+            $pictures[(int) $file->category] ??= $url->out(false);
+        }
+        $without = array_diff($ids, array_keys($pictures));
+        if (!$without) {
+            return $pictures;
+        }
+        [$insql, $params] = $DB->get_in_or_equal($without, SQL_PARAMS_NAMED);
+        $sql = "SELECT f.id, c.category, f.contextid, f.filepath, f.filename
+                  FROM {course} c
+                  JOIN {context} x ON x.instanceid = c.id AND x.contextlevel = :level
+                  JOIN {files} f ON f.contextid = x.id AND f.component = :component AND f.filearea = :area
+                 WHERE c.visible = 1 AND c.category $insql AND f.filename <> :folder
+                       AND " . $DB->sql_like('f.mimetype', ':mime') . "
+              ORDER BY c.sortorder, f.sortorder, f.filename";
+        $params += ['component' => 'course', 'area' => 'overviewfiles', 'level' => CONTEXT_COURSE, 'folder' => '.',
+            'mime' => 'image/%'];
+        foreach ($DB->get_records_sql($sql, $params) as $file) {
+            $url = \moodle_url::make_pluginfile_url(
+                $file->contextid,
+                'course',
+                'overviewfiles',
+                null,
+                $file->filepath,
+                $file->filename
+            );
+            $pictures[(int) $file->category] ??= $url->out(false);
+        }
+        return $pictures;
     }
 
     /**

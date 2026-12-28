@@ -45,6 +45,7 @@ class block_educa_course_categories extends \local_educacore\block\items_block {
                     '' => get_string('style_standard', 'block_educa_course_categories'),
                     'arrow' => get_string('style_arrow', 'block_educa_course_categories'),
                 ]],
+                'picture' => ['type' => 'select', 'options' => $this->picture_options()],
                 'button_text' => ['type' => 'text'],
                 'body' => ['type' => 'select', 'options' => $this->yesno_options(), 'default' => '1'],
                 'categories' => ['type' => 'categories'],
@@ -56,5 +57,22 @@ class block_educa_course_categories extends \local_educacore\block\items_block {
                 'color_btn' => ['type' => 'colour'],
             ],
         ];
+    }
+
+    /**
+     * Data for the template: with the setting, every card gets the picture of its category.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        if ($data['picture'] !== 'category') {
+            return $data;
+        }
+        $pictures = self::category_pictures(array_column($data['categories'], 'id'));
+        foreach ($data['categories'] as $index => $card) {
+            $data['categories'][$index]['image'] = $pictures[$card['id']] ?? '';
+        }
+        return $data;
     }
 }

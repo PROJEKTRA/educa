@@ -191,6 +191,7 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
 - Prozor za prijavu: isproban s ručnom prijavom; s vanjskim načinima prijave (OAuth, SSO) i s menadžerom lozinki nije.
 - Nove funkcije od 28. 12. 2026. (grana `feature/edumy-parity-review`): brojači koji odbrojavaju, stupci galerije i otvoreno pitanje u čestim pitanjima pregledani su lokalno u Chromeu na Moodleu 5.2, na 1400, 1024 i 420 px, samo u svijetlom načinu. Za njih je napisano pet jediničnih testova, dopuna testa alata za prenos i jedan scenarij u pregledniku. Lokalno nema PHPUnita ni Behata, pa ih pokreće samo CI; pull request ih pokreće na Moodleu 5.3. Dok ih puna matrica ne pokrene na svih pet verzija, ove funkcije se ne smatraju testiranim na 4.5 do 5.2.
 - Poznato ograničenje, postojalo i prije: dug broj u bloku brojača (npr. "896.673+", osam znakova) ne stane u stupac i prelama se u dva reda, na svim širinama. Šest cifara bez znaka stane. Nije mijenjano; brojač koji odbrojava čuva visinu, pa se ništa ispod njega ne pomjera.
+- Slike na karticama kategorija (`course_categories`, `course_categories_4`, 28. 12. 2026.): pregledane lokalno u Chromeu na Moodleu 5.2, na 1400 i 420 px, samo u svijetlom načinu i samo sa slikama kurseva. Slika iz opisa kategorije, tamni način i smjer zdesna nalijevo nisu pregledani na stranici. Dva jedinična testa i jedan scenarij u pregledniku pokreće samo CI.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 

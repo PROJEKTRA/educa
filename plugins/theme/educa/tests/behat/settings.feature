@@ -252,3 +252,11 @@ Feature: Layout settings of Educa
     And I am on site homepage
     And the Educa counter counts up to "6,500"
     And the Educa page has no layout or accessibility defects
+
+  Scenario: Category cards show a picture when the setting asks for it
+    Given the Educa courses have pictures
+    And the front page shows Educa category cards with pictures
+    When I am on site homepage
+    Then ".educa-categories__card--picture img.educa-categories__picture" "css_element" should exist
+    And I should see "Courses: 3" in the ".educa-categories__card--picture" "css_element"
+    And the Educa page has no layout or accessibility defects
