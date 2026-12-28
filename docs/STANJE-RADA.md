@@ -31,7 +31,7 @@ Nove funkcije se ne počinju dok ih naručilac ne naruči. Ko dobije takav zahtj
 
 ## Stanje `main`
 
-- Sadrži: ovaj zapis, ogledni sadržaj (dugmad u administraciji ili `cli/demo.php --content`), temu, 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve", profil, stranice kursa i aktivnosti, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 107).
+- Sadrži: ovaj zapis, ogledni sadržaj (dugmad u administraciji ili `cli/demo.php --content`), temu sa šest regija za blokove (i lijevom, kao u originalu), 122 bloka, četiri demo početne stranice, efekte, uređivač uživo, radni prostor za kontrolnu ploču, "Moje kurseve", profil, stranice kursa i aktivnosti, vlastitih 40 ikona, alat za prenos s Edumyja, ZAP i CodeQL u punom CI-ju, popravke iz lokalnog pregleda (nalazi 97 do 107).
 - Podržano: Moodle 4.5, 5.0, 5.1, 5.2 i 5.3; testirano na PostgreSQL i MariaDB.
 - Zadnja zelena puna matrica: run `51958810067`, na sadržaju koji je spojen pull requestom 4. Tačan commit i brojevi su u prvom redu QA izvještaja. Pull requestovi 5, 7 i 8 su spojeni prije nego što je njihova puna matrica bila gotova; puna matrica na `main` (`e6ad515`) je pokrenuta 26. 12. 2026. i još traje.
 - Prvo izdanje ne postoji. Nema taga, releasea ni deploymenta.
@@ -50,8 +50,7 @@ Uzima se odozgo. Ko uzme stavku, premjesti je u "Otvoreni rad" s granom i fajlov
 
 1. **Paketi iz `main`.** Ogledni sadržaj ima dugmad u administraciji i spojen je; pakete u `dist/` ponovo napraviti kad puna matrica na `main` bude zelena.
 2. Tamni način na svim podržanim verzijama: u radu, vidi "Otvoreni rad".
-3. **Lijeva regija za blokove.** Original ima regiju `left`, Educa je nema (ostalih pet ima). Čeka odluku naručioca.
-4. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
+3. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026., počinje novom sesijom na računaru B): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
 
 ## Testna stranica naručioca (stanje 26. 12. 2026.)
 

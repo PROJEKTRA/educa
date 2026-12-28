@@ -1175,6 +1175,10 @@ JS;
             $this->getSession()->wait(1500);
             $this->expect_no_problem($script . '(' . $least . ');');
         }
+        // Moodle hands the focus to the button of the index it has closed, and Moodle 4.5 shows the tooltip of a button
+        // that has the focus. A check of the colours right after this step would read the tooltip while it fades.
+        $this->getSession()->executeScript('if (document.activeElement) { document.activeElement.blur(); }');
+        $this->getSession()->wait(500);
     }
 
     /**
