@@ -753,9 +753,11 @@ a:hover > .educa-featured-video__play {
 // column, their cards tighten up. Browsers without container queries keep the cards as they are.
 .educa-courses,
 .educa-blog {
+    /* stylelint-disable-next-line csstree/validator */
     container: educa-region / inline-size;
 }
 
+/* stylelint-disable-next-line csstree/validator */
 @container educa-region (max-width: 21rem) {
     .educa-courses .educa-grid,
     .educa-blog .educa-blog__posts {

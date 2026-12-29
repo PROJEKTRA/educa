@@ -172,10 +172,12 @@ h3,
 h4,
 .educa-section__title,
 .educa-section__subtitle {
+    /* stylelint-disable-next-line csstree/validator */
     text-wrap: balance;
 }
 
 :where(.educa-section, .educa-hero, .educa-slider, .educa-parallax) p {
+    /* stylelint-disable-next-line csstree/validator */
     text-wrap: pretty;
 }
 

@@ -66,12 +66,11 @@ class block_educa_users_slider_round extends \local_educacore\block\items_block 
             return $data;
         }
         [$insql, $params] = $DB->get_in_or_equal(array_column($data['users'], 'id'), SQL_PARAMS_NAMED);
-        $select = "name = :name AND userid $insql";
-        $counts = $DB->get_records_select_menu('user_preferences', $select, $params + ['name' => 'theme_educa_profileviews'],
-            '', 'userid, value');
+        $params['name'] = 'theme_educa_profileviews';
+        $counts = $DB->get_records_select_menu('user_preferences', "name = :name AND userid $insql", $params, '', 'userid, value');
         foreach ($data['users'] as $index => $card) {
-            $data['users'][$index]['views'] = get_string('viewcount', 'block_educa_users_slider_round',
-                (int) ($counts[$card['id']] ?? 0));
+            $views = (int) ($counts[$card['id']] ?? 0);
+            $data['users'][$index]['views'] = get_string('viewcount', 'block_educa_users_slider_round', $views);
         }
         return $data;
     }
