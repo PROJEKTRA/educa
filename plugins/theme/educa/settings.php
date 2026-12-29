@@ -237,7 +237,7 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
-    foreach (['backtotop', 'hidebreadcrumb', 'pagetransitions'] as $name) {
+    foreach (['backtotop', 'hidebreadcrumb', 'pagetransitions', 'prefetch', 'pagemeta'] as $name) {
         $field = new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s($name . '_desc'), 0);
         $field->set_updatedcallback('theme_reset_all_caches');
         $settings->add($field);

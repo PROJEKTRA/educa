@@ -1126,6 +1126,53 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * A page describes itself for link previews and as structured data only where the setting asks for it, a hidden
+     * course is not described, and no text of the site can end the script.
+     */
+    public function test_page_meta_and_prefetch(): void {
+        global $CFG, $DB;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $course = $this->getDataGenerator()->create_course([
+            'fullname' => 'Meta & more',
+            'summary' => '<p>What the course <b>teaches</b>.</p>',
+        ]);
+        $coursepage = function () use ($course): \moodle_page {
+            global $DB;
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/view.php', ['id' => $course->id]);
+            $page->set_course($DB->get_record('course', ['id' => $course->id]));
+            $page->set_pagelayout('course');
+            $page->force_theme('educa');
+            return $page;
+        };
+        $this->assertSame('', theme_educa_page_meta_html($coursepage()));
+        $this->assertSame('', theme_educa_prefetch_html($coursepage()));
+
+        set_config('pagemeta', 1, 'theme_educa');
+        set_config('prefetch', 1, 'theme_educa');
+        $html = theme_educa_page_meta_html($coursepage());
+        $this->assertStringContainsString('<meta property="og:title" content="Meta &amp; more"', $html);
+        $this->assertStringContainsString('<meta name="description" content="What the course teaches."', $html);
+        $this->assertStringContainsString('"@type":"Course","name":"Meta \u0026 more"', $html);
+        $this->assertStringContainsString('"provider":{"@type":"Organization"', $html);
+        $this->assertSame(1, substr_count($html, '</script>'));
+        $data = json_decode(preg_replace('~^.*<script type="application/ld\+json">(.*)</script>.*$~s', '$1', $html), true);
+        $this->assertSame('https://schema.org', $data['@context']);
+
+        $rules = theme_educa_prefetch_html($coursepage());
+        $this->assertStringContainsString('<script type="speculationrules">', $rules);
+        $this->assertStringContainsString('sesskey', $rules);
+        $this->assertStringContainsString($CFG->wwwroot . '/*', $rules);
+
+        $DB->set_field('course', 'visible', 0, ['id' => $course->id]);
+        $this->assertStringNotContainsString('"@type":"Course"', theme_educa_page_meta_html($coursepage()));
+    }
+
+    /**
      * Stock photos fill the places without a picture only where the setting asks for them, and a picture of the
      * course itself always comes first.
      */

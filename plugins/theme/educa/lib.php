@@ -764,6 +764,132 @@ SCSS;
 }
 
 /**
+ * What a page says about itself to search engines, link previews and AI tools, where the setting asks for it:
+ * its title, a short description and a picture (Open Graph), and the same as structured data (schema.org).
+ *
+ * Only what the page shows anyway is described: the site on the front page, the course on its pages, a public blog
+ * entry on its page, and the path of the page.
+ *
+ * @param moodle_page $page The page.
+ * @return string Tags for the head of the page; empty without the setting.
+ */
+function theme_educa_page_meta_html($page): string {
+    global $DB, $SITE;
+
+    if (empty($page->theme->settings->pagemeta)) {
+        return '';
+    }
+    $plain = function ($html): string {
+        $text = trim(preg_replace('/\s+/u', ' ', html_to_text((string) $html, 0, false)));
+        return core_text::strlen($text) > 300 ? core_text::substr($text, 0, 297) . '...' : $text;
+    };
+    // Names come escaped for a page; the tags and the script below escape for themselves.
+    $name = function (string $text, $context): string {
+        return html_entity_decode(format_string($text, true, ['context' => $context]), ENT_QUOTES);
+    };
+    $sitename = $name($SITE->fullname, context_system::instance());
+    $home = (new moodle_url('/'))->out(false);
+    $organisation = ['@type' => 'Organization', 'name' => $sitename, 'url' => $home];
+    $logo = $page->get_renderer('core')->get_logo_url();
+    if ($logo) {
+        $organisation['logo'] = $logo->out(false);
+    }
+    $meta = [];
+    $things = [];
+    $entryid = $page->pagetype === 'blog-index' ? optional_param('entryid', 0, PARAM_INT) : 0;
+    if ($page->pagetype === 'site-index') {
+        $meta = ['type' => 'website', 'title' => $sitename, 'description' => $plain($SITE->summary), 'image' => $logo];
+        $things[] = ['@type' => 'WebSite', 'name' => $sitename, 'url' => $home];
+        $things[] = $organisation;
+    } else if ($page->course->id != SITEID && $page->course->visible && $page->context->get_course_context(false)) {
+        $course = $page->course;
+        $context = context_course::instance($course->id);
+        $title = $name($course->fullname, $context);
+        $description = $plain(format_text((string) $course->summary, $course->summaryformat, ['context' => $context]));
+        $url = (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false);
+        $image = \core_course\external\course_summary_exporter::get_course_image($course)
+            ?: theme_educa_stock_picture($page->theme, (int) $course->id, 3);
+        $meta = ['type' => 'website', 'title' => $title, 'description' => $description, 'image' => $image, 'url' => $url];
+        $thing = ['@type' => 'Course', 'name' => $title, 'description' => $description, 'url' => $url];
+        $things[] = array_filter($thing + ['image' => (string) $image, 'provider' => $organisation]);
+    } else if ($entryid) {
+        $entry = $DB->get_record('post', ['id' => $entryid, 'module' => 'blog', 'publishstate' => 'public']);
+        if ($entry) {
+            $title = $name($entry->subject, context_system::instance());
+            $description = $plain(format_text($entry->summary, $entry->summaryformat));
+            $url = (new moodle_url('/blog/index.php', ['entryid' => $entry->id]))->out(false);
+            $meta = ['type' => 'article', 'title' => $title, 'description' => $description, 'url' => $url];
+            $thing = ['@type' => 'BlogPosting', 'headline' => $title, 'description' => $description, 'url' => $url];
+            $thing['datePublished'] = date('c', (int) $entry->created);
+            $thing['dateModified'] = date('c', (int) $entry->lastmodified);
+            $things[] = array_filter($thing + ['publisher' => $organisation]);
+        }
+    }
+    $path = [];
+    foreach ($page->navbar->get_items() as $item) {
+        if ($item->has_action() && $item->action instanceof moodle_url) {
+            $step = ['@type' => 'ListItem', 'position' => count($path) + 1, 'name' => $plain($item->get_content())];
+            $path[] = $step + ['item' => $item->action->out(false)];
+        }
+    }
+    if (count($path) > 1) {
+        $things[] = ['@type' => 'BreadcrumbList', 'itemListElement' => $path];
+    }
+
+    $html = '';
+    if ($meta) {
+        $meta += ['url' => $page->url->out(false)];
+        $tags = ['og:site_name' => $sitename, 'og:type' => $meta['type'], 'og:title' => $meta['title'], 'og:url' => $meta['url']];
+        if ($meta['description'] !== '') {
+            $tags['og:description'] = $meta['description'];
+            $html .= html_writer::empty_tag('meta', ['name' => 'description', 'content' => $meta['description']]) . "\n";
+        }
+        if (!empty($meta['image'])) {
+            $tags['og:image'] = (string) (is_object($meta['image']) ? $meta['image']->out(false) : $meta['image']);
+        }
+        foreach ($tags as $property => $content) {
+            $html .= html_writer::empty_tag('meta', ['property' => $property, 'content' => $content]) . "\n";
+        }
+        $card = empty($tags['og:image']) || $page->pagetype === 'site-index' ? 'summary' : 'summary_large_image';
+        $html .= html_writer::empty_tag('meta', ['name' => 'twitter:card', 'content' => $card]) . "\n";
+    }
+    if ($things) {
+        // The flags keep any text of the site from ending the script.
+        $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+        $json = json_encode(['@context' => 'https://schema.org', '@graph' => $things], $flags);
+        $html .= html_writer::tag('script', $json, ['type' => 'application/ld+json']) . "\n";
+    }
+    return $html;
+}
+
+/**
+ * Lets the browser fetch a page of the site as soon as the visitor aims at its link, where the setting asks for it.
+ * Links that change something (log out, delete, anything with a session key) and the administration are left out.
+ * Browsers that do not know the rules ignore them.
+ *
+ * @param moodle_page $page The page.
+ * @return string A script with the rules; empty without the setting.
+ */
+function theme_educa_prefetch_html($page): string {
+    global $CFG;
+
+    if (empty($page->theme->settings->prefetch)) {
+        return '';
+    }
+    $skip = 'a[href*="sesskey"], a[href*="logout"], a[href*="delete"], a[href*="action="], a[href*="/admin/"], '
+        . 'a[href*="pluginfile.php"], a[download], a[target="_blank"]';
+    $rules = ['prefetch' => [[
+        'where' => ['and' => [
+            ['href_matches' => $CFG->wwwroot . '/*'],
+            ['not' => ['selector_matches' => $skip]],
+        ]],
+        'eagerness' => 'moderate',
+    ]]];
+    $json = json_encode($rules, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+    return html_writer::tag('script', $json, ['type' => 'speculationrules']) . "\n";
+}
+
+/**
  * Class of the page that carries the arrangement of the login form.
  *
  * @param theme_config $theme The theme.
@@ -1064,7 +1190,8 @@ function theme_educa_setting_tabs(): array {
     }
     return [
         'general' => array_merge(
-            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop', 'pagetransitions'],
+            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop', 'pagetransitions',
+                'prefetch', 'pagemeta'],
             // From Moodle 5.3 on the colour modes are a setting of Boost.
             theme_educa_core_has_colour_modes() ? [] : ['darkmode'],
             theme_educa_effects(),

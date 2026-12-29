@@ -169,7 +169,7 @@ Provjere za nalaze 61, 62, 63, 70, 71, 73, 75 i 76 pokrenute su nad snimljenim s
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Jedan nalaz je otvoren (29. 12. 2026., srednji: stavka "Više" menija aktivnosti prekriva tekst, opis pod "Nije testirano"). To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
@@ -211,6 +211,13 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
   - Kartice prema širini regije: blog blok sužen na 280 px zbija karticu (razmak 28 na 18 px). Blok kurseva lokalno nije bio na stranici; provjerava ga novi korak u pregledniku, koji pokreće samo CI. Blok u pravoj bočnoj koloni nije pogledan.
   - Uravnoteženi naslovi: izmjereno na naslovu bloka; pogledano na jednom naslovu na telefonu.
   - Broj pregleda profila u `users_slider_round`: samo jedinični test, koji pokreće CI; u pregledniku nije gledano.
+- Pregled 29. 12. 2026., drugi dio (lokalno, Moodle 5.2, Chrome 1400 px):
+  - `pagemeta`: naslovna (sajt i organizacija), stranica kursa i stranica aktivnosti u kursu (kurs i putanja), javna blog objava (objava i putanja) i lista kurseva (samo putanja) imaju ispravan JSON i Open Graph oznake. Pri pregledu je nađeno da se znak `&` u nazivu kursa kodira dvaput ("&amp;amp;"); popravljeno prije slanja, jedinični test to provjerava. Oznake nisu provjerene alatima pretraživača ni pregledom veze na nekoj mreži. Skriveni kurs se ne opisuje (samo test).
+  - `prefetch`: prelazak mišem preko "Blog" u meniju dohvatio je tu stranicu unaprijed (zahtjev s oznakom `prefetch`). Nije mjereno koliko se stranica brže otvara ni koliko zahtjeva više dobija server; prijavljen korisnik nije isproban.
+  - Jači kontrast i nametnute boje: oponašani u Chromeu na listi kurseva; vrijednosti izmjerene, nametnute boje pogledane okom. Pravi Windows s temom kontrasta nije isproban.
+  - AI pomoćnik: s privremenim pružaocem koji ništa ne odgovara i privremenim nalogom (oba poslije uklonjena) ladica je otvorena na stranici foruma u svijetlom i tamnom načinu; počinje na 84 px, ispod trake, tamna podloga i čitljiv tekst u tamnom načinu.
+  - Konzola preglednika na svim stranicama javlja "Permissions policy violation: unload is not allowed in this document", i s isključenim `prefetch`. Dolazi od Moodleovog koda i Chromea, ne od teme; ništa vidljivo ne prestaje raditi.
+- **Otvoren nalaz 29. 12. 2026. (ozbiljnost: srednja, nije popravljen):** na stranici foruma u kursu, prijavljen korisnik, 1400 px, otvoren sadržaj kursa lijevo i AI ladica desno: stavka "Više" drugog reda menija aktivnosti prelazi u novi red i prekriva početak opisa foruma. Nije utvrđeno da li se javlja i bez otvorenih ladica ni na drugim verzijama. Viđeno uz to: ikona iskrica na dugmetu "AI features" u tamnom načinu je jedva vidljiva (niska).
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 

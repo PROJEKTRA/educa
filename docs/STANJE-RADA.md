@@ -69,13 +69,12 @@ Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari.
    5. Prelazi između stranica (View Transitions između dokumenata), isključeni uz "manje pokreta". **Urađeno 29. 12. 2026.**: postavka teme `pagetransitions` (isključena dok se ne izabere), gornja traka pri prelazu stoji.
    6. Kartice koje se prilagođavaju širini svoje regije (container queries), počevši od kartice kursa i blog kartice. **Urađeno 29. 12. 2026.** za blokove kurseva i bloga: u regiji užoj od 21 rem kartice se zbijaju (razmaci, naslov, oznake). Ostale vrste kartica (događaji, korisnici, kategorije) još mjere prozor.
    7. Tipografija: uravnoteženi prelomi naslova (`text-wrap`), tečne veličine naslova gdje još nisu. **Urađeno 29. 12. 2026.**: naslovi i podnaslovi se lome u redove ujednačene dužine, pasusi blokova ne završavaju jednom riječju, naslov bloka u običnoj regiji je na telefonu manji (1,5 do 1,75 rem).
-   8. Načini jačeg kontrasta i nametnutih boja (`prefers-contrast`, `forced-colors`): tema ih sada ne obrađuje.
-   9. Brzina: odgođeno crtanje blokova ispod prvog ekrana (`content-visibility`) i, kao izborna postavka, prethodno učitavanje stranice na koju korisnik cilja (speculation rules). Uz mjerenje prije i poslije.
+   8. Načini jačeg kontrasta i nametnutih boja (`prefers-contrast`, `forced-colors`). **Urađeno 29. 12. 2026.**: uz traženi jači kontrast linije i tekst su jači u oba načina boja; uz nametnute boje otvorena stranica ostaje jedina s crtom u glavnom meniju. Ostatak teme u nametnutim bojama pogledan je samo na listi kurseva.
+   9. Brzina. **Urađeno 29. 12. 2026.**: postavka `prefetch` (isključena dok se ne izabere) dohvata stranicu čim posjetilac nacilja njenu poveznicu; poveznice koje nešto mijenjaju su izuzete. Odgođeno crtanje blokova (`content-visibility`) je izmjereno i **nije izgrađeno**: na naslovnici s 8 blokova skratilo je raspoređivanje za oko 10 do 15 % (oko 200 na oko 170 ms, uz veliko rasipanje mjerenja), a pravilo odsijeca sve što blok crta preko svog ruba (sjene kartica, valovi).
 
    C. Spremno za AI
-   10. Strukturirani podaci (JSON-LD, schema.org) samo za ono što posjetilac ionako vidi: organizacija i sajt na naslovnoj, kurs na stranici kursa, blog objava, česta pitanja, događaji, putanja stranice. Izborna postavka.
-   11. Opis i slika za dijeljenje veza (Open Graph) na naslovnoj, kursu i blog objavi.
-   12. Moodleove vlastite AI funkcije (pomoćnik na stranici kursa, AI dugmad u uređivaču, od Moodlea 4.5): pregledati ih u temi u svijetlom i tamnom načinu i popraviti što odudara. Tema ih sada nigdje ne oblikuje.
+   10. Strukturirani podaci (JSON-LD, schema.org) i 11. opis i slika za dijeljenje veza (Open Graph). **Urađeno 29. 12. 2026.** kao jedna postavka `pagemeta` (isključena dok se ne izabere): sajt i organizacija na naslovnoj, kurs na stranicama vidljivog kursa, javna blog objava, putanja stranice. **Još nije urađeno:** česta pitanja (`FAQPage`) i događaji (`Event`), jer ih crtaju blokovi, a ne tema.
+   12. Moodleove vlastite AI funkcije. **Djelimično urađeno 29. 12. 2026.**: ladica AI pomoćnika na stranici aktivnosti je počinjala 60 px od vrha (iza gornje trake teme) i imala svijetlu podlogu i u tamnom načinu; sada počinje ispod trake i nosi boje načina. **Nije pregledano:** odgovor pomoćnika (lokalno nema pravog pružaoca), AI dugmad u uređivaču teksta, Moodle 4.5 do 5.1 i 5.3.
 
    D. Čeka odluku naručioca (ne gradi se prije odgovora)
    - Zaštita formi od neželjenih poruka: Moodleov reCAPTCHA, vlastita zamka bez vanjskog servisa, ili oboje.

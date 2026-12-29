@@ -71,7 +71,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function standard_head_html() {
-        $html = parent::standard_head_html();
+        $html = parent::standard_head_html() . theme_educa_page_meta_html($this->page) . theme_educa_prefetch_html($this->page);
         if (theme_educa_colour_mode($this->page->theme) === '') {
             return $html;
         }

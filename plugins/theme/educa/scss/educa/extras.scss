@@ -1814,3 +1814,17 @@ body.educa-preview {
         @include educa-work-side;
     }
 }
+
+// The AI assistant of Moodle on the pages of a course. Its own styles fix a light ground and the height of the bar of
+// Boost; here it starts below the bar of this theme and takes the colours of the colour mode.
+.ai-drawer {
+    top: var(--educa-bar);
+    border-inline-start: 1px solid var(--educa-line);
+    background-color: var(--educa-surface);
+    color: var(--educa-text);
+}
+
+.ai-drawer-body {
+    height: calc(100vh - var(--educa-bar) - 60px);
+    scrollbar-color: var(--educa-line) transparent;
+}

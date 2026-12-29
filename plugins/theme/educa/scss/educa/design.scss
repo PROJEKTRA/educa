@@ -361,3 +361,34 @@ h4,
         animation: none;
     }
 }
+
+// Visitors who ask their device for more contrast get stronger lines and text, in both colour modes.
+@media (prefers-contrast: more) {
+    :root,
+    [data-bs-theme="light"] {
+        --educa-line: #56617a;
+        --educa-text: #1b2436;
+    }
+
+    [data-bs-theme="dark"] {
+        --educa-line: #aeb9cc;
+        --educa-text: #f3f6fb;
+    }
+
+    :focus-visible {
+        outline-width: 3px;
+    }
+}
+
+// Modes that replace all colours (Windows contrast themes) also paint the borders that are transparent here. The
+// entry of the open page keeps the only line of the main menu.
+@media (forced-colors: active) {
+    .navbar.fixed-top .primary-navigation :is(.nav-link, .mds-nav-pill):not(.dropdown-item) {
+        border-bottom-color: canvas;
+
+        &.active,
+        &[aria-current] {
+            border-bottom-color: highlight;
+        }
+    }
+}
