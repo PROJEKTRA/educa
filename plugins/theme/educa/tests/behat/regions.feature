@@ -126,9 +126,9 @@ Feature: Educa block regions
     And "Undo" "button" should exist in the ".educa-liveedit__bar" "css_element"
     And I set the field "Search the settings" to "margin"
     And I should see "Bottom margin"
-    And I should not see "Image description"
+    And I should not see "Title" in the "form.educa-liveedit__form" "css_element"
     And I set the field "Search the settings" to ""
-    And I should see "Image description"
+    And I should see "Title" in the "form.educa-liveedit__form" "css_element"
     And I press "Cancel"
     And I should not see "Typed in the live editor"
 
