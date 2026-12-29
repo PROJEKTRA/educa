@@ -89,17 +89,36 @@ final class sample_test extends \advanced_testcase {
     }
 
     /**
-     * A block that takes its content from the site gets no example.
+     * A block that shows courses, categories or people starts with those of the site.
      */
-    public function test_a_block_with_content_of_the_site_gets_no_example(): void {
+    public function test_a_block_with_content_of_the_site_starts_with_it(): void {
+        global $USER;
         $this->resetAfterTest();
         $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_category(['name' => 'Example languages']);
+        $hidden = $generator->create_course(['fullname' => 'Hidden course', 'visible' => 0]);
+        $course = $generator->create_course(['fullname' => 'Example Spanish', 'category' => $category->id]);
 
-        foreach (['educa_course_grid', 'educa_users', 'educa_blog_recent', 'educa_course_categories_2'] as $name) {
-            $block = $this->instance($name, null, true);
-            $this->assertFalse($block->use_sample(), $name);
-            $this->assertStringNotContainsString('educa-sample-note', $block->get_content()->text, $name);
-        }
+        $block = $this->instance('educa_course_grid', null, true);
+        $html = $block->get_content()->text;
+        $this->assertStringContainsString('Example Spanish', $html);
+        $this->assertStringNotContainsString('Hidden course', $html);
+        $this->assertStringContainsString('educa-sample-note', $html);
+        $this->assertContains((int) $course->id, $block->config->courses);
+        $this->assertNotContains((int) $hidden->id, $block->config->courses);
+
+        // A block that finds its courses itself keeps its choice empty, or it would show only those chosen.
+        $block = $this->instance('educa_my_courses', null, false);
+        $this->assertTrue($block->use_sample());
+        $this->assertFalse(isset($block->config->courses));
+
+        $block = $this->instance('educa_users', null, false);
+        $this->assertTrue($block->use_sample());
+        $this->assertSame([(int) $USER->id], $block->config->users);
+
+        $block = $this->instance('educa_course_categories_2', null, true);
+        $this->assertStringContainsString('Example languages', $block->get_content()->text);
     }
 
     /**
@@ -150,7 +169,7 @@ final class sample_test extends \advanced_testcase {
             }
             $this->assertSame([], array_values(array_diff(array_keys((array) $config), $known)), $name);
             foreach ((array) $config as $key => $value) {
-                $this->assertNotSame('', is_array($value) ? $value['text'] : (string) $value, "$name: $key");
+                $this->assertNotSame('', is_array($value) ? (string) ($value['text'] ?? 'chosen') : (string) $value, "$name: $key");
             }
         }
         $this->assertGreaterThan(60, $withexample);

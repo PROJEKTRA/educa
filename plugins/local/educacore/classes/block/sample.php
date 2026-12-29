@@ -18,15 +18,16 @@ namespace local_educacore\block;
 
 /**
  * Example content for a block that has never been configured, so that its editor starts from a finished block and
- * not from an empty one. The texts come from the language files; the block decides when they are shown.
+ * not from an empty one. The texts come from the language files; courses, categories and people come from the site.
+ * The block decides when the example is shown.
  *
  * @package    local_educacore
  * @copyright  2026 PROJEKTRA
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sample {
-    /** @var string[] Field types that take their content from the site: such a block gets no example content. */
-    private const FROM_SITE = ['courses', 'posts', 'events', 'users', 'user', 'categories', 'category', 'course'];
+    /** @var int Number of courses or categories an example chooses. */
+    private const CHOSEN = 8;
 
     /** @var string[] Icons for the entries, in turn. */
     private const ICONS = ['graduation-cap', 'users', 'certificate', 'laptop', 'clock', 'star', 'book', 'comments',
@@ -38,23 +39,15 @@ class sample {
      * @param array $schema Schema of the block.
      * @param string $name Name of the block without its prefix, as in "faqs".
      * @param int $max Largest number of entries of the block.
-     * @return \stdClass|null The settings, null for a block that takes its content from the site or has no text.
+     * @param bool $courses Whether the block shows the courses chosen in it. A block that finds its courses itself,
+     *     as the courses of the current user, keeps its choice empty.
+     * @return \stdClass|null The settings, null for a block the example has nothing for.
      */
-    public static function config(array $schema, string $name, int $max): ?\stdClass {
-        foreach ($schema['block'] ?? [] as $field => $def) {
-            if (in_array($def['type'], self::FROM_SITE) || ($def['type'] === 'select' && substr($field, -7) === '_number')) {
-                return null;
-            }
-        }
-        foreach ($schema['item'] ?? [] as $def) {
-            if ($def['type'] === 'category') {
-                return null;
-            }
-        }
+    public static function config(array $schema, string $name, int $max, bool $courses = true): ?\stdClass {
         $kind = self::kind($name);
         $config = new \stdClass();
         foreach ($schema['block'] ?? [] as $field => $def) {
-            $value = self::block_value($field, $def['type'], $kind);
+            $value = $def['type'] === 'courses' && !$courses ? null : self::block_value($field, $def['type'], $kind);
             if ($value !== null) {
                 $config->$field = $value;
             }
@@ -78,6 +71,28 @@ class sample {
     }
 
     /**
+     * The newest visible courses of the site.
+     *
+     * @return int[] Course ids.
+     */
+    private static function courses(): array {
+        global $DB;
+        $select = 'id <> ? AND visible = 1';
+        $found = $DB->get_records_select('course', $select, [SITEID], 'timecreated DESC, id DESC', 'id', 0, self::CHOSEN);
+        return array_map('intval', array_keys($found));
+    }
+
+    /**
+     * The first categories of the site the current user sees.
+     *
+     * @return int[] Category ids.
+     */
+    private static function categories(): array {
+        $top = \core_course_category::top();
+        return array_slice(array_map('intval', array_keys($top->get_children())), 0, self::CHOSEN);
+    }
+
+    /**
      * What kind of entries a block has, by its name.
      *
      * @param string $name Name of the block without its prefix.
@@ -92,6 +107,11 @@ class sample {
             'places' => '/^locations$/',
             'compare' => '/^compare$/',
             'events' => '/^event_(list|slider)/',
+            'mine' => '/^(my_courses|recent_courses|continue_learning)/',
+            'courses' => '/^(course_grid|courses_slider|featuredcourses|more_courses|cf_|course_finder|course_list)/',
+            'categories' => '/^course_categories/',
+            'team' => '/^(users|featured_teacher)/',
+            'blog' => '/^(blog_|featured_posts|mynews)/',
         ];
         foreach ($kinds as $kind => $pattern) {
             if (preg_match($pattern, $name)) {
@@ -149,8 +169,19 @@ class sample {
      * @return mixed Null when the field stays as it is.
      */
     private static function block_value(string $field, string $type, string $kind) {
+        global $USER;
         if ($type === 'url') {
             return self::address($field);
+        }
+        if ($type === 'courses') {
+            return self::courses() ?: null;
+        }
+        if ($type === 'categories') {
+            return self::categories() ?: null;
+        }
+        if ($type === 'users' || $type === 'user') {
+            // Outside a course the settings offer only the editor: the example chooses the same.
+            return $type === 'users' ? [(int) $USER->id] : (int) $USER->id;
         }
         if ($type === 'date' || $type === 'datetime') {
             $days = ['until' => 30, 'end_date' => 30, 'date' => 14];
@@ -219,6 +250,9 @@ class sample {
         }
         if ($type === 'date') {
             return time() + $i * WEEKSECS;
+        }
+        if ($type === 'category') {
+            return self::categories()[$i - 1] ?? null;
         }
         $titles = ['people' => 'names', 'price' => 'plans', 'faq' => 'questions', 'steps' => 'steps',
             'places' => 'places', 'compare' => 'rows', 'events' => 'eventnames'];

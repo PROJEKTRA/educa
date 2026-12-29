@@ -1217,7 +1217,10 @@ abstract class items_block extends base {
             return false;
         }
         $name = preg_replace('/^block_educa_/', '', $this->component());
-        $sample = sample::config($this->schema(), $name, $this->max_items());
+        // A block with its own way to its courses, as the courses of the current user, keeps its choice empty.
+        $courses = !method_exists($this, 'course_ids')
+            || (new \ReflectionMethod($this, 'course_ids'))->getDeclaringClass()->getName() === courses_block::class;
+        $sample = sample::config($this->schema(), $name, $this->max_items(), $courses);
         if (!$sample) {
             return false;
         }
