@@ -45,6 +45,7 @@ final class block_test extends \advanced_testcase {
      */
     private function render_block(array $config): string {
         $page = new \moodle_page();
+        $page->set_context(\context_system::instance());
         $page->set_url('/');
         $record = $this->getDataGenerator()->create_block('educa_course_starts', [
             'parentcontextid' => \context_system::instance()->id,
