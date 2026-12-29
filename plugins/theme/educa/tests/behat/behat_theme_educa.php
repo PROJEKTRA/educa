@@ -332,6 +332,44 @@ JS;
     }
 
     /**
+     * Narrows the menu of a course or an activity the way a drawer does, without telling Moodle that the window has
+     * changed, and fails when its entries then cover what stands below the menu.
+     *
+     * @Then /^the entries of the Educa course menu cover nothing below it when it gets narrow$/
+     */
+    public function the_entries_of_the_educa_course_menu_cover_nothing_below(): void {
+        $script = <<<'JS'
+return (function() {
+    var nav = document.querySelector('.secondary-navigation');
+    var menu = nav && nav.querySelector('.moremenu');
+    if (!menu) {
+        return 'The page has no menu of a course or an activity.';
+    }
+    nav.style.width = '260px';
+    var bottom = menu.getBoundingClientRect().bottom;
+    var lowest = 0;
+    var rows = {};
+    Array.prototype.forEach.call(menu.querySelectorAll('.more-nav > li'), function(entry) {
+        var box = entry.getBoundingClientRect();
+        if (box.width) {
+            lowest = Math.max(lowest, box.bottom);
+            rows[Math.round(box.top)] = true;
+        }
+    });
+    nav.style.width = '';
+    if (Object.keys(rows).length < 2) {
+        return 'The entries did not break into a second line, the step proves nothing.';
+    }
+    return lowest > bottom + 1 ? 'The entries reach ' + Math.round(lowest - bottom) + ' pixels below their menu.' : '';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
      * Opens the menu "More" of the main menu and fails when its entries stand apart or leave the menu half empty.
      *
      * @Then /^the entries of the Educa menu "More" stand one below the other without gaps$/

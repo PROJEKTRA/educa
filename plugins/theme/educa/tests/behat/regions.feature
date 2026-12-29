@@ -161,6 +161,7 @@ Feature: Educa block regions
     And ".educa-tiles" "css_element" should not exist
     And I am on "Web" course homepage
     And I should see "Design" in the ".educa-coursemeta" "css_element"
+    And the entries of the Educa course menu cover nothing below it when it gets narrow
 
   @javascript
   Scenario: The main menu can be hidden from visitors on wide and narrow screens

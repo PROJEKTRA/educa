@@ -673,6 +673,12 @@ abstract class items_block extends base {
                 $data['chosen_events'] ?? []
             );
             $data['hasevents'] = !empty($data['events']);
+            $things = [];
+            foreach ($data['events'] as $event) {
+                $name = html_entity_decode($event['name'], ENT_QUOTES);
+                $things[] = ['@type' => 'Event', 'name' => $name, 'startDate' => $event['start'], 'url' => $event['url']];
+            }
+            $data['structureddata'] = $this->structured_data($things);
         }
         if (!empty($schema['news'])) {
             $data['news'] = $this->site_news((int) $schema['news']);
@@ -732,6 +738,7 @@ abstract class items_block extends base {
                     ['view' => 'day', 'time' => $row->timestart],
                     'event_' . $row->id
                 ))->out(false),
+                'start' => date('c', (int) $row->timestart),
                 'date' => userdate($row->timestart, get_string('strftimedatetime', 'langconfig')),
                 'day' => userdate($row->timestart, '%d'),
                 'month' => userdate($row->timestart, '%b'),
@@ -908,6 +915,35 @@ abstract class items_block extends base {
         ];
         $name = $names[(abs($id) + abs($shift)) % count($names)];
         return (new \moodle_url('/local/educacore/demo/' . $name . '.jpg'))->out(false);
+    }
+
+    /**
+     * What a block says about its content to search engines and AI tools (schema.org), where the setting of the
+     * Educa theme asks pages to describe themselves.
+     *
+     * @param array $things Things of schema.org, each with its type.
+     * @return string A script for the page; empty without the setting or without things.
+     */
+    protected function structured_data(array $things): string {
+        if (!$things || empty(get_config('theme_educa', 'pagemeta'))) {
+            return '';
+        }
+        // The flags keep any text of the block from ending the script.
+        $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+        $json = json_encode(['@context' => 'https://schema.org', '@graph' => array_values($things)], $flags);
+        return \html_writer::tag('script', $json, ['type' => 'application/ld+json']);
+    }
+
+    /**
+     * Plain text of a value that was cleaned for the page, for structured data.
+     *
+     * @param string $html Text or markup.
+     * @return string
+     */
+    protected function plain_text(string $html): string {
+        // Not html_to_text(): it writes bold words in capitals. Blocks of the text stay apart as words.
+        $spaced = preg_replace('~<(/?(?:p|div|br|li|h[1-6]|tr|td)\b)~i', ' <$1', $html);
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($spaced), ENT_QUOTES)));
     }
 
     /**

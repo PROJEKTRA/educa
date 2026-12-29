@@ -169,7 +169,7 @@ Provjere za nalaze 61, 62, 63, 70, 71, 73, 75 i 76 pokrenute su nad snimljenim s
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Jedan nalaz je otvoren (29. 12. 2026., srednji: stavka "Više" menija aktivnosti prekriva tekst, opis pod "Nije testirano"). To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Nema poznatih otvorenih nalaza srednje ili više ozbiljnosti; jedan niski je otvoren (ikona na dugmetu "AI features" u tamnom načinu, opis pod "Nije testirano"). To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
@@ -217,7 +217,11 @@ Jedan nalaz je otvoren (29. 12. 2026., srednji: stavka "Više" menija aktivnosti
   - Jači kontrast i nametnute boje: oponašani u Chromeu na listi kurseva; vrijednosti izmjerene, nametnute boje pogledane okom. Pravi Windows s temom kontrasta nije isproban.
   - AI pomoćnik: s privremenim pružaocem koji ništa ne odgovara i privremenim nalogom (oba poslije uklonjena) ladica je otvorena na stranici foruma u svijetlom i tamnom načinu; počinje na 84 px, ispod trake, tamna podloga i čitljiv tekst u tamnom načinu.
   - Konzola preglednika na svim stranicama javlja "Permissions policy violation: unload is not allowed in this document", i s isključenim `prefetch`. Dolazi od Moodleovog koda i Chromea, ne od teme; ništa vidljivo ne prestaje raditi.
-- **Otvoren nalaz 29. 12. 2026. (ozbiljnost: srednja, nije popravljen):** na stranici foruma u kursu, prijavljen korisnik, 1400 px, otvoren sadržaj kursa lijevo i AI ladica desno: stavka "Više" drugog reda menija aktivnosti prelazi u novi red i prekriva početak opisa foruma. Nije utvrđeno da li se javlja i bez otvorenih ladica ni na drugim verzijama. Viđeno uz to: ikona iskrica na dugmetu "AI features" u tamnom načinu je jedva vidljiva (niska).
+- **Nalaz 29. 12. 2026. (ozbiljnost: srednja), popravljen isti dan:** meni kursa i aktivnosti sada raste kad mu stavke pređu u drugi red, pa sadržaj počinje ispod njih (lokalno izmjereno: stavke završavaju na 386 px, sadržaj počinje na 402 px; prije popravke stavka je prekrivala tekst). Behat korak "the entries of the Educa course menu cover nothing below it when it gets narrow" suzi meni na stranici kursa i provjerava isto; u CI još nije prošao. Slabo vidljiva ikona na dugmetu "AI features" u tamnom načinu (niska) nije popravljena. Prvobitni opis: na stranici foruma u kursu, prijavljen korisnik, 1400 px, otvoren sadržaj kursa lijevo i AI ladica desno: stavka "Više" drugog reda menija aktivnosti prelazi u novi red i prekriva početak opisa foruma. Nije utvrđeno da li se javlja i bez otvorenih ladica ni na drugim verzijama. Viđeno uz to: ikona iskrica na dugmetu "AI features" u tamnom načinu je jedva vidljiva (niska).
+- Pregled 29. 12. 2026., treći dio (lokalno, Moodle 5.2, Chrome 1400 px, posjetilac ako nije drugačije rečeno):
+  - Opis blokova: na naslovnoj s privremenim blokovima blok čestih pitanja dao je `FAQPage` s tri pitanja i odgovora, a oba bloka liste događaja po pet događaja s početkom. Pri pregledu je nađeno da podebljane riječi odgovora izlaze velikim slovima ("ANSWER"); popravljeno prije slanja i u opisu kursa i objave, jedinični test bloka to provjerava. Nije provjereno alatima pretraživača.
+  - Kartice u uskoj regiji: blokovi suženi na 300 px skriptom (ne prava bočna kolona). Kartica kategorije 26 na 16 px ruba i 208 na 144 px visine, ime korisnika 18 na 16 px, razmak korisnika 28 na 16 px, red događaja 22 na 14 px; bez vodoravnog pomicanja. Kategorije i događaji pogledani okom, korisnici samo izmjereni.
+  - AI u uređivaču (prijavljen privremeni nalog, poslije uklonjen): dugme "AI generate text" je u skrivenom dijelu trake; prozor pravila korištenja u tamnom načinu ima tamnu podlogu i čitljiv tekst.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 

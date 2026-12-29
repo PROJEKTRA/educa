@@ -780,7 +780,9 @@ function theme_educa_page_meta_html($page): string {
         return '';
     }
     $plain = function ($html): string {
-        $text = trim(preg_replace('/\s+/u', ' ', html_to_text((string) $html, 0, false)));
+        // Not html_to_text(): it writes bold words in capitals. Blocks of the text stay apart as words.
+        $spaced = preg_replace('~<(/?(?:p|div|br|li|h[1-6]|tr|td)\b)~i', ' <$1', (string) $html);
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($spaced), ENT_QUOTES)));
         return core_text::strlen($text) > 300 ? core_text::substr($text, 0, 297) . '...' : $text;
     };
     // Names come escaped for a page; the tags and the script below escape for themselves.

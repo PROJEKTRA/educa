@@ -73,6 +73,17 @@ class block_educa_faqs extends \local_educacore\block\items_block {
             $first = $data['open_items'] === 'first' && $index === 0;
             $data['items'][$index]['isopen'] = $first || $data['open_items'] === 'all';
         }
+        // The questions and answers as structured data, for search engines and AI tools.
+        $questions = [];
+        foreach ($data['items'] as $item) {
+            $question = $this->plain_text((string) ($item['faq_title'] ?? ''));
+            $answer = $this->plain_text((string) ($item['faq_html'] ?? ''));
+            if ($question !== '' && $answer !== '') {
+                $accepted = ['@type' => 'Answer', 'text' => $answer];
+                $questions[] = ['@type' => 'Question', 'name' => $question, 'acceptedAnswer' => $accepted];
+            }
+        }
+        $data['structureddata'] = $this->structured_data($questions ? [['@type' => 'FAQPage', 'mainEntity' => $questions]] : []);
         return $data;
     }
 }

@@ -65,6 +65,35 @@ final class block_test extends \advanced_testcase {
     }
 
     /**
+     * The questions are described as structured data only where the setting of the theme asks for it, and no text
+     * of the block can end the script.
+     */
+    public function test_structured_data(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        require_once($CFG->dirroot . '/blocks/educa_faqs/block_educa_faqs.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $config = [
+            'slidesnumber' => '2',
+            'faq_title1' => 'Who may enrol & when?',
+            'faq_html1' => ['text' => '<p>Anyone, <b>any</b> time.</p><p>Really.</p>', 'format' => FORMAT_HTML],
+            'faq_title2' => 'A question without an answer',
+        ];
+        $this->assertStringNotContainsString('ld+json', $this->render_block($config));
+
+        set_config('pagemeta', 1, 'theme_educa');
+        $html = $this->render_block($config);
+        $this->assertSame(1, substr_count($html, '<script type="application/ld+json">'));
+        $this->assertSame(1, substr_count($html, '</script>'));
+        $data = json_decode(preg_replace('~^.*<script type="application/ld\+json">(.*)</script>.*$~s', '$1', $html), true);
+        $this->assertSame('FAQPage', $data['@graph'][0]['@type']);
+        $this->assertCount(1, $data['@graph'][0]['mainEntity']);
+        $this->assertSame('Who may enrol & when?', $data['@graph'][0]['mainEntity'][0]['name']);
+        $this->assertSame('Anyone, any time. Really.', $data['@graph'][0]['mainEntity'][0]['acceptedAnswer']['text']);
+    }
+
+    /**
      * An item count above the maximum is limited.
      */
     public function test_count_is_limited(): void {

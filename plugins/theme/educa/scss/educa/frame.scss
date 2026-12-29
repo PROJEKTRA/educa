@@ -56,8 +56,12 @@
     height: auto;
 }
 
+// Moodle sorts the entries into the menu "More" only when the window changes. When a drawer narrows the page instead,
+// the entries break into a second line; the menu grows with them, so that they do not cover the content below.
 .secondary-navigation .moremenu {
-    &,
+    height: auto;
+    min-height: 3.5rem;
+
     .nav-link {
         height: 3.5rem;
     }

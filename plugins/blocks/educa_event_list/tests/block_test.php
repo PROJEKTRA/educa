@@ -42,6 +42,31 @@ final class block_test extends \advanced_testcase {
     }
 
     /**
+     * An upcoming site event is described as structured data only where the setting of the theme asks for it.
+     */
+    public function test_structured_data(): void {
+        global $CFG, $DB;
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+        require_once($CFG->dirroot . '/blocks/educa_event_list/block_educa_event_list.php');
+        $start = time() + DAYSECS;
+        $DB->insert_record('event', (object) [
+            'name' => 'Open day & tour', 'description' => '', 'format' => 1, 'courseid' => 0, 'groupid' => 0, 'userid' => 2,
+            'modulename' => '', 'instance' => 0, 'timeduration' => 0, 'visible' => 1, 'timemodified' => time(),
+            'eventtype' => 'site', 'timestart' => $start,
+        ]);
+        $this->assertStringNotContainsString('ld+json', $this->render_block([]));
+
+        set_config('pagemeta', 1, 'theme_educa');
+        $html = $this->render_block([]);
+        $data = json_decode(preg_replace('~^.*<script type="application/ld\+json">(.*)</script>.*$~s', '$1', $html), true);
+        $this->assertSame('Event', $data['@graph'][0]['@type']);
+        $this->assertSame('Open day & tour', $data['@graph'][0]['name']);
+        $this->assertSame(date('c', $start), $data['@graph'][0]['startDate']);
+    }
+
+    /**
      * Upcoming site events are shown with a safe name; past events and other event types are not.
      */
     public function test_only_upcoming_site_events_are_shown(): void {

@@ -749,10 +749,14 @@ a:hover > .educa-featured-video__play {
     }
 }
 
-// The course and blog blocks measure the region they stand in, not the window: in a narrow one, such as a side
-// column, their cards tighten up. Browsers without container queries keep the cards as they are.
+// The blocks of courses, blog entries, categories, users and events measure the region they stand in, not the
+// window: in a narrow one, such as a side column, their cards tighten up. Browsers without container queries keep
+// the cards as they are.
 .educa-courses,
-.educa-blog {
+.educa-blog,
+.educa-categories,
+.educa-users,
+.educa-event-list {
     /* stylelint-disable-next-line csstree/validator */
     container: educa-region / inline-size;
 }
@@ -784,12 +788,30 @@ a:hover > .educa-featured-video__play {
         font-size: 0.8125rem;
     }
 
-    // The rules of the blog cards come later in the stylesheet, so these name the block as well.
+    // The rules of the other cards come later in the stylesheet, so these name the block as well.
     .educa-blog .educa-blog__post {
         padding: 1.125rem;
 
         h3 {
             font-size: 1.125rem;
         }
+    }
+
+    .educa-categories .educa-categories__card {
+        min-height: 9rem;
+        padding: 1rem;
+    }
+
+    .educa-users .educa-grid {
+        gap: 1rem;
+    }
+
+    .educa-users .educa-users__name {
+        font-size: 1rem;
+    }
+
+    .educa-event-list .educa-event-list__item {
+        gap: 0.875rem;
+        padding: 0.875rem 0;
     }
 }
