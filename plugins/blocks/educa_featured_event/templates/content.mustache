@@ -40,4 +40,5 @@
         {{#location}}<li data-educa-item><span class="fa fa-map-marker" aria-hidden="true"></span> {{{location}}}</li>{{/location}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     </ul>
     {{#button_link}}{{#button_text}}<a class="btn btn-primary" href="{{button_link}}">{{{button_text}}}</a>{{/button_text}}{{/button_link}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+    {{{structureddata}}} {{! Built with json_encode in PHP, with flags that keep text from ending the script; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
 </section>

@@ -1828,3 +1828,15 @@ body.educa-preview {
     height: calc(100vh - var(--educa-bar) - 60px);
     scrollbar-color: var(--educa-line) transparent;
 }
+
+// Moodle ships the icon of the button "AI features" in a dark and a white drawing and shows the dark one at rest. On
+// the dark ground the white one is the one that can be seen.
+[data-bs-theme="dark"] .course-assist-controls .ai-action {
+    .ai-course-assist-sparkles-icon {
+        display: none;
+    }
+
+    .ai-course-assist-sparkles-icon.white {
+        display: inline-block;
+    }
+}

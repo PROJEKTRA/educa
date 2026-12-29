@@ -76,7 +76,14 @@ class block_educa_event_list_2 extends \local_educacore\block\items_block {
             $stamp = (int) ($this->config->{'date' . $item['number']} ?? 0);
             $data['items'][$index]['day'] = $stamp > 0 ? userdate($stamp, '%d') : '';
             $data['items'][$index]['month'] = $stamp > 0 ? userdate($stamp, '%b') : '';
+            $data['items'][$index]['stamp'] = $stamp;
         }
+        // The events written by hand are described like those of the calendar.
+        $written = [];
+        foreach ($data['items'] as $item) {
+            $written[] = ['name' => $item['title'], 'stamp' => $item['stamp'], 'url' => $item['link']];
+        }
+        $data['structureddata'] = $this->structured_data($this->event_things(array_merge($data['events'] ?? [], $written)));
         $data['hasany'] = !empty($data['hasevents']) || !empty($data['hasitems']);
         return $data;
     }

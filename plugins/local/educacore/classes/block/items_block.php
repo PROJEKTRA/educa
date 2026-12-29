@@ -673,12 +673,7 @@ abstract class items_block extends base {
                 $data['chosen_events'] ?? []
             );
             $data['hasevents'] = !empty($data['events']);
-            $things = [];
-            foreach ($data['events'] as $event) {
-                $name = html_entity_decode($event['name'], ENT_QUOTES);
-                $things[] = ['@type' => 'Event', 'name' => $name, 'startDate' => $event['start'], 'url' => $event['url']];
-            }
-            $data['structureddata'] = $this->structured_data($things);
+            $data['structureddata'] = $this->structured_data($this->event_things($data['events']));
         }
         if (!empty($schema['news'])) {
             $data['news'] = $this->site_news((int) $schema['news']);
@@ -738,7 +733,7 @@ abstract class items_block extends base {
                     ['view' => 'day', 'time' => $row->timestart],
                     'event_' . $row->id
                 ))->out(false),
-                'start' => date('c', (int) $row->timestart),
+                'stamp' => (int) $row->timestart,
                 'date' => userdate($row->timestart, get_string('strftimedatetime', 'langconfig')),
                 'day' => userdate($row->timestart, '%d'),
                 'month' => userdate($row->timestart, '%b'),
@@ -932,6 +927,41 @@ abstract class items_block extends base {
         $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
         $json = json_encode(['@context' => 'https://schema.org', '@graph' => array_values($things)], $flags);
         return \html_writer::tag('script', $json, ['type' => 'application/ld+json']);
+    }
+
+    /**
+     * Events as things of schema.org. An event needs a name and a start; one without either is left out.
+     *
+     * @param array $events Each with "name" (text or markup cleaned for the page) and "stamp" (time of the start), and
+     *     optionally "url", "location", "description", "image" and "endstamp".
+     * @return array
+     */
+    protected function event_things(array $events): array {
+        $things = [];
+        foreach ($events as $event) {
+            $name = $this->plain_text((string) ($event['name'] ?? ''));
+            $stamp = (int) ($event['stamp'] ?? 0);
+            if ($name === '' || $stamp <= 0) {
+                continue;
+            }
+            $thing = ['@type' => 'Event', 'name' => $name, 'startDate' => date('c', $stamp)];
+            if (!empty($event['endstamp'])) {
+                $thing['endDate'] = date('c', (int) $event['endstamp']);
+            }
+            foreach (['description', 'location'] as $key) {
+                $text = is_string($event[$key] ?? null) ? $this->plain_text($event[$key]) : '';
+                if ($text !== '') {
+                    $thing[$key] = $key === 'location' ? ['@type' => 'Place', 'name' => $text] : $text;
+                }
+            }
+            foreach (['url', 'image'] as $key) {
+                if (!empty($event[$key])) {
+                    $thing[$key] = (string) $event[$key];
+                }
+            }
+            $things[] = $thing;
+        }
+        return $things;
     }
 
     /**

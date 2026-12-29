@@ -57,4 +57,22 @@ class block_educa_featured_event extends \local_educacore\block\items_block {
             ],
         ];
     }
+
+    /**
+     * Data for the template: the event as structured data, for search engines and AI tools.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $data['structureddata'] = $this->structured_data($this->event_things([[
+            'name' => $data['title'] ?? '',
+            'stamp' => (int) ($this->config->date ?? 0),
+            'endstamp' => (int) ($this->config->end_date ?? 0),
+            'location' => $data['location'] ?? '',
+            'description' => $data['body'] ?? '',
+            'url' => $data['button_link'] ?? '',
+        ]]));
+        return $data;
+    }
 }

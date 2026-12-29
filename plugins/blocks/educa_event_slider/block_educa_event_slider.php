@@ -57,4 +57,24 @@ class block_educa_event_slider extends \local_educacore\block\items_block {
             ],
         ];
     }
+
+    /**
+     * Data for the template: the events as structured data, for search engines and AI tools.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        $data = parent::template_data();
+        $events = [];
+        foreach ($data['items'] as $item) {
+            $events[] = [
+                'name' => $item['slide_title'] ?? '',
+                'stamp' => (int) ($this->config->{'slide_date' . $item['number']} ?? 0),
+                'location' => $item['slide_location'] ?? '',
+                'url' => $item['slide_url'] ?? '',
+            ];
+        }
+        $data['structureddata'] = $this->structured_data($this->event_things($events));
+        return $data;
+    }
 }

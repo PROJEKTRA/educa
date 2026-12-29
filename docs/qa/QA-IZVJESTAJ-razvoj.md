@@ -169,7 +169,7 @@ Provjere za nalaze 61, 62, 63, 70, 71, 73, 75 i 76 pokrenute su nad snimljenim s
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Nema poznatih otvorenih nalaza srednje ili više ozbiljnosti; jedan niski je otvoren (ikona na dugmetu "AI features" u tamnom načinu, opis pod "Nije testirano"). To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
@@ -222,6 +222,7 @@ Nema poznatih otvorenih nalaza srednje ili više ozbiljnosti; jedan niski je otv
   - Opis blokova: na naslovnoj s privremenim blokovima blok čestih pitanja dao je `FAQPage` s tri pitanja i odgovora, a oba bloka liste događaja po pet događaja s početkom. Pri pregledu je nađeno da podebljane riječi odgovora izlaze velikim slovima ("ANSWER"); popravljeno prije slanja i u opisu kursa i objave, jedinični test bloka to provjerava. Nije provjereno alatima pretraživača.
   - Kartice u uskoj regiji: blokovi suženi na 300 px skriptom (ne prava bočna kolona). Kartica kategorije 26 na 16 px ruba i 208 na 144 px visine, ime korisnika 18 na 16 px, razmak korisnika 28 na 16 px, red događaja 22 na 14 px; bez vodoravnog pomicanja. Kategorije i događaji pogledani okom, korisnici samo izmjereni.
   - AI u uređivaču (prijavljen privremeni nalog, poslije uklonjen): dugme "AI generate text" je u skrivenom dijelu trake; prozor pravila korištenja u tamnom načinu ima tamnu podlogu i čitljiv tekst.
+- Pregled 29. 12. 2026., četvrti dio (lokalno, Moodle 5.2, Chrome): niski nalaz o ikoni dugmeta "AI features" u tamnom načinu je popravljen (u tamnom načinu se crta bijeli crtež ikone; izmjereno i pogledano okom, s privremenim nalogom koji je poslije uklonjen). Opisi događaja: na naslovnoj s privremenim blokovima istaknuti događaj dao je `Event` s početkom, krajem i mjestom, klizač dva događaja s mjestom, liste događaje kalendara. Ručno upisan događaj liste provjerava samo jedinični test, koji u CI još nije prošao.
 - Moodle 5.3 (CI, 29. 12. 2026.): glavni meni i meni kursa tamo crta Moodleov novi sistem dizajna. Otvorenu stranicu u glavnom meniju označava tačka u stavci, a ne crta; u zaglavlju s izabranom bojom tačka sada nosi boju teksta zaglavlja. Popravka menija kursa (stavke u drugom redu) važi za Moodle 4.5 do 5.2; na 5.3 meni sam ponovo raspoređuje stavke i tamo prekrivanje nije ni viđeno ni isključeno okom, provjerava ga samo Behat korak.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.

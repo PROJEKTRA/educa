@@ -59,11 +59,13 @@ final class block_test extends \advanced_testcase {
         $this->assertStringNotContainsString('ld+json', $this->render_block([]));
 
         set_config('pagemeta', 1, 'theme_educa');
-        $html = $this->render_block([]);
+        // One event written by hand with a date and one without: only the first can be described.
+        $html = $this->render_block(['items' => '2', 'title1' => 'By hand', 'date1' => $start + DAYSECS, 'title2' => 'No date']);
         $data = json_decode(preg_replace('~^.*<script type="application/ld\+json">(.*)</script>.*$~s', '$1', $html), true);
         $this->assertSame('Event', $data['@graph'][0]['@type']);
         $this->assertSame('Open day & tour', $data['@graph'][0]['name']);
         $this->assertSame(date('c', $start), $data['@graph'][0]['startDate']);
+        $this->assertSame(['Open day & tour', 'By hand'], array_column($data['@graph'], 'name'));
     }
 
     /**
