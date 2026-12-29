@@ -317,6 +317,27 @@
         });
     };
 
+    // Moodle builds a password field anew when it adds the button that shows the password. What was typed until
+    // then would be lost, so it is put back from the field that was taken away.
+    const typed = {};
+    document.addEventListener('input', (event) => {
+        const field = event.target;
+        if (field.id && field.matches && field.matches('input[type="password"]')) {
+            typed[field.id] = field;
+        }
+    });
+    document.addEventListener('core_form/fieldStructureChanged', (event) => {
+        const field = event.target;
+        const old = field && typed[field.id];
+        if (old && old !== field && !old.isConnected && field.value === '' && old.value !== '') {
+            field.value = old.value;
+            typed[field.id] = field;
+            if (document.activeElement === document.body) {
+                field.focus();
+            }
+        }
+    });
+
     const start = () => {
         document.querySelectorAll('[data-educa-liveedit]').forEach(startLiveEdit);
         document.querySelectorAll('[data-educa-login]').forEach(startLogin);

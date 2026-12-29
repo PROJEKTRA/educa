@@ -609,6 +609,31 @@ JS;
     }
 
     /**
+     * Fails when the text of the password field is lost while Moodle builds the field anew, as it does when it adds
+     * the button that shows the password.
+     *
+     * @Then /^what is typed into the password field of the Educa login page survives its rebuilding$/
+     */
+    public function what_is_typed_into_the_password_field_survives_its_rebuilding(): void {
+        $script = <<<'JS'
+return (function() {
+    var field = document.getElementById('password');
+    field.value = 'typed before the button';
+    field.dispatchEvent(new Event('input', {bubbles: true}));
+    field.outerHTML = field.outerHTML;
+    field = document.getElementById('password');
+    field.dispatchEvent(new CustomEvent('core_form/fieldStructureChanged', {bubbles: true}));
+    return field.value;
+})();
+JS;
+        $value = (string) $this->getSession()->evaluateScript($script);
+        if ($value !== 'typed before the button') {
+            $message = "The password field holds \"{$value}\" after it was built anew: what was typed is lost.";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
      * Fails when the first two courses of a list do not stand next to each other in a wide window.
      *
      * @Then /^the Educa courses are side by side$/

@@ -70,7 +70,8 @@ Feature: Layout settings of Educa
 
   Scenario: The login page speaks for the site, not for Moodle
     When I visit "/login/index.php"
-    Then I should not see "Welcome to Moodle"
+    Then what is typed into the password field of the Educa login page survives its rebuilding
+    And I should not see "Welcome to Moodle"
     And I should not see "500M"
     And the Educa theme page has no layout or accessibility defects
 
