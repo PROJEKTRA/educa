@@ -161,6 +161,8 @@ abstract class items_block extends base {
         // The template escapes this text itself.
         $options = ['context' => $this->context, 'escape' => false];
         $text = trim(format_string((string) ($this->config->button_text ?? ''), true, $options));
+        // An older form builder has no check of an outside service.
+        $captcha = \local_projektra_formbuilder\captcha::class;
         return [
             'fields' => $fields,
             // A field or two stand in one line with the button.
@@ -170,6 +172,7 @@ abstract class items_block extends base {
             'sesskey' => sesskey(),
             'returnurl' => $this->page->url->out_as_local_url(false),
             'submittext' => $text === '' ? get_string('submit', 'local_projektra_formbuilder') : $text,
+            'captcha' => class_exists($captcha) ? $captcha::widget() : '',
         ];
     }
 

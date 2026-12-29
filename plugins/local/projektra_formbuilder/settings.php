@@ -31,3 +31,43 @@ $ADMIN->add($ADMIN->locate('localplugins') ? 'localplugins' : 'root', new admin_
     new moodle_url('/local/projektra_formbuilder/manage.php'),
     'local/projektra_formbuilder:manage'
 ));
+
+if ($hassiteconfig) {
+    // The check of an outside service. Without a choice the forms keep their hidden trap field and hourly limit.
+    $settings = new admin_settingpage(
+        'local_projektra_formbuilder_protection',
+        get_string('protection', 'local_projektra_formbuilder')
+    );
+    $ADMIN->add($ADMIN->locate('localplugins') ? 'localplugins' : 'root', $settings);
+    $settings->add(new admin_setting_configselect(
+        'local_projektra_formbuilder/captcha',
+        get_string('captcha', 'local_projektra_formbuilder'),
+        get_string('captcha_desc', 'local_projektra_formbuilder'),
+        '',
+        [
+            '' => get_string('captcha_none', 'local_projektra_formbuilder'),
+            'recaptcha' => 'Google reCAPTCHA v2',
+            'hcaptcha' => 'hCaptcha',
+            'turnstile' => 'Cloudflare Turnstile',
+        ]
+    ));
+    $settings->add(new admin_setting_configtext(
+        'local_projektra_formbuilder/captchasitekey',
+        get_string('captchasitekey', 'local_projektra_formbuilder'),
+        get_string('captchasitekey_desc', 'local_projektra_formbuilder'),
+        '',
+        PARAM_RAW_TRIMMED
+    ));
+    $settings->add(new admin_setting_configpasswordunmask(
+        'local_projektra_formbuilder/captchasecret',
+        get_string('captchasecret', 'local_projektra_formbuilder'),
+        get_string('captchasecret_desc', 'local_projektra_formbuilder'),
+        ''
+    ));
+    $settings->add(new admin_setting_configcheckbox(
+        'local_projektra_formbuilder/captchasite',
+        get_string('captchasite', 'local_projektra_formbuilder'),
+        get_string('captchasite_desc', 'local_projektra_formbuilder'),
+        0
+    ));
+}

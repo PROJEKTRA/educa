@@ -41,6 +41,10 @@ if ($honeypot !== '') {
     // A person does not see this field; a script that fills every field is told it worked.
     redirect($return, get_string('submitted', 'local_projektra_formbuilder'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
+if (!\local_projektra_formbuilder\captcha::request_passes()) {
+    $message = get_string('error_captcha', 'local_projektra_formbuilder');
+    redirect($return, $message, null, \core\output\notification::NOTIFY_ERROR);
+}
 $raw = [];
 foreach (\local_projektra_formbuilder\definition::parse($form->definition) as $field) {
     $raw[$field['name']] = optional_param('f_' . $field['name'], '', PARAM_RAW);

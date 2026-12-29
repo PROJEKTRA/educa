@@ -47,6 +47,10 @@ class provider implements
             'data' => 'privacy:metadata:data',
             'timecreated' => 'privacy:metadata:timecreated',
         ], 'privacy:metadata');
+        $collection->add_external_location_link('captcha', [
+            'answer' => 'privacy:metadata:captcha:answer',
+            'address' => 'privacy:metadata:captcha:address',
+        ], 'privacy:metadata:captcha');
         return $collection;
     }
 
