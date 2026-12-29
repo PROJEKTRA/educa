@@ -1454,6 +1454,39 @@ JS;
     }
 
     /**
+     * The live editor is a workspace over the whole window: the preview and the settings form share the window, and
+     * the buttons of the form are in view without scrolling.
+     *
+     * @Then /^the Educa live editor fills the window$/
+     */
+    public function live_editor_fills_the_window(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var pane = document.querySelector('.educa-liveedit');
+    var form = document.querySelector('form.educa-liveedit__form');
+    var save = form && form.querySelector('[name="submitbutton"]');
+    if (!pane || !form || !save) {
+        return 'the workspace, its form or the save button is missing';
+    }
+    var a = pane.getBoundingClientRect();
+    var b = form.getBoundingClientRect();
+    var c = save.getBoundingClientRect();
+    var wide = window.innerWidth >= 900;
+    var covered = wide ? a.width + b.width : a.height + b.height;
+    var whole = wide ? window.innerWidth : window.innerHeight;
+    if (Math.abs(covered - whole) > 2 || a.top > 1 || b.bottom < window.innerHeight - 1) {
+        return 'the preview and the form do not fill the window';
+    }
+    if (c.bottom > window.innerHeight || c.top < 0) {
+        return 'the save button is out of view';
+    }
+    return '';
+})();
+JS
+        );
+    }
+
+    /**
      * Goes through the settings form from its end to its start, as with Shift and Tab. Fails when a field that has
      * the focus is behind the preview of the live editor.
      *
@@ -1476,7 +1509,8 @@ return (function() {
         field.focus();
         var box = field.getBoundingClientRect();
         var cover = preview.getBoundingClientRect();
-        if (document.activeElement === field && box.top >= cover.top && box.bottom <= cover.bottom) {
+        var beside = box.left >= cover.right || box.right <= cover.left;
+        if (document.activeElement === field && !beside && box.top >= cover.top && box.bottom <= cover.bottom) {
             hidden.push(field.name || field.id);
         }
     });

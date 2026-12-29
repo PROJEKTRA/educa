@@ -60,6 +60,8 @@ if (data_submitted() && confirm_sesskey()) {
     }
     $block->preview($values);
 }
+// The next preview must not wait for this one: nothing below writes to the session.
+\core\session\manager::write_close();
 
 $region = clean_param($record->defaultregion, PARAM_ALPHANUMEXT);
 $contents = new block_contents([

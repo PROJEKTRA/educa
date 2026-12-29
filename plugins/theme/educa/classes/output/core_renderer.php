@@ -211,6 +211,9 @@ JS);
                 $text = get_string('liveedit_open', 'theme_educa');
                 $icon = new \pix_icon('i/preview', '', 'moodle', ['class' => 'iconsmall']);
                 $actions[] = new \action_menu_link_secondary($url, $icon, $text, ['class' => 'editing_liveedit']);
+                $label = get_string('liveedit_button', 'theme_educa', $block->get_title());
+                $button = \html_writer::link($url, $text, ['class' => 'btn btn-sm educa-liveedit-open', 'aria-label' => $label]);
+                return $button . parent::block_controls($actions, $blockid);
             }
         }
         return parent::block_controls($actions, $blockid);

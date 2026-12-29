@@ -1617,26 +1617,54 @@ body.educa-cardshadow-strong {
     font-size: 0.9375rem;
 }
 
-// The live editor: the preview of a block stays in view above its settings form.
-.educa-liveedit {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    margin-bottom: 1.5rem;
-    border: 1px solid var(--educa-line);
-    border-radius: var(--educa-radius);
-    background: var(--bs-body-bg, #fff);
-    box-shadow: var(--educa-lift);
+// The live editor: a workspace over the whole window. The preview of the block stands on a stage at one side, its
+// settings form in a panel at the other; on a narrow window the preview is above and the form below.
+body.educa-liveedit-on {
+    --educa-livepanel: clamp(21rem, 30vw, 28rem);
+    --educa-livetop: 42vh;
     overflow: hidden;
+}
+
+body.educa-liveedit-folded {
+    --educa-livepanel: 0rem;
+
+    form.educa-liveedit__form {
+        display: none;
+    }
+}
+
+.educa-liveedit {
+    position: fixed;
+    inset: 0 0 0 var(--educa-livepanel);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    background-color: color-mix(in srgb, var(--educa-heading) 8%, var(--bs-body-bg, #fff));
+    background-image: radial-gradient(color-mix(in srgb, var(--educa-heading) 14%, transparent) 1px, transparent 1px);
+    background-size: 1.25rem 1.25rem;
 }
 
 .educa-liveedit__bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1rem;
+    gap: 0.5rem 0.75rem;
     align-items: center;
-    padding: 0.5rem 1rem;
+    padding: 0.625rem 1rem;
     border-bottom: 1px solid var(--educa-line);
+    background: var(--bs-body-bg, #fff);
+}
+
+.educa-liveedit__name {
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--educa-heading);
+    color: var(--bs-body-bg, #fff);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+}
+
+.educa-liveedit__block {
+    font-weight: 600;
 }
 
 .educa-liveedit__widths {
@@ -1652,8 +1680,8 @@ body.educa-cardshadow-strong {
 }
 
 .educa-liveedit__state {
-    flex-basis: 100%;
     font-size: 0.875rem;
+    opacity: 0.75;
 
     &:empty {
         display: none;
@@ -1661,11 +1689,10 @@ body.educa-cardshadow-strong {
 }
 
 .educa-liveedit__stage {
-    height: 46vh;
-    min-height: 14rem;
+    flex: 1;
+    min-height: 0;
+    padding: 1.5rem;
     overflow: auto;
-    resize: vertical;
-    background: rgba(127, 127, 127, 0.15);
 
     iframe {
         display: block;
@@ -1673,7 +1700,165 @@ body.educa-cardshadow-strong {
         height: 100%;
         margin: 0 auto;
         border: 0;
+        border-radius: var(--educa-radius);
         background: var(--bs-body-bg, #fff);
+        box-shadow: var(--educa-lift);
+        transition: width 0.2s ease;
+    }
+}
+
+// The settings form is the panel of the workspace: one column, with its buttons always in reach at the foot.
+form.educa-liveedit__form {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    width: var(--educa-livepanel);
+    margin: 0;
+    padding: 0 1rem;
+    overflow: hidden auto;
+    border-inline-end: 1px solid var(--educa-line);
+    background: var(--bs-body-bg, #fff);
+    scroll-padding-bottom: 5rem;
+
+    .educa-liveedit__tabs {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        margin: 0 -1rem 1rem;
+        border-bottom: 1px solid var(--educa-line);
+        background: var(--bs-body-bg, #fff);
+    }
+
+    .educa-liveedit__tab {
+        flex: 1;
+        padding: 0.875rem 0.5rem 0.75rem;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: none;
+        color: inherit;
+        font-size: 0.875rem;
+        font-weight: 600;
+        opacity: 0.7;
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        &[aria-pressed="true"] {
+            border-bottom-color: var(--educa-heading);
+            opacity: 1;
+        }
+    }
+
+    fieldset[hidden] {
+        display: none;
+    }
+
+    .fitem.row {
+        display: block;
+        margin-inline: 0;
+
+        > [class*="col-"] {
+            flex: none;
+            width: 100%;
+            max-width: 100%;
+            padding-inline: 0;
+        }
+    }
+
+    .fitem .col-form-label {
+        padding-bottom: 0.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+    }
+
+    .form-control,
+    .form-select,
+    .custom-select {
+        max-width: 100%;
+    }
+
+    input[type="text"].form-control {
+        width: 100%;
+    }
+
+    input[data-educa-colour].form-control {
+        width: calc(100% - 3.5rem);
+        display: inline-block;
+    }
+
+    fieldset > legend,
+    fieldset .ftoggler {
+        font-size: 1rem;
+    }
+
+    [data-groupname="buttonar"] {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        margin: 1rem -1rem 0;
+        padding: 0.75rem 1rem;
+        border-top: 1px solid var(--educa-line);
+        background: var(--bs-body-bg, #fff);
+    }
+}
+
+@media (max-width: 899.98px) {
+    .educa-liveedit {
+        inset: 0 0 auto;
+        height: var(--educa-livetop);
+    }
+
+    body.educa-liveedit-folded .educa-liveedit {
+        height: auto;
+        bottom: 0;
+    }
+
+    .educa-liveedit__stage {
+        padding: 0.5rem;
+    }
+
+    .educa-liveedit__widths {
+        display: none;
+    }
+
+    form.educa-liveedit__form {
+        inset: var(--educa-livetop) 0 0;
+        width: auto;
+        border-inline-end: 0;
+        border-top: 1px solid var(--educa-line);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .educa-liveedit__stage iframe {
+        transition: none;
+    }
+}
+
+// The button on a block that opens its live editor, beside the menu of the block.
+.block-controls:has(> .educa-liveedit-open) {
+    display: flex;
+    align-items: center;
+}
+
+.educa-liveedit-open {
+    margin-inline-end: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--educa-heading);
+    color: var(--bs-body-bg, #fff);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+        background: var(--educa-heading);
+        color: var(--bs-body-bg, #fff);
+        text-decoration: underline;
     }
 }
 

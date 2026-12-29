@@ -225,7 +225,8 @@
         });
     };
 
-    // The live editor: the preview stands above the settings form and is drawn again whenever the form has changed.
+    // The live editor: a workspace over the whole window. The preview stands beside the settings form and is drawn again
+    // whenever the form has changed.
     const startLiveEdit = (pane) => {
         const field = document.querySelector('form.mform [name^="bui_"]');
         const frame = pane.querySelector('iframe');
@@ -235,19 +236,108 @@
         const form = field.form;
         const state = pane.querySelector('.educa-liveedit__state');
         form.parentNode.insertBefore(pane, form);
+        form.classList.add('educa-liveedit__form');
         pane.hidden = false;
-        // A top bar that stays in place would cover the preview: the preview stops below it.
-        const bar = document.querySelector('.navbar.fixed-top');
-        if (bar && getComputedStyle(bar).position === 'fixed') {
-            pane.style.top = Math.round(bar.getBoundingClientRect().bottom) + 'px';
-        }
-        // The preview stays in view as well: a field reached with the keyboard stops below it, not behind it.
-        const keepClear = () => {
-            const covered = (parseFloat(getComputedStyle(pane).top) || 0) + pane.offsetHeight + 16;
-            document.documentElement.style.scrollPaddingTop = Math.min(covered, window.innerHeight - 120) + 'px';
+        document.body.classList.add('educa-liveedit-on');
+
+        // The three parts of the settings. Style holds the appearance and the colours of the block, Advanced what
+        // Moodle asks of every block, Content the rest.
+        const tabs = pane.querySelector('.educa-liveedit__tabs');
+        const sections = Array.from(form.querySelectorAll('fieldset'));
+        const style = form.querySelector('fieldset[id^="id_config_appearance"]');
+        const part = (section) => {
+            if (section === style) {
+                return 'style';
+            }
+            return (section.id || '').startsWith('id_config_') ? 'content' : 'advanced';
         };
-        new ResizeObserver(keepClear).observe(pane);
-        window.addEventListener('resize', keepClear);
+        if (style) {
+            const target = style.querySelector('.fcontainer') || style;
+            const first = form.querySelector('fieldset[id^="id_config_header"]');
+            Array.from(first ? first.querySelectorAll('input[data-educa-colour]') : []).reverse().forEach((field) => {
+                const row = field.closest('.fitem');
+                if (row) {
+                    target.prepend(row);
+                }
+            });
+        }
+        const open = (section) => {
+            const toggle = section.querySelector('[data-bs-toggle="collapse"].collapsed, [data-toggle="collapse"].collapsed');
+            if (toggle) {
+                toggle.click();
+            }
+        };
+        const show = (name) => {
+            sections.forEach((section) => {
+                section.hidden = part(section) !== name;
+            });
+            tabs.querySelectorAll('[data-educa-tab]').forEach((tab) => {
+                tab.setAttribute('aria-pressed', tab.dataset.educaTab === name ? 'true' : 'false');
+            });
+            if (name === 'style' && style) {
+                open(style);
+            }
+            form.scrollTop = 0;
+        };
+        if (tabs && sections.length) {
+            form.prepend(tabs);
+            tabs.addEventListener('click', (event) => {
+                const tab = event.target.closest('[data-educa-tab]');
+                if (tab) {
+                    show(tab.dataset.educaTab);
+                }
+            });
+            show('content');
+        }
+        // A field that cannot be sent, a required one left empty, is shown in its part before the browser names it.
+        form.addEventListener('invalid', (event) => {
+            const section = event.target.closest('fieldset');
+            if (section && section.hidden) {
+                show(part(section));
+            }
+        }, true);
+        // A click on a text in the preview leads to the field that holds it. Links of the preview lead nowhere.
+        const pick = (event) => {
+            const link = event.target.closest('a');
+            if (link) {
+                event.preventDefault();
+            }
+            const text = (event.target.textContent || '').trim();
+            if (!text) {
+                return;
+            }
+            const field = Array.from(form.querySelectorAll('input[type="text"][name^="config_"], textarea[name^="config_"]'))
+                .find((candidate) => candidate.value.trim() === text);
+            const section = field && field.closest('fieldset');
+            if (!section) {
+                return;
+            }
+            show(part(section));
+            open(section);
+            window.setTimeout(() => {
+                field.focus();
+                field.select();
+            }, 350);
+        };
+        frame.addEventListener('load', () => {
+            try {
+                frame.contentDocument.addEventListener('click', pick);
+            } catch (error) {
+                return;
+            }
+        });
+        if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+            frame.contentDocument.addEventListener('click', pick);
+        }
+        // The settings fold away, for a look at the block alone.
+        const fold = pane.querySelector('[data-educa-liveedit-panel]');
+        fold.addEventListener('click', () => {
+            const folded = document.body.classList.toggle('educa-liveedit-folded');
+            const text = fold.textContent;
+            fold.textContent = fold.dataset.educaLiveeditPanel;
+            fold.dataset.educaLiveeditPanel = text;
+            fold.setAttribute('aria-expanded', folded ? 'false' : 'true');
+        });
 
         const sender = document.createElement('form');
         sender.method = 'post';
@@ -288,14 +378,73 @@
                 sender.append(input);
             });
             state.textContent = state.dataset.educaUpdating;
+            sent = Object.fromEntries(values);
+            // The preview is drawn anew: it stays where the editor had scrolled it.
+            try {
+                scrolled = frame.contentWindow.scrollY;
+            } catch (error) {
+                scrolled = 0;
+            }
             sender.submit();
         };
+        let scrolled = 0;
+        // What the preview shows of every field: first what is stored, then what was sent last.
+        let shown = Object.fromEntries(read());
+        let sent = shown;
         frame.addEventListener('load', () => {
             state.textContent = '';
+            shown = sent;
+            try {
+                frame.contentWindow.scrollTo(0, scrolled);
+            } catch (error) {
+                scrolled = 0;
+            }
         });
+        // Typing shows at once: a text of the block that reads as the field did is rewritten in the preview with every
+        // key, before the server has drawn the block anew.
+        const mirror = (field) => {
+            const old = String(shown[field.name] || '').trim();
+            if (!old || !field.value.trim() || !field.matches('input[type="text"], textarea')) {
+                return;
+            }
+            let found = false;
+            try {
+                const walker = frame.contentDocument.createTreeWalker(frame.contentDocument.body, NodeFilter.SHOW_TEXT);
+                while (walker.nextNode()) {
+                    if (walker.currentNode.nodeValue.trim() === old) {
+                        walker.currentNode.nodeValue = field.value;
+                        found = true;
+                    }
+                }
+            } catch (error) {
+                found = false;
+            }
+            if (found) {
+                shown[field.name] = field.value;
+            }
+        };
+        // The server draws the block once the typing rests; the timer is for what sends no event of its own: text
+        // editors and uploaded pictures.
+        let typing = 0;
+        const soon = (event) => {
+            if (event.target.name) {
+                mirror(event.target);
+            }
+            window.clearTimeout(typing);
+            typing = window.setTimeout(() => {
+                typing = 0;
+                check();
+            }, 400);
+        };
+        form.addEventListener('input', soon);
+        form.addEventListener('change', soon);
         window.setTimeout(() => {
             check();
-            window.setInterval(check, 800);
+            window.setInterval(() => {
+                if (!typing) {
+                    check();
+                }
+            }, 800);
         }, 1500);
 
         pane.querySelectorAll('[data-educa-width]').forEach((button) => {
@@ -306,14 +455,12 @@
                 });
             });
         });
-        const toggle = pane.querySelector('[data-educa-liveedit-toggle]');
-        toggle.addEventListener('click', () => {
-            const open = toggle.getAttribute('aria-expanded') === 'true';
-            const text = toggle.textContent;
-            toggle.textContent = toggle.dataset.educaLiveeditToggle;
-            toggle.dataset.educaLiveeditToggle = text;
-            toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-            pane.querySelector('.educa-liveedit__stage').hidden = open;
+        // Closing leaves as the Cancel button of the form does: nothing is stored.
+        pane.querySelector('[data-educa-liveedit-close]').addEventListener('click', () => {
+            const cancel = form.querySelector('[name="cancel"]');
+            if (cancel) {
+                cancel.click();
+            }
         });
     };
 

@@ -1814,8 +1814,9 @@ function theme_educa_work_html($page): string {
 }
 
 /**
- * The live editor: beside the settings form of an Educa block stands its preview, which follows the form while it is
- * filled in. Empty on every other page, and when the setting is off.
+ * The live editor: a workspace over the whole window, with the preview of an Educa block at one side and its settings
+ * form at the other. The preview follows the form while it is filled in. Empty on every other page, and when the
+ * setting is off.
  *
  * @param moodle_page $page The page.
  * @return string
@@ -1841,18 +1842,35 @@ function theme_educa_liveedit_html($page): string {
             'aria-pressed' => $width === '' ? 'true' : 'false',
         ]);
     }
-    $bar = html_writer::tag('strong', $s('liveedit'));
+    $bar = html_writer::tag('strong', $s('liveedit_open'), ['class' => 'educa-liveedit__name']);
+    $bar .= html_writer::span(format_string(get_string('pluginname', 'block_' . $name)), 'educa-liveedit__block');
+    $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
     $bar .= html_writer::div($widths, 'educa-liveedit__widths', ['role' => 'group', 'aria-label' => $s('liveedit_width')]);
-    $bar .= html_writer::tag('button', $s('liveedit_hide'), [
+    $bar .= html_writer::tag('button', $s('liveedit_panel_hide'), [
         'type' => 'button',
         'class' => 'btn btn-sm btn-outline-secondary',
-        'data-educa-liveedit-toggle' => $s('liveedit_show'),
+        'data-educa-liveedit-panel' => $s('liveedit_panel_show'),
         'aria-expanded' => 'true',
     ]);
-    $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
+    $bar .= html_writer::tag('button', $s('liveedit_close'), [
+        'type' => 'button',
+        'class' => 'btn btn-sm btn-outline-secondary',
+        'data-educa-liveedit-close' => 1,
+    ]);
+    // The settings are in three parts, as in a page builder: what the block says, how it looks, and where it stands.
+    $tabs = '';
+    foreach (['content', 'style', 'advanced'] as $tab) {
+        $tabs .= html_writer::tag('button', $s('liveedit_tab_' . $tab), [
+            'type' => 'button',
+            'class' => 'educa-liveedit__tab',
+            'data-educa-tab' => $tab,
+            'aria-pressed' => $tab === 'content' ? 'true' : 'false',
+        ]);
+    }
+    $tabs = html_writer::div($tabs, 'educa-liveedit__tabs', ['role' => 'group', 'aria-label' => $s('liveedit_tabs')]);
     $url = (new moodle_url('/local/educacore/preview.php', ['id' => $id]))->out(false);
     $frame = html_writer::tag('iframe', '', ['name' => 'educa-liveedit-frame', 'title' => $s('liveedit_frame'), 'src' => $url]);
-    $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage');
+    $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage') . $tabs;
     return html_writer::div($html, 'educa-liveedit', ['data-educa-liveedit' => $url, 'hidden' => 'hidden']);
 }
 
