@@ -1130,7 +1130,7 @@ final class theme_test extends \advanced_testcase {
      * course is not described, and no text of the site can end the script.
      */
     public function test_page_meta_and_prefetch(): void {
-        global $CFG, $DB;
+        global $CFG, $DB, $PAGE;
         require_once($CFG->dirroot . '/theme/educa/lib.php');
         $this->resetAfterTest();
         $this->setAdminUser();
@@ -1149,6 +1149,8 @@ final class theme_test extends \advanced_testcase {
             $page->force_theme('educa');
             return $page;
         };
+        // The path of a page asks Moodle for its menus, and those read the address of the page of the request.
+        $PAGE->set_url('/course/view.php', ['id' => $course->id]);
         $this->assertSame('', theme_educa_page_meta_html($coursepage()));
         $this->assertSame('', theme_educa_prefetch_html($coursepage()));
 

@@ -384,6 +384,7 @@ h4,
 // entry of the open page keeps the only line of the main menu.
 @media (forced-colors: active) {
     .navbar.fixed-top .primary-navigation :is(.nav-link, .mds-nav-pill):not(.dropdown-item) {
+        /* stylelint-disable-next-line csstree/validator */
         border-bottom-color: canvas;
 
         &.active,
