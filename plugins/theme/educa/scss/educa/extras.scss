@@ -1720,14 +1720,27 @@ form.educa-liveedit__form {
     background: var(--bs-body-bg, #fff);
     scroll-padding-bottom: 5rem;
 
-    .educa-liveedit__tabs {
+    .educa-liveedit__head {
         position: sticky;
         top: 0;
         z-index: 3;
-        display: flex;
         margin: 0 -1rem 1rem;
+        padding-top: 0.75rem;
         border-bottom: 1px solid var(--educa-line);
         background: var(--bs-body-bg, #fff);
+    }
+
+    .educa-liveedit__search {
+        width: calc(100% - 2rem);
+        margin: 0 1rem 0.25rem;
+    }
+
+    .educa-liveedit__tabs {
+        display: flex;
+    }
+
+    .fitem[hidden] {
+        display: none;
     }
 
     .educa-liveedit__tab {
@@ -1747,7 +1760,7 @@ form.educa-liveedit__form {
         }
 
         &[aria-pressed="true"] {
-            border-bottom-color: var(--educa-heading);
+            border-bottom-color: var(--bs-primary, #0f6cbf);
             opacity: 1;
         }
     }
@@ -1835,6 +1848,108 @@ form.educa-liveedit__form {
 @media (prefers-reduced-motion: reduce) {
     .educa-liveedit__stage iframe {
         transition: none;
+    }
+}
+
+.educa-liveedit__steps {
+    display: flex;
+    gap: 0.25rem;
+}
+
+// The workspace is a tool, not the site: its bar and its panel are dark whatever colours the site has, and the stage
+// around the preview is darker than the page.
+.educa-liveedit {
+    background-color: #2a2f3a;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+}
+
+.educa-liveedit__bar,
+form.educa-liveedit__form {
+    --bs-body-bg: #171a21;
+    --bs-body-color: #e9ecf2;
+    --bs-secondary-color: #a5adba;
+    --bs-emphasis-color: #fff;
+    --bs-secondary-bg: #232832;
+    --bs-tertiary-bg: #232832;
+    --bs-border-color: rgba(255, 255, 255, 0.14);
+    --bs-link-color: #9ec5ff;
+    --bs-link-color-rgb: 158, 197, 255;
+    --bs-link-hover-color: #c4dcff;
+    --educa-line: rgba(255, 255, 255, 0.14);
+    --educa-heading: #fff;
+    background: #171a21;
+    color: #e9ecf2;
+    color-scheme: dark;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    legend,
+    label,
+    p,
+    .col-form-label,
+    .form-text,
+    .text-muted,
+    .fp-pathbar,
+    .dndupload-message,
+    .ftoggler,
+    .ftoggler a,
+    .filemanager .fp-filename {
+        color: inherit;
+    }
+
+    a:not(.btn) {
+        color: #9ec5ff;
+    }
+
+    .form-control,
+    .form-select,
+    .custom-select,
+    select,
+    textarea,
+    .form-autocomplete-selection,
+    .filemanager .fp-content,
+    .filemanager .fp-navbar,
+    .filemanager .filemanager-toolbar,
+    .filemanager-container,
+    .fp-restrictions {
+        border-color: rgba(255, 255, 255, 0.18);
+        background-color: #232832;
+        color: #e9ecf2;
+    }
+
+    .form-control::placeholder {
+        color: #7f8896;
+    }
+
+    .btn-secondary,
+    .btn-outline-secondary,
+    .btn-icon,
+    .icons-collapse-expand {
+        border-color: rgba(255, 255, 255, 0.2);
+        background-color: #232832;
+        color: #e9ecf2;
+
+        &:hover,
+        &:focus-visible {
+            background-color: #303745;
+            color: #fff;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+        }
+    }
+}
+
+.educa-liveedit__bar {
+    .educa-liveedit__name,
+    .educa-liveedit__widths [aria-pressed="true"] {
+        border-color: var(--bs-primary, #0f6cbf);
+        background: var(--bs-primary, #0f6cbf);
+        color: #fff;
     }
 }
 

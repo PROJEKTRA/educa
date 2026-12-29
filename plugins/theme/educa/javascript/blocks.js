@@ -242,7 +242,12 @@
 
         // The three parts of the settings. Style holds the appearance and the colours of the block, Advanced what
         // Moodle asks of every block, Content the rest.
+        const head = pane.querySelector('.educa-liveedit__head');
         const tabs = pane.querySelector('.educa-liveedit__tabs');
+        // The workspace has colours of its own, darker than the page, so that it reads as a tool and not as the site.
+        form.setAttribute('data-bs-theme', 'dark');
+        pane.querySelector('.educa-liveedit__bar').setAttribute('data-bs-theme', 'dark');
+        let current = 'content';
         const sections = Array.from(form.querySelectorAll('fieldset'));
         const style = form.querySelector('fieldset[id^="id_config_appearance"]');
         const part = (section) => {
@@ -268,6 +273,13 @@
             }
         };
         const show = (name) => {
+            current = name;
+            if (search && search.value) {
+                search.value = '';
+                rows().forEach((row) => {
+                    row.hidden = false;
+                });
+            }
             sections.forEach((section) => {
                 section.hidden = part(section) !== name;
             });
@@ -279,8 +291,34 @@
             }
             form.scrollTop = 0;
         };
+        // The search goes through the settings of all three parts by the name of the field.
+        const search = head.querySelector('.educa-liveedit__search');
+        const rows = () => Array.from(form.querySelectorAll('fieldset .fitem.row:not([data-groupname="buttonar"])'));
+        search.addEventListener('input', () => {
+            const wanted = search.value.trim().toLowerCase();
+            if (!wanted) {
+                show(current);
+                return;
+            }
+            rows().forEach((row) => {
+                const label = row.querySelector('label, .col-form-label, legend');
+                row.hidden = !(label && label.textContent.toLowerCase().includes(wanted));
+            });
+            sections.forEach((section) => {
+                section.hidden = !section.querySelector('.fitem.row:not([hidden])');
+                if (!section.hidden) {
+                    open(section);
+                }
+            });
+        });
+        // Enter in the search must not send the form.
+        search.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+            }
+        });
         if (tabs && sections.length) {
-            form.prepend(tabs);
+            form.prepend(head);
             tabs.addEventListener('click', (event) => {
                 const tab = event.target.closest('[data-educa-tab]');
                 if (tab) {
@@ -315,10 +353,71 @@
             show(part(section));
             open(section);
             window.setTimeout(() => {
-                field.focus();
-                field.select();
+                if (event.target.isContentEditable) {
+                    field.scrollIntoView({block: 'center'});
+                } else {
+                    field.focus();
+                    field.select();
+                }
             }, 350);
         };
+        // A text of the block that reads as a field does can be typed on the canvas itself; the field follows.
+        const editable = () => {
+            const doc = frame.contentDocument;
+            const fields = Array.from(form.querySelectorAll('input[type="text"][name^="config_"], textarea[name^="config_"]'))
+                .filter((field) => field.value.trim() && !field.closest('[data-fieldtype="editor"]'));
+            if (!fields.length) {
+                return;
+            }
+            const css = doc.createElement('style');
+            css.textContent = '[data-educa-field]{outline:1px dashed transparent;outline-offset:4px;cursor:text}'
+                + '[data-educa-field]:hover{outline-color:currentColor}'
+                + '[data-educa-field]:focus{outline:2px solid currentColor}';
+            doc.head.append(css);
+            const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                const owner = node.parentNode;
+                const field = fields.find((candidate) => candidate.value.trim() === node.nodeValue.trim());
+                if (!field || owner.childNodes.length !== 1 || owner.closest('script, style, [data-educa-field]')) {
+                    continue;
+                }
+                owner.dataset.educaField = field.name;
+                owner.setAttribute('contenteditable', 'true');
+                owner.setAttribute('spellcheck', 'false');
+                owner.title = head.dataset.educaCanvasHint;
+                owner.addEventListener('input', () => {
+                    field.value = owner.textContent.replace(/\s+/g, ' ').trim();
+                    shown[field.name] = field.value;
+                });
+                owner.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                        owner.blur();
+                    }
+                });
+                // The server draws the block anew only when the typing on the canvas is over: the cursor stays.
+                owner.addEventListener('focus', () => {
+                    canvas = true;
+                });
+                owner.addEventListener('blur', () => {
+                    canvas = false;
+                    check();
+                });
+                owner.addEventListener('paste', (event) => {
+                    event.preventDefault();
+                    doc.execCommand('insertText', false, (event.clipboardData || window.clipboardData).getData('text/plain'));
+                });
+            }
+        };
+        let canvas = false;
+        frame.addEventListener('load', () => {
+            try {
+                editable();
+            } catch (error) {
+                return;
+            }
+        });
         frame.addEventListener('load', () => {
             try {
                 frame.contentDocument.addEventListener('click', pick);
@@ -362,13 +461,79 @@
         const files = () => Array.from(form.querySelectorAll('.filemanager .fp-filename'), (file) => file.textContent);
         // The frame already shows the stored block: what the form holds now is not sent, only what changes after it.
         let last = JSON.stringify([read(), files()]);
-        const check = () => {
+        // Undo and redo: the fields as they stood before each change. Text editors and pictures are not part of it.
+        const plain = () => Array.from(form.elements).filter((field) => (field.name || '').startsWith('config_')
+            && !['hidden', 'file', 'submit', 'button'].includes(field.type) && !field.closest('[data-fieldtype="editor"]'));
+        const snapshot = () => plain().map((field) => [field, field.type === 'checkbox' ? field.checked : field.value]);
+        const undone = [];
+        const redone = [];
+        let restoring = false;
+        let before = snapshot();
+        const steps = {};
+        pane.querySelectorAll('[data-educa-liveedit-step]').forEach((button) => {
+            steps[button.dataset.educaLiveeditStep] = button;
+        });
+        const differs = (a, b) => a.some(([, value], index) => !b[index] || b[index][1] !== value);
+        const step = (from, to) => {
+            const state = from.pop();
+            if (!state) {
+                return;
+            }
+            to.push(snapshot());
+            restoring = true;
+            state.forEach(([field, value]) => {
+                if (field.type === 'checkbox') {
+                    field.checked = value;
+                } else {
+                    field.value = value;
+                }
+                field.dispatchEvent(new Event('change', {bubbles: true}));
+            });
+            restoring = false;
+            before = snapshot();
+            steps.undo.disabled = !undone.length;
+            steps.redo.disabled = !redone.length;
+            check(true);
+        };
+        steps.undo.addEventListener('click', () => step(undone, redone));
+        steps.redo.addEventListener('click', () => step(redone, undone));
+        document.addEventListener('keydown', (event) => {
+            if (!(event.ctrlKey || event.metaKey) || event.altKey) {
+                return;
+            }
+            const key = event.key.toLowerCase();
+            const typing = event.target.matches && event.target.matches('input, textarea, select, [contenteditable]');
+            if (key === 's') {
+                event.preventDefault();
+                form.querySelector('[name="submitbutton"]').click();
+            } else if (key === 'z' && !typing) {
+                event.preventDefault();
+                step(event.shiftKey ? redone : undone, event.shiftKey ? undone : redone);
+            } else if (key === 'y' && !typing) {
+                event.preventDefault();
+                step(redone, undone);
+            }
+        });
+        const check = (restored) => {
+            if (canvas) {
+                return;
+            }
             const values = read();
             const now = JSON.stringify([values, files()]);
             if (now === last) {
                 return;
             }
             last = now;
+            if (restored !== true) {
+                const state = snapshot();
+                if (differs(before, state)) {
+                    undone.push(before);
+                    redone.length = 0;
+                    steps.undo.disabled = false;
+                    steps.redo.disabled = true;
+                }
+                before = state;
+            }
             sender.textContent = '';
             values.forEach(([name, value]) => {
                 const input = document.createElement('input');
@@ -391,6 +556,13 @@
         // What the preview shows of every field: first what is stored, then what was sent last.
         let shown = Object.fromEntries(read());
         let sent = shown;
+        if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+            try {
+                editable();
+            } catch (error) {
+                canvas = false;
+            }
+        }
         frame.addEventListener('load', () => {
             state.textContent = '';
             shown = sent;
@@ -403,6 +575,21 @@
         // Typing shows at once: a text of the block that reads as the field did is rewritten in the preview with every
         // key, before the server has drawn the block anew.
         const mirror = (field) => {
+            // A colour of the block is a variable on the block: it is set in the preview as it is chosen.
+            if (field.matches('input[data-educa-colour]')) {
+                const colour = field.value.trim();
+                if (/^(#[0-9a-f]{3}|#[0-9a-f]{6}|rgb\([\d\s,]+\))$/i.test(colour)) {
+                    const name = '--educa-' + field.name.replace(/^config_/, '').replace(/_/g, '-');
+                    try {
+                        frame.contentDocument.querySelectorAll('[data-block] .content > *').forEach((element) => {
+                            element.style.setProperty(name, colour);
+                        });
+                    } catch (error) {
+                        return;
+                    }
+                }
+                return;
+            }
             const old = String(shown[field.name] || '').trim();
             if (!old || !field.value.trim() || !field.matches('input[type="text"], textarea')) {
                 return;
@@ -434,10 +621,14 @@
             typing = window.setTimeout(() => {
                 typing = 0;
                 check();
-            }, 400);
+            }, 250);
         };
         form.addEventListener('input', soon);
-        form.addEventListener('change', soon);
+        form.addEventListener('change', (event) => {
+            if (!restoring) {
+                soon(event);
+            }
+        });
         window.setTimeout(() => {
             check();
             window.setInterval(() => {

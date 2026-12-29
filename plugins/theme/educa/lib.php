@@ -1846,6 +1846,16 @@ function theme_educa_liveedit_html($page): string {
     $bar .= html_writer::span(format_string(get_string('pluginname', 'block_' . $name)), 'educa-liveedit__block');
     $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
     $bar .= html_writer::div($widths, 'educa-liveedit__widths', ['role' => 'group', 'aria-label' => $s('liveedit_width')]);
+    $steps = '';
+    foreach (['undo', 'redo'] as $step) {
+        $steps .= html_writer::tag('button', $s('liveedit_' . $step), [
+            'type' => 'button',
+            'class' => 'btn btn-sm btn-outline-secondary',
+            'data-educa-liveedit-step' => $step,
+            'disabled' => 'disabled',
+        ]);
+    }
+    $bar .= html_writer::div($steps, 'educa-liveedit__steps');
     $bar .= html_writer::tag('button', $s('liveedit_panel_hide'), [
         'type' => 'button',
         'class' => 'btn btn-sm btn-outline-secondary',
@@ -1868,6 +1878,14 @@ function theme_educa_liveedit_html($page): string {
         ]);
     }
     $tabs = html_writer::div($tabs, 'educa-liveedit__tabs', ['role' => 'group', 'aria-label' => $s('liveedit_tabs')]);
+    $search = html_writer::empty_tag('input', [
+        'type' => 'search',
+        'class' => 'form-control educa-liveedit__search',
+        'placeholder' => $s('liveedit_search'),
+        'aria-label' => $s('liveedit_search'),
+        'autocomplete' => 'off',
+    ]);
+    $tabs = html_writer::div($search . $tabs, 'educa-liveedit__head', ['data-educa-canvas-hint' => $s('liveedit_canvas')]);
     $url = (new moodle_url('/local/educacore/preview.php', ['id' => $id]))->out(false);
     $frame = html_writer::tag('iframe', '', ['name' => 'educa-liveedit-frame', 'title' => $s('liveedit_frame'), 'src' => $url]);
     $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage') . $tabs;

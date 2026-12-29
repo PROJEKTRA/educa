@@ -123,6 +123,12 @@ Feature: Educa block regions
     And "Save changes" "button" should not be visible
     And I click on "Show the settings" "button"
     And I click on "Content" "button" in the ".educa-liveedit__tabs" "css_element"
+    And "Undo" "button" should exist in the ".educa-liveedit__bar" "css_element"
+    And I set the field "Search the settings" to "margin"
+    And I should see "Bottom margin"
+    And I should not see "Image description"
+    And I set the field "Search the settings" to ""
+    And I should see "Image description"
     And I press "Cancel"
     And I should not see "Typed in the live editor"
 
