@@ -1165,6 +1165,7 @@ final class theme_test extends \advanced_testcase {
     public function test_stock_photo_on_the_blog_pages(): void {
         global $CFG, $DB, $PAGE;
 
+        require_once($CFG->dirroot . '/blog/lib.php');
         require_once($CFG->dirroot . '/blog/locallib.php');
         $this->resetAfterTest();
         $this->setAdminUser();
