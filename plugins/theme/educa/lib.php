@@ -1236,7 +1236,7 @@ function theme_educa_setting_tabs(): array {
     return [
         'general' => array_merge(
             ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop', 'pagetransitions',
-                'prefetch', 'pagemeta'],
+                'prefetch', 'pagemeta', 'sidecolumn'],
             // From Moodle 5.3 on the colour modes are a setting of Boost.
             theme_educa_core_has_colour_modes() ? [] : ['darkmode'],
             theme_educa_effects(),
