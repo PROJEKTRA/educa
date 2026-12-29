@@ -451,11 +451,34 @@ abstract class items_block extends base {
             case 'image':
                 $file = $this->pictures[$name][$itemid][0] ?? null;
                 if (!$file) {
-                    return '';
+                    return $this->stock_for_field($name, $itemid);
                 }
                 return $this->picture_url($file, $name, $itemid);
         }
         return '';
+    }
+
+    /**
+     * A stock photo for a picture field that was left empty, where the site asks for stock photos. Only the blocks
+     * whose picture is their content get one: a logo, a portrait or a block that changes its layout without a picture
+     * stays as it is.
+     *
+     * @param string $name Name of the field.
+     * @param int $itemid Number of the item, 0 for a field of the block.
+     * @return string Address of the photo, or empty.
+     */
+    private function stock_for_field(string $name, int $itemid): string {
+        $blocks = [
+            'hero_1', 'hero_2', 'hero_5', 'hero_6', 'hero_7', 'hero_wave', 'shape_cards', 'slider_1', 'slider_2', 'slider_3',
+            'slider_5', 'slider_1_v', 'slider_6', 'slider_7', 'slider_8', 'parallax', 'parallax_white', 'parallax_features',
+            'parallax_counters', 'parallax_subscribe', 'parallax_subscribe_2', 'mosaic', 'featured_event', 'event_list',
+            'event_list_2', 'featured_posts', 'steps', 'timeline',
+        ];
+        $block = preg_replace('/^(block_)?educa_/', '', $this->name());
+        if (!in_array($name, ['image', 'file_slide'], true) || !in_array($block, $blocks, true) || !self::stock_enabled()) {
+            return '';
+        }
+        return self::stock_picture((int) ($this->instance->id ?? 0) + $itemid, 9);
     }
 
     /**

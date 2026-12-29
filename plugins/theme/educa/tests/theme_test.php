@@ -1159,6 +1159,47 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * An entry without a picture gets a stock photo on Moodle's own blog pages, in the place of the pictures of an
+     * entry, only where the setting asks for stock photos.
+     */
+    public function test_stock_photo_on_the_blog_pages(): void {
+        global $CFG, $DB, $PAGE;
+
+        require_once($CFG->dirroot . '/blog/locallib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        set_config('enableblogs', 1);
+        $id = $DB->insert_record('post', (object) [
+            'module' => 'blog', 'userid' => get_admin()->id, 'subject' => 'Bare entry', 'summary' => '<p>Text</p>',
+            'summaryformat' => FORMAT_HTML, 'content' => '', 'publishstate' => 'site', 'created' => time(),
+            'lastmodified' => time(),
+        ]);
+        $render = function () use ($id): string {
+            global $PAGE;
+            theme_reset_all_caches();
+            $PAGE = new \moodle_page();
+            $PAGE->set_url('/blog/index.php');
+            $PAGE->set_context(\context_system::instance());
+            $PAGE->force_theme('educa');
+            $renderer = $PAGE->get_renderer('blog');
+            $this->assertInstanceOf(\theme_educa\output\core_blog_renderer::class, $renderer);
+            $entry = new \blog_entry($id);
+            $entry->prepare_render();
+            return $renderer->render($entry);
+        };
+        $html = $render();
+        $this->assertStringContainsString('Bare entry', $html);
+        $this->assertStringNotContainsString('attachedimages', $html);
+
+        set_config('stockphotos', 1, 'theme_educa');
+        $html = $render();
+        $this->assertSame(1, substr_count($html, 'class="attachedimages"><img src="'));
+        $this->assertSame(1, substr_count($html, '/local/educacore/demo/'));
+        $this->assertGreaterThan(strpos($html, 'class="audience"'), strpos($html, 'class="attachedimages"'));
+    }
+
+    /**
      * The list of all courses shows its categories as cards with their pictures only where the setting asks for it.
      */
     public function test_categories_as_cards(): void {

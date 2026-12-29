@@ -85,6 +85,20 @@ final class cards_test extends \advanced_testcase {
     }
 
     /**
+     * A block whose picture is its content shows a stock photo when the picture is left empty and the site asks for
+     * stock photos. A block that changes its layout without a picture stays without one.
+     */
+    public function test_stock_photo_for_an_empty_picture_of_a_block(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $hero = ['title' => 'Welcome'];
+        $this->assertStringNotContainsString('/local/educacore/demo/', $this->render('educa_hero_1', $hero));
+        set_config('stockphotos', 1, 'theme_educa');
+        $this->assertSame(1, substr_count($this->render('educa_hero_1', $hero), '/local/educacore/demo/'));
+        $this->assertStringNotContainsString('/local/educacore/demo/', $this->render('educa_hero_4', $hero));
+    }
+
+    /**
      * Every stock photo that can be chosen is a file of the plugin and is named with its source.
      */
     public function test_stock_photos_exist(): void {
