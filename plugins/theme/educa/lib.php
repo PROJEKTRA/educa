@@ -675,6 +675,7 @@ function theme_educa_header_scss(string $colour): string {
         &.active, &[aria-current] { border-bottom-color: {$text}; }
         &.active:not(:hover), &[aria-current]:not(:hover) { text-decoration: none; }
     }
+    .primary-navigation .mds-nav-pill__indicator { background-color: {$text}; }
     .navbar-toggler-icon { background-image: url("{$icon}"); }
     .educa-contacts__button { border-color: {$text}; }
     .dropdown-menu, .popover-region-container { color: var(--bs-body-color, #{\$body-color}); }

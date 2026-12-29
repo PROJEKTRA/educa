@@ -222,6 +222,7 @@ Nema poznatih otvorenih nalaza srednje ili više ozbiljnosti; jedan niski je otv
   - Opis blokova: na naslovnoj s privremenim blokovima blok čestih pitanja dao je `FAQPage` s tri pitanja i odgovora, a oba bloka liste događaja po pet događaja s početkom. Pri pregledu je nađeno da podebljane riječi odgovora izlaze velikim slovima ("ANSWER"); popravljeno prije slanja i u opisu kursa i objave, jedinični test bloka to provjerava. Nije provjereno alatima pretraživača.
   - Kartice u uskoj regiji: blokovi suženi na 300 px skriptom (ne prava bočna kolona). Kartica kategorije 26 na 16 px ruba i 208 na 144 px visine, ime korisnika 18 na 16 px, razmak korisnika 28 na 16 px, red događaja 22 na 14 px; bez vodoravnog pomicanja. Kategorije i događaji pogledani okom, korisnici samo izmjereni.
   - AI u uređivaču (prijavljen privremeni nalog, poslije uklonjen): dugme "AI generate text" je u skrivenom dijelu trake; prozor pravila korištenja u tamnom načinu ima tamnu podlogu i čitljiv tekst.
+- Moodle 5.3 (CI, 29. 12. 2026.): glavni meni i meni kursa tamo crta Moodleov novi sistem dizajna. Otvorenu stranicu u glavnom meniju označava tačka u stavci, a ne crta; u zaglavlju s izabranom bojom tačka sada nosi boju teksta zaglavlja. Popravka menija kursa (stavke u drugom redu) važi za Moodle 4.5 do 5.2; na 5.3 meni sam ponovo raspoređuje stavke i tamo prekrivanje nije ni viđeno ni isključeno okom, provjerava ga samo Behat korak.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.
 

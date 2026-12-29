@@ -269,9 +269,12 @@ return (function() {
     }
     var plain = window.getComputedStyle(other);
     var names = ['borderBottomColor', 'backgroundColor', 'fontWeight', 'boxShadow'];
+    // Moodle 5.3 marks the open page with a dot inside its entry; it counts when it can be told from the bar.
+    var dot = open.querySelector('.mds-nav-pill__indicator');
+    var bar = window.getComputedStyle(document.querySelector('.navbar.fixed-top')).backgroundColor;
     var marked = names.some(function(name) {
         return style[name] !== plain[name];
-    });
+    }) || (dot && dot.getClientRects().length > 0 && window.getComputedStyle(dot).backgroundColor !== bar);
     return marked ? '' : 'The entry of the open page looks like the other entries: ' + names.map(function(name) {
         return name + ' ' + style[name];
     }).join(', ') + '.';
@@ -341,11 +344,9 @@ JS;
         $script = <<<'JS'
 return (function() {
     var nav = document.querySelector('.secondary-navigation');
-    var menu = nav && nav.querySelector('.moremenu');
-    if (!menu) {
-        return 'The page has no menu of a course or an activity.';
-    }
-    nav.style.width = '260px';
+    // Moodle 5.3 draws the menu itself and sorts its entries again whenever its width changes.
+    var old = nav && nav.querySelector('.moremenu');
+    var menu = old || (nav && nav.querySelector('.navigation'));
     var bottom = menu.getBoundingClientRect().bottom;
     var lowest = 0;
     var rows = {};
@@ -357,12 +358,20 @@ return (function() {
         }
     });
     nav.style.width = '';
-    if (Object.keys(rows).length < 2) {
+    if (old && Object.keys(rows).length < 2) {
         return 'The entries did not break into a second line, the step proves nothing.';
     }
     return lowest > bottom + 1 ? 'The entries reach ' + Math.round(lowest - bottom) + ' pixels below their menu.' : '';
 })();
 JS;
+        $narrow = "return (function() { var nav = document.querySelector('.secondary-navigation .navigation');"
+            . " if (!nav) { return false; } nav.closest('.secondary-navigation').style.width = '260px'; return true; })();";
+        if (!$this->getSession()->evaluateScript($narrow)) {
+            $missing = 'The page has no menu of a course or an activity.';
+            throw new \Behat\Mink\Exception\ExpectationException($missing, $this->getSession());
+        }
+        // Time for a menu that sorts its entries by itself.
+        $this->getSession()->wait(1000);
         $problem = $this->getSession()->evaluateScript($script);
         if ($problem) {
             throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
