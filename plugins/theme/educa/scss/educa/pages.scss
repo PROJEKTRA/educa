@@ -486,6 +486,13 @@ body#page-course-search {
     }
 }
 
+// As an open column the blocks stand at the edge of the window, so that the content ends before them.
+@media (min-width: 1200px) {
+    body.educa-sidecolumn .drawer.drawer-right.show {
+        right: 0;
+    }
+}
+
 // Blog. Every entry becomes one card: the boxes Moodle nests inside it are dissolved.
 .path-blog .blog_entry {
     display: flex;

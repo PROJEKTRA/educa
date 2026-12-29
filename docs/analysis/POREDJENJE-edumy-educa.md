@@ -91,7 +91,7 @@ U 29 tipova Educa prikazuje manje slika nego original (svjedočanstva, heroji, k
 
 - Blok bez sačuvanih postavki: original prikazuje ugrađeni primjer sadržaja (49 od 181 bloka u demou tako radi), Educa prikazuje prazan okvir.
 - Blokovi kategorija bez odabranih kategorija: original prikazuje sve, Educa nijednu.
-- Bočni blokovi (kurs, kategorija, blog, događaj): original ih prikazuje u vidljivoj koloni, Educa u zatvorenoj ladici, pa ih gost ne vidi dok je ne otvori (10 blokova na 5 stranica). To je standardno ponašanje teme Boost.
+- Bočni blokovi (kurs, kategorija, blog, događaj): original ih prikazuje u vidljivoj koloni, Educa u zatvorenoj ladici, pa ih gost ne vidi dok je ne otvori (10 blokova na 5 stranica). To je standardno ponašanje teme Boost. Od 29. 12. 2026. postavka teme `sidecolumn` na ekranima od 1200 px prikazuje te blokove kao otvorenu kolonu na javnim stranicama.
 - Karuseli originala (kursevi, instruktori, svjedočanstva, slajderi sa strelicama) u Educi su mreže kartica ili vodoravna traka.
 - Educa nema ocjene zvjezdicama na karticama kurseva ni broj polaznika.
 - Zaglavlje s menijem i podnožje: original ih ima odmah, Educa tek nakon podešavanja teme (ovdje nije podešeno).

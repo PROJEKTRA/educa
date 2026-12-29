@@ -1126,6 +1126,43 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The blocks at the side stand open as a column only with the setting and only on the pages that visitors read
+     * before they learn; inside a course they stay in their drawer.
+     */
+    public function test_side_column(): void {
+        $this->resetAfterTest();
+        set_config('theme', 'educa');
+        $course = $this->getDataGenerator()->create_course();
+        $page = function (string $type, string $url) use ($course): \moodle_page {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url($url);
+            $page->set_context(\context_course::instance($course->id));
+            $page->set_pagetype($type);
+            $page->force_theme('educa');
+            return $page;
+        };
+        $this->assertFalse(theme_educa_has_side_column($page('course-index', '/course/index.php')));
+        $this->assertSame('', theme_educa_side_column_html($page('course-index', '/course/index.php')));
+
+        set_config('sidecolumn', 1, 'theme_educa');
+        $open = ['course-index', 'course-index-category', 'course-search', 'course-info', 'enrol-index', 'blog-index',
+            'calendar-view'];
+        foreach ($open as $type) {
+            $this->assertTrue(theme_educa_has_side_column($page($type, '/course/index.php')), $type);
+        }
+        foreach (['course-view-topics', 'mod-quiz-view', 'site-index', 'my-index', 'admin-index'] as $type) {
+            $this->assertFalse(theme_educa_has_side_column($page($type, '/course/view.php')), $type);
+            $this->assertSame('', theme_educa_side_column_html($page($type, '/course/view.php')));
+        }
+        $this->assertContains('educa-sidecolumn', theme_educa_page_classes($page('blog-index', '/blog/index.php')));
+        $this->assertNotContains('educa-sidecolumn', theme_educa_page_classes($page('my-index', '/my/index.php')));
+        $html = theme_educa_side_column_html($page('course-index', '/course/index.php'));
+        $this->assertStringContainsString('(min-width: 1200px)', $html);
+        $this->assertStringContainsString('theme_boost-drawers-blocks', $html);
+    }
+
+    /**
      * A page describes itself for link previews and as structured data only where the setting asks for it, a hidden
      * course is not described, and no text of the site can end the script.
      */

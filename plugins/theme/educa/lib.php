@@ -866,6 +866,45 @@ function theme_educa_page_meta_html($page): string {
 }
 
 /**
+ * Whether the blocks at the side stand open as a column on this page: with the setting, on the pages that visitors
+ * read before they learn (list of courses, category, search, information about a course, blog, calendar). Inside a
+ * course the content keeps the full width and the blocks stay in their drawer.
+ *
+ * @param moodle_page $page The page.
+ * @return bool
+ */
+function theme_educa_has_side_column($page): bool {
+    if (empty($page->theme->settings->sidecolumn)) {
+        return false;
+    }
+    $type = (string) $page->pagetype;
+    $types = ['course-index', 'course-index-category', 'course-search', 'course-info', 'enrol-index', 'calendar-view'];
+    return in_array($type, $types, true) || strpos($type, 'blog-') === 0;
+}
+
+/**
+ * Opens the drawer of the blocks as a column before the page is drawn, on a screen that is wide enough for both.
+ * It is opened the way Moodle opens it for a user who has left it open, so its button, the keyboard and screen
+ * readers work as always; nothing is stored for the user. On narrower screens it stays a drawer.
+ *
+ * @param moodle_page $page The page.
+ * @return string A script; empty where the blocks stay in their drawer.
+ */
+function theme_educa_side_column_html($page): string {
+    if (!theme_educa_has_side_column($page)) {
+        return '';
+    }
+    return html_writer::script("(function() {
+        var drawer = document.getElementById('theme_boost-drawers-blocks'), page = document.getElementById('page');
+        if (drawer && page && window.matchMedia('(min-width: 1200px)').matches) {
+            drawer.dataset.forceopen = '1';
+            drawer.classList.add('show');
+            page.classList.add('show-drawer-right');
+        }
+    })();");
+}
+
+/**
  * Lets the browser fetch a page of the site as soon as the visitor aims at its link, where the setting asks for it.
  * Links that change something (log out, delete, anything with a session key) and the administration are left out.
  * Browsers that do not know the rules ignore them.
@@ -960,6 +999,9 @@ function theme_educa_page_classes($page, bool $hero = false): array {
     }
     if ($page->pagelayout === 'course' && $page->course->id != SITEID) {
         $classes[] = 'educa-coursepage-' . theme_educa_style_number($theme, 'coursestyle', 3);
+    }
+    if (theme_educa_has_side_column($page)) {
+        $classes[] = 'educa-sidecolumn';
     }
     return $classes;
 }

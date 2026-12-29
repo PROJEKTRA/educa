@@ -96,6 +96,27 @@ Feature: The pages of Moodle in the look of Educa
     And I save an Educa screenshot "page_workactivity" of "1400" by "1800" pixels
     And the Educa theme page has no layout or accessibility defects
 
+  Scenario: The blocks at the side stand open as a column on the public pages of a wide screen
+    Given the following config values are set as admin:
+      | sidecolumn | 1 | theme_educa |
+    And the following "blocks" exist:
+      | blockname      | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion |
+      | calendar_month | System       |           | course-index-*  | 1                 | side-pre      |
+      | calendar_month | Course       | WEB       | course-view-*   | 0                 | side-pre      |
+    And I log in as "admin"
+    And I keep block drawer closed
+    And I change window size to "1366x900"
+    When I am on course index
+    Then ".drawer.drawer-right.show" "css_element" should exist
+    And "#page.show-drawer-right" "css_element" should exist
+    And the Educa theme page has no layout or accessibility defects
+    When I am on "Web design basics" course homepage
+    Then ".drawer.drawer-right" "css_element" should exist
+    And ".drawer.drawer-right.show" "css_element" should not exist
+    When I change window size to "1000x900"
+    And I am on course index
+    Then ".drawer.drawer-right.show" "css_element" should not exist
+
   Scenario: The navigation of a quiz stands in the drawer of the blocks
     Given the following "activities" exist:
       | activity | name             | course | idnumber | section |
