@@ -506,11 +506,18 @@ Fotografije iz paketa su s uključenom postavkom lokalno provjerene u Chromeu (1
 
 ### Imena postavki koja još treba pogledati
 
-Ova imena postoje u formama originala, a u Educi polje tog imena ne postoji. Nije provjereno šta svako od njih mijenja na stranici, ni da li Educa isto već radi drugačije:
+Ova imena postoje u formama originala, a u Educi polje tog imena nije postojalo. Pregledana su 29. 12. 2026. u kodu originala (šta forma nudi i šta blok s vrijednošću radi):
 
-- `map_style` u `contact_form` (pet izgleda Google karte).
-- `child_categories` u `cf_paid` i `cf_rating`; `overrides` u `course_intro` i `course_instructor`; `rating` i `reviews` u `course_instructor`.
-- `profile_views` i boja tačkica karusela u `users_slider_round`; `box_shadow` u `subscribe`; `arrow_style` u `slider_1` do `slider_3`.
+| Ime | Šta radi u originalu | Educa |
+|---|---|---|
+| `profile_views` u `users_slider_round` | Ispod imena korisnika ispisuje broj pregleda profila | Nedostajalo je, urađeno: polje "Prikaži broj pregleda profila" (isključeno dok se ne izabere). Broj je onaj koji tema već broji uz postavku pregleda profila. Pet zvjezdica koje original uvijek crta uz svakog korisnika, bez ikakve ocjene iza njih, nisu preuzete |
+| Boja tačkica u `users_slider_round` | Polje je u formi isključeno (zakomentarisano) | Nije razlika |
+| `child_categories` u `cf_paid` i `cf_rating` | Polje je u formi, ali ga ta dva bloka ne čitaju; čita ga samo `course_list` | Nije razlika |
+| `overrides` u `course_intro` i `course_instructor` | Naslov grupe polja u formi, nije postavka | Nije razlika |
+| `rating` i `reviews` u `course_instructor` | Polja i ispis su isključeni (zakomentarisani) | Nije razlika |
+| `map_style` u `contact_form` | Bira vrstu Google karte (zadana, putna, satelitska, hibridna, teren) | Namjerna razlika: Educa ne učitava Google kartu ni ključ, nego OpenStreetMap, i to tek kad posjetilac klikne. Satelitske i hibridne karte bez vanjskog servisa s ključem nema |
+| `box_shadow` u `subscribe` | Uključuje ili isključuje sjenu polja i dugmeta forme | Namjerna razlika: polja Educine forme nemaju sjenu, nego vidljiv rub (to provjerava postojeći scenarij), pa nema šta da se isključi |
+| `arrow_style` u `slider_1` do `slider_7` | Strelice s dva reda teksta, s jednim redom, ili bez strelica | Educa ima strelice s jednim tekstom (`prev`, `next`). "Bez strelica" namjerno nije izgrađeno: uz strelice stoji dugme za pauzu, koje slajder koji se sam pomjera mora imati zbog pristupačnosti |
 
 Pregledano 28. 12. 2026. u kodu originala, postavka `style`:
 

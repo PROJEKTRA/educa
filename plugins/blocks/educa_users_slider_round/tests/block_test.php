@@ -68,6 +68,26 @@ final class block_test extends \advanced_testcase {
     }
 
     /**
+     * The number of views of a profile is shown only where the block asks for it.
+     */
+    public function test_profile_views(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $generator = $this->getDataGenerator();
+        $seen = $generator->create_user();
+        $unseen = $generator->create_user();
+        set_user_preference('theme_educa_profileviews', 7, $seen->id);
+
+        $html = $this->render_block(['users' => [$seen->id, $unseen->id]]);
+        $this->assertStringNotContainsString('educa-users__views', $html);
+
+        $html = $this->render_block(['users' => [$seen->id, $unseen->id], 'profile_views' => '1']);
+        $this->assertSame(2, substr_count($html, 'educa-users__views'));
+        $this->assertStringContainsString('>7 profile views<', $html);
+        $this->assertStringContainsString('>0 profile views<', $html);
+    }
+
+    /**
      * Without chosen users nothing is shown.
      */
     public function test_empty_configuration_shows_nothing(): void {

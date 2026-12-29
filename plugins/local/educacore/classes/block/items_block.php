@@ -1015,6 +1015,7 @@ abstract class items_block extends base {
             $user = $users[$id];
             \context_helper::preload_from_record($user);
             $card = [
+                'id' => (int) $user->id,
                 'name' => fullname($user),
                 'picture' => (new \user_picture($user))->get_url($this->page)->out(false),
             ];

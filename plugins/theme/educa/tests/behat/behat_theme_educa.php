@@ -295,6 +295,43 @@ JS;
     }
 
     /**
+     * Fails when the course cards do not tighten once their block stands in a narrow region, or when a title of a
+     * block does not ask for lines of even length.
+     *
+     * @Then /^the Educa course cards follow the width of their region$/
+     */
+    public function the_educa_course_cards_follow_the_width_of_their_region(): void {
+        $script = <<<'JS'
+return (function() {
+    var block = document.querySelector('.educa-courses');
+    var body = block && block.querySelector('.educa-course__body');
+    if (!body) {
+        return 'No Educa course card is on the page.';
+    }
+    if (!window.CSS || !CSS.supports('container-type', 'inline-size')) {
+        return 'This browser knows no container queries, the step proves nothing.';
+    }
+    var wide = window.getComputedStyle(body).paddingLeft;
+    block.style.width = '280px';
+    var narrow = window.getComputedStyle(body).paddingLeft;
+    block.style.width = '';
+    if (parseFloat(narrow) >= parseFloat(wide)) {
+        return 'The card keeps a padding of ' + narrow + ' in a region of 280 pixels (' + wide + ' in the wide one).';
+    }
+    var title = document.querySelector('.educa-section__title');
+    if (title && CSS.supports('text-wrap', 'balance') && window.getComputedStyle(title).textWrap.indexOf('balance') < 0) {
+        return 'The title of the block does not balance its lines: ' + window.getComputedStyle(title).textWrap + '.';
+    }
+    return '';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
      * Opens the menu "More" of the main menu and fails when its entries stand apart or leave the menu half empty.
      *
      * @Then /^the entries of the Educa menu "More" stand one below the other without gaps$/

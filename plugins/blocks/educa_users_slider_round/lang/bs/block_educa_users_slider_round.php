@@ -32,4 +32,6 @@ $string['educa_users_slider_round:addinstance'] = 'Dodaj novi Educa blok: Okrugl
 $string['educa_users_slider_round:myaddinstance'] = 'Dodaj novi Educa blok: Okrugli klizač korisnika na Nadzornu ploču';
 $string['pluginname'] = '[Educa] Okrugli klizač korisnika';
 $string['privacy:metadata'] = 'Educa blok „Okrugli klizač korisnika“ ne pohranjuje lične podatke.';
+$string['profile_views'] = 'Prikaži broj pregleda profila';
 $string['users'] = 'Korisnici';
+$string['viewcount'] = 'Pregleda profila: {$a}';

@@ -86,6 +86,7 @@ Feature: Educa block regions
     And I log in as "admin"
     When I am on site homepage
     Then the Educa course sliders share one margin, and the ground is "rgb(255, 224, 138)"
+    And the Educa course cards follow the width of their region
 
   @javascript
   Scenario: A block in the full width region can be configured

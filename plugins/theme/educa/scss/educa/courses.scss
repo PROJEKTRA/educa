@@ -748,3 +748,46 @@ a:hover > .educa-featured-video__play {
         margin-top: 0;
     }
 }
+
+// The course and blog blocks measure the region they stand in, not the window: in a narrow one, such as a side
+// column, their cards tighten up. Browsers without container queries keep the cards as they are.
+.educa-courses,
+.educa-blog {
+    container: educa-region / inline-size;
+}
+
+@container educa-region (max-width: 21rem) {
+    .educa-courses .educa-grid,
+    .educa-blog .educa-blog__posts {
+        gap: 1rem;
+    }
+
+    .educa-course__body {
+        padding: 1rem;
+
+        h3 {
+            font-size: 1.0625rem;
+        }
+    }
+
+    .educa-course__accent {
+        top: 0.5rem;
+        left: 0.5rem;
+        padding: 0.1875rem 0.625rem;
+        font-size: 0.75rem;
+    }
+
+    .educa-course__facts {
+        gap: 0.25rem 0.75rem;
+        font-size: 0.8125rem;
+    }
+
+    // The rules of the blog cards come later in the stylesheet, so these name the block as well.
+    .educa-blog .educa-blog__post {
+        padding: 1.125rem;
+
+        h3 {
+            font-size: 1.125rem;
+        }
+    }
+}

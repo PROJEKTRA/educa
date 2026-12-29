@@ -613,6 +613,27 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The change from page to page reaches the stylesheet only when chosen, and only for visitors who allow motion.
+     */
+    public function test_page_transitions(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        theme_reset_all_caches();
+        $this->assertStringNotContainsString('view-transition', theme_educa_get_setting_scss(\theme_config::load('educa')));
+
+        set_config('pagetransitions', 1, 'theme_educa');
+        theme_reset_all_caches();
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringContainsString('@view-transition { navigation: auto; }', $scss);
+        $this->assertSame(1, substr_count($scss, '@media (prefers-reduced-motion: no-preference) {' . "\n    @view-transition"));
+        // The stylesheet of the theme still builds with the rule in it.
+        $css = (new \core_scss())->compile(theme_educa_transition_scss(\theme_config::load('educa')));
+        $this->assertStringContainsString('@view-transition', $css);
+        $this->assertStringContainsString('view-transition-name: educa-bar', $css);
+    }
+
+    /**
      * The arrangement of the login page is a class of the page, the course grid reaches the stylesheet only when chosen.
      */
     public function test_layout_settings(): void {

@@ -742,6 +742,28 @@ function theme_educa_login_scss($theme): string {
 }
 
 /**
+ * A short cross-fade from one page to the next, where the setting asks for it. The top bar stays in its place.
+ * Browsers that do not know the rule, and visitors who ask for less motion, change pages as before.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_transition_scss($theme): string {
+    if (empty($theme->settings->pagetransitions)) {
+        return '';
+    }
+    return <<<SCSS
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.22s; }
+    .navbar.fixed-top { view-transition-name: educa-bar; }
+}
+
+SCSS;
+}
+
+/**
  * Class of the page that carries the arrangement of the login form.
  *
  * @param theme_config $theme The theme.
@@ -1042,7 +1064,7 @@ function theme_educa_setting_tabs(): array {
     }
     return [
         'general' => array_merge(
-            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
+            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop', 'pagetransitions'],
             // From Moodle 5.3 on the colour modes are a setting of Boost.
             theme_educa_core_has_colour_modes() ? [] : ['darkmode'],
             theme_educa_effects(),
@@ -1225,6 +1247,7 @@ function theme_educa_get_setting_scss($theme): string {
     }
     $scss .= theme_educa_logo_scss($theme, $colour === '' ? $style['colour'] : $colour);
     $scss .= theme_educa_login_scss($theme);
+    $scss .= theme_educa_transition_scss($theme);
     for ($i = 1; $i <= 4; $i++) {
         $tile = trim((string) ($theme->settings->{'tilecolour' . $i} ?? ''));
         if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $tile)) {

@@ -32,4 +32,6 @@ $string['educa_users_slider_round:addinstance'] = 'Add a new Educa Users Slider 
 $string['educa_users_slider_round:myaddinstance'] = 'Add a new Educa Users Slider Round block to the Dashboard';
 $string['pluginname'] = '[Educa] Users Slider Round';
 $string['privacy:metadata'] = 'The Educa Users Slider Round block does not store any personal data.';
+$string['profile_views'] = 'Show the number of profile views';
 $string['users'] = 'Users';
+$string['viewcount'] = '{$a} profile views';

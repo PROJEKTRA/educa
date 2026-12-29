@@ -62,13 +62,13 @@ Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari.
    A. Završiti otvoreno
    1. Podvlačenje u glavnom meniju (stavka 1 gore). **Urađeno 29. 12. 2026.** Uzrok je bila sama tema: pravilo obojene gornje trake (`theme_educa_header_scss` u `lib.php`) i pravilo zaglavlja s tamnim redom (`frame.scss`) podvlačili su i stavku otvorene stranice, koja već ima crtu. Sada otvorena stranica ima samo crtu, a podvlačenje ostaje za prelazak mišem.
    2. Padajući meni "Više" (stavka 2 gore). **Urađeno 29. 12. 2026.** Uzrok: pravilo koje stavkama trake daje visinu trake (84 px) važilo je i za stavke u padajućem meniju. Sada imaju vlastitu visinu (32 px), bez praznine ispod zadnje. Kvačica otvorene stranice na Moodleu 5.2 ne pomjera tekst; na 4.5, gdje je to viđeno, nije pregledano.
-   3. Imena postavki originala koja još nisu pogledana (`map_style`, `child_categories`, `overrides`, `rating`, `reviews`, `profile_views`, boja tačkica, `box_shadow`, `arrow_style`): za svako utvrditi šta mijenja; gdje je razlika stvarna, izgraditi.
-   4. Fotografije iz paketa: pregledati tamni način, zdesna nalijevo, blokove na telefonu i ostala tri rasporeda stranice za prijavu.
+   3. Imena postavki originala koja još nisu bila pogledana. **Urađeno 29. 12. 2026.**: tabela u `docs/analysis/POREDJENJE-edumy-educa.md` ("Imena postavki koja još treba pogledati"). Jedna stvarna razlika je izgrađena (broj pregleda profila u `users_slider_round`); četiri imena u originalu ne rade ništa, tri su namjerne razlike.
+   4. Fotografije iz paketa: tamni način, zdesna nalijevo, blokovi na telefonu i ostala tri rasporeda stranice za prijavu. **Pregledano 29. 12. 2026.** lokalno, bez nalaza; šta je mjereno, a šta gledano okom, stoji u QA izvještaju.
 
    B. Dizajnerski jezik
-   5. Prelazi između stranica (View Transitions između dokumenata), isključeni uz "manje pokreta".
-   6. Kartice koje se prilagođavaju širini svoje regije (container queries), počevši od kartice kursa i blog kartice.
-   7. Tipografija: uravnoteženi prelomi naslova (`text-wrap`), tečne veličine naslova gdje još nisu.
+   5. Prelazi između stranica (View Transitions između dokumenata), isključeni uz "manje pokreta". **Urađeno 29. 12. 2026.**: postavka teme `pagetransitions` (isključena dok se ne izabere), gornja traka pri prelazu stoji.
+   6. Kartice koje se prilagođavaju širini svoje regije (container queries), počevši od kartice kursa i blog kartice. **Urađeno 29. 12. 2026.** za blokove kurseva i bloga: u regiji užoj od 21 rem kartice se zbijaju (razmaci, naslov, oznake). Ostale vrste kartica (događaji, korisnici, kategorije) još mjere prozor.
+   7. Tipografija: uravnoteženi prelomi naslova (`text-wrap`), tečne veličine naslova gdje još nisu. **Urađeno 29. 12. 2026.**: naslovi i podnaslovi se lome u redove ujednačene dužine, pasusi blokova ne završavaju jednom riječju, naslov bloka u običnoj regiji je na telefonu manji (1,5 do 1,75 rem).
    8. Načini jačeg kontrasta i nametnutih boja (`prefers-contrast`, `forced-colors`): tema ih sada ne obrađuje.
    9. Brzina: odgođeno crtanje blokova ispod prvog ekrana (`content-visibility`) i, kao izborna postavka, prethodno učitavanje stranice na koju korisnik cilja (speculation rules). Uz mjerenje prije i poslije.
 
