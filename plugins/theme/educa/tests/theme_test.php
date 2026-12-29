@@ -1144,6 +1144,7 @@ final class theme_test extends \advanced_testcase {
         $this->assertStringNotContainsString('/local/educacore/demo/', $html);
         $this->assertSame('', theme_educa_course_picture($coursepage($bare)));
         $this->assertSame('', theme_educa_stock_picture($coursepage($bare)->theme, 2));
+        $this->assertStringContainsString('[[pix:theme|login]]', theme_educa_login_scss($coursepage($bare)->theme));
 
         set_config('stockphotos', 1, 'theme_educa');
         $html = $catalogue();
@@ -1156,6 +1157,10 @@ final class theme_test extends \advanced_testcase {
         $page = $coursepage($bare);
         $this->assertStringContainsString('/local/educacore/demo/', theme_educa_stock_picture($page->theme, 2));
         $this->assertStringContainsString('--educa-band-picture: url("', theme_educa_get_setting_scss($page->theme));
+        // The login page shows a photo in place of the artwork of the theme.
+        $login = theme_educa_login_scss($page->theme);
+        $this->assertStringContainsString('/local/educacore/demo/', $login);
+        $this->assertStringNotContainsString('[[pix:theme|login]]', $login);
     }
 
     /**

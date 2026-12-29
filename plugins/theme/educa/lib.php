@@ -727,13 +727,15 @@ function theme_educa_contact_link(string $href, string $icon, string $text, stri
 }
 
 /**
- * The picture of the login page: the one of the settings, or the artwork of the theme.
+ * The picture of the login page: the one of the settings, a stock photo where the setting asks for one, or the
+ * artwork of the theme.
  *
  * @param theme_config $theme The theme.
  * @return string
  */
 function theme_educa_login_scss($theme): string {
     $image = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
+    $image = empty($image) ? theme_educa_stock_picture($theme, 10) : $image;
     $image = empty($image) ? '[[pix:theme|login]]' : $image;
     return ".pagelayout-login { --educa-login-picture: url(\"{$image}\"); }\n";
 }
