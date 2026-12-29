@@ -50,6 +50,12 @@
     height: var(--educa-row);
 }
 
+// The entries of the menu "More" are lines of a list, not columns of the bar: they keep their own height.
+.primary-navigation .navigation .dropdown-menu .nav-item,
+.primary-navigation .navigation.primarynav-navbar .dropdown-menu .nav-item {
+    height: auto;
+}
+
 .secondary-navigation .moremenu {
     &,
     .nav-link {
@@ -457,8 +463,17 @@
             &.active,
             &[aria-current] {
                 color: #fff;
+            }
+
+            // The line below the entry marks the open page; the underline is for the pointer alone.
+            &:hover {
                 text-decoration: underline;
                 text-underline-offset: 0.375rem;
+            }
+
+            &.active,
+            &[aria-current] {
+                border-bottom-color: #fff;
             }
 
             &:focus-visible {

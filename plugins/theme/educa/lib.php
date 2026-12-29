@@ -672,7 +672,8 @@ function theme_educa_header_scss(string $colour): string {
         background-color: transparent !important;
         &:hover { text-decoration: underline; }
         &:focus-visible { outline: 2px solid {$text}; outline-offset: -2px; box-shadow: none; }
-        &.active, &[aria-current] { border-bottom-color: {$text}; text-decoration: underline; }
+        &.active, &[aria-current] { border-bottom-color: {$text}; }
+        &.active:not(:hover), &[aria-current]:not(:hover) { text-decoration: none; }
     }
     .navbar-toggler-icon { background-image: url("{$icon}"); }
     .educa-contacts__button { border-color: {$text}; }

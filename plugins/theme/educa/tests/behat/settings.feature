@@ -99,6 +99,7 @@ Feature: Layout settings of Educa
     When I log in as "admin"
     Then the Educa top bar has the background "<background>"
     And the Educa main menu shows "Home"
+    And the open page has one mark in the Educa main menu
     And the Educa theme page has no layout or accessibility defects
 
     Examples:
@@ -182,6 +183,13 @@ Feature: Layout settings of Educa
     And I visit "/admin/settings.php?section=themesettingeduca"
     And I save an Educa screenshot "options_settings" of "1400" by "2600" pixels
 
+  Scenario: The menu "More" of the main menu is a tidy list
+    Given the Educa main menu has more entries than fit in the top bar
+    When I log in as "admin"
+    And I change window size to "1000x800"
+    And I visit "/course/index.php"
+    Then the entries of the Educa menu "More" stand one below the other without gaps
+
   Scenario Outline: The main menu stands in its line in headers with a row, a frame or a floating bar
     Given the following config values are set as admin:
       | headerstyle | <style> | theme_educa |
@@ -189,6 +197,7 @@ Feature: Layout settings of Educa
     When I log in as "admin"
     And I am on site homepage
     Then the Educa main menu shows "Home"
+    And the open page has one mark in the Educa main menu
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "header_<style>" of "1400" by "500" pixels
 

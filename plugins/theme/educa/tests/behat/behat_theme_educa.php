@@ -244,6 +244,93 @@ JS;
     }
 
     /**
+     * Fails when the entry of the open page in the main menu is underlined, or carries no mark of its own at all.
+     *
+     * @Then /^the open page has one mark in the Educa main menu$/
+     */
+    public function the_open_page_has_one_mark_in_the_educa_main_menu(): void {
+        $script = <<<'JS'
+return (function() {
+    var selector = '.primary-navigation .nav-link:not(.dropdown-item)';
+    var open = document.querySelector(selector + '.active, ' + selector + '[aria-current]');
+    if (!open) {
+        return 'No entry of the main menu is marked as the open page.';
+    }
+    var style = window.getComputedStyle(open);
+    if (style.textDecorationLine !== 'none') {
+        return 'The entry of the open page is underlined as well: ' + style.textDecorationLine + '.';
+    }
+    var other = Array.prototype.filter.call(document.querySelectorAll(selector), function(entry) {
+        return entry !== open && !entry.matches('.active, [aria-current]') && entry.getClientRects().length;
+    })[0];
+    if (!other) {
+        return '';
+    }
+    var plain = window.getComputedStyle(other);
+    var marked = ['borderBottomColor', 'backgroundColor', 'fontWeight'].some(function(name) {
+        return style[name] !== plain[name];
+    });
+    return marked ? '' : 'The entry of the open page looks like the other entries.';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
+     * Adds entries of the site to the main menu, so that a window of medium width moves some into the menu "More".
+     *
+     * @Given /^the Educa main menu has more entries than fit in the top bar$/
+     */
+    public function the_educa_main_menu_has_more_entries_than_fit(): void {
+        $entries = ['Teachers|/user/index.php?id=1', 'Events|/calendar/view.php', 'About us|/blog/index.php'];
+        $entries = array_merge($entries, ['Contact|/user/contactsitesupport.php', 'Help|/admin/index.php']);
+        set_config('custommenuitems', implode("\n", array_merge($entries, ['Programmes|/course/index.php'])));
+    }
+
+    /**
+     * Opens the menu "More" of the main menu and fails when its entries stand apart or leave the menu half empty.
+     *
+     * @Then /^the entries of the Educa menu "More" stand one below the other without gaps$/
+     */
+    public function the_entries_of_the_educa_menu_more_stand_without_gaps(): void {
+        $script = <<<'JS'
+return (function() {
+    var toggle = document.querySelector('.primary-navigation .dropdownmoremenu > .dropdown-toggle');
+    if (!toggle || !toggle.getClientRects().length) {
+        return 'The main menu has no menu "More" in a window of ' + window.innerWidth + ' pixels.';
+    }
+    var menu = toggle.parentNode.querySelector('.dropdown-menu');
+    if (!menu.classList.contains('show')) {
+        toggle.click();
+    }
+    var rows = Array.prototype.filter.call(menu.querySelectorAll('.dropdown-item'), function(entry) {
+        return entry.getClientRects().length;
+    }).map(function(entry) {
+        return entry.getBoundingClientRect();
+    });
+    if (rows.length < 2) {
+        return 'The menu "More" shows ' + rows.length + ' entries, two are needed to measure.';
+    }
+    for (var i = 1; i < rows.length; i++) {
+        var gap = Math.round(rows[i].top - rows[i - 1].bottom);
+        if (gap > 8) {
+            return 'Entry ' + (i + 1) + ' of the menu "More" stands ' + gap + ' pixels below the one before it.';
+        }
+    }
+    var rest = Math.round(menu.getBoundingClientRect().bottom - rows[rows.length - 1].bottom);
+    return rest > 24 ? 'The menu "More" is empty for ' + rest + ' pixels below its last entry.' : '';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
      * Fails, saying why, when the menu of the top bar or the button that opens it on small screens is displayed.
      *
      * @Then /^the Educa main menu is hidden$/

@@ -60,8 +60,8 @@ Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari.
 5. **Plan poboljšanja iz poređenja** (naručeno 29. 12. 2026.; mjerilo naručioca: optimizirano, "state of the art", dizajnerski jezik za 2027. i dalje, spremno za doba AI-ja). Radi se odozgo, na grani `feature/edumy-parity-review` dok nije spojena, jer drži iste fajlove teme. Sve novo je progresivno poboljšanje bez novih zavisnosti: preglednik koji nešto ne podržava dobija sadašnji izgled. Svaka stavka ima test koji prije pada, a poslije prolazi.
 
    A. Završiti otvoreno
-   1. Podvlačenje u glavnom meniju (stavka 1 gore).
-   2. Padajući meni "Više" (stavka 2 gore).
+   1. Podvlačenje u glavnom meniju (stavka 1 gore). **Urađeno 29. 12. 2026.** Uzrok je bila sama tema: pravilo obojene gornje trake (`theme_educa_header_scss` u `lib.php`) i pravilo zaglavlja s tamnim redom (`frame.scss`) podvlačili su i stavku otvorene stranice, koja već ima crtu. Sada otvorena stranica ima samo crtu, a podvlačenje ostaje za prelazak mišem.
+   2. Padajući meni "Više" (stavka 2 gore). **Urađeno 29. 12. 2026.** Uzrok: pravilo koje stavkama trake daje visinu trake (84 px) važilo je i za stavke u padajućem meniju. Sada imaju vlastitu visinu (32 px), bez praznine ispod zadnje. Kvačica otvorene stranice na Moodleu 5.2 ne pomjera tekst; na 4.5, gdje je to viđeno, nije pregledano.
    3. Imena postavki originala koja još nisu pogledana (`map_style`, `child_categories`, `overrides`, `rating`, `reviews`, `profile_views`, boja tačkica, `box_shadow`, `arrow_style`): za svako utvrditi šta mijenja; gdje je razlika stvarna, izgraditi.
    4. Fotografije iz paketa: pregledati tamni način, zdesna nalijevo, blokove na telefonu i ostala tri rasporeda stranice za prijavu.
 
