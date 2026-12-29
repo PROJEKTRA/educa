@@ -293,3 +293,16 @@
         transform: none;
     }
 }
+
+/* The colour picker beside a colour field in the settings of a block. */
+.educa-colourpick {
+    width: 2.75rem;
+    height: 2.375rem;
+    margin-left: 0.5rem;
+    padding: 0.125rem;
+    border: 1px solid var(--bs-border-color, #dee2e6);
+    border-radius: 0.375rem;
+    background: var(--bs-body-bg, #fff);
+    vertical-align: middle;
+    cursor: pointer;
+}

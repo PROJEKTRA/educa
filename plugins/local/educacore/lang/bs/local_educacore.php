@@ -29,6 +29,7 @@ $string['card_activities'] = 'Aktivnosti: {$a}';
 $string['card_courses'] = 'Kursevi: {$a}';
 $string['card_participants'] = 'Polaznici: {$a}';
 $string['card_ratingtext'] = 'Ocjena {$a->average} od 5, broj ocjena: {$a->count}';
+$string['colourpick'] = 'Izaberite boju';
 $string['cssclass'] = 'Vlastita CSS klasa';
 $string['demo'] = 'Educa demo početna stranica';
 $string['demo_academy'] = 'Akademija koja nudi kurseve';

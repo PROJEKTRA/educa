@@ -29,6 +29,7 @@ $string['card_activities'] = 'Activities: {$a}';
 $string['card_courses'] = 'Courses: {$a}';
 $string['card_participants'] = 'Participants: {$a}';
 $string['card_ratingtext'] = 'Rated {$a->average} out of 5, number of ratings: {$a->count}';
+$string['colourpick'] = 'Choose the colour';
 $string['cssclass'] = 'Custom CSS class';
 $string['demo'] = 'Educa demo home page';
 $string['demo_academy'] = 'Academy that offers courses';

@@ -30,6 +30,7 @@ Feature: Adding an Educa block
     And I keep block drawer closed
     And I turn editing mode on
     And I configure the "[Educa] Features" block
+    And "input[data-educa-colour] + input.educa-colourpick[type='color']" "css_element" should exist
     And I set the following fields to these values:
       | config_title  | Why Educa |
       | config_title1 | Quick     |
