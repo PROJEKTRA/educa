@@ -88,4 +88,24 @@ final class block_test extends \advanced_testcase {
         $this->assertStringNotContainsString('Business course', $html);
         $this->assertSame(1, substr_count($this->render_block(['courses_number' => '1']), 'data-educa-item'));
     }
+
+    /**
+     * Without a course that starts in the future visitors see nothing, and the editor reads what is missing: a start
+     * date, not a setting of the block.
+     */
+    public function test_editor_reads_what_is_missing(): void {
+        global $USER;
+
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_category(['name' => 'Design']);
+        $generator->create_course(['fullname' => 'Started course', 'startdate' => time() - DAYSECS]);
+        $this->assertSame('', $this->render_block(['title' => 'Starting soon']));
+
+        $USER->editing = 1;
+        $html = $this->render_block(['title' => 'Starting soon']);
+        $this->assertStringContainsString(get_string('nostarts', 'block_educa_course_starts'), $html);
+        $this->assertStringNotContainsString(get_string('emptyblock', 'local_educacore'), $html);
+        $html = $this->render_block(['categories' => [$category->id]]);
+        $this->assertStringContainsString(get_string('nostarts_categories', 'block_educa_course_starts'), $html);
+    }
 }

@@ -1176,7 +1176,7 @@ abstract class items_block extends base {
         // Without the trim an empty block would count as filled and leave an empty frame on the page.
         $this->content->text = trim($OUTPUT->render_from_template($this->component() . '/content', $data));
         if ($this->content->text === '' && $this->page->user_is_editing()) {
-            $this->content->text = \html_writer::div(get_string('emptyblock', 'local_educacore'), 'alert alert-info m-3');
+            $this->content->text = \html_writer::div($this->empty_notice(), 'alert alert-info m-3');
             return $this->content;
         }
         if ($this->content->text !== '' && $this->has_own_colours($data)) {
@@ -1193,6 +1193,16 @@ abstract class items_block extends base {
             $this->content->text = \html_writer::div($this->content->text, $classes, $attributes);
         }
         return $this->content;
+    }
+
+    /**
+     * What an editor reads in place of a block that has nothing to show. A block that takes its content from the
+     * site says what is missing there.
+     *
+     * @return string
+     */
+    protected function empty_notice(): string {
+        return get_string('emptyblock', 'local_educacore');
     }
 
     /**

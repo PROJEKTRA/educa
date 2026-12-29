@@ -47,30 +47,49 @@ if (optional_param('removecontent', 0, PARAM_BOOL) && data_submitted() && confir
     content::remove();
     redirect($PAGE->url, get_string('demo_content_removed', 'local_educacore'));
 }
-$form = new \local_educacore\form\demo($PAGE->url);
-if ($data = $form->get_data()) {
-    $count = installer::install($data->page, $data->lang, !empty($data->settings));
+if (optional_param('install', 0, PARAM_BOOL) && data_submitted() && confirm_sesskey()) {
+    $page = required_param('page', PARAM_ALPHA);
+    $lang = optional_param('lang', 'en', PARAM_ALPHA) === 'bs' ? 'bs' : 'en';
+    $count = installer::install($page, $lang, optional_param('settings', 0, PARAM_BOOL));
     redirect($home, get_string('demo_installed', 'local_educacore', $count));
 }
 
+// A picture for each card, from the pictures of the demo pages.
+$pictures = ['academy' => 'group.jpg', 'school' => 'library.jpg', 'company' => 'meeting.jpg', 'health' => 'reading.jpg'];
+$current = installer::current();
+$pages = [];
+foreach (array_keys(installer::PAGES) as $name) {
+    $pages[] = [
+        'name' => $name,
+        'title' => get_string('demo_' . $name, 'local_educacore'),
+        'text' => get_string('demo_' . $name . '_desc', 'local_educacore'),
+        'picture' => (new moodle_url('/local/educacore/demo/' . ($pictures[$name] ?? 'group.jpg')))->out(false),
+        'checked' => $name === ($current ?: 'academy'),
+        'current' => $name === $current,
+    ];
+}
+$bosnian = strpos(current_language(), 'bs') === 0;
+$hascontent = content::exists();
+$contentbutton = $hascontent
+    ? [new moodle_url($PAGE->url, ['removecontent' => 1]), get_string('demo_content_remove', 'local_educacore')]
+    : [new moodle_url($PAGE->url, ['content' => 1]), get_string('demo_content_install', 'local_educacore')];
+$removepage = $current === '' ? '' : $OUTPUT->single_button(
+    new moodle_url($PAGE->url, ['remove' => 1]),
+    get_string('demo_remove', 'local_educacore')
+);
+
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('demo', 'local_educacore'));
-echo html_writer::tag('p', get_string('demo_intro', 'local_educacore'));
-echo html_writer::tag('p', get_string('demo_samples', 'local_educacore'));
-$form->display();
-if (installer::current() !== '') {
-    $remove = new moodle_url($PAGE->url, ['remove' => 1]);
-    echo html_writer::tag('p', get_string('demo_removeinfo', 'local_educacore'));
-    echo $OUTPUT->single_button($remove, get_string('demo_remove', 'local_educacore'));
-}
-echo $OUTPUT->heading(get_string('demo_content', 'local_educacore'), 3);
-if (content::exists()) {
-    echo html_writer::tag('p', get_string('demo_content_removeinfo', 'local_educacore'));
-    $button = new moodle_url($PAGE->url, ['removecontent' => 1]);
-    echo $OUTPUT->single_button($button, get_string('demo_content_remove', 'local_educacore'));
-} else {
-    echo html_writer::tag('p', get_string('demo_content_info', 'local_educacore'));
-    $button = new moodle_url($PAGE->url, ['content' => 1]);
-    echo $OUTPUT->single_button($button, get_string('demo_content_install', 'local_educacore'));
-}
+echo $OUTPUT->render_from_template('local_educacore/demo', [
+    'action' => $PAGE->url->out(false),
+    'sesskey' => sesskey(),
+    'pages' => $pages,
+    'languages' => [
+        ['code' => 'en', 'name' => 'English', 'selected' => !$bosnian],
+        ['code' => 'bs', 'name' => 'Bosanski', 'selected' => $bosnian],
+    ],
+    'removepage' => $removepage,
+    'contentbutton' => $OUTPUT->single_button($contentbutton[0], $contentbutton[1]),
+    'hascontent' => $hascontent,
+]);
 echo $OUTPUT->footer();
