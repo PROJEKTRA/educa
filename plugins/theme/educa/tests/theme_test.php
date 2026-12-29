@@ -1170,6 +1170,8 @@ final class theme_test extends \advanced_testcase {
         $this->setAdminUser();
         set_config('theme', 'educa');
         set_config('enableblogs', 1);
+        // The comments of an entry set up the page a second time, which a test page does not allow.
+        set_config('blogusecomments', 0);
         $id = $DB->insert_record('post', (object) [
             'module' => 'blog', 'userid' => get_admin()->id, 'subject' => 'Bare entry', 'summary' => '<p>Text</p>',
             'summaryformat' => FORMAT_HTML, 'content' => '', 'publishstate' => 'site', 'created' => time(),
