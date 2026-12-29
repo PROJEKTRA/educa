@@ -2,7 +2,7 @@
 
 Jedini zajednički zapis o tome gdje je rad stao i kuda ide. Svaka sesija, na bilo kojem računaru, čita ga na početku s `origin/main` i dopunjava na kraju svakog završenog zadatka, u istom pull requestu kao i sam rad. Šta je testirano stoji u `docs/qa/QA-IZVJESTAJ-razvoj.md`, poređenje s originalom u `docs/analysis/POREDJENJE-edumy-educa.md`; ovdje se to ne ponavlja.
 
-Zadnja izmjena: 28. 12. 2026.
+Zadnja izmjena: 29. 12. 2026.
 
 ## Smjer
 
@@ -56,6 +56,33 @@ Naručilac je 28. 12. 2026. na testnoj stranici (Moodle 4.5) tražio tri stvari.
 3. **Opcije pristupačnosti.** Nova funkcija, mora biti izborna (isključena dok se ne izabere). Naručilac nije naveo sadržaj; prijedlog: meni u gornjoj traci s veličinom teksta, jačim kontrastom, podvlačenjem svih veza, manje pokreta i čitljivijim pismom, zapamćeno po korisniku (posjetiocu u pregledniku). Prije gradnje potvrditi s naručiocem koje opcije želi.
 
 4. **Potpuni pregled funkcija Edumyja i Educe** (naručeno 26. 12. 2026.; započet 28. 12. 2026. na grani `feature/edumy-parity-review`: šesti prolaz u `docs/analysis/POREDJENJE-edumy-educa.md` nabraja šta je urađeno, šta i dalje nedostaje i koja imena postavki još treba pogledati; prvo sljedeće je slika kategorije u blokovima kategorija): graditelj stranica, prevlačenje, regije za blokove, alat za prenos, tamni način i ostalo; zatim odluka naručioca šta se mijenja, osmišljava iznova, dodaje ili redizajnira. Cilj je premium utisak, ne kopija.
+
+5. **Plan poboljšanja iz poređenja** (naručeno 29. 12. 2026.; mjerilo naručioca: optimizirano, "state of the art", dizajnerski jezik za 2027. i dalje, spremno za doba AI-ja). Radi se odozgo, na grani `feature/edumy-parity-review` dok nije spojena, jer drži iste fajlove teme. Sve novo je progresivno poboljšanje bez novih zavisnosti: preglednik koji nešto ne podržava dobija sadašnji izgled. Svaka stavka ima test koji prije pada, a poslije prolazi.
+
+   A. Završiti otvoreno
+   1. Podvlačenje u glavnom meniju (stavka 1 gore).
+   2. Padajući meni "Više" (stavka 2 gore).
+   3. Imena postavki originala koja još nisu pogledana (`map_style`, `child_categories`, `overrides`, `rating`, `reviews`, `profile_views`, boja tačkica, `box_shadow`, `arrow_style`): za svako utvrditi šta mijenja; gdje je razlika stvarna, izgraditi.
+   4. Fotografije iz paketa: pregledati tamni način, zdesna nalijevo, blokove na telefonu i ostala tri rasporeda stranice za prijavu.
+
+   B. Dizajnerski jezik
+   5. Prelazi između stranica (View Transitions između dokumenata), isključeni uz "manje pokreta".
+   6. Kartice koje se prilagođavaju širini svoje regije (container queries), počevši od kartice kursa i blog kartice.
+   7. Tipografija: uravnoteženi prelomi naslova (`text-wrap`), tečne veličine naslova gdje još nisu.
+   8. Načini jačeg kontrasta i nametnutih boja (`prefers-contrast`, `forced-colors`): tema ih sada ne obrađuje.
+   9. Brzina: odgođeno crtanje blokova ispod prvog ekrana (`content-visibility`) i, kao izborna postavka, prethodno učitavanje stranice na koju korisnik cilja (speculation rules). Uz mjerenje prije i poslije.
+
+   C. Spremno za AI
+   10. Strukturirani podaci (JSON-LD, schema.org) samo za ono što posjetilac ionako vidi: organizacija i sajt na naslovnoj, kurs na stranici kursa, blog objava, česta pitanja, događaji, putanja stranice. Izborna postavka.
+   11. Opis i slika za dijeljenje veza (Open Graph) na naslovnoj, kursu i blog objavi.
+   12. Moodleove vlastite AI funkcije (pomoćnik na stranici kursa, AI dugmad u uređivaču, od Moodlea 4.5): pregledati ih u temi u svijetlom i tamnom načinu i popraviti što odudara. Tema ih sada nigdje ne oblikuje.
+
+   D. Čeka odluku naručioca (ne gradi se prije odgovora)
+   - Zaštita formi od neželjenih poruka: Moodleov reCAPTCHA, vlastita zamka bez vanjskog servisa, ili oboje.
+   - Bočna kolona: ostaviti Moodleovu ladicu ili dodati postavku "blokovi stalno vidljivi".
+   - Opcije pristupačnosti (stavka 3 gore): koje opcije.
+   - `llms.txt` (sažetak sajta za AI alate): šta sajt otkriva AI alatima odlučuje naručilac.
+   - Ponovni uvoz demoa originala u lokalnu Educu za poređenje svih 31 stranica (briše sadašnji probni sajt).
 
 Naručilac je uz to naveo zbirku alata `https://github.com/topics/reverse-engineer-anything` "ako zatreba". Nije korištena. Za originalni kupljeni paket i dalje važi: ponašanje se smije gledati, ništa se ne kopira.
 
