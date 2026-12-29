@@ -501,7 +501,7 @@ Fotografije iz paketa su s uključenom postavkom lokalno provjerene u Chromeu (1
 
 | Razlika | Stanje | Prijedlog |
 |---|---|---|
-| Zaštita formi od neželjenih poruka (reCAPTCHA u originalu) | Urađeno 29. 12. 2026.: administrator bira reCAPTCHA v2, hCaptcha ili Cloudflare Turnstile; bez izbora ostaju skriveno polje zamke i ograničenje po satu | Original nudi samo reCAPTCHA |
+| Zaštita formi od neželjenih poruka (reCAPTCHA u originalu) | Urađeno 29. 12. 2026.: administrator bira vlastitu provjeru sajta (bez vanjskog servisa), reCAPTCHA v2, hCaptcha, Cloudflare Turnstile, Friendly Captcha ili CaptchaFox, po želji i na prijavi umjesto Moodleove reCAPTCHA; bez izbora ostaju skriveno polje zamke i ograničenje po satu | Original nudi samo reCAPTCHA |
 | Bočna kolona stalno vidljiva | Od pull requesta 10 postoji lijeva regija; desna je i dalje ladica. Potvrđeno 28. 12. 2026. na listi kurseva i blogu, ali lokalna Educa na tim stranicama nema nijedan blok, pa ladica nije gledana | Odluka naručioca: ostaviti Moodleovu ladicu ili dodati postavku "blokovi stalno vidljivi" |
 
 ### Imena postavki koja još treba pogledati

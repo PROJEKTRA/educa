@@ -33,7 +33,7 @@ $ADMIN->add($ADMIN->locate('localplugins') ? 'localplugins' : 'root', new admin_
 ));
 
 if ($hassiteconfig) {
-    // The check of an outside service. Without a choice the forms keep their hidden trap field and hourly limit.
+    // The check that a person is writing. Without a choice the forms keep their hidden trap field and hourly limit.
     $settings = new admin_settingpage(
         'local_projektra_formbuilder_protection',
         get_string('protection', 'local_projektra_formbuilder')
@@ -46,9 +46,12 @@ if ($hassiteconfig) {
         '',
         [
             '' => get_string('captcha_none', 'local_projektra_formbuilder'),
+            'builtin' => get_string('captcha_builtin', 'local_projektra_formbuilder'),
             'recaptcha' => 'Google reCAPTCHA v2',
             'hcaptcha' => 'hCaptcha',
             'turnstile' => 'Cloudflare Turnstile',
+            'friendlycaptcha' => 'Friendly Captcha',
+            'captchafox' => 'CaptchaFox',
         ]
     ));
     $settings->add(new admin_setting_configtext(
@@ -68,6 +71,12 @@ if ($hassiteconfig) {
         'local_projektra_formbuilder/captchasite',
         get_string('captchasite', 'local_projektra_formbuilder'),
         get_string('captchasite_desc', 'local_projektra_formbuilder'),
+        0
+    ));
+    $settings->add(new admin_setting_configcheckbox(
+        'local_projektra_formbuilder/captchalogin',
+        get_string('captchalogin', 'local_projektra_formbuilder'),
+        get_string('captchalogin_desc', 'local_projektra_formbuilder'),
         0
     ));
 }

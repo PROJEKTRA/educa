@@ -169,7 +169,7 @@ Provjere za nalaze 61, 62, 63, 70, 71, 73, 75 i 76 pokrenute su nad snimljenim s
 
 Raniji nezavisni sigurnosni pregled novih dodataka (forma, ocjena kursa, narudžbe, pregledi profila) našao je šest manjih nalaza, svi su popravljeni. Pregled izmjena od 23.12. nije našao novi XSS ni propust u pristupu fajlovima.
 
-Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
+Otvoren je jedan nizak nalaz (polje lozinke se isprazni poslije neuspjele prijave, vidi dopunu zaštite 29. 12. 2026.); drugih poznatih otvorenih nalaza nema. To ne znači da je spremno za produkciju: stavke ispod nisu testirane.
 
 ## Nije testirano
 
@@ -228,6 +228,13 @@ Nema poznatih otvorenih nalaza. To ne znači da je spremno za produkciju: stavke
   - Forma u bloku: prije nego što posjetilac dotakne formu stranica ne zove nijedan vanjski server; poslije klika u polje dohvata se skripta izabranog servisa i pojavljuje se njegov okvir (hCaptcha, reCAPTCHA, Turnstile). Slanje bez odgovora je odbijeno porukom, ništa nije spremljeno (hCaptcha, reCAPTCHA). Turnstile s probnim ključem "uvijek prolazi" odgovara sam, pa je poruka prihvaćena, kako i treba.
   - Forme registracije i zaboravljene lozinke prikazuju okvir kad je druga postavka uključena (gledano samo s hCaptcha; slanje tih formi nije isprobano).
   - Nije isprobano: pravi ključevi i prava zagonetka, prijavljen korisnik u pregledniku, tamni način okvira, telefon, Moodle 4.5 do 5.1 i 5.3, ponašanje kad servis nije dostupan (samo jedinični test), stranica postavki okom. Jedinični testovi (`captcha_test.php`) u CI još nisu prošli.
+- Dopuna zaštite 29. 12. 2026. (vlastita provjera, Friendly Captcha, CaptchaFox, prijava), lokalno na Moodle 5.2 u Chromeu:
+  - Vlastita provjera s komandne linije: tačan odgovor prolazi jednom, isti odgovor drugi put ne, istekao zadatak ne, zadatak s tuđim potpisom ne.
+  - Prijava s vlastitom provjerom: okvir stoji u formi stranice za prijavu, Moodleovog reCAPTCHA okvira nema, stranica ne zove nijedan vanjski server ni prije ni poslije upotrebe; prijava poslana bez odgovora vraća se na stranicu za prijavu s porukom i korisnik nije prijavljen; obična prijava prolazi; forma poslana prije nego što je račun gotov sačeka ga i prolazi. Prozor za prijavu Educe: okvir je u formi, prijava prolazi.
+  - CaptchaFox s objavljenim testnim ključevima: skripta se dohvata tek poslije klika u polje, okvir se crta u formi prijave; okvir nije kliknut, pa prolaz s odgovorom nije viđen. Server CaptchaFoxa odgovara u očekivanom obliku (odbija izmišljen odgovor).
+  - Friendly Captcha: samo jedinični test i poziv servera s pogrešnim ključem (odgovor "auth_invalid" u očekivanom obliku); okvir nije viđen jer servis nema testne ključeve.
+  - Nije isprobano: jedinični testovi ove dopune još nisu prošli CI; zamjena Moodleove reCAPTCHA na registraciji i zaboravljenoj lozinci u pregledniku (samo jedinični test); blok prijave; druga tema; telefon i spor uređaj (trajanje računa); Moodle 4.5 do 5.1 i 5.3.
+  - Zapažanje (nisko, otvoreno, uzrok nije nađen): na stranici za prijavu s porukom o grešci polje lozinke se isprazni oko dvije sekunde poslije učitavanja, pa lozinka upisana odmah poslije neuspjele prijave nestane. Isto se dešava i kad je nova zaštita isključena (pogrešna lozinka), dakle ne dolazi od nje.
 - Moodle 5.3 (CI, 29. 12. 2026.): glavni meni i meni kursa tamo crta Moodleov novi sistem dizajna. Otvorenu stranicu u glavnom meniju označava tačka u stavci, a ne crta; u zaglavlju s izabranom bojom tačka sada nosi boju teksta zaglavlja. Popravka menija kursa (stavke u drugom redu) važi za Moodle 4.5 do 5.2; na 5.3 meni sam ponovo raspoređuje stavke i tamo prekrivanje nije ni viđeno ni isključeno okom, provjerava ga samo Behat korak.
 - Instalacija na stvarnom serveru korisnika.
 - Pravni pregled licenci (GPL v2/v3, imena "Edumy" i "Cocoon") čeka pravnika.

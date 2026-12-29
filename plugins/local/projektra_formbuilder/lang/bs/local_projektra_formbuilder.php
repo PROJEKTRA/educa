@@ -24,19 +24,31 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['addform'] = 'Dodaj formu';
+$string['cachedef_captchaused'] = 'Odgovoreni zadaci vlastite provjere sajta da piše osoba';
 $string['captcha'] = 'Provjera da piše osoba';
-$string['captcha_desc'] = 'Provjera vanjskog servisa na formama blokova. Pita se posjetilac koji nije ' .
-    'prijavljen; skripta servisa se dohvata tek kad posjetilac počne koristiti formu. ' .
-    'Servis saznaje mrežnu adresu posjetioca. Bez izbora, ili bez oba ključa, forme ' .
-    'zadržavaju skriveno polje zamke i ograničenje po satu.';
+$string['captcha_builtin'] = 'Vlastita provjera sajta (bez vanjskog servisa, bez ključeva)';
+$string['captcha_desc'] = 'Provjera na formama blokova. Pita se posjetilac koji nije prijavljen. Vlastita provjera ' .
+    'sajta daje pregledniku posjetioca kratak račun: ništa se ne šalje vanjskom serveru, ne ' .
+    'postavlja se kolačić i niko ne rješava zagonetku; zaustavlja jednostavne robote i čini ' .
+    'mnogo pokušaja skupim. Vanjski servis saznaje mrežnu adresu posjetioca; njegova skripta ' .
+    'se dohvata tek kad posjetilac počne koristiti formu. Bez izbora, ili bez oba ključa ' .
+    'servisa, forme zadržavaju skriveno polje zamke i ograničenje po satu.';
+$string['captcha_done'] = 'Provjereno: možete poslati formu.';
 $string['captcha_none'] = 'Nijedna (samo skriveno polje zamke i ograničenje po satu)';
+$string['captcha_working'] = 'Provjerava se da piše osoba…';
+$string['captchalogin'] = 'I pri prijavi, umjesto Moodleove reCAPTCHA provjere';
+$string['captchalogin_desc'] = 'Prikazuje izabranu provjeru u formama za prijavu i provjerava je prije lozinke. ' .
+    'Moodleova reCAPTCHA pri prijavi se ne prikazuje dok je ovo uključeno; njena postavka ' .
+    'ostaje kakva jeste. Prijava mobilne aplikacije, web servisa i preko drugog sajta ' .
+    '(jedinstvena prijava) se ne provjerava. Ako pogrešan ključ zaključa sve, u config.php ' .
+    'dodajte red: $CFG->forced_plugin_settings[\'local_projektra_formbuilder\'][\'captchalogin\'] = 0;';
 $string['captchasecret'] = 'Tajni ključ';
 $string['captchasecret_desc'] = 'Tajni ključ izabranog servisa. Za Google reCAPTCHA oba ključa mogu ostati prazna: ' .
     'tada se koriste ključevi Moodleove vlastite postavke reCAPTCHA.';
 $string['captchasite'] = 'I pri registraciji i zaboravljenoj lozinci';
 $string['captchasite_desc'] = 'Prikazuje izabranu provjeru i na Moodleovim formama za registraciju i zaboravljenu ' .
-    'lozinku. Moodleovu vlastitu reCAPTCHA provjeru pri registraciji tada treba ' .
-    'isključiti, inače se posjetilac pita dvaput.';
+    'lozinku. Moodleova vlastita reCAPTCHA na te dvije forme se ne prikazuje dok je ovo ' .
+    'uključeno; njene postavke ostaju kakve jesu.';
 $string['captchasitekey'] = 'Javni ključ';
 $string['captchasitekey_desc'] = 'Javni ključ izabranog servisa.';
 $string['definition'] = 'Polja';
@@ -52,7 +64,7 @@ $string['formname'] = 'Naziv forme';
 $string['pluginname'] = 'PROJEKTRA graditelj formi';
 $string['privacy:metadata'] = 'Graditelj formi sprema poslane forme.';
 $string['privacy:metadata:captcha'] = 'Kad je administrator izabrao provjeru vanjskog servisa, odgovor posjetioca se šalje ' .
-    'tom servisu.';
+    'tom servisu. Vlastita provjera sajta ne šalje ništa.';
 $string['privacy:metadata:captcha:address'] = 'Mrežna adresa posjetioca.';
 $string['privacy:metadata:captcha:answer'] = 'Odgovor koji je dodatak servisa dao posjetiocu.';
 $string['privacy:metadata:data'] = 'Poslane vrijednosti. Poruke gostiju se spremaju s korisnikom 0, ' .

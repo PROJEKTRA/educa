@@ -83,6 +83,8 @@ final class captcha_test extends \advanced_testcase {
             'reCAPTCHA' => ['recaptcha', 'g-recaptcha'],
             'hCaptcha' => ['hcaptcha', 'h-captcha'],
             'Turnstile' => ['turnstile', 'cf-turnstile'],
+            'Friendly Captcha' => ['friendlycaptcha', 'frc-captcha'],
+            'CaptchaFox' => ['captchafox', 'captchafox'],
         ];
     }
 
@@ -131,6 +133,111 @@ final class captcha_test extends \advanced_testcase {
         foreach (['{"success": false}', '{"success": "true"}', '', 'not json', '[]'] as $reply) {
             $this->assertFalse(captcha::verify($service, 'answer', null, $post), $reply);
         }
+    }
+
+    /**
+     * A service that takes its key in a header gets no secret in the fields, and every service gets the address of
+     * the visitor under its own name or not at all.
+     */
+    public function test_services_are_asked_in_their_own_way(): void {
+        $this->resetAfterTest();
+        set_config('captchasitekey', 'site-key', 'local_projektra_formbuilder');
+        set_config('captchasecret', 'secret-key', 'local_projektra_formbuilder');
+        $sent = [];
+        $post = function (string $url, array $fields, array $headers) use (&$sent): string {
+            $sent = [$url, $fields, $headers];
+            return '{"success": true}';
+        };
+
+        set_config('captcha', 'friendlycaptcha', 'local_projektra_formbuilder');
+        $this->assertTrue(captcha::verify(captcha::service(), 'answer', '192.0.2.7', $post));
+        $this->assertSame([
+            'https://global.frcapi.com/api/v2/captcha/siteverify',
+            ['response' => 'answer', 'sitekey' => 'site-key'],
+            ['X-API-Key: secret-key'],
+        ], $sent);
+
+        set_config('captcha', 'captchafox', 'local_projektra_formbuilder');
+        $this->assertTrue(captcha::verify(captcha::service(), 'answer', '192.0.2.7', $post));
+        $expected = ['secret' => 'secret-key', 'response' => 'answer', 'remoteIp' => '192.0.2.7'];
+        $this->assertSame(['https://api.captchafox.com/siteverify', $expected, []], $sent);
+    }
+
+    /**
+     * The site's own check needs no keys. Only a task of this site that is still good, with a number that fits, is
+     * an answer, and only once.
+     */
+    public function test_own_check(): void {
+        $this->resetAfterTest();
+        set_config('captcha', 'builtin', 'local_projektra_formbuilder');
+
+        $html = captcha::widget();
+        $this->assertStringContainsString('name="projektra-captcha-response"', $html);
+        $this->assertMatchesRegularExpression('/data-task="[A-Za-z0-9]{16}\.\d+\.[0-9a-f]{32}"/', $html);
+        $this->assertFalse(captcha::request_passes());
+
+        $solve = function (string $task): string {
+            for ($number = 0;; $number++) {
+                if (hexdec(substr(hash('sha256', $task . '.' . $number), 0, 8)) >> (32 - captcha::BITS) === 0) {
+                    return $task . '.' . $number;
+                }
+            }
+        };
+        $task = captcha::task();
+        $answer = $solve($task);
+        $this->assertFalse(captcha::solved($task . '.' . ((int) substr(strrchr($answer, '.'), 1) + 1)));
+        $this->assertTrue(captcha::solved($answer));
+        $this->assertFalse(captcha::solved($answer), 'An answer counts once.');
+
+        $this->assertFalse(captcha::solved($solve(captcha::task(time() - 1))), 'A task that is too old.');
+        $forged = 'abcdefghij012345.' . (time() + 60) . '.' . str_repeat('0', 32);
+        $this->assertFalse(captcha::solved($solve($forged)), 'A task that this site has not given.');
+        $this->assertFalse(captcha::solved(''));
+        $this->assertFalse(captcha::solved('something'));
+
+        $_POST['projektra-captcha-response'] = $solve(captcha::task());
+        $this->assertTrue(captcha::request_passes());
+        unset($_POST['projektra-captcha-response']);
+    }
+
+    /**
+     * Logging in is guarded only on request. The guest account is not asked, and Moodle's own reCAPTCHA is hidden
+     * from Moodle for the request without a change of its settings.
+     */
+    public function test_logging_in(): void {
+        global $CFG;
+        $this->resetAfterTest();
+        $CFG->recaptchapublickey = 'moodle-public';
+        $CFG->recaptchaprivatekey = 'moodle-private';
+        $CFG->enableloginrecaptcha = true;
+        $CFG->enableforgotpasswordrecaptcha = true;
+        set_config('captcha', 'recaptcha', 'local_projektra_formbuilder');
+
+        $this->assertFalse(captcha::guards_login());
+        $this->assertTrue(captcha::login_passes('someone'));
+        $this->assertSame('', captcha::login_template());
+        captcha::replace_moodle('/login/index.php');
+        $this->assertTrue($CFG->enableloginrecaptcha);
+        $this->assertTrue($CFG->enableforgotpasswordrecaptcha);
+
+        set_config('captchalogin', 1, 'local_projektra_formbuilder');
+        $this->assertFalse(captcha::login_passes('someone'));
+        $this->assertTrue(captcha::login_passes(' Guest '));
+        $this->assertStringContainsString('<template data-projektra-captcha-login', captcha::login_template());
+        captcha::replace_moodle('/login/index.php');
+        $this->assertFalse($CFG->enableloginrecaptcha);
+        $this->assertTrue($CFG->enableforgotpasswordrecaptcha);
+
+        set_config('captchasite', 1, 'local_projektra_formbuilder');
+        captcha::replace_moodle('/login/forgot_password.php');
+        $this->assertFalse($CFG->enableforgotpasswordrecaptcha);
+        $this->assertSame('moodle-public', $CFG->recaptchapublickey);
+        captcha::replace_moodle('/login/signup.php');
+        $this->assertSame('', $CFG->recaptchapublickey);
+        $this->assertSame('moodle-public', captcha::service()['sitekey'], 'The check itself still has the keys.');
+
+        $this->setUser($this->getDataGenerator()->create_user());
+        $this->assertSame('', captcha::login_template());
     }
 
     /**

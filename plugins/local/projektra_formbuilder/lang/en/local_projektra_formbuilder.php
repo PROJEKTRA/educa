@@ -24,19 +24,32 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['addform'] = 'Add form';
+$string['cachedef_captchaused'] = 'Answered tasks of the site\'s own check that a person is writing';
 $string['captcha'] = 'Check that a person is writing';
-$string['captcha_desc'] = 'A check of an outside service on the forms of blocks. Visitors who are not logged in ' .
-    'are asked; the script of the service is fetched only when a visitor starts to use a ' .
-    'form. The service learns the network address of the visitor. Without a choice, or ' .
-    'without both keys, the forms keep their hidden trap field and their hourly limit.';
+$string['captcha_builtin'] = 'The site\'s own check (no outside service, no keys)';
+$string['captcha_desc'] = 'A check on the forms of blocks. Visitors who are not logged in are asked. The site\'s own ' .
+    'check lets the browser of the visitor do a short calculation: nothing is sent to an ' .
+    'outside server, no cookie is set and nobody has to solve a puzzle; it stops simple ' .
+    'robots and makes many attempts costly. An outside service learns the network address of ' .
+    'the visitor; its script is fetched only when a visitor starts to use a form. Without a ' .
+    'choice, or without both keys of a service, the forms keep their hidden trap field and ' .
+    'their hourly limit.';
+$string['captcha_done'] = 'Checked: you can send the form.';
 $string['captcha_none'] = 'None (hidden trap field and hourly limit only)';
+$string['captcha_working'] = 'Checking that a person is writing…';
+$string['captchalogin'] = 'Also on logging in, in place of Moodle\'s reCAPTCHA';
+$string['captchalogin_desc'] = 'Shows the chosen check in the forms for logging in and tests it before the password. ' .
+    'Moodle\'s own reCAPTCHA on logging in is not shown while this is on; its setting stays ' .
+    'as it is. Logging in of the mobile app, of web services and through another site (single ' .
+    'sign-on) is not checked. If a wrong key locks everybody out, add this line to config.php: ' .
+    '$CFG->forced_plugin_settings[\'local_projektra_formbuilder\'][\'captchalogin\'] = 0;';
 $string['captchasecret'] = 'Secret key';
 $string['captchasecret_desc'] = 'The secret key of the chosen service. For Google reCAPTCHA both keys may stay empty: ' .
     'the keys of Moodle\'s own reCAPTCHA setting are used then.';
 $string['captchasite'] = 'Also on signing up and on a forgotten password';
 $string['captchasite_desc'] = 'Shows the chosen check on Moodle\'s forms for signing up and for a forgotten password ' .
-    'as well. Moodle\'s own reCAPTCHA on signing up should then be switched off, or ' .
-    'visitors are asked twice.';
+    'as well. Moodle\'s own reCAPTCHA on these two forms is not shown while this is on; its ' .
+    'settings stay as they are.';
 $string['captchasitekey'] = 'Site key';
 $string['captchasitekey_desc'] = 'The public key of the chosen service.';
 $string['definition'] = 'Fields';
@@ -52,7 +65,7 @@ $string['formname'] = 'Name of the form';
 $string['pluginname'] = 'PROJEKTRA form builder';
 $string['privacy:metadata'] = 'The form builder stores the submissions of forms.';
 $string['privacy:metadata:captcha'] = 'When the administrator has chosen a check of an outside service, the answer of a ' .
-    'visitor is sent to that service.';
+    'visitor is sent to that service. The site\'s own check sends nothing.';
 $string['privacy:metadata:captcha:address'] = 'The network address of the visitor.';
 $string['privacy:metadata:captcha:answer'] = 'The answer that the widget of the service has given the visitor.';
 $string['privacy:metadata:data'] = 'The values that were submitted. Submissions of guests are stored with user 0, ' .
