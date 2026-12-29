@@ -251,8 +251,9 @@ JS;
     public function the_open_page_has_one_mark_in_the_educa_main_menu(): void {
         $script = <<<'JS'
 return (function() {
-    var selector = '.primary-navigation .nav-link:not(.dropdown-item)';
-    var open = document.querySelector(selector + '.active, ' + selector + '[aria-current]');
+    // Moodle 5.3 draws the entries as .mds-nav-pill, the versions before it as .nav-link.
+    var selector = '.primary-navigation :is(.nav-link, .mds-nav-pill):not(.dropdown-item)';
+    var open = document.querySelector(selector + ':is(.active, [aria-current])');
     if (!open) {
         return 'No entry of the main menu is marked as the open page.';
     }
@@ -267,10 +268,13 @@ return (function() {
         return '';
     }
     var plain = window.getComputedStyle(other);
-    var marked = ['borderBottomColor', 'backgroundColor', 'fontWeight'].some(function(name) {
+    var names = ['borderBottomColor', 'backgroundColor', 'fontWeight', 'boxShadow'];
+    var marked = names.some(function(name) {
         return style[name] !== plain[name];
     });
-    return marked ? '' : 'The entry of the open page looks like the other entries.';
+    return marked ? '' : 'The entry of the open page looks like the other entries: ' + names.map(function(name) {
+        return name + ' ' + style[name];
+    }).join(', ') + '.';
 })();
 JS;
         $problem = $this->getSession()->evaluateScript($script);
