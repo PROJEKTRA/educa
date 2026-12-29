@@ -26,6 +26,7 @@
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/blocklib.php');
+require_once($CFG->libdir . '/filelib.php');
 
 $id = required_param('id', PARAM_INT);
 $record = $DB->get_record('block_instances', ['id' => $id], '*', MUST_EXIST);
@@ -59,6 +60,9 @@ if (data_submitted() && confirm_sesskey()) {
         }
     }
     $block->preview($values);
+} else if ($block instanceof \local_educacore\block\items_block) {
+    // The settings form of a block that was never configured holds its example content: the preview shows the same.
+    $block->use_sample();
 }
 // The next preview must not wait for this one: nothing below writes to the session.
 \core\session\manager::write_close();

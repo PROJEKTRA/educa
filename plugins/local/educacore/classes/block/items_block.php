@@ -1170,6 +1170,8 @@ abstract class items_block extends base {
         if ($this->content !== null) {
             return $this->content;
         }
+        // A block that was never configured starts with example content for its editor; visitors see it once saved.
+        $example = $this->page->user_is_editing() && $this->use_sample();
         $data = $this->template_data();
         $this->content = new \stdClass();
         $this->content->footer = '';
@@ -1178,6 +1180,10 @@ abstract class items_block extends base {
         if ($this->content->text === '' && $this->page->user_is_editing()) {
             $this->content->text = \html_writer::div($this->empty_notice(), 'alert alert-info m-3');
             return $this->content;
+        }
+        if ($example) {
+            $note = \html_writer::div(get_string('sample_note', 'local_educacore'), 'alert alert-info m-3 educa-sample-note');
+            $this->content->text = $note . $this->content->text;
         }
         if ($this->content->text !== '' && $this->has_own_colours($data)) {
             // Colours are chosen while looking at the light mode, so the block keeps that mode on a dark page.
@@ -1193,6 +1199,30 @@ abstract class items_block extends base {
             $this->content->text = \html_writer::div($this->content->text, $classes, $attributes);
         }
         return $this->content;
+    }
+
+    /**
+     * Gives a block that was never configured its example settings, for its editor, its settings form and its preview.
+     * Nothing is stored: the example becomes the content of the block when its settings are saved.
+     *
+     * @return bool Whether the block now holds example settings.
+     */
+    public function use_sample(): bool {
+        if (!empty($this->instance->configdata) || !empty((array) $this->config)) {
+            return false;
+        }
+        // A block that says itself what is missing takes its content from the site.
+        $notice = new \ReflectionMethod($this, 'empty_notice');
+        if ($notice->getDeclaringClass()->getName() !== self::class) {
+            return false;
+        }
+        $name = preg_replace('/^block_educa_/', '', $this->component());
+        $sample = sample::config($this->schema(), $name, $this->max_items());
+        if (!$sample) {
+            return false;
+        }
+        $this->config = $sample;
+        return true;
     }
 
     /**

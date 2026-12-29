@@ -39,6 +39,10 @@ abstract class edit_form extends \block_edit_form {
      * @param \stdClass $defaults Block instance data.
      */
     public function set_data($defaults) {
+        // A block that was never configured opens with its example content, ready to be changed and saved.
+        if ($this->block instanceof items_block) {
+            $this->block->use_sample();
+        }
         $config = $this->block->config;
         $stored = [];
         foreach ($this->block->editors() as $field => $info) {
