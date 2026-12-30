@@ -29,5 +29,5 @@ $plugin->version = 2026123032;
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.4.7';
+$plugin->release = '0.4.8';
 $plugin->dependencies = ['theme_boost' => 2024100700];
