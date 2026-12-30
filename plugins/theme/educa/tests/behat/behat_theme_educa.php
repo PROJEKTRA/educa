@@ -199,6 +199,12 @@ JS;
         $this->getSession()->getDriver()->resizeWindow((int) $width, (int) $height);
         // Give the page a moment to lay itself out at the new size.
         $this->getSession()->wait(1000);
+        // A page longer than the window is photographed whole: the pictures of the library of blocks need every block.
+        $whole = (int) $this->evaluate_script('return document.documentElement.scrollHeight;');
+        if ($whole > (int) $height) {
+            $this->getSession()->getDriver()->resizeWindow((int) $width, min($whole + 200, 12000));
+            $this->getSession()->wait(1000);
+        }
         file_put_contents($folder . '/' . $name . '.png', $this->getSession()->getDriver()->getScreenshot());
         // Where every block is in the picture: the pictures of the library of blocks are cut from it.
         $script = <<<'JS'
