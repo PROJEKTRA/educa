@@ -180,6 +180,7 @@ $string['headingimage'] = 'Slika trake naslova';
 $string['headingimage_desc'] = 'Prikazuje se iza naslova stranica, ispod tamnog sloja. Bez slike traka ima istaknutu boju. Stranice kurseva prikazuju sliku kursa.';
 $string['hidebreadcrumb'] = 'Sakrij putanju stranice';
 $string['hidebreadcrumb_desc'] = 'Sakriva putanju iznad naslova stranice.';
+$string['liveedit_blocks'] = 'Blokovi ove stranice';
 $string['liveedit_button'] = 'Uređivač uživo za blok „{$a}“';
 $string['liveedit_canvas'] = 'Kucajte ovdje da promijenite ovaj tekst';
 $string['liveedit_close'] = 'Zatvori bez čuvanja';

@@ -686,6 +686,13 @@
             });
         });
         // Closing leaves as the Cancel button of the form does: nothing is stored.
+        // The other blocks of the page: choosing one opens it in this workspace.
+        const blocks = pane.querySelector('[data-educa-liveedit-blocks]');
+        if (blocks) {
+            blocks.addEventListener('change', () => {
+                window.location.href = blocks.value;
+            });
+        }
         pane.querySelector('[data-educa-liveedit-close]').addEventListener('click', () => {
             const cancel = form.querySelector('[name="cancel"]');
             if (cancel) {

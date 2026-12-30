@@ -180,6 +180,7 @@ $string['headingimage'] = 'Picture of the title band';
 $string['headingimage_desc'] = 'Shown behind the title of the pages, under a dark layer. Without a picture the band has the accent colour. Course pages show the picture of the course.';
 $string['hidebreadcrumb'] = 'Hide the breadcrumb';
 $string['hidebreadcrumb_desc'] = 'Hides the path shown above the page title.';
+$string['liveedit_blocks'] = 'Blocks of this page';
 $string['liveedit_button'] = 'Live editor of the block “{$a}”';
 $string['liveedit_canvas'] = 'Type here to change this text';
 $string['liveedit_close'] = 'Close without saving';
