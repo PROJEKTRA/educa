@@ -1667,6 +1667,12 @@ body.educa-liveedit-folded {
     font-weight: 600;
 }
 
+.educa-liveedit__blocks {
+    width: auto;
+    max-width: 22rem;
+    font-weight: 600;
+}
+
 .educa-liveedit__widths {
     display: flex;
     gap: 0.25rem;
@@ -2138,5 +2144,70 @@ body.educa-preview {
 
     .ai-course-assist-sparkles-icon.white {
         display: inline-block;
+    }
+}
+
+// The library of blocks: the list of the blocks that can be added, as cards with a picture of each block of Educa.
+.modal-dialog:has(.educa-blocklib) {
+    width: calc(100vw - 2rem);
+    max-width: 1080px;
+}
+
+.educa-blocklib__search {
+    margin-bottom: 1rem;
+}
+
+.educa-blocklib__none {
+    margin: 1rem 0 0;
+    color: var(--bs-secondary-color, #6c757d);
+}
+
+.educa-blocklib.list-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.75rem;
+    border-radius: 0;
+
+    .educa-blocklib__item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border: 1px solid var(--bs-border-color, #dee2e6);
+        border-radius: 0.75rem;
+        font-weight: 600;
+        line-height: 1.3;
+        text-decoration: none;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &:hover,
+        &:focus-visible {
+            border-color: var(--bs-primary, #0d6efd);
+            box-shadow: 0 0 0 1px var(--bs-primary, #0d6efd);
+        }
+    }
+
+    .educa-blocklib__picture {
+        display: block;
+        overflow: hidden;
+        aspect-ratio: 16 / 10;
+        border-radius: 0.5rem;
+        background: var(--bs-tertiary-bg, #f1f3f5);
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+        }
+    }
+
+    .educa-blocklib__name {
+        padding: 0 0.25rem 0.25rem;
+        overflow-wrap: anywhere;
     }
 }

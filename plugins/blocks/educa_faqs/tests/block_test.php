@@ -94,6 +94,19 @@ final class block_test extends \advanced_testcase {
     }
 
     /**
+     * A block that was never set up shows visitors nothing, in place of numbered placeholders.
+     */
+    public function test_a_block_without_settings_is_empty(): void {
+        $this->resetAfterTest();
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $record = $this->getDataGenerator()->create_block('educa_faqs', [
+            'parentcontextid' => \context_system::instance()->id,
+        ]);
+        $this->assertSame('', block_instance('educa_faqs', $record, $page)->get_content()->text);
+    }
+
+    /**
      * An item count above the maximum is limited.
      */
     public function test_count_is_limited(): void {

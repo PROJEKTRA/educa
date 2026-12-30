@@ -116,6 +116,7 @@ Feature: Educa block regions
     And no field that has the focus is behind the Educa preview
     And I click on "Style" "button" in the ".educa-liveedit__tabs" "css_element"
     And I should see "Top margin"
+    And a margin chosen in the Educa live editor shows in the preview at once
     And I should not see "Where this block appears"
     And I click on "Advanced" "button" in the ".educa-liveedit__tabs" "css_element"
     And I should see "Where this block appears"
@@ -131,6 +132,20 @@ Feature: Educa block regions
     And I should see "Title" in the "form.educa-liveedit__form" "css_element"
     And I press "Cancel"
     And I should not see "Typed in the live editor"
+
+  @javascript
+  Scenario: The live editor goes from block to block of the page
+    Given I log in as "admin"
+    And I am on site homepage
+    And I keep block drawer closed
+    And I turn editing mode on
+    And I click on ".educa-liveedit-open" "css_element" in the ".educa-region--fullwidth-top" "css_element"
+    And the field "Blocks of this page" matches value "1. [Educa] About (text with image)"
+    When I set the field "Blocks of this page" to "3. [Educa] About (text with image)"
+    Then I should see "Live editor" in the ".educa-liveedit__bar" "css_element"
+    And the field "Blocks of this page" matches value "3. [Educa] About (text with image)"
+    And the Educa live editor fills the window
+    And I press "Cancel"
 
   @javascript
   Scenario: The footer text of the settings is visible on the page

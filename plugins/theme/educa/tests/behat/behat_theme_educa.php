@@ -200,6 +200,19 @@ JS;
         // Give the page a moment to lay itself out at the new size.
         $this->getSession()->wait(1000);
         file_put_contents($folder . '/' . $name . '.png', $this->getSession()->getDriver()->getScreenshot());
+        // Where every block is in the picture: the pictures of the library of blocks are cut from it.
+        $script = <<<'JS'
+return JSON.stringify({
+    width: window.innerWidth,
+    height: window.innerHeight,
+    blocks: Array.prototype.map.call(document.querySelectorAll('[data-block^="educa_"]'), function(block) {
+        var part = block.querySelector('.content') || block;
+        var box = part.getBoundingClientRect();
+        return {name: block.getAttribute('data-block'), x: box.left, y: box.top, width: box.width, height: box.height};
+    })
+});
+JS;
+        file_put_contents($folder . '/' . $name . '.json', (string) $this->evaluate_script($script));
         file_put_contents($folder . '/' . $name . '.html', $this->getSession()->getPage()->getOuterHtml());
     }
 
@@ -1481,6 +1494,33 @@ return (function() {
         return 'the save button is out of view';
     }
     return '';
+})();
+JS
+        );
+    }
+
+    /**
+     * A margin chosen in the live editor is on the block in the preview before the server answers.
+     *
+     * @Then /^a margin chosen in the Educa live editor shows in the preview at once$/
+     */
+    public function a_margin_shows_in_the_preview_at_once(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var field = document.querySelector('form.educa-liveedit__form [name="config_margin_top"]');
+    var frame = document.querySelector('.educa-liveedit iframe');
+    if (!field || !frame || !field.querySelector('option[value="zero"]')) {
+        return 'the margin field, its choice of no margin or the preview is missing';
+    }
+    var part = frame.contentDocument.querySelector('[data-block] .content .educa-section')
+        || frame.contentDocument.querySelector('[data-block] .content > *');
+    if (!part) {
+        return 'the preview shows no block';
+    }
+    field.value = 'zero';
+    field.dispatchEvent(new Event('input', {bubbles: true}));
+    field.dispatchEvent(new Event('change', {bubbles: true}));
+    return part.style.marginTop === '0px' ? '' : 'the block in the preview has the top margin "' + part.style.marginTop + '"';
 })();
 JS
         );

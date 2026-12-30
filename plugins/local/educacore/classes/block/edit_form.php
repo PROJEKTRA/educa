@@ -33,12 +33,16 @@ abstract class edit_form extends \block_edit_form {
      */
     abstract protected function content_definition($mform): void;
 
+    /** @var \block_base|null The block whose settings are open: its page holds the other blocks of that page. */
+    public static $open = null;
+
     /**
      * Fills the editors and the file managers with the stored values.
      *
      * @param \stdClass $defaults Block instance data.
      */
     public function set_data($defaults) {
+        self::$open = $this->block;
         // A block that was never configured opens with its example content, ready to be changed and saved.
         if ($this->block instanceof items_block) {
             $this->block->use_sample();

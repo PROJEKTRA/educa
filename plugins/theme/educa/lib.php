@@ -1843,7 +1843,7 @@ function theme_educa_liveedit_html($page): string {
         ]);
     }
     $bar = html_writer::tag('strong', $s('liveedit_open'), ['class' => 'educa-liveedit__name']);
-    $bar .= html_writer::span(format_string(get_string('pluginname', 'block_' . $name)), 'educa-liveedit__block');
+    $bar .= theme_educa_liveedit_blocks($id, format_string(get_string('pluginname', 'block_' . $name)));
     $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
     $bar .= html_writer::div($widths, 'educa-liveedit__widths', ['role' => 'group', 'aria-label' => $s('liveedit_width')]);
     $steps = '';
@@ -1890,6 +1890,48 @@ function theme_educa_liveedit_html($page): string {
     $frame = html_writer::tag('iframe', '', ['name' => 'educa-liveedit-frame', 'title' => $s('liveedit_frame'), 'src' => $url]);
     $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage') . $tabs;
     return html_writer::div($html, 'educa-liveedit', ['data-educa-liveedit' => $url, 'hidden' => 'hidden']);
+}
+
+/**
+ * The block in the live editor, as a choice among the Educa blocks of the page: the editor goes from block to block
+ * of the page without leaving the workspace. A page with one such block shows its name only.
+ *
+ * @param int $id Instance of the block in the editor.
+ * @param string $name Name of that block.
+ * @return string
+ */
+function theme_educa_liveedit_blocks(int $id, string $name): string {
+    global $CFG;
+
+    $options = [];
+    $chosen = '';
+    // The settings of a block are a page of their own; the page the block is on, with its blocks, is kept by the block.
+    $open = \local_educacore\block\edit_form::$open;
+    $source = $open && (int) $open->instance->id === $id ? $open->page : null;
+    foreach ($source ? $source->blocks->get_regions() : [] as $region) {
+        foreach ($source->blocks->get_blocks_for_region($region) as $block) {
+            if (!($block instanceof \local_educacore\block\base) || !$block->user_can_edit()) {
+                continue;
+            }
+            $url = new moodle_url($source->url, ['bui_editid' => $block->instance->id, 'sesskey' => sesskey()]);
+            $title = format_string(get_string('pluginname', 'block_' . $block->instance->blockname));
+            $options[$url->out(false)] = (count($options) + 1) . '. ' . $title;
+            if ((int) $block->instance->id === $id) {
+                $chosen = $url->out(false);
+            }
+        }
+    }
+    if (count($options) < 2 || $chosen === '') {
+        return html_writer::span($name, 'educa-liveedit__block');
+    }
+    $text = get_string('liveedit_blocks', 'theme_educa');
+    $label = html_writer::label($text, 'educa-liveedit-blocks', false, ['class' => 'accesshide']);
+    return $label . html_writer::select($options, 'educa_liveedit_blocks', $chosen, false, [
+        'id' => 'educa-liveedit-blocks',
+        'class' => ($CFG->branch >= 500 ? 'form-select form-select-sm' : 'custom-select custom-select-sm')
+            . ' educa-liveedit__blocks',
+        'data-educa-liveedit-blocks' => 1,
+    ]);
 }
 
 /**
@@ -2065,6 +2107,7 @@ function theme_educa_social_links($theme): string {
  */
 function theme_educa_page_init(moodle_page $page): void {
     $page->requires->strings_for_js(['trackprevious', 'tracknext', 'trackpause', 'trackplay'], 'theme_educa');
+    $page->requires->strings_for_js(['blocklib_none', 'blocklib_search'], 'theme_educa');
     $fonts = theme_educa_google_fonts_url($page->theme);
     if ($fonts && !$page->requires->is_head_done()) {
         $page->requires->css($fonts);
