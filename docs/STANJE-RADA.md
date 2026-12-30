@@ -42,8 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `ci/faster-browser-tests` | Brži CI (naručilac, 30. 12. 2026.): Behat u tri istovremena dijela, jedan run po commitu, Chrome, Edge i Firefox na svakom pull requestu; uz to trenutne margine u uređivaču uživo | `.github/workflows/moodle-ci.yml`, `TESTING.md`, prvi red svih `plugins/theme/educa/tests/behat/*.feature`, `plugins/theme/educa/javascript/blocks.js`, `docs/qa/QA-IZVJESTAJ-razvoj.md` | nacrt pull requesta |
-| `feature/block-library` | Biblioteka blokova sa slikama (lista "Dodaj blok" s pretragom i slikom svakog bloka); izbor "Blokovi ove stranice" u uređivaču uživo; popravka bloka `faqs` bez postavki; test za trenutne margine. Grana stoji na `ci/faster-browser-tests` | tema: `javascript/blocks.js`, `lib.php`, `scss/educa/extras.scss`, `lang/*/theme_educa.php`, `version.php`, `tests/behat/add_block.feature`, `tests/behat/regions.feature`, `tests/behat/behat_theme_educa.php`; `plugins/blocks/educa_*/pix/preview.jpg`, `plugins/blocks/educa_faqs`, `plugins/local/educacore/classes/block/edit_form.php`; `docs/qa/QA-IZVJESTAJ-razvoj.md` | nacrt pull requesta 18 |
+| nema | brži CI s Chromeom, Edgeom i Firefoxom (pull request 17) i biblioteka blokova sa slikama, izbor "Blokovi ove stranice" u uređivaču uživo i popravka bloka `faqs` (pull request 18) su spojeni 30. 12. 2026. Otvoreno iz tog rada stoji u QA izvještaju: 30 blokova bez slike u biblioteci, pregled cijele stranice u uređivaču, gornja traka na 477 px u Edgeu | | |
 | nema | pregled funkcija Edumyja i Educe s gradnjom razlika (pull request 16, do commita `ded702a`) je spojen 30. 12. 2026. | | |
 | nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11), ikone demo stranice (12), zapis o paketima (13) i provjera teksta na bijelim slikama (14) su spojeni | | |
 
