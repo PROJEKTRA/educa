@@ -1924,10 +1924,12 @@ function theme_educa_liveedit_blocks(int $id, string $name): string {
     if (count($options) < 2 || $chosen === '') {
         return html_writer::span($name, 'educa-liveedit__block');
     }
-    return html_writer::select($options, 'educa_liveedit_blocks', $chosen, false, [
+    $text = get_string('liveedit_blocks', 'theme_educa');
+    $label = html_writer::label($text, 'educa-liveedit-blocks', false, ['class' => 'accesshide']);
+    return $label . html_writer::select($options, 'educa_liveedit_blocks', $chosen, false, [
+        'id' => 'educa-liveedit-blocks',
         'class' => ($CFG->branch >= 500 ? 'form-select form-select-sm' : 'custom-select custom-select-sm')
             . ' educa-liveedit__blocks',
-        'aria-label' => get_string('liveedit_blocks', 'theme_educa'),
         'data-educa-liveedit-blocks' => 1,
     ]);
 }
