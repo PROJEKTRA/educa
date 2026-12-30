@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript @accessibility
+@theme @theme_educa @javascript @accessibility @educa_s1
 Feature: The pages of Moodle in the look of Educa
   In order to work on a site that looks the same everywhere
   As a user

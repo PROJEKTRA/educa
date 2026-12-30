@@ -2,6 +2,9 @@
 #   quick     eine Kombination (neueste Moodle-Version, höchstes PHP, PostgreSQL), ohne Behat
 #   standard  dazu Behat (Chrome) und eine MariaDB-Kombination mit niedrigstem PHP
 #   full      alle Versionen aus MOODLE_MATRIX, je PostgreSQL/Chrome und MariaDB/Firefox
+# Behat läuft in drei parallelen Teilen (Tags @educa_s1 bis @educa_s3 an den Feature-Dateien), getrennt von den
+# statischen Prüfungen, PHPUnit und dem Lasttest: so dauert ein Lauf so lang wie sein längster Teil.
+# Ein Branch wird über seine Pull Request getestet; Pushes lösen nur auf main und für Tags einen Lauf aus.
 # Die Matrix lässt sich pro Repo über die Variable MOODLE_MATRIX überschreiben (gleiches JSON-Format).
 name: Moodle CI
 
@@ -9,7 +12,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
   push:
-    branches: ['**']
+    branches: [main]
     tags: ['v*']
   schedule:
     - cron: '17 2 * * 1'
@@ -58,12 +61,18 @@ jobs:
         env:
           TIER: ${{ steps.tier.outputs.tier }}
         run: |
+          # base: statische Prüfungen und PHPUnit; perf: Lasttest; shard: ein Teil der Behat-Szenarien.
+          defs='def base(db; php; perf): {branch, php: php, db: db, behat: "none", shard: "", base: true, perf: perf};
+            def behat(db; php; browser): ("s1", "s2", "s3") as $s
+              | {branch, php: php, db: db, behat: browser, shard: $s, base: false, perf: false};'
           case "$TIER" in
-            full) f='[.[] | ({branch, php: .php[0], db: "pgsql", behat: "chrome"}, {branch, php: .php[-1], db: "mariadb", behat: "firefox"})]' ;;
-            standard) f='[(.[0] | {branch, php: .php[0], db: "pgsql", behat: "chrome"}), (.[0] | {branch, php: .php[-1], db: "mariadb", behat: "none"})]' ;;
-            *) f='[.[0] | {branch, php: .php[0], db: "pgsql", behat: "none"}]' ;;
+            full) f='[.[] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
+              base("mariadb"; .php[-1]; false), behat("mariadb"; .php[-1]; "firefox"))]' ;;
+            standard) f='[.[0] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
+              base("mariadb"; .php[-1]; false))]' ;;
+            *) f='[.[0] | base("pgsql"; .php[0]; false)]' ;;
           esac
-          echo "matrix=$(echo "$MOODLE_MATRIX" | jq -c "{include: $f}")" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(echo "$MOODLE_MATRIX" | jq -c "$defs {include: $f}")" >> "$GITHUB_OUTPUT"
 
   moodle:
     needs: plan
@@ -73,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    name: ${{ matrix.branch }} PHP ${{ matrix.php }} ${{ matrix.db }}
+    name: ${{ matrix.branch }} PHP ${{ matrix.php }} ${{ matrix.db }}${{ matrix.shard && format(' Behat {0}', matrix.shard) || '' }}
     services:
       postgres:
         image: ${{ matrix.db == 'pgsql' && 'postgres:17' || '' }}
@@ -120,7 +129,7 @@ jobs:
           DB: ${{ matrix.db }}
           MOODLE_BRANCH: ${{ matrix.branch }}
       - name: Statische Prüfungen (Theme, local_educa*, block_educa_*)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.base }}
         run: |
           rc=0
           # Dort geprüft, wo installiert: der Mustache-Check braucht einen Pfad in Moodle (5.x: moodle/public).
@@ -137,10 +146,10 @@ jobs:
           done
           exit $rc
       - name: Grunt (SCSS, Gherkin) im Theme
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.base }}
         run: moodle-plugin-ci grunt --max-lint-warnings 0
       - name: PHPUnit
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.base }}
         run: |
           rc=0
           for plugin in repo/plugins/theme/educa extra/*; do
@@ -152,13 +161,15 @@ jobs:
         if: ${{ !cancelled() && matrix.behat != 'none' }}
         env:
           EDUCA_SCREENSHOTS: ${{ github.workspace }}/screenshots
-        run: moodle-plugin-ci behat --profile ${{ matrix.behat }} --scss-deprecations ./repo/plugins/theme/educa
+        run: >-
+          moodle-plugin-ci behat --profile ${{ matrix.behat }} --tags='@theme_educa&&@educa_${{ matrix.shard }}'
+          --scss-deprecations ./repo/plugins/theme/educa
       - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
-        if: ${{ !cancelled() && matrix.behat == 'chrome' }}
+        if: ${{ !cancelled() && matrix.perf }}
         with:
           k6-version: '2.4.0'
       - name: Lasttest der Startseite mit Theme und Blöcken
-        if: ${{ !cancelled() && matrix.behat == 'chrome' }}
+        if: ${{ !cancelled() && matrix.perf }}
         env:
           BASE_URL: http://127.0.0.1:8123
           EXPECT: educa-region--fullwidth-top
@@ -182,14 +193,14 @@ jobs:
       - if: ${{ !cancelled() && matrix.behat == 'chrome' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: screenshots-${{ matrix.branch }}
+          name: screenshots-${{ matrix.branch }}-${{ matrix.shard }}
           path: ${{ github.workspace }}/screenshots
           retention-days: 7
           if-no-files-found: ignore
       - if: ${{ failure() && steps.behat.outcome == 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: behat-dump-${{ matrix.branch }}-${{ matrix.php }}-${{ matrix.db }}
+          name: behat-dump-${{ matrix.branch }}-${{ matrix.php }}-${{ matrix.db }}-${{ matrix.shard }}
           path: ${{ github.workspace }}/moodledata/behat_dump
           retention-days: 7
           if-no-files-found: ignore

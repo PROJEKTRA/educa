@@ -13,6 +13,8 @@ Die CI testet nicht immer alles. Sie wählt pro Lauf eine Stufe, damit kleine PR
 
 Riskante Dateien stehen in `.github/test-risk-paths.txt` (Login, Rechte, Migrationen, Abhängigkeiten, CI, Infrastruktur). Wer dort etwas ändert, bekommt automatisch standard.
 
+In `moodle-ci.yml` läuft Behat in drei parallelen Teilen (Tags `@educa_s1` bis `@educa_s3` in der ersten Zeile jeder Feature-Datei), getrennt von den statischen Prüfungen, PHPUnit und dem Lasttest. Eine neue Feature-Datei braucht eines dieser Tags, sonst läuft sie in keinem Teil. Ein Branch wird über seine Pull Request getestet; ein Push löst nur auf `main` und für Tags einen Lauf aus.
+
 Volle Prüfung erzwingen: Label `test:full` an die PR hängen oder unter Actions den Workflow mit "Run workflow" starten. Für Moodle-Repos gilt dasselbe mit `moodle-ci.yml`.
 
 ## Testarten und Ordner

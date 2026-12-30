@@ -1,4 +1,4 @@
-@theme @theme_educa
+@theme @theme_educa @educa_s2
 Feature: Adding an Educa block
   In order to build landing pages
   As an administrator

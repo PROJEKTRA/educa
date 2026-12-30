@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript @accessibility
+@theme @theme_educa @javascript @accessibility @educa_s1
 Feature: Text on the backgrounds chosen for Educa blocks
   In order to choose a background without choosing every other colour
   As an editor

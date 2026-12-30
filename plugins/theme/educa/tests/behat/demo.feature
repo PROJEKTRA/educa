@@ -1,4 +1,4 @@
-@theme @theme_educa @local_educacore
+@theme @theme_educa @local_educacore @educa_s3
 Feature: Educa demo home pages
   In order to start with a finished home page
   As an administrator

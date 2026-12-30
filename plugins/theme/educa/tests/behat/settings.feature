@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript @accessibility
+@theme @theme_educa @javascript @accessibility @educa_s2
 Feature: Layout settings of Educa
   In order to shape the site without code
   As an administrator
