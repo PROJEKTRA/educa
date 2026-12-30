@@ -179,9 +179,10 @@ class sample {
         if ($type === 'categories') {
             return self::categories() ?: null;
         }
-        if ($type === 'users' || $type === 'user') {
-            // Outside a course the settings offer only the editor: the example chooses the same.
-            return $type === 'users' ? [(int) $USER->id] : (int) $USER->id;
+        if ($type === 'users') {
+            // Outside a course the settings offer only the editor: the example chooses the same. A field for one
+            // person stays empty, so that saving never sets a person the editor did not choose.
+            return [(int) $USER->id];
         }
         if ($type === 'date' || $type === 'datetime') {
             $days = ['until' => 30, 'end_date' => 30, 'date' => 14];

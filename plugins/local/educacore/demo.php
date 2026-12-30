@@ -83,6 +83,8 @@ echo $OUTPUT->heading(get_string('demo', 'local_educacore'));
 echo $OUTPUT->render_from_template('local_educacore/demo', [
     'action' => $PAGE->url->out(false),
     'sesskey' => sesskey(),
+    // Moodle 5 has Bootstrap 5 and reports the class of Bootstrap 4 as outdated.
+    'selectclass' => $CFG->branch >= 500 ? 'form-select' : 'custom-select',
     'pages' => $pages,
     'languages' => [
         ['code' => 'en', 'name' => 'English', 'selected' => !$bosnian],

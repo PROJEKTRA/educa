@@ -146,7 +146,7 @@ abstract class items_edit_form extends edit_form {
             case 'colour':
                 $mform->addElement('text', $element, $label, ['placeholder' => '#336699', 'data-educa-colour' => 1]);
                 $mform->setType($element, PARAM_TEXT);
-                $this->colour_picker();
+                $this->colourpicker = true;
                 break;
             default:
                 $mform->addElement('text', $element, $label);
@@ -158,15 +158,22 @@ abstract class items_edit_form extends edit_form {
     }
 
     /**
+     * Shows the form. The script of the colour pickers is asked for here and not while the form is built: a form in
+     * a dialog is built before Moodle starts to collect the scripts it sends with it.
+     */
+    public function display() {
+        if ($this->colourpicker) {
+            $this->colour_picker();
+        }
+        parent::display();
+    }
+
+    /**
      * Puts a colour picker of the browser beside every colour field; the field itself stays, for values typed by hand.
      */
     private function colour_picker(): void {
         global $PAGE;
 
-        if ($this->colourpicker) {
-            return;
-        }
-        $this->colourpicker = true;
         $label = json_encode(get_string('colourpick', 'local_educacore'));
         $PAGE->requires->js_amd_inline(<<<JS
 document.querySelectorAll('input[data-educa-colour]').forEach(function(field) {

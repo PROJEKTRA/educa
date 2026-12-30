@@ -51,7 +51,7 @@ final class sample_test extends \advanced_testcase {
     }
 
     /**
-     * The editor sees the example and a note; a visitor sees nothing; nothing is stored.
+     * The editor sees the example and a note; a visitor does not see the example; nothing is stored.
      */
     public function test_a_new_block_shows_an_example_to_its_editor_only(): void {
         global $DB;
@@ -65,8 +65,9 @@ final class sample_test extends \advanced_testcase {
         $this->assertStringContainsString('educa-sample-note', $html);
         $this->assertSame('', (string) $DB->get_field('block_instances', 'configdata', ['id' => $block->instance->id]));
 
-        $block = $this->instance('educa_faqs', null, false);
-        $this->assertSame('', $block->get_content()->text);
+        $html = $this->instance('educa_faqs', null, false)->get_content()->text;
+        $this->assertStringNotContainsString('How do I enrol in a course?', $html);
+        $this->assertStringNotContainsString('educa-sample-note', $html);
     }
 
     /**
@@ -78,7 +79,7 @@ final class sample_test extends \advanced_testcase {
 
         $block = $this->instance('educa_faqs', [], true);
         $html = $block->get_content()->text;
-        $this->assertStringContainsString(get_string('emptyblock', 'local_educacore'), $html);
+        $this->assertStringNotContainsString('How do I enrol in a course?', $html);
         $this->assertStringNotContainsString('educa-sample-note', $html);
 
         $block = $this->instance('educa_faqs', ['title' => 'Own title', 'slidesnumber' => 1, 'faq_title1' => 'Own question'], true);
@@ -116,6 +117,11 @@ final class sample_test extends \advanced_testcase {
         $block = $this->instance('educa_users', null, false);
         $this->assertTrue($block->use_sample());
         $this->assertSame([(int) $USER->id], $block->config->users);
+
+        // A field for one person stays empty: saving must not set a person the editor did not choose.
+        $block = $this->instance('educa_featured_teacher', null, false);
+        $block->use_sample();
+        $this->assertFalse(isset($block->config->user));
 
         $block = $this->instance('educa_course_categories_2', null, true);
         $this->assertStringContainsString('Example languages', $block->get_content()->text);

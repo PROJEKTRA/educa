@@ -64,9 +64,6 @@ if (data_submitted() && confirm_sesskey()) {
     // The settings form of a block that was never configured holds its example content: the preview shows the same.
     $block->use_sample();
 }
-// The next preview must not wait for this one: nothing below writes to the session.
-\core\session\manager::write_close();
-
 $region = clean_param($record->defaultregion, PARAM_ALPHANUMEXT);
 $contents = new block_contents([
     'id' => 'inst' . $id,

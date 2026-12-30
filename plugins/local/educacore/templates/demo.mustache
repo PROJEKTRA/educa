@@ -22,6 +22,7 @@
     Context variables required for this template:
     * action - address the form is sent to
     * sesskey - key of the session
+    * selectclass - class of the select, of the Bootstrap the Moodle version has
     * pages - the home pages: name, title, text, picture, checked, current
     * languages - languages of the texts: code, name, selected
     * removepage - button that removes the demo page, empty when there is none
@@ -32,6 +33,7 @@
     {
         "action": "https://example.org/local/educacore/demo.php",
         "sesskey": "abc",
+        "selectclass": "form-select",
         "pages": [
             {"name": "academy", "title": "Academy that offers courses", "text": "For a provider of courses.",
              "picture": "https://example.org/local/educacore/demo/group.jpg", "checked": true, "current": false}
@@ -68,7 +70,7 @@
         <div class="educa-demo__options">
             <div>
                 <label class="form-label" for="educa-demo-lang">{{#str}}demo_language, local_educacore{{/str}}</label>
-                <select class="form-select custom-select" name="lang" id="educa-demo-lang">
+                <select class="{{selectclass}}" name="lang" id="educa-demo-lang">
                     {{#languages}}<option value="{{code}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/languages}}
                 </select>
             </div>
