@@ -1,7 +1,7 @@
 # Gestufte Tests für Moodle-Plugins und -Themes (moodle-plugin-ci). Ersetzt ci.yml in Moodle-Repos.
 #   quick     eine Kombination (neueste Moodle-Version, höchstes PHP, PostgreSQL), ohne Behat
-#   standard  dazu Behat (Chrome) und eine MariaDB-Kombination mit niedrigstem PHP
-#   full      alle Versionen aus MOODLE_MATRIX, je PostgreSQL/Chrome und MariaDB/Firefox
+#   standard  dazu Behat in Chrome, Edge (PostgreSQL) und Firefox (MariaDB mit niedrigstem PHP), neueste Version
+#   full      alle Versionen aus MOODLE_MATRIX, je PostgreSQL/Chrome und MariaDB/Firefox, Edge auf der neuesten
 # Behat läuft in drei parallelen Teilen (Tags @educa_s1 bis @educa_s3 an den Feature-Dateien), getrennt von den
 # statischen Prüfungen, PHPUnit und dem Lasttest: so dauert ein Lauf so lang wie sein längster Teil.
 # Ein Branch wird über seine Pull Request getestet; Pushes lösen nur auf main und für Tags einen Lauf aus.
@@ -67,9 +67,11 @@ jobs:
               | {branch, php: php, db: db, behat: browser, shard: $s, base: false, perf: false};'
           case "$TIER" in
             full) f='[.[] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
-              base("mariadb"; .php[-1]; false), behat("mariadb"; .php[-1]; "firefox"))]' ;;
+              base("mariadb"; .php[-1]; false), behat("mariadb"; .php[-1]; "firefox"))]
+              + [.[0] | behat("pgsql"; .php[0]; "edge")]' ;;
             standard) f='[.[0] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
-              base("mariadb"; .php[-1]; false))]' ;;
+              behat("pgsql"; .php[0]; "edge"), base("mariadb"; .php[-1]; false),
+              behat("mariadb"; .php[-1]; "firefox"))]' ;;
             *) f='[.[0] | base("pgsql"; .php[0]; false)]' ;;
           esac
           echo "matrix=$(echo "$MOODLE_MATRIX" | jq -c "$defs {include: $f}")" >> "$GITHUB_OUTPUT"
@@ -82,7 +84,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    name: ${{ matrix.branch }} PHP ${{ matrix.php }} ${{ matrix.db }}${{ matrix.shard && format(' Behat {0}', matrix.shard) || '' }}
+    name: ${{ matrix.branch }} PHP ${{ matrix.php }} ${{ matrix.db }}${{ matrix.shard && format(' Behat {0} {1}', matrix.behat, matrix.shard) || '' }}
     services:
       postgres:
         image: ${{ matrix.db == 'pgsql' && 'postgres:17' || '' }}
@@ -156,6 +158,13 @@ jobs:
             moodle-plugin-ci phpunit --fail-on-warning "$plugin" || rc=1
           done
           exit $rc
+      - name: Behat-Profil für Edge
+        if: ${{ !cancelled() && matrix.behat == 'edge' }}
+        # moodle-plugin-ci kennt nur Chrome und Firefox: das Profil für Edge kommt in die config.php, vor setup.php.
+        run: >-
+          sed -i "/lib\/setup.php/i \\\$CFG->behat_profiles['edge'] = ['browser' => 'MicrosoftEdge',
+          'wd_host' => 'http://localhost:4444/wd/hub', 'capabilities' => []];" moodle/config.php
+          && grep -n "behat_profiles\['edge'\]" moodle/config.php
       - name: Behat
         id: behat
         if: ${{ !cancelled() && matrix.behat != 'none' }}
@@ -163,6 +172,7 @@ jobs:
           EDUCA_SCREENSHOTS: ${{ github.workspace }}/screenshots
         run: >-
           moodle-plugin-ci behat --profile ${{ matrix.behat }} --tags='@theme_educa&&@educa_${{ matrix.shard }}'
+          ${{ matrix.behat == 'edge' && '--selenium selenium/standalone-edge:4' || '' }}
           --scss-deprecations ./repo/plugins/theme/educa
       - uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1.3.0
         if: ${{ !cancelled() && matrix.perf }}
@@ -200,7 +210,7 @@ jobs:
       - if: ${{ failure() && steps.behat.outcome == 'failure' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: behat-dump-${{ matrix.branch }}-${{ matrix.php }}-${{ matrix.db }}-${{ matrix.shard }}
+          name: behat-dump-${{ matrix.branch }}-${{ matrix.php }}-${{ matrix.db }}-${{ matrix.behat }}-${{ matrix.shard }}
           path: ${{ github.workspace }}/moodledata/behat_dump
           retention-days: 7
           if-no-files-found: ignore
