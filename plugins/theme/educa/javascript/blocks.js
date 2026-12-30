@@ -596,6 +596,28 @@
                 }
                 return;
             }
+            // A margin of the block is a style on the block: it is set in the preview as it is chosen.
+            const margin = field.name.match(/^config_margin_(top|bottom)$/);
+            if (margin) {
+                try {
+                    const doc = frame.contentDocument;
+                    let parts = doc.querySelectorAll('[data-block] .content .educa-section');
+                    if (!parts.length) {
+                        parts = doc.querySelectorAll('[data-block] .content > *');
+                    }
+                    parts.forEach((element) => {
+                        if (field.value === '0') {
+                            element.style.removeProperty('margin-' + margin[1]);
+                        } else {
+                            const size = field.value === 'zero' ? 0 : parseInt(field.value, 10) || 0;
+                            element.style.setProperty('margin-' + margin[1], size + 'px');
+                        }
+                    });
+                } catch (error) {
+                    return;
+                }
+                return;
+            }
             const old = String(shown[field.name] || '').trim();
             if (!old || !field.value.trim() || !field.matches('input[type="text"], textarea')) {
                 return;
@@ -631,9 +653,20 @@
         };
         form.addEventListener('input', soon);
         form.addEventListener('change', (event) => {
-            if (!restoring) {
-                soon(event);
+            if (restoring) {
+                return;
             }
+            // A choice or a switch is made in one go: the server is asked at once, without the wait for typing to rest.
+            if (event.target.matches && event.target.matches('select, input[type="checkbox"], input[type="radio"]')) {
+                if (event.target.name) {
+                    mirror(event.target);
+                }
+                window.clearTimeout(typing);
+                typing = 0;
+                check();
+                return;
+            }
+            soon(event);
         });
         window.setTimeout(() => {
             check();
