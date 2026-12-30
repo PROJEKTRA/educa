@@ -187,7 +187,7 @@ Feature: Layout settings of Educa
   Scenario: The menu "More" of the main menu is a tidy list
     Given the Educa main menu has more entries than fit in the top bar
     When I log in as "admin"
-    And I change window size to "1000x800"
+    And I change window size to "1060x800"
     And I visit "/course/index.php"
     Then the entries of the Educa menu "More" stand one below the other without gaps
 
