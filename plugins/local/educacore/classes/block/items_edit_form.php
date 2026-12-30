@@ -176,6 +176,7 @@ abstract class items_edit_form extends edit_form {
 
         $label = json_encode(get_string('colourpick', 'local_educacore'));
         $PAGE->requires->js_amd_inline(<<<JS
+var educaColourPickers = function() {
 document.querySelectorAll('input[data-educa-colour]').forEach(function(field) {
     if (field.dataset.educaColour === 'set') {
         return;
@@ -212,6 +213,10 @@ document.querySelectorAll('input[data-educa-colour]').forEach(function(field) {
     });
     field.after(picker);
 });
+};
+educaColourPickers();
+// A form in a dialog may reach the page after this script has run: the fields that come later get their picker too.
+new MutationObserver(educaColourPickers).observe(document.body, {childList: true, subtree: true});
 JS);
     }
 

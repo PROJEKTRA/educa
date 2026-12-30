@@ -294,9 +294,13 @@
         // The search goes through the settings of all three parts by the name of the field.
         const search = head.querySelector('.educa-liveedit__search');
         const rows = () => Array.from(form.querySelectorAll('fieldset .fitem.row:not([data-groupname="buttonar"])'));
-        search.addEventListener('input', () => {
+        const find = () => {
             const wanted = search.value.trim().toLowerCase();
             if (!wanted) {
+                // The rows the search has hidden come back before the part is shown again.
+                rows().forEach((row) => {
+                    row.hidden = false;
+                });
                 show(current);
                 return;
             }
@@ -310,7 +314,9 @@
                     open(section);
                 }
             });
-        });
+        };
+        // A field that is emptied in one go, as by its clear button, may report a change only.
+        ['input', 'change', 'search'].forEach((type) => search.addEventListener(type, find));
         // Enter in the search must not send the form.
         search.addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {
