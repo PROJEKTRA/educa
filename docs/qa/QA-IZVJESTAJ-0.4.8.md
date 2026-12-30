@@ -43,7 +43,7 @@ Otvoreno, niska ozbiljnost:
 
 - Demo instalacija iz paketa 0.4.8 nije instalirana na probu. Baza i `moodledata` su preuzeti iz paketa 0.4.7; u fajlovima su zamijenjeni samo Educa dodaci, a `upgrade.php` iz uputstva ih podiže na 0.4.8.
 - Nadogradnja postojeće stranice s 0.4.7 na 0.4.8 na stvarnom serveru.
-- Staging: `QA-RELEASE-CHECKLIST.md` nije popunjen. Traži osobu i staging server: ručni pregled, backup i vraćanje, sken staginga, potpis.
+- Staging i ručne provjere: stanje svake stavke iz `QA-RELEASE-CHECKLIST.md` je u `docs/qa/QA-RELEASE-CHECKLIST-0.4.8.md`; stavke koje traže osobu ili staging nisu urađene.
 - Safari i stvarni telefon. Edge je ispitan samo na Moodleu 5.3 i bez telefonske širine.
 - Stvarni čitač ekrana (npr. NVDA).
 - Novi izgled biblioteke blokova: pregledan okom samo lokalno u Chromeu na Moodleu 5.2, svijetli način. Tamni način, Edge i Firefox nisu pregledani okom.
