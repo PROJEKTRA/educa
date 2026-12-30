@@ -150,6 +150,7 @@ if ($ADMIN->fulltree) {
             'none' => $s('titleband_none'),
         ]),
         $picture,
+        new admin_setting_configcheckbox('theme_educa/stockphotos', $s('stockphotos'), $s('stockphotos_desc'), 0),
         $footerlogo,
         $logo,
         new admin_setting_configtext('theme_educa/logoheight', $s('logoheight'), $s('logoheight_desc'), '', $height),
@@ -203,12 +204,14 @@ if ($ADMIN->fulltree) {
         new admin_setting_configcheckbox('theme_educa/workdashboard', $s('workdashboard'), $s('workdashboard_desc'), 0),
         new admin_setting_configcheckbox('theme_educa/workprofile', $s('workprofile'), $s('workprofile_desc'), 0),
         new admin_setting_configcheckbox('theme_educa/workcourse', $s('workcourse'), $s('workcourse_desc'), 0),
+        new admin_setting_configcheckbox('theme_educa/workenrolled', $s('workenrolled'), $s('workenrolled_desc'), 0),
         new admin_setting_configcheckbox('theme_educa/worksticky', $s('worksticky'), $s('worksticky_desc'), 1),
         new admin_setting_configselect('theme_educa/workhead', $s('workhead'), $s('workhead_desc'), 'gradient', [
             'gradient' => $s('workhead_gradient'),
             'plain' => $s('workhead_plain'),
         ]),
         new admin_setting_configcheckbox('theme_educa/coursegrid', $s('coursegrid'), $s('coursegrid_desc'), 1),
+        new admin_setting_configcheckbox('theme_educa/categorycards', $s('categorycards'), $s('categorycards_desc'), 0),
         $style('course', 3),
         $style('blog', 6),
         new admin_setting_configcheckbox('theme_educa/blogbyline', $s('blogbyline'), $s('blogbyline_desc'), 1),
@@ -234,7 +237,7 @@ if ($ADMIN->fulltree) {
         $settings->add($field);
     }
 
-    foreach (['backtotop', 'hidebreadcrumb'] as $name) {
+    foreach (['backtotop', 'hidebreadcrumb', 'pagetransitions', 'prefetch', 'pagemeta', 'sidecolumn'] as $name) {
         $field = new admin_setting_configcheckbox('theme_educa/' . $name, $s($name), $s($name . '_desc'), 0);
         $field->set_updatedcallback('theme_reset_all_caches');
         $settings->add($field);

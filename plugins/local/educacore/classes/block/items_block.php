@@ -161,6 +161,8 @@ abstract class items_block extends base {
         // The template escapes this text itself.
         $options = ['context' => $this->context, 'escape' => false];
         $text = trim(format_string((string) ($this->config->button_text ?? ''), true, $options));
+        // An older form builder has no check of an outside service.
+        $captcha = \local_projektra_formbuilder\captcha::class;
         return [
             'fields' => $fields,
             // A field or two stand in one line with the button.
@@ -170,6 +172,7 @@ abstract class items_block extends base {
             'sesskey' => sesskey(),
             'returnurl' => $this->page->url->out_as_local_url(false),
             'submittext' => $text === '' ? get_string('submit', 'local_projektra_formbuilder') : $text,
+            'captcha' => class_exists($captcha) ? $captcha::widget() : '',
         ];
     }
 
@@ -451,11 +454,34 @@ abstract class items_block extends base {
             case 'image':
                 $file = $this->pictures[$name][$itemid][0] ?? null;
                 if (!$file) {
-                    return '';
+                    return $this->stock_for_field($name, $itemid);
                 }
                 return $this->picture_url($file, $name, $itemid);
         }
         return '';
+    }
+
+    /**
+     * A stock photo for a picture field that was left empty, where the site asks for stock photos. Only the blocks
+     * whose picture is their content get one: a logo, a portrait or a block that changes its layout without a picture
+     * stays as it is.
+     *
+     * @param string $name Name of the field.
+     * @param int $itemid Number of the item, 0 for a field of the block.
+     * @return string Address of the photo, or empty.
+     */
+    private function stock_for_field(string $name, int $itemid): string {
+        $blocks = [
+            'hero_1', 'hero_2', 'hero_5', 'hero_6', 'hero_7', 'hero_wave', 'shape_cards', 'slider_1', 'slider_2', 'slider_3',
+            'slider_5', 'slider_1_v', 'slider_6', 'slider_7', 'slider_8', 'parallax', 'parallax_white', 'parallax_features',
+            'parallax_counters', 'parallax_subscribe', 'parallax_subscribe_2', 'mosaic', 'featured_event', 'event_list',
+            'event_list_2', 'featured_posts', 'steps', 'timeline',
+        ];
+        $block = preg_replace('/^(block_)?educa_/', '', $this->name());
+        if (!in_array($name, ['image', 'file_slide'], true) || !in_array($block, $blocks, true) || !self::stock_enabled()) {
+            return '';
+        }
+        return self::stock_picture((int) ($this->instance->id ?? 0) + $itemid, 9);
     }
 
     /**
@@ -650,6 +676,7 @@ abstract class items_block extends base {
                 $data['chosen_events'] ?? []
             );
             $data['hasevents'] = !empty($data['events']);
+            $data['structureddata'] = $this->structured_data($this->event_things($data['events']));
         }
         if (!empty($schema['news'])) {
             $data['news'] = $this->site_news((int) $schema['news']);
@@ -709,6 +736,7 @@ abstract class items_block extends base {
                     ['view' => 'day', 'time' => $row->timestart],
                     'event_' . $row->id
                 ))->out(false),
+                'stamp' => (int) $row->timestart,
                 'date' => userdate($row->timestart, get_string('strftimedatetime', 'langconfig')),
                 'day' => userdate($row->timestart, '%d'),
                 'month' => userdate($row->timestart, '%b'),
@@ -789,6 +817,7 @@ abstract class items_block extends base {
         $rows = $DB->get_records_select('post', $select, $params, 'created DESC, id DESC', $fields, 0, max(1, min(12, $limit)));
         $images = self::blog_images(array_keys($rows));
         $posts = [];
+        $stock = self::stock_enabled();
         foreach ($rows as $row) {
             $summary = format_text($row->summary, $row->summaryformat, ['context' => $systemcontext]);
             $posts[] = [
@@ -796,7 +825,7 @@ abstract class items_block extends base {
                 'summary' => shorten_text(html_to_text($summary, 0, false), 160),
                 'url' => (new \moodle_url('/blog/index.php', ['entryid' => $row->id]))->out(false),
                 'date' => userdate($row->created, get_string('strftimedaydate', 'langconfig')),
-                'image' => $images[$row->id] ?? '',
+                'image' => $images[$row->id] ?? ($stock ? self::stock_picture((int) $row->id, 6) : ''),
             ];
         }
         return $posts;
@@ -835,10 +864,194 @@ abstract class items_block extends base {
             return [];
         }
         return [
+            'id' => (int) $category->id,
             'name' => $category->get_formatted_name(),
             'url' => (new \moodle_url('/course/index.php', ['categoryid' => $category->id]))->out(false),
             'count' => $category->get_courses_count(['recursive' => true]),
         ];
+    }
+
+    /**
+     * No picture or the picture of the category: the choice of the blocks with category cards.
+     *
+     * @return array
+     */
+    protected function picture_options(): array {
+        return [
+            '' => get_string('field_picturenone', 'local_educacore'),
+            'category' => get_string('field_picturecategory', 'local_educacore'),
+            'stock' => get_string('field_picturestock', 'local_educacore'),
+        ];
+    }
+
+    /**
+     * A stock photo for each of some categories, for those that have no picture of their own. The photos are the
+     * ones of this plugin (see demo/README.txt), and a category always gets the same one.
+     *
+     * @param int[] $ids Category ids.
+     * @return string[] Address of the photo by category id.
+     */
+    public static function stock_pictures(array $ids): array {
+        $pictures = [];
+        foreach (array_filter(array_map('intval', $ids)) as $id) {
+            $pictures[$id] = self::stock_picture($id);
+        }
+        return $pictures;
+    }
+
+    /**
+     * One of the stock photos of this plugin (see demo/README.txt). The same number always gives the same photo.
+     *
+     * @param int $id Number of the thing the photo is for: a category, a course, a blog entry.
+     * @param int $shift Moves the choice on, so that a course and a category with the same number differ.
+     * @return string Address of the photo.
+     */
+    public static function stock_picture(int $id, int $shift = 0): string {
+        $names = [
+            'beakers', 'camera', 'campus', 'classroom', 'code', 'desk', 'drawing', 'facade', 'graduation', 'group',
+            'library', 'meeting', 'pencil', 'reading', 'screens', 'shelves', 'stairs', 'statistics', 'typing', 'wireframes',
+        ];
+        $name = $names[(abs($id) + abs($shift)) % count($names)];
+        return (new \moodle_url('/local/educacore/demo/' . $name . '.jpg'))->out(false);
+    }
+
+    /**
+     * What a block says about its content to search engines and AI tools (schema.org), where the setting of the
+     * Educa theme asks pages to describe themselves.
+     *
+     * @param array $things Things of schema.org, each with its type.
+     * @return string A script for the page; empty without the setting or without things.
+     */
+    protected function structured_data(array $things): string {
+        if (!$things || empty(get_config('theme_educa', 'pagemeta'))) {
+            return '';
+        }
+        // The flags keep any text of the block from ending the script.
+        $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+        $json = json_encode(['@context' => 'https://schema.org', '@graph' => array_values($things)], $flags);
+        return \html_writer::tag('script', $json, ['type' => 'application/ld+json']);
+    }
+
+    /**
+     * Events as things of schema.org. An event needs a name and a start; one without either is left out.
+     *
+     * @param array $events Each with "name" (text or markup cleaned for the page) and "stamp" (time of the start), and
+     *     optionally "url", "location", "description", "image" and "endstamp".
+     * @return array
+     */
+    protected function event_things(array $events): array {
+        $things = [];
+        foreach ($events as $event) {
+            $name = $this->plain_text((string) ($event['name'] ?? ''));
+            $stamp = (int) ($event['stamp'] ?? 0);
+            if ($name === '' || $stamp <= 0) {
+                continue;
+            }
+            $thing = ['@type' => 'Event', 'name' => $name, 'startDate' => date('c', $stamp)];
+            if (!empty($event['endstamp'])) {
+                $thing['endDate'] = date('c', (int) $event['endstamp']);
+            }
+            foreach (['description', 'location'] as $key) {
+                $text = is_string($event[$key] ?? null) ? $this->plain_text($event[$key]) : '';
+                if ($text !== '') {
+                    $thing[$key] = $key === 'location' ? ['@type' => 'Place', 'name' => $text] : $text;
+                }
+            }
+            foreach (['url', 'image'] as $key) {
+                if (!empty($event[$key])) {
+                    $thing[$key] = (string) $event[$key];
+                }
+            }
+            $things[] = $thing;
+        }
+        return $things;
+    }
+
+    /**
+     * Plain text of a value that was cleaned for the page, for structured data.
+     *
+     * @param string $html Text or markup.
+     * @return string
+     */
+    protected function plain_text(string $html): string {
+        // Not html_to_text(): it writes bold words in capitals. Blocks of the text stay apart as words.
+        $spaced = preg_replace('~<(/?(?:p|div|br|li|h[1-6]|tr|td)\b)~i', ' <$1', $html);
+        return trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($spaced), ENT_QUOTES)));
+    }
+
+    /**
+     * Whether the site asks for a stock photo where a course or a blog entry has no picture of its own. The switch
+     * is a setting of the Educa theme.
+     *
+     * @return bool
+     */
+    public static function stock_enabled(): bool {
+        return !empty(get_config('theme_educa', 'stockphotos'));
+    }
+
+    /**
+     * A picture for each of some categories: the first picture of its description, or else of one of its visible courses.
+     *
+     * Two queries read the pictures of all categories together. Moodle serves them, and only to people who may see
+     * the category or the course.
+     *
+     * @param int[] $ids Category ids.
+     * @return string[] Address of the picture by category id; a category without a picture is left out.
+     */
+    public static function category_pictures(array $ids): array {
+        global $DB;
+
+        $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+        if (!$ids) {
+            return [];
+        }
+        $pictures = [];
+        [$insql, $params] = $DB->get_in_or_equal($ids, SQL_PARAMS_NAMED);
+        $sql = "SELECT f.id, x.instanceid AS category, f.contextid, f.filepath, f.filename
+                  FROM {context} x
+                  JOIN {files} f ON f.contextid = x.id AND f.component = :component AND f.filearea = :area
+                 WHERE x.contextlevel = :level AND x.instanceid $insql AND f.filename <> :folder
+                       AND " . $DB->sql_like('f.mimetype', ':mime') . "
+              ORDER BY f.filepath, f.filename";
+        $params += ['component' => 'coursecat', 'area' => 'description', 'level' => CONTEXT_COURSECAT, 'folder' => '.',
+            'mime' => 'image/%'];
+        foreach ($DB->get_records_sql($sql, $params) as $file) {
+            $url = \moodle_url::make_pluginfile_url(
+                $file->contextid,
+                'coursecat',
+                'description',
+                null,
+                $file->filepath,
+                $file->filename
+            );
+            $pictures[(int) $file->category] ??= $url->out(false);
+        }
+        $without = array_diff($ids, array_keys($pictures));
+        if (!$without) {
+            return $pictures;
+        }
+        [$insql, $params] = $DB->get_in_or_equal($without, SQL_PARAMS_NAMED);
+        $sql = "SELECT f.id, c.category, f.contextid, f.filepath, f.filename
+                  FROM {course} c
+                  JOIN {context} x ON x.instanceid = c.id AND x.contextlevel = :level
+                  JOIN {files} f ON f.contextid = x.id AND f.component = :component AND f.filearea = :area
+                 WHERE c.visible = 1 AND c.category $insql AND f.filename <> :folder
+                       AND " . $DB->sql_like('f.mimetype', ':mime') . "
+              ORDER BY c.sortorder, f.sortorder, f.filename";
+        $params += ['component' => 'course', 'area' => 'overviewfiles', 'level' => CONTEXT_COURSE, 'folder' => '.',
+            'mime' => 'image/%'];
+        foreach ($DB->get_records_sql($sql, $params) as $file) {
+            $url = \moodle_url::make_pluginfile_url(
+                $file->contextid,
+                'course',
+                'overviewfiles',
+                null,
+                $file->filepath,
+                $file->filename
+            );
+            $pictures[(int) $file->category] ??= $url->out(false);
+        }
+        return $pictures;
     }
 
     /**
@@ -871,6 +1084,7 @@ abstract class items_block extends base {
             $user = $users[$id];
             \context_helper::preload_from_record($user);
             $card = [
+                'id' => (int) $user->id,
                 'name' => fullname($user),
                 'picture' => (new \user_picture($user))->get_url($this->page)->out(false),
             ];
@@ -956,14 +1170,20 @@ abstract class items_block extends base {
         if ($this->content !== null) {
             return $this->content;
         }
+        // A block that was never configured starts with example content for its editor; visitors see it once saved.
+        $example = $this->page->user_is_editing() && $this->use_sample();
         $data = $this->template_data();
         $this->content = new \stdClass();
         $this->content->footer = '';
         // Without the trim an empty block would count as filled and leave an empty frame on the page.
         $this->content->text = trim($OUTPUT->render_from_template($this->component() . '/content', $data));
         if ($this->content->text === '' && $this->page->user_is_editing()) {
-            $this->content->text = \html_writer::div(get_string('emptyblock', 'local_educacore'), 'alert alert-info m-3');
+            $this->content->text = \html_writer::div($this->empty_notice(), 'alert alert-info m-3');
             return $this->content;
+        }
+        if ($example) {
+            $note = \html_writer::div(get_string('sample_note', 'local_educacore'), 'alert alert-info m-3 educa-sample-note');
+            $this->content->text = $note . $this->content->text;
         }
         if ($this->content->text !== '' && $this->has_own_colours($data)) {
             // Colours are chosen while looking at the light mode, so the block keeps that mode on a dark page.
@@ -979,6 +1199,43 @@ abstract class items_block extends base {
             $this->content->text = \html_writer::div($this->content->text, $classes, $attributes);
         }
         return $this->content;
+    }
+
+    /**
+     * Gives a block that was never configured its example settings, for its editor, its settings form and its preview.
+     * Nothing is stored: the example becomes the content of the block when its settings are saved.
+     *
+     * @return bool Whether the block now holds example settings.
+     */
+    public function use_sample(): bool {
+        if (!empty($this->instance->configdata) || !empty((array) $this->config)) {
+            return false;
+        }
+        // A block that says itself what is missing takes its content from the site.
+        $notice = new \ReflectionMethod($this, 'empty_notice');
+        if ($notice->getDeclaringClass()->getName() !== self::class) {
+            return false;
+        }
+        $name = preg_replace('/^block_educa_/', '', $this->component());
+        // A block with its own way to its courses, as the courses of the current user, keeps its choice empty.
+        $courses = !method_exists($this, 'course_ids')
+            || (new \ReflectionMethod($this, 'course_ids'))->getDeclaringClass()->getName() === courses_block::class;
+        $sample = sample::config($this->schema(), $name, $this->max_items(), $courses);
+        if (!$sample) {
+            return false;
+        }
+        $this->config = $sample;
+        return true;
+    }
+
+    /**
+     * What an editor reads in place of a block that has nothing to show. A block that takes its content from the
+     * site says what is missing there.
+     *
+     * @return string
+     */
+    protected function empty_notice(): string {
+        return get_string('emptyblock', 'local_educacore');
     }
 
     /**

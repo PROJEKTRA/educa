@@ -86,6 +86,7 @@ Feature: Educa block regions
     And I log in as "admin"
     When I am on site homepage
     Then the Educa course sliders share one margin, and the ground is "rgb(255, 224, 138)"
+    And the Educa course cards follow the width of their region
 
   @javascript
   Scenario: A block in the full width region can be configured
@@ -105,14 +106,29 @@ Feature: Educa block regions
     And I am on site homepage
     And I keep block drawer closed
     And I turn editing mode on
-    When I open the "[Educa] About (text with image)" blocks action menu
-    And I click on "Live editor" "link"
-    Then I should see "Live preview"
+    When I click on ".educa-liveedit-open" "css_element" in the "[Educa] About (text with image)" "block"
+    Then I should see "Live editor" in the ".educa-liveedit__bar" "css_element"
+    And the Educa live editor fills the window
     And I set the field "Title" to "Typed in the live editor"
     And I switch to "educa-liveedit-frame" iframe
     And I should see "Typed in the live editor"
     And I switch to the main frame
     And no field that has the focus is behind the Educa preview
+    And I click on "Style" "button" in the ".educa-liveedit__tabs" "css_element"
+    And I should see "Top margin"
+    And I should not see "Where this block appears"
+    And I click on "Advanced" "button" in the ".educa-liveedit__tabs" "css_element"
+    And I should see "Where this block appears"
+    And I click on "Hide the settings" "button"
+    And "Save changes" "button" should not be visible
+    And I click on "Show the settings" "button"
+    And I click on "Content" "button" in the ".educa-liveedit__tabs" "css_element"
+    And "Undo" "button" should exist in the ".educa-liveedit__bar" "css_element"
+    And I set the field "Search the settings" to "margin"
+    And I should see "Bottom margin"
+    And I should not see "Title" in the "form.educa-liveedit__form" "css_element"
+    And I set the field "Search the settings" to ""
+    And I should see "Title" in the "form.educa-liveedit__form" "css_element"
     And I press "Cancel"
     And I should not see "Typed in the live editor"
 
@@ -160,6 +176,7 @@ Feature: Educa block regions
     And ".educa-tiles" "css_element" should not exist
     And I am on "Web" course homepage
     And I should see "Design" in the ".educa-coursemeta" "css_element"
+    And the entries of the Educa course menu cover nothing below it when it gets narrow
 
   @javascript
   Scenario: The main menu can be hidden from visitors on wide and narrow screens

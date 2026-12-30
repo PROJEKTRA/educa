@@ -47,4 +47,45 @@ final class block_test extends \advanced_testcase {
         $empty = $this->getDataGenerator()->create_block('educa_course_categories_4');
         $this->assertIsString(block_instance('educa_course_categories_4', $empty, $page)->get_content()->text);
     }
+
+    /**
+     * With the setting, the card of an item shows the picture of its category; without it there is no picture.
+     */
+    public function test_picture_of_the_category(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $generator = $this->getDataGenerator();
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        $category = $generator->create_category(['name' => 'Design']);
+        $bare = $generator->create_category(['name' => 'Health']);
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_coursecat::instance($category->id)->id,
+            'component' => 'coursecat',
+            'filearea' => 'description',
+            'itemid' => 0,
+            'filepath' => '/',
+            'filename' => 'design.png',
+        ], $png);
+
+        $page = new \moodle_page();
+        $page->set_url('/');
+        $config = ['category1' => $category->id, 'category2' => $bare->id, 'items' => '2'];
+        $render = [];
+        $choices = ['with' => ['picture' => 'category'], 'stock' => ['picture' => 'stock'], 'without' => []];
+        foreach ($choices as $key => $more) {
+            $record = $generator->create_block('educa_course_categories_4', [
+                'parentcontextid' => \context_system::instance()->id,
+                'configdata' => base64_encode(serialize((object) ($config + $more))),
+            ]);
+            $render[$key] = block_instance('educa_course_categories_4', $record, $page)->get_content()->text;
+        }
+        $this->assertSame(2, substr_count($render['with'], 'data-educa-item'));
+        $this->assertSame(1, substr_count($render['with'], '<img class="educa-categories__picture"'));
+        $this->assertStringContainsString('/coursecat/description/design.png', $render['with']);
+        $this->assertSame(2, substr_count($render['stock'], '<img class="educa-categories__picture"'));
+        $this->assertSame(1, substr_count($render['stock'], '/local/educacore/demo/'));
+        $this->assertSame(2, substr_count($render['without'], 'data-educa-item'));
+        $this->assertStringNotContainsString('<img', $render['without']);
+    }
 }

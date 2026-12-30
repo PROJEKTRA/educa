@@ -67,11 +67,54 @@ final class cards_test extends \advanced_testcase {
         $this->assertStringNotContainsString('educa-course__facts', $cards[2]);
         $this->assertStringNotContainsString('educa-course__teacher', $cards[2]);
 
+        // A course without a picture gets a stock photo only where the site asks for stock photos, and never
+        // where the block shows no pictures.
+        $this->assertStringNotContainsString('/local/educacore/demo/', $cards[2]);
+        set_config('stockphotos', 1, 'theme_educa');
+        $stocked = $this->render('educa_course_grid', ['courses' => [$empty->id]]);
+        $this->assertSame(1, substr_count($stocked, '/local/educacore/demo/'));
+        $hidden = $this->render('educa_course_grid', ['courses' => [$empty->id], 'course_image' => '0']);
+        $this->assertStringNotContainsString('/local/educacore/demo/', $hidden);
+        set_config('stockphotos', 0, 'theme_educa');
+
         $off = array_fill_keys(['card_rating', 'card_participants', 'card_activities', 'card_teacher'], '0');
         $html = $this->render('educa_course_grid', ['courses' => [$busy->id]] + $off);
         $this->assertStringContainsString('Busy course', $html);
         $this->assertStringNotContainsString('educa-course__facts', $html);
         $this->assertStringNotContainsString('Tea Cher', $html);
+    }
+
+    /**
+     * A block whose picture is its content shows a stock photo when the picture is left empty and the site asks for
+     * stock photos. A block that changes its layout without a picture stays without one.
+     */
+    public function test_stock_photo_for_an_empty_picture_of_a_block(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $hero = ['title' => 'Welcome'];
+        $this->assertStringNotContainsString('/local/educacore/demo/', $this->render('educa_hero_1', $hero));
+        set_config('stockphotos', 1, 'theme_educa');
+        $this->assertSame(1, substr_count($this->render('educa_hero_1', $hero), '/local/educacore/demo/'));
+        $this->assertStringNotContainsString('/local/educacore/demo/', $this->render('educa_hero_4', $hero));
+    }
+
+    /**
+     * Every stock photo that can be chosen is a file of the plugin and is named with its source.
+     */
+    public function test_stock_photos_exist(): void {
+        global $CFG;
+
+        $folder = $CFG->dirroot . '/local/educacore/demo/';
+        $sources = file_get_contents($folder . 'README.txt');
+        $names = [];
+        for ($id = 0; $id < 60; $id++) {
+            $names[basename(\local_educacore\block\items_block::stock_picture($id))] = true;
+        }
+        $this->assertCount(20, $names);
+        foreach (array_keys($names) as $name) {
+            $this->assertFileExists($folder . $name);
+            $this->assertStringContainsString("\n" . $name . "\n    Author: ", $sources);
+        }
     }
 
     /**
@@ -105,6 +148,15 @@ final class cards_test extends \advanced_testcase {
         $this->assertStringContainsString("/blog/attachment/{$ids[1]}/photo.png", $posts[2]);
         $this->assertStringNotContainsString('<img', $posts[3]);
         $this->assertSame(2, substr_count($this->render('educa_blog_recent', ['posts_number' => '2']), '<article'));
+
+        // With stock photos an entry without a picture gets one, and the entry with a picture keeps its own.
+        set_config('stockphotos', 1, 'theme_educa');
+        $stocked = explode('<article', $this->render('educa_blog_recent', []));
+        $this->assertStringContainsString('/local/educacore/demo/', $stocked[1]);
+        $this->assertStringContainsString("/blog/attachment/{$ids[1]}/photo.png", $stocked[2]);
+        $this->assertStringNotContainsString('/local/educacore/demo/', $stocked[2]);
+        $this->assertStringContainsString('/local/educacore/demo/', $stocked[3]);
+        set_config('stockphotos', 0, 'theme_educa');
 
         // An old entry is left out when the block is limited to the last days, also when it is chosen by hand.
         $DB->set_field('post', 'created', time() - 40 * DAYSECS, ['id' => $ids[2]]);

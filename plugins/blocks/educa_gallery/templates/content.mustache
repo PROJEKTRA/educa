@@ -33,7 +33,7 @@
 <section class="educa-section educa-gallery {{cssclass}}" {{#inlinestyle}}style="{{inlinestyle}}"{{/inlinestyle}}>
     {{#title}}<h2 class="educa-section__title">{{{title}}}</h2>{{/title}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
-    <div class="educa-gallery__pictures">
+    <div class="educa-gallery__pictures{{#columns}} educa-gallery__pictures--{{columns}}{{/columns}}">
         {{#image}}<a href="{{url}}"><img src="{{url}}" alt="{{name}}" loading="lazy"></a>{{/image}}
     </div>
 </section>

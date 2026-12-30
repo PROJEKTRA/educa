@@ -35,7 +35,8 @@
     {{#subtitle}}<p class="educa-section__subtitle">{{{subtitle}}}</p>{{/subtitle}} {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <div class="educa-grid">
         {{#categories}}
-            <a class="educa-categories__card" href="{{url}}" {{#color_overlay}}style="--educa-color: {{color_overlay}};"{{/color_overlay}} data-educa-item>
+            <a class="educa-categories__card{{#image}} educa-categories__card--picture{{/image}}" href="{{url}}" {{#color_overlay}}style="--educa-color: {{color_overlay}};"{{/color_overlay}} data-educa-item>
+                {{#image}}<img class="educa-categories__picture" src="{{image}}" alt="" loading="lazy">{{/image}}
                 <h3 class="h5">{{{name}}}</h3> {{! Cleaned with format_string or format_text in PHP; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
                 {{#body}}<span>{{#str}}card_courses, local_educacore, {{count}}{{/str}}</span>{{/body}}
             </a>

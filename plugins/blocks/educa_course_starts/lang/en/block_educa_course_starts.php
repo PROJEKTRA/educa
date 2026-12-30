@@ -34,5 +34,7 @@ $string['courses_number'] = 'Number of courses';
 $string['defaulttitle'] = 'Course starts';
 $string['educa_course_starts:addinstance'] = 'Add a new Educa Course starts block';
 $string['educa_course_starts:myaddinstance'] = 'Add a new Educa Course starts block to the Dashboard';
+$string['nostarts'] = 'No course starts in the future yet. This block lists the visible courses whose start date lies after today: set such a date in the settings of a course ("Course start date") and the course appears here. Visitors do not see the block until then.';
+$string['nostarts_categories'] = 'No course of the chosen categories starts in the future yet. This block lists the visible courses whose start date lies after today: set such a date in the settings of a course ("Course start date"), or choose other categories in the settings of the block. Visitors do not see the block until then.';
 $string['pluginname'] = '[Educa] Course starts';
 $string['privacy:metadata'] = 'The Educa Course starts block does not store any personal data.';

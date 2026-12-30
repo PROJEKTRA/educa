@@ -41,6 +41,11 @@ class block_educa_gallery extends \local_educacore\block\items_block {
             'block' => [
                 'title' => ['type' => 'text'],
                 'subtitle' => ['type' => 'text'],
+                // Empty keeps the mosaic of the theme; a number gives an even grid.
+                'columns' => ['type' => 'select', 'options' => [
+                    '' => get_string('columns_auto', 'block_educa_gallery'),
+                    '1' => '1', '2' => '2', '3' => '3', '4' => '4', '6' => '6',
+                ]],
                 'image' => ['type' => 'images'],
             ],
         ];

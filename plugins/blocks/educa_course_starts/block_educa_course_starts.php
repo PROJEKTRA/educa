@@ -116,6 +116,16 @@ class block_educa_course_starts extends \local_educacore\block\items_block {
     }
 
     /**
+     * The block has no settings to fill in: it waits for a course with a start date in the future.
+     *
+     * @return string
+     */
+    protected function empty_notice(): string {
+        $key = $this->chosen_categories() ? 'nostarts_categories' : 'nostarts';
+        return get_string($key, 'block_educa_course_starts');
+    }
+
+    /**
      * Adds the courses that start next.
      *
      * @return array

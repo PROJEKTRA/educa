@@ -53,5 +53,6 @@
         {{#ischeckbox}}<input id="educa-form-{{uniqid}}-{{name}}" type="checkbox" name="f_{{name}}" value="1" {{#required}}required{{/required}}>{{/ischeckbox}}
     </div>
     {{/fields}}
+    {{{captcha}}} {{! Markup of the form builder: a box with the public key of the chosen service, written with html_writer; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
     <button type="submit" class="btn btn-primary">{{submittext}}</button>
 </form>

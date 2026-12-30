@@ -93,6 +93,47 @@ class behat_theme_educa extends behat_base {
     }
 
     /**
+     * Shows a counter block with one number on the front page.
+     *
+     * @Given /^the front page shows an Educa counter of "(?P<number>[^"]+)"$/
+     *
+     * @param string $number The number as it is typed into the block.
+     */
+    public function the_front_page_shows_a_counter(string $number): void {
+        $config = (object) ['title' => 'In numbers', 'counter_1' => $number, 'counter_1_text' => 'Students'];
+        testing_util::get_data_generator()->create_block('educa_simple_counters', [
+            'parentcontextid' => \context_system::instance()->id,
+            'pagetypepattern' => 'site-index',
+            'defaultregion' => 'fullwidth-top',
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+    }
+
+    /**
+     * Fails when the counter does not count up to its number, or when a screen reader would not get the real number.
+     *
+     * @Then /^the Educa counter counts up to "(?P<number>[^"]+)"$/
+     *
+     * @param string $number The number the counter has to end on.
+     */
+    public function the_educa_counter_counts_up(string $number): void {
+        $figure = "document.querySelector('.educa-simple_counters [data-educa-count]')";
+        $real = $this->getSession()->evaluateScript("return $figure.firstElementChild.textContent.trim();");
+        if ($real !== $number) {
+            throw new \Behat\Mink\Exception\ExpectationException("The real number is '$real'.", $this->getSession());
+        }
+        $hidden = $this->getSession()->evaluateScript("return $figure.lastElementChild.getAttribute('aria-hidden');");
+        if ($hidden !== 'true') {
+            throw new \Behat\Mink\Exception\ExpectationException('The counting number is read aloud.', $this->getSession());
+        }
+        $done = $this->getSession()->wait(6000, "$figure.lastElementChild.textContent === " . json_encode($number));
+        if (!$done) {
+            $shown = $this->getSession()->evaluateScript("return $figure.lastElementChild.textContent;");
+            throw new \Behat\Mink\Exception\ExpectationException("The counter stopped at '$shown'.", $this->getSession());
+        }
+    }
+
+    /**
      * Shows the heroes without a setting for their background, with a light title and no picture.
      *
      * @Given the front page shows Educa heroes with light titles and no picture
@@ -200,6 +241,181 @@ JS;
             $this->getSession()->wait(1000);
         }
         throw new \Behat\Mink\Exception\ExpectationException("\"{$label}\" is not shown. {$problem}", $this->getSession());
+    }
+
+    /**
+     * Fails when the entry of the open page in the main menu is underlined, or carries no mark of its own at all.
+     *
+     * @Then /^the open page has one mark in the Educa main menu$/
+     */
+    public function the_open_page_has_one_mark_in_the_educa_main_menu(): void {
+        $script = <<<'JS'
+return (function() {
+    // Moodle 5.3 draws the entries as .mds-nav-pill, the versions before it as .nav-link.
+    var selector = '.primary-navigation :is(.nav-link, .mds-nav-pill):not(.dropdown-item)';
+    var open = document.querySelector(selector + ':is(.active, [aria-current])');
+    if (!open) {
+        return 'No entry of the main menu is marked as the open page.';
+    }
+    var style = window.getComputedStyle(open);
+    if (style.textDecorationLine !== 'none') {
+        return 'The entry of the open page is underlined as well: ' + style.textDecorationLine + '.';
+    }
+    var other = Array.prototype.filter.call(document.querySelectorAll(selector), function(entry) {
+        return entry !== open && !entry.matches('.active, [aria-current]') && entry.getClientRects().length;
+    })[0];
+    if (!other) {
+        return '';
+    }
+    var plain = window.getComputedStyle(other);
+    var names = ['borderBottomColor', 'backgroundColor', 'fontWeight', 'boxShadow'];
+    // Moodle 5.3 marks the open page with a dot inside its entry; it counts when it can be told from the bar.
+    var dot = open.querySelector('.mds-nav-pill__indicator');
+    var bar = window.getComputedStyle(document.querySelector('.navbar.fixed-top')).backgroundColor;
+    var marked = names.some(function(name) {
+        return style[name] !== plain[name];
+    }) || (dot && dot.getClientRects().length > 0 && window.getComputedStyle(dot).backgroundColor !== bar);
+    return marked ? '' : 'The entry of the open page looks like the other entries: ' + names.map(function(name) {
+        return name + ' ' + style[name];
+    }).join(', ') + '.';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
+     * Adds entries of the site to the main menu, so that a window of medium width moves some into the menu "More".
+     *
+     * @Given /^the Educa main menu has more entries than fit in the top bar$/
+     */
+    public function the_educa_main_menu_has_more_entries_than_fit(): void {
+        $entries = ['Teachers|/user/index.php?id=1', 'Events|/calendar/view.php', 'About us|/blog/index.php'];
+        $entries = array_merge($entries, ['Contact|/user/contactsitesupport.php', 'Help|/admin/index.php']);
+        set_config('custommenuitems', implode("\n", array_merge($entries, ['Programmes|/course/index.php'])));
+    }
+
+    /**
+     * Fails when the course cards do not tighten once their block stands in a narrow region, or when a title of a
+     * block does not ask for lines of even length.
+     *
+     * @Then /^the Educa course cards follow the width of their region$/
+     */
+    public function the_educa_course_cards_follow_the_width_of_their_region(): void {
+        $script = <<<'JS'
+return (function() {
+    var block = document.querySelector('.educa-courses');
+    var body = block && block.querySelector('.educa-course__body');
+    if (!body) {
+        return 'No Educa course card is on the page.';
+    }
+    if (!window.CSS || !CSS.supports('container-type', 'inline-size')) {
+        return 'This browser knows no container queries, the step proves nothing.';
+    }
+    var wide = window.getComputedStyle(body).paddingLeft;
+    block.style.width = '280px';
+    var narrow = window.getComputedStyle(body).paddingLeft;
+    block.style.width = '';
+    if (parseFloat(narrow) >= parseFloat(wide)) {
+        return 'The card keeps a padding of ' + narrow + ' in a region of 280 pixels (' + wide + ' in the wide one).';
+    }
+    var title = document.querySelector('.educa-section__title');
+    if (title && CSS.supports('text-wrap', 'balance') && window.getComputedStyle(title).textWrap.indexOf('balance') < 0) {
+        return 'The title of the block does not balance its lines: ' + window.getComputedStyle(title).textWrap + '.';
+    }
+    return '';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
+     * Narrows the menu of a course or an activity the way a drawer does, without telling Moodle that the window has
+     * changed, and fails when its entries then cover what stands below the menu.
+     *
+     * @Then /^the entries of the Educa course menu cover nothing below it when it gets narrow$/
+     */
+    public function the_entries_of_the_educa_course_menu_cover_nothing_below(): void {
+        $script = <<<'JS'
+return (function() {
+    var nav = document.querySelector('.secondary-navigation');
+    // Moodle 5.3 draws the menu itself and sorts its entries again whenever its width changes.
+    var old = nav && nav.querySelector('.moremenu');
+    var menu = old || (nav && nav.querySelector('.navigation'));
+    var bottom = menu.getBoundingClientRect().bottom;
+    var lowest = 0;
+    var rows = {};
+    Array.prototype.forEach.call(menu.querySelectorAll('.more-nav > li'), function(entry) {
+        var box = entry.getBoundingClientRect();
+        if (box.width) {
+            lowest = Math.max(lowest, box.bottom);
+            rows[Math.round(box.top)] = true;
+        }
+    });
+    nav.style.width = '';
+    if (old && Object.keys(rows).length < 2) {
+        return 'The entries did not break into a second line, the step proves nothing.';
+    }
+    return lowest > bottom + 1 ? 'The entries reach ' + Math.round(lowest - bottom) + ' pixels below their menu.' : '';
+})();
+JS;
+        $narrow = "return (function() { var nav = document.querySelector('.secondary-navigation .navigation');"
+            . " if (!nav) { return false; } nav.closest('.secondary-navigation').style.width = '260px'; return true; })();";
+        if (!$this->getSession()->evaluateScript($narrow)) {
+            $missing = 'The page has no menu of a course or an activity.';
+            throw new \Behat\Mink\Exception\ExpectationException($missing, $this->getSession());
+        }
+        // Time for a menu that sorts its entries by itself.
+        $this->getSession()->wait(1000);
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
+    }
+
+    /**
+     * Opens the menu "More" of the main menu and fails when its entries stand apart or leave the menu half empty.
+     *
+     * @Then /^the entries of the Educa menu "More" stand one below the other without gaps$/
+     */
+    public function the_entries_of_the_educa_menu_more_stand_without_gaps(): void {
+        $script = <<<'JS'
+return (function() {
+    var toggle = document.querySelector('.primary-navigation .dropdownmoremenu > .dropdown-toggle');
+    if (!toggle || !toggle.getClientRects().length) {
+        return 'The main menu has no menu "More" in a window of ' + window.innerWidth + ' pixels.';
+    }
+    var menu = toggle.parentNode.querySelector('.dropdown-menu');
+    if (!menu.classList.contains('show')) {
+        toggle.click();
+    }
+    var rows = Array.prototype.filter.call(menu.querySelectorAll('.dropdown-item'), function(entry) {
+        return entry.getClientRects().length;
+    }).map(function(entry) {
+        return entry.getBoundingClientRect();
+    });
+    if (rows.length < 2) {
+        return 'The menu "More" shows ' + rows.length + ' entries, two are needed to measure.';
+    }
+    for (var i = 1; i < rows.length; i++) {
+        var gap = Math.round(rows[i].top - rows[i - 1].bottom);
+        if (gap > 8) {
+            return 'Entry ' + (i + 1) + ' of the menu "More" stands ' + gap + ' pixels below the one before it.';
+        }
+    }
+    var rest = Math.round(menu.getBoundingClientRect().bottom - rows[rows.length - 1].bottom);
+    return rest > 24 ? 'The menu "More" is empty for ' + rest + ' pixels below its last entry.' : '';
+})();
+JS;
+        $problem = $this->getSession()->evaluateScript($script);
+        if ($problem) {
+            throw new \Behat\Mink\Exception\ExpectationException($problem, $this->getSession());
+        }
     }
 
     /**
@@ -388,6 +604,31 @@ JS;
         $bounds = ['left' => [0, 0.4], 'center' => [0.45, 0.55], 'right' => [0.6, 1]][$side];
         if ($centre < $bounds[0] || $centre > $bounds[1]) {
             $message = "The centre of the login form is at {$centre} of the width, expected on the {$side}.";
+            throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
+        }
+    }
+
+    /**
+     * Fails when the text of the password field is lost while Moodle builds the field anew, as it does when it adds
+     * the button that shows the password.
+     *
+     * @Then /^what is typed into the password field of the Educa login page survives its rebuilding$/
+     */
+    public function what_is_typed_into_the_password_field_survives_its_rebuilding(): void {
+        $script = <<<'JS'
+return (function() {
+    var field = document.getElementById('password');
+    field.value = 'typed before the button';
+    field.dispatchEvent(new Event('input', {bubbles: true}));
+    field.outerHTML = field.outerHTML;
+    field = document.getElementById('password');
+    field.dispatchEvent(new CustomEvent('core_form/fieldStructureChanged', {bubbles: true}));
+    return field.value;
+})();
+JS;
+        $value = (string) $this->getSession()->evaluateScript($script);
+        if ($value !== 'typed before the button') {
+            $message = "The password field holds \"{$value}\" after it was built anew: what was typed is lost.";
             throw new \Behat\Mink\Exception\ExpectationException($message, $this->getSession());
         }
     }
@@ -937,6 +1178,27 @@ JS;
     }
 
     /**
+     * Shows the cards of all course categories on the front page, with the picture of each category.
+     *
+     * @Given the front page shows Educa category cards with pictures
+     */
+    public function the_front_page_shows_category_cards_with_pictures(): void {
+        global $DB;
+        $config = (object) [
+            'title' => 'Categories',
+            'categories' => $DB->get_fieldset_select('course_categories', 'id', '1 = 1'),
+            'picture' => 'category',
+            'body' => '1',
+        ];
+        testing_util::get_data_generator()->create_block('educa_course_categories', [
+            'parentcontextid' => \context_system::instance()->id,
+            'pagetypepattern' => 'site-index',
+            'defaultregion' => 'fullwidth-top',
+            'configdata' => base64_encode(serialize($config)),
+        ]);
+    }
+
+    /**
      * Gives a course a price and a rating by the administrator.
      *
      * @Given /^the Educa course "(?P<shortname>[^"]*)" costs "(?P<cost>\d+)" and is rated "(?P<rating>[1-5])"$/
@@ -1192,6 +1454,39 @@ JS;
     }
 
     /**
+     * The live editor is a workspace over the whole window: the preview and the settings form share the window, and
+     * the buttons of the form are in view without scrolling.
+     *
+     * @Then /^the Educa live editor fills the window$/
+     */
+    public function live_editor_fills_the_window(): void {
+        $this->expect_no_problem(<<<'JS'
+return (function() {
+    var pane = document.querySelector('.educa-liveedit');
+    var form = document.querySelector('form.educa-liveedit__form');
+    var save = form && form.querySelector('[name="submitbutton"]');
+    if (!pane || !form || !save) {
+        return 'the workspace, its form or the save button is missing';
+    }
+    var a = pane.getBoundingClientRect();
+    var b = form.getBoundingClientRect();
+    var c = save.getBoundingClientRect();
+    var wide = window.innerWidth >= 900;
+    var covered = wide ? a.width + b.width : a.height + b.height;
+    var whole = wide ? window.innerWidth : window.innerHeight;
+    if (Math.abs(covered - whole) > 2 || a.top > 1 || b.bottom < window.innerHeight - 1) {
+        return 'the preview and the form do not fill the window';
+    }
+    if (c.bottom > window.innerHeight || c.top < 0) {
+        return 'the save button is out of view';
+    }
+    return '';
+})();
+JS
+        );
+    }
+
+    /**
      * Goes through the settings form from its end to its start, as with Shift and Tab. Fails when a field that has
      * the focus is behind the preview of the live editor.
      *
@@ -1214,7 +1509,8 @@ return (function() {
         field.focus();
         var box = field.getBoundingClientRect();
         var cover = preview.getBoundingClientRect();
-        if (document.activeElement === field && box.top >= cover.top && box.bottom <= cover.bottom) {
+        var beside = box.left >= cover.right || box.right <= cover.left;
+        if (document.activeElement === field && !beside && box.top >= cover.top && box.bottom <= cover.bottom) {
             hidden.push(field.name || field.id);
         }
     });

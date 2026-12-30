@@ -59,6 +59,55 @@
     }
 }
 
+// A card with the picture of its category: the picture fills the card and a dark layer keeps the name readable.
+.educa-categories .educa-categories__card.educa-categories__card--picture {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+
+    &::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(to top, rgba(6, 18, 43, 0.9), rgba(6, 18, 43, 0.76) 45%, rgba(6, 18, 43, 0.34));
+        content: "";
+    }
+
+    &:hover .educa-categories__picture,
+    &:focus .educa-categories__picture {
+        transform: scale(1.06);
+    }
+}
+
+.educa-categories__picture {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--educa-ease);
+}
+
+// The categories of the list of all courses as cards, where the setting asks for it. The list of Moodle that opens
+// is not there then, so its link to open everything is left out.
+.educa-categorylist .subcategories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(14.5rem, 100%)"}, 1fr));
+    gap: 1.375rem;
+    margin-bottom: 2rem;
+
+    > .paging,
+    > nav {
+        grid-column: 1 / -1;
+    }
+}
+
+.course_category_tree:has(.educa-categorylist) > .collapsible-actions {
+    display: none;
+}
+
 .block_educa_course_categories_2 .educa-categories__card,
 .block_educa_course_categories_3 .educa-categories__card {
     border: 1px solid var(--educa-line);
@@ -603,6 +652,10 @@
     }
 }
 
+.educa-simple_counters--center .educa-simple_counters__item {
+    text-align: center;
+}
+
 .educa-simple_counters__item {
     padding-top: 1.5rem;
     border-top: 4px solid var(--educa-accent);
@@ -958,6 +1011,11 @@
     font-weight: 800;
 }
 
+.educa-users__views {
+    display: block;
+    font-size: 0.875rem;
+}
+
 .educa-users .educa-users__picture {
     height: auto;
 }
@@ -1119,7 +1177,9 @@
 
 @media (min-width: 992px) {
     .educa-region--fullwidth-top .educa-featured-event:has(.educa-event__image),
-    .educa-region--fullwidth-bottom .educa-featured-event:has(.educa-event__image) {
+    .educa-region--fullwidth-bottom .educa-featured-event:has(.educa-event__image),
+    .educa-region--above-content .educa-featured-event--side:has(.educa-event__image),
+    .educa-region--below-content .educa-featured-event--side:has(.educa-event__image) {
         display: grid;
         grid-template-columns: 1fr 1fr;
         column-gap: 4rem;
@@ -1140,6 +1200,18 @@
 
         .educa-event__image {
             grid-column: 1;
+        }
+    }
+
+    // Beside the text above and below the content too: the picture takes the smaller part, as there is less room.
+    // The drawer and the left column are too narrow for it, so the picture stays above the text there.
+    .educa-region--above-content .educa-featured-event--side:has(.educa-event__image),
+    .educa-region--below-content .educa-featured-event--side:has(.educa-event__image) {
+        grid-template-columns: 5fr 7fr;
+        column-gap: 2rem;
+
+        .educa-event__image {
+            min-height: 16rem;
         }
     }
 }
@@ -1294,6 +1366,25 @@
     a:hover img {
         transform: scale(1.06);
     }
+}
+
+// A chosen number of pictures side by side: an even grid instead of the mosaic. Two side by side on a phone.
+@each $count in (1, 2, 3, 4, 6) {
+    .educa-gallery__pictures--#{$count} {
+        grid-template-columns: repeat(#{min($count, 2)}, minmax(0, 1fr));
+
+        a:first-child {
+            grid-area: auto;
+        }
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(#{$count}, minmax(0, 1fr));
+        }
+    }
+}
+
+.educa-gallery__pictures--1 {
+    grid-auto-rows: auto;
 }
 
 .educa-gallery_slider__track img {

@@ -10,3 +10,28 @@
     object-fit: cover;
     border-radius: 0.5rem;
 }
+
+.educa-gallery__pictures--1 {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.educa-gallery__pictures--2,
+.educa-gallery__pictures--3,
+.educa-gallery__pictures--4,
+.educa-gallery__pictures--6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+    .educa-gallery__pictures--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .educa-gallery__pictures--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .educa-gallery__pictures--6 {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}

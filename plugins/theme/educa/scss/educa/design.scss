@@ -165,6 +165,22 @@ h3,
     letter-spacing: -0.015em;
 }
 
+// Titles break into lines of even length, and a paragraph of a block does not end on a single word.
+h1,
+h2,
+h3,
+h4,
+.educa-section__title,
+.educa-section__subtitle {
+    /* stylelint-disable-next-line csstree/validator */
+    text-wrap: balance;
+}
+
+:where(.educa-section, .educa-hero, .educa-slider, .educa-parallax) p {
+    /* stylelint-disable-next-line csstree/validator */
+    text-wrap: pretty;
+}
+
 .btn {
     transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
@@ -174,7 +190,7 @@ h3,
     /* stylelint-disable-next-line length-zero-no-unit */
     --educa-gutter: 0rem;
     --educa-space: 2.5rem;
-    --educa-title: 1.75rem;
+    --educa-title: clamp(1.5rem, 1.25rem + 1.2vw, 1.75rem);
 }
 
 .educa-region--fullwidth-top,
@@ -343,5 +359,37 @@ h3,
     .navbar * {
         transition: none;
         animation: none;
+    }
+}
+
+// Visitors who ask their device for more contrast get stronger lines and text, in both colour modes.
+@media (prefers-contrast: more) {
+    :root,
+    [data-bs-theme="light"] {
+        --educa-line: #56617a;
+        --educa-text: #1b2436;
+    }
+
+    [data-bs-theme="dark"] {
+        --educa-line: #aeb9cc;
+        --educa-text: #f3f6fb;
+    }
+
+    :focus-visible {
+        outline-width: 3px;
+    }
+}
+
+// Modes that replace all colours (Windows contrast themes) also paint the borders that are transparent here. The
+// entry of the open page keeps the only line of the main menu.
+@media (forced-colors: active) {
+    .navbar.fixed-top .primary-navigation :is(.nav-link, .mds-nav-pill):not(.dropdown-item) {
+        /* stylelint-disable-next-line csstree/validator */
+        border-bottom-color: canvas;
+
+        &.active,
+        &[aria-current] {
+            border-bottom-color: highlight;
+        }
     }
 }

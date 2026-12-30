@@ -91,7 +91,7 @@ U 29 tipova Educa prikazuje manje slika nego original (svjedočanstva, heroji, k
 
 - Blok bez sačuvanih postavki: original prikazuje ugrađeni primjer sadržaja (49 od 181 bloka u demou tako radi), Educa prikazuje prazan okvir.
 - Blokovi kategorija bez odabranih kategorija: original prikazuje sve, Educa nijednu.
-- Bočni blokovi (kurs, kategorija, blog, događaj): original ih prikazuje u vidljivoj koloni, Educa u zatvorenoj ladici, pa ih gost ne vidi dok je ne otvori (10 blokova na 5 stranica). To je standardno ponašanje teme Boost.
+- Bočni blokovi (kurs, kategorija, blog, događaj): original ih prikazuje u vidljivoj koloni, Educa u zatvorenoj ladici, pa ih gost ne vidi dok je ne otvori (10 blokova na 5 stranica). To je standardno ponašanje teme Boost. Od 29. 12. 2026. postavka teme `sidecolumn` na ekranima od 1200 px prikazuje te blokove kao otvorenu kolonu na javnim stranicama.
 - Karuseli originala (kursevi, instruktori, svjedočanstva, slajderi sa strelicama) u Educi su mreže kartica ili vodoravna traka.
 - Educa nema ocjene zvjezdicama na karticama kurseva ni broj polaznika.
 - Zaglavlje s menijem i podnožje: original ih ima odmah, Educa tek nakon podešavanja teme (ovdje nije podešeno).
@@ -396,7 +396,7 @@ Pregled je sastavljen iz inventara `FEATURES.md`, ovog izvještaja i sadašnjeg 
 | Polje za pretragu u heroju | urađeno | izbor u bloku "Hero s valovima"; `hero_3` ga je već imao |
 | Alat za prenos postavki sa sajta s originalom | urađeno, isprobano samo na jednom bloku | `local/educacore/cli/migrate_edumy.php`: blokove `cocoon_*` na istom sajtu pretvara u `educa_*` (mjesto, redoslijed, postavke, slike); bez `--execute` samo izvještava. Na stvarnom sajtu s originalom nije isproban |
 | Prijava u skočnom prozoru | urađeno kao izbor | postavka "Prijava u prozoru iznad stranice" (isključena dok se ne izabere): Moodleova forma s tokenom prijave u `<dialog>`; bez skripte poveznica vodi na stranicu prijave |
-| Vizuelni uređivač blokova (Live Customizer) | urađeno | "Uređivač uživo" u meniju svakog Educa bloka (postavka teme, uključena): forma postavki s pregledom bloka iznad nje. Original osvježava pregled na dugme "Update" i pri izmjeni nekih polja; ovdje pregled sam prati svaku izmjenu (tekst, boje, izbori, datumi, uređivač teksta, slike koje čekaju u formi), nudi širinu računara, tableta i telefona, ostaje vidljiv dok se forma pomjera i ništa ne sprema prije "Sačuvaj promjene". |
+| Vizuelni uređivač blokova (Live Customizer) | urađeno | Dugme "Uređivač uživo" na svakom Educa bloku (postavka teme, uključena): radni prostor preko cijelog prozora, postavke u traci lijevo u tri dijela (Sadržaj, Izgled, Napredno), platno s pregledom desno; prerađeno 29. 12. 2026. po primjedbi naručioca. Original osvježava pregled na dugme "Update" i pri izmjeni nekih polja; ovdje pregled sam prati svaku izmjenu (tekst, boje, izbori, datumi, uređivač teksta, slike koje čekaju u formi), nudi širinu računara, tableta i telefona, upisani tekst pokazuje odmah, klik na tekst u platnu vodi na njegovo polje, i ništa se ne sprema prije "Sačuvaj promjene". |
 | Arapski jezik i RTL | smjer zdesna nalijevo radi; prevoda na arapski nema | Moodle sam okreće stilove. Provjereno lokalno s engleskim tekstom prikazanim zdesna nalijevo (1400 i 420 px): bez prelijevanja, karuseli se kreću u pravom smjeru, prozor za prijavu je okrenut. Jedini nalaz (strelica na karticama kategorija) je popravljen. Sa stvarnim arapskim tekstom i fontom nije provjereno |
 | Vlastiti rasporedi profila i kontrolne ploče | urađeno | postavke "Kontrolna ploča kao radni prostor", "Profil kao radni prostor" i "Stranice kursa i aktivnosti kao radni prostor" (isključene dok se ne izaberu): meni osobe sa strane (slika, ime, kontrolna ploča, kursevi, profil, ocjene, poruke, kalendar, fajlovi, postavke, odjava), po izboru ostaje vidljiv pri pomjeranju, zaglavlje s preljevom ili jednobojno; na uskom ekranu red iznad sadržaja. Na stranicama kursa i aktivnosti Moodle 4 i noviji već ima indeks kursa i ladicu blokova sa strane: kad je uz njih premalo mjesta, meni je red iznad sadržaja. Original tu nudi i izbor "samo za upisane"; ovdje meni vide svi prijavljeni osim gostiju |
 | Vlastiti skup ikona | urađeno | 40 linijskih ikona nacrtanih za Educu (`local/educacore/pix/icons`, GPL kao i ostatak), nude se u svakom polju za ikonu ispred Font Awesome ikona i na pločicama kontrolne ploče; boju uzimaju od teksta. Original ima oko 480 ikona iz kupljenog fonta, koji se ne smije prenijeti |
@@ -458,6 +458,95 @@ Samo na Educi: hero ili slajder je stavljen na prvo mjesto, jer ga original skri
 Postavke bez mjesta u Educi, najčešće: varijanta izgleda (`style`), grupisanje kurseva (`group`), boje dugmeta za upis i pri prelasku mišem, zaobljenost dugmeta, naslov i tekst iznad forme (`hero_4`, `parallax_subscribe*`), brojači i mapa u `contact_form`, boje pojedinih događaja, ručni slajdovi u `featured_posts`.
 
 Nije testirano u ovom prolazu: ostala zaglavlja i podnožja, tastatura i čitač ekrana, stvarni telefon, brzina (oba sajta rade na PHP-ovom razvojnom serveru). Prijavljeni korisnici su provjereni naknadno, 26. 12. 2026., samo na Educi: 19 stranica kao administrator i 16 kao korisnik, na 1400 i 420 px. Osim nalaza 16 i 17 preostale prijave axe-a su na dijelovima samog Moodlea (poruke, vremenska linija, kartice i polja administracije). Tamni način je provjeren naknadno, 26. 12. 2026., samo na Educi na 5.3 i na 1400 px: 21 stranica, 10 kao gost i 11 kao administrator, kontrast u oba načina. Jedina prijava je Moodleov popis dozvoljenih vrsta datoteka u postavkama kursa (uvijek taman tekst); tema tu nije mijenjana. Slanje formi je provjereno naknadno, 26. 12. 2026., samo na Educi i kao gost: prva forma na svakoj od 12 stranica koje je imaju (nalazi 18 i 19). Tamni način na širini telefona (390 px) provjeren je istog dana na 5.3, u Chromeu, ne na stvarnom telefonu: sve demo stranice kao gost i 14 stranica kao administrator, kontrast i bočno pomicanje. Našao je nalaz 20. Preostale prijave na stranicama Home 9, 11 i 13 do 17 iste su u svijetlom načinu i dolaze od boja prepisanih iz demoa. Pregled ocjena se pomiče ustranu, a stranica s porukama na telefonu ima uzak stupac (širina iz Moodleovog šablona); tema ih ne mijenja.
+
+## Šesti prolaz: polje po polje (28. 12. 2026.)
+
+Educa: `main` (`6eae048`) s izmjenama grane `feature/edumy-parity-review`, lokalno na Moodleu 5.2. Original: Edumy 4.0.4 na Moodleu 4.1, lokalno.
+
+Šta je upoređeno:
+
+- Imena postavki u formama svih 107 blokova originala s poljima 122 Educina bloka (popis polja je izvezen iz sadašnjeg koda). Većina imena koja se ne poklapaju su ista postavka pod drugim imenom; pregledano je ručno 36 blokova s najviše razlika.
+- Postavke teme iz inventara (`FEATURES.md`, odjeljak 4) pročitane su uz popis postavki koje Educa sada ima. Nova razlika nije uočena, ali popis nije prolažen stavku po stavku na stranici.
+- Otvorene razlike iz petog prolaza, svaka u sadašnjem kodu.
+
+Šta nije urađeno: stranice nisu ponovo snimljene jedna uz drugu. Mreža računara je tokom prolaza ispadala (lokalne veze su čekale 10 do 30 sekundi, GitHub nije bio dostupan), pa je original gledan kroz svoje forme i spremljene postavke demoa, a Educa na jednoj lokalnoj stranici.
+
+### Nedostajalo je i urađeno u ovom prolazu
+
+| Funkcija originala | Vlastita verzija u Educi |
+|---|---|
+| Brojači odbrojavaju do svoje vrijednosti | Postavka teme "Brojači koji odbrojavaju" (isključena dok se ne izabere), za `simple_counters`, `parallax_counters` i `live_counters`. Broj jednom odbroji od nule kad dođe u vidno polje. Stranica uvijek nosi pravi broj: bez skripte se vidi on, čitač ekrana čita njega, a osobama koje traže manje pokreta ništa se ne pomjera. Znak između hiljada i tekst uz broj ostaju ("6,500", "896.673+"); broj koji nije cijeli ("4.5", "24/7") se ne dira. |
+| Broj slika u redu galerije (1, 2, 3, 4 ili 6) | Polje "Slika u jednom redu" u bloku `gallery`. Bez izbora ostaje sadašnji mozaik s prvom velikom slikom; s izborom je mreža ravnomjerna, na telefonu najviše dvije slike u redu. Alat za prenos prenosi izbor s originala. |
+| Prvo pitanje otvoreno (viđeno u petom prolazu) | Polje "Otvoreno kad se stranica učita" u bloku `faqs`: nijedno pitanje (kao do sada), prvo ili sva. |
+| Slika kategorije na karticama `course_categories` i `course_categories_4` | Polje "Slika na karticama" u oba bloka: bez slike (kao do sada) ili slika kategorije. Kao u originalu, uzima se prva slika iz opisa kategorije, a ako je nema, slika prvog vidljivog kursa u kategoriji. Preko slike stoji taman sloj, pa naziv i broj kurseva ostaju bijeli i čitljivi; kategorija bez slike zadržava obojenu pločicu. Slike se čitaju s dva upita za cijeli blok, bez obzira na broj kartica. |
+| `featured_event`: slika lijevo, tekst desno i u užem dijelu stranice | Educa je to već radila u regijama pune širine; u užim regijama slika je stajala iznad teksta. Novo polje "Slika i tekst" u bloku: jedno pored drugog samo gdje blok ima punu širinu (kao do sada) ili i u regijama iznad i ispod sadržaja (od 992 px). U ladici blokova i lijevoj koloni slika uvijek ostaje iznad teksta, jer su preuske. Alat za prenos postavlja drugi izbor, jer original uvijek slaže tako. Značka s danom i mjesecom preko slike nije prenesena; datum stoji u spisku ispod teksta. |
+| Radni prostor kursa samo za upisane (`coursemainpage_layout` i `incourse_layout` originala) | Postavka teme "Radni prostor kursa samo za upisane" uz `workcourse` (isključena dok se ne izabere): meni na stranicama kursa i aktivnosti vide samo upisani u taj kurs. Administrator koji nije upisan meni tada ne vidi. |
+| Brojači poravnati u sredinu (`style` u `simple_counters`) | Polje "Brojevi i tekstovi" u bloku: na početku reda (kao do sada) ili u sredini. Alat za prenos prenosi izbor s originala. |
+| Kategorije sa slikama na listi svih kurseva | Postavka teme "Kategorije kurseva kao kartice sa slikom" (isključena dok se ne izabere). Lista svih kurseva i stranica kategorije tada prikazuju potkategorije kao kartice s nazivom, brojem kurseva i slikom, umjesto Moodleovog spiska koji se otvara. Slika se bira kao u blokovima kategorija; kategorija bez vlastite slike dobija jednu od deset fotografija iz paketa (`local/educacore/demo/`, CC0, izvori u `README.txt`), uvijek istu za istu kategoriju. Blokovi kategorija imaju isti izbor kao treću mogućnost polja "Slika na karticama". Pretraga, izbor kategorije, straničenje i kursevi kategorije ostaju Moodleovi. |
+| Slike na mjestima gdje ih nema (nema u originalu; naručilac tražio 28. 12. 2026.) | Postavka teme "Fotografije iz paketa gdje slika nedostaje" (isključena dok se ne izabere). Naslovna traka bez vlastite slike, stranica za prijavu bez vlastite pozadinske slike (fotografija umjesto grafike teme), kurs bez slike (lista kurseva, stranica kursa, blokovi kurseva) , blog objava bez slike (stranice bloga i blog blokovi) i 28 blokova kojima je slika sadržaj, a polje je ostalo prazno, dobijaju jednu od 20 fotografija iz `local/educacore/demo/` (deset dodano 29. 12. 2026.; sve CC0 s Wikimedia Commons, autor i izvor svake u `demo/README.txt`). Vlastita slika uvijek ima prednost; blok kojem su slike isključene ostaje bez njih. |
+
+Na originalu je izmjereno (stranica "FAQ", dva bloka `cocoon_faqs`): u svakom bloku je prvo pitanje otvoreno, ostala zatvorena.
+
+Lokalno provjereno u Chromeu na Moodleu 5.2, svijetli način, širine 1400, 1024 i 420 px: brojač odbrojava (na 1400 px uhvaćen usred odbrojavanja), visina bloka se pri tome ne mijenja, "4.5" ostaje netaknut, prvo pitanje je otvoreno, galerija ima tri jednaka stupca (na 420 px dva), bez bočnog pomicanja i bez grešaka skripte. Uz traženo manje pokreta brojevi se ne diraju. Novi testovi (pet jediničnih i jedan scenarij u pregledniku) su napisani, ali u ovom prolazu nisu pokrenuti: lokalno nema PHPUnita ni Behata, a CI nije bio dostupan.
+
+Slike kategorija su lokalno provjerene na istoj stranici, 1400 i 420 px, svijetli način: u prvom bloku 5 od 6 kartica ima sliku (šesta kategorija nema ni sliku ni kurs), u drugom 3 od 4; slika pokriva cijelu karticu, tekst je bijel, visina kartice je ista sa slikom i bez nje, bez bočnog pomicanja, bez grešaka skripte i bez neuspjelih zahtjeva. Slike su u ovoj provjeri dolazile s kurseva; slika iz opisa kategorije provjerava se samo jediničnim testom. Dva jedinična testa i jedan scenarij u pregledniku su napisani i pokreće ih samo CI.
+
+Istaknuti događaj je lokalno provjeren u regiji iznad sadržaja, u ladici blokova (268 px) i u lijevoj koloni (256 px), na 1400, 1024 i 420 px, svijetli način: u ladici i lijevoj koloni slika ostaje iznad teksta; iznad sadržaja, s izborom "i iznad i ispod sadržaja", slika (5 dijelova) stoji lijevo od teksta (7 dijelova) i blok je visok 400 px umjesto 1116 px (na 1400 px); na 420 px slika je iznad teksta; bez izbora je sve kao prije; bez bočnog pomicanja i bez grešaka skripte. Radni prostor samo za upisane provjeren je lokalno pozivom funkcije teme za upisanu i neupisanu osobu u sve tri kombinacije postavki, ne na stranici u pregledniku. Za oboje su napisani jedinični testovi (blok, alat za prenos, tema); scenarija u pregledniku nema.
+
+Kartice kategorija na listi svih kurseva su lokalno provjerene u Chromeu na Moodleu 5.2 (1400 i 420 px, svijetli način, kao posjetilac): 9 kartica, svih 9 sa slikom (deveta kategorija nema ni sliku ni kurs, pa nosi fotografiju iz paketa), četiri u redu na 1400 px i jedna na 420 px, bijeli tekst, Moodleov link za otvaranje spiska je skriven, bez bočnog pomicanja, bez grešaka skripte i bez neuspjelih zahtjeva. S isključenom postavkom stranica je ista kao prije. Potkategorije na stranici kategorije nisu pregledane u pregledniku, jer ih lokalni sajt nema. Jedan jedinični test i jedan scenarij u pregledniku su napisani; pokreće ih CI.
+
+Fotografije iz paketa su s uključenom postavkom lokalno provjerene u Chromeu (1400 i 420 px, svijetli način, 29. 12. 2026.), s privremeno dodanim sadržajem bez slika koji je poslije uklonjen: naslovna traka na listi kurseva, stranici kategorije i blogu; kurs bez slike na stranici kategorije i na stranici upisa; dvije blog objave bez slike na spisku bloga i na stranici jedne objave (fotografija stoji na mjestu slike objave, u istom okviru kao i vlastite slike); 28 blokova s praznim poljem slike na naslovnici (hero, slider, parallax, kartice, događaji, koraci, vremenska linija). Svuda se slike učitavaju, tekst preko njih je čitljiv, nema bočnog pomicanja ni grešaka. Blokovi su pregledani samo na 1400 px. Blokovi kojima je slika logo ili portret, galerije i blokovi koji bez slike mijenjaju raspored (`hero_4`, `slider_4`, `course_intro`, `course_instructor`) namjerno ne dobijaju fotografiju. Lokalna naslovnica nema praznih mjesta za sliku, pa se na njoj ništa ne mijenja dok se ne doda blok bez slike.
+
+### Šta i dalje nedostaje (provjereno u kodu)
+
+| Razlika | Stanje | Prijedlog |
+|---|---|---|
+| Zaštita formi od neželjenih poruka (reCAPTCHA u originalu) | Urađeno 29. 12. 2026.: administrator bira vlastitu provjeru sajta (bez vanjskog servisa), reCAPTCHA v2, hCaptcha, Cloudflare Turnstile, Friendly Captcha ili CaptchaFox, po želji i na prijavi umjesto Moodleove reCAPTCHA; bez izbora ostaju skriveno polje zamke i ograničenje po satu | Original nudi samo reCAPTCHA |
+| Bočna kolona stalno vidljiva | Od pull requesta 10 postoji lijeva regija; desna je i dalje ladica. Potvrđeno 28. 12. 2026. na listi kurseva i blogu, ali lokalna Educa na tim stranicama nema nijedan blok, pa ladica nije gledana | Odluka naručioca: ostaviti Moodleovu ladicu ili dodati postavku "blokovi stalno vidljivi" |
+
+### Imena postavki koja još treba pogledati
+
+Ova imena postoje u formama originala, a u Educi polje tog imena nije postojalo. Pregledana su 29. 12. 2026. u kodu originala (šta forma nudi i šta blok s vrijednošću radi):
+
+| Ime | Šta radi u originalu | Educa |
+|---|---|---|
+| `profile_views` u `users_slider_round` | Ispod imena korisnika ispisuje broj pregleda profila | Nedostajalo je, urađeno: polje "Prikaži broj pregleda profila" (isključeno dok se ne izabere). Broj je onaj koji tema već broji uz postavku pregleda profila. Pet zvjezdica koje original uvijek crta uz svakog korisnika, bez ikakve ocjene iza njih, nisu preuzete |
+| Boja tačkica u `users_slider_round` | Polje je u formi isključeno (zakomentarisano) | Nije razlika |
+| `child_categories` u `cf_paid` i `cf_rating` | Polje je u formi, ali ga ta dva bloka ne čitaju; čita ga samo `course_list` | Nije razlika |
+| `overrides` u `course_intro` i `course_instructor` | Naslov grupe polja u formi, nije postavka | Nije razlika |
+| `rating` i `reviews` u `course_instructor` | Polja i ispis su isključeni (zakomentarisani) | Nije razlika |
+| `map_style` u `contact_form` | Bira vrstu Google karte (zadana, putna, satelitska, hibridna, teren) | Namjerna razlika: Educa ne učitava Google kartu ni ključ, nego OpenStreetMap, i to tek kad posjetilac klikne. Satelitske i hibridne karte bez vanjskog servisa s ključem nema |
+| `box_shadow` u `subscribe` | Uključuje ili isključuje sjenu polja i dugmeta forme | Namjerna razlika: polja Educine forme nemaju sjenu, nego vidljiv rub (to provjerava postojeći scenarij), pa nema šta da se isključi |
+| `arrow_style` u `slider_1` do `slider_7` | Strelice s dva reda teksta, s jednim redom, ili bez strelica | Educa ima strelice s jednim tekstom (`prev`, `next`). "Bez strelica" namjerno nije izgrađeno: uz strelice stoji dugme za pauzu, koje slajder koji se sam pomjera mora imati zbog pristupačnosti |
+
+Pregledano 28. 12. 2026. u kodu originala, postavka `style`:
+
+- U 11 blokova (`steps`, `steps_dark`, `tstmnls_2` do `tstmnls_6`, `parallax_features`, `parallax_testimonials`, `course_categories_3`, `course_categories_5`) izbor je u formi originala isključen (zakomentarisan), pa ga korisnik originala ne može ni postaviti. Nije razlika.
+- `contact_form`: forma s kartom, sa slikom ili sama. Educa isto postiže poljima: karta se prikazuje kad je upisana, slika kad je postavljena. Nije razlika.
+- `event_slider`: standardna ili puna visina. Educin blok je traka kartica, a ne slajder preko cijelog ekrana, pa izbor nema na šta da se primijeni. Namjerna razlika u dizajnu.
+- `simple_counters`: lijevo ili u sredini. Nedostajalo je i urađeno je (tabela gore).
+
+### Stranice jedna uz drugu (28. 12. 2026., kad se mreža vratila)
+
+Potpuno poređenje 31 para stranica nije ponovljeno i ne može se ponoviti na sadašnjem lokalnom sajtu: lokalna Educa je 28. 12. ponovo postavljena kao probni sajt i više nema 25 prenesenih demo stranica originala (adrese iz ranijih prolaza vraćaju 404). Za ponavljanje treba ponovo uvesti demo originala u lokalnu Educu, što briše sadašnji probni sajt; to čeka odluku naručioca.
+
+Izmjerene su četiri stranice koje oba sajta imaju (naslovna, lista kurseva, blog, prijava), na 1400 i 420 px, samo brojevi iz stranice, bez snimaka originala. Sve vraćaju 200, bez bočnog pomicanja i bez grešaka skripte na oba sajta.
+
+| Stranica | Original | Educa |
+|---|---|---|
+| Lista kurseva (`/course/index.php`) | 8 kategorija, 8 slika u sadržaju, 5 bočnih blokova stalno vidljivo, visina 3065 px | 9 kategorija, nijedna slika, nijedan bočni blok, visina 1408 px |
+| Blog | 4 slike, 4 bočna bloka stalno vidljiva, polje pretrage | 8 slika, bez bočnih blokova, bez polja pretrage na stranici |
+| Prijava | visina 1772 px, 3 forme | visina 900 px, 1 forma |
+| Naslovna | 8 blokova, visina 7382 px | 8 blokova, visina 6173 px (drugi sadržaj, nije isti demo) |
+
+Potvrđeno otvoreno: lista kurseva bez slika kategorija i bočna kolona koja u originalu stalno stoji uz sadržaj.
+
+### Nije testirano u šestom prolazu
+
+- Poređenje stranica jedna uz drugu, telefon, tamni način i Moodle 4.5 do 5.1 i 5.3 za tri nove funkcije.
+- Novi testovi nisu pokrenuti (vidi gore).
+- Forme blokova nisu spremane kroz preglednik; nova polja su upisana skriptom i prikazana.
+- Polaznik i nastavnik, 11 tipova blokova koje demo ne koristi i četiri tipa koji bez podataka ne prikazuju ništa nisu ponovo gledani.
 
 ## Prijavljen administrator (na `4ba2cf7`)
 

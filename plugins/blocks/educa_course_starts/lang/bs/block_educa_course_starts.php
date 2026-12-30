@@ -34,5 +34,7 @@ $string['courses_number'] = 'Broj kurseva';
 $string['defaulttitle'] = 'Počeci kurseva';
 $string['educa_course_starts:addinstance'] = 'Dodaj novi Educa blok: Počeci kurseva';
 $string['educa_course_starts:myaddinstance'] = 'Dodaj novi Educa blok: Počeci kurseva na Nadzornu ploču';
+$string['nostarts'] = 'Još nijedan kurs ne počinje u budućnosti. Ovaj blok nabraja vidljive kurseve čiji je datum početka poslije današnjeg dana: postavite takav datum u postavkama kursa ("Datum početka kursa") i kurs se pojavljuje ovdje. Posjetioci blok do tada ne vide.';
+$string['nostarts_categories'] = 'Još nijedan kurs izabranih kategorija ne počinje u budućnosti. Ovaj blok nabraja vidljive kurseve čiji je datum početka poslije današnjeg dana: postavite takav datum u postavkama kursa ("Datum početka kursa") ili izaberite druge kategorije u postavkama bloka. Posjetioci blok do tada ne vide.';
 $string['pluginname'] = '[Educa] Počeci kurseva';
 $string['privacy:metadata'] = 'Educa blok „Počeci kurseva“ ne pohranjuje lične podatke.';

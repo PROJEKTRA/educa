@@ -613,6 +613,27 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The change from page to page reaches the stylesheet only when chosen, and only for visitors who allow motion.
+     */
+    public function test_page_transitions(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        theme_reset_all_caches();
+        $this->assertStringNotContainsString('view-transition', theme_educa_get_setting_scss(\theme_config::load('educa')));
+
+        set_config('pagetransitions', 1, 'theme_educa');
+        theme_reset_all_caches();
+        $scss = theme_educa_get_setting_scss(\theme_config::load('educa'));
+        $this->assertStringContainsString('@view-transition { navigation: auto; }', $scss);
+        $this->assertSame(1, substr_count($scss, '@media (prefers-reduced-motion: no-preference) {' . "\n    @view-transition"));
+        // The stylesheet of the theme still builds with the rule in it.
+        $css = (new \core_scss())->compile(theme_educa_transition_scss(\theme_config::load('educa')));
+        $this->assertStringContainsString('@view-transition', $css);
+        $this->assertStringContainsString('view-transition-name: educa-bar', $css);
+    }
+
+    /**
      * The arrangement of the login page is a class of the page, the course grid reaches the stylesheet only when chosen.
      */
     public function test_layout_settings(): void {
@@ -1105,6 +1126,251 @@ final class theme_test extends \advanced_testcase {
     }
 
     /**
+     * The blocks at the side stand open as a column only with the setting and only on the pages that visitors read
+     * before they learn; inside a course they stay in their drawer.
+     */
+    public function test_side_column(): void {
+        $this->resetAfterTest();
+        set_config('theme', 'educa');
+        $course = $this->getDataGenerator()->create_course();
+        $page = function (string $type, string $url) use ($course): \moodle_page {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url($url);
+            $page->set_context(\context_course::instance($course->id));
+            $page->set_pagetype($type);
+            $page->force_theme('educa');
+            return $page;
+        };
+        $this->assertFalse(theme_educa_has_side_column($page('course-index', '/course/index.php')));
+        $this->assertSame('', theme_educa_side_column_html($page('course-index', '/course/index.php')));
+
+        set_config('sidecolumn', 1, 'theme_educa');
+        $open = ['course-index', 'course-index-category', 'course-search', 'course-info', 'enrol-index', 'blog-index',
+            'calendar-view'];
+        foreach ($open as $type) {
+            $this->assertTrue(theme_educa_has_side_column($page($type, '/course/index.php')), $type);
+        }
+        foreach (['course-view-topics', 'mod-quiz-view', 'site-index', 'my-index', 'admin-index'] as $type) {
+            $this->assertFalse(theme_educa_has_side_column($page($type, '/course/view.php')), $type);
+            $this->assertSame('', theme_educa_side_column_html($page($type, '/course/view.php')));
+        }
+        $this->assertContains('educa-sidecolumn', theme_educa_page_classes($page('blog-index', '/blog/index.php')));
+        $this->assertNotContains('educa-sidecolumn', theme_educa_page_classes($page('my-index', '/my/index.php')));
+        $html = theme_educa_side_column_html($page('course-index', '/course/index.php'));
+        $this->assertStringContainsString('(min-width: 1200px)', $html);
+        $this->assertStringContainsString('theme_boost-drawers-blocks', $html);
+    }
+
+    /**
+     * A page describes itself for link previews and as structured data only where the setting asks for it, a hidden
+     * course is not described, and no text of the site can end the script.
+     */
+    public function test_page_meta_and_prefetch(): void {
+        global $CFG, $DB, $PAGE;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $course = $this->getDataGenerator()->create_course([
+            'fullname' => 'Meta & more',
+            'summary' => '<p>What the course <b>teaches</b>.</p>',
+        ]);
+        $coursepage = function () use ($course): \moodle_page {
+            global $DB;
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/view.php', ['id' => $course->id]);
+            $page->set_course($DB->get_record('course', ['id' => $course->id]));
+            $page->set_pagelayout('course');
+            $page->force_theme('educa');
+            return $page;
+        };
+        // The path of a page asks Moodle for its menus, and those read the address of the page of the request.
+        $PAGE->set_url('/course/view.php', ['id' => $course->id]);
+        $this->assertSame('', theme_educa_page_meta_html($coursepage()));
+        $this->assertSame('', theme_educa_prefetch_html($coursepage()));
+
+        set_config('pagemeta', 1, 'theme_educa');
+        set_config('prefetch', 1, 'theme_educa');
+        $html = theme_educa_page_meta_html($coursepage());
+        $this->assertStringContainsString('<meta property="og:title" content="Meta &amp; more"', $html);
+        $this->assertStringContainsString('<meta name="description" content="What the course teaches."', $html);
+        $this->assertStringContainsString('"@type":"Course","name":"Meta \u0026 more"', $html);
+        $this->assertStringContainsString('"provider":{"@type":"Organization"', $html);
+        $this->assertSame(1, substr_count($html, '</script>'));
+        $data = json_decode(preg_replace('~^.*<script type="application/ld\+json">(.*)</script>.*$~s', '$1', $html), true);
+        $this->assertSame('https://schema.org', $data['@context']);
+
+        $rules = theme_educa_prefetch_html($coursepage());
+        $this->assertStringContainsString('<script type="speculationrules">', $rules);
+        $this->assertStringContainsString('sesskey', $rules);
+        $this->assertStringContainsString($CFG->wwwroot . '/*', $rules);
+
+        $DB->set_field('course', 'visible', 0, ['id' => $course->id]);
+        $this->assertStringNotContainsString('"@type":"Course"', theme_educa_page_meta_html($coursepage()));
+    }
+
+    /**
+     * Stock photos fill the places without a picture only where the setting asks for them, and a picture of the
+     * course itself always comes first.
+     */
+    public function test_stock_photos_where_a_picture_is_missing(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $generator = $this->getDataGenerator();
+        $category = $generator->create_category();
+        $bare = $generator->create_course(['category' => $category->id, 'fullname' => 'Bare course']);
+        $own = $generator->create_course(['category' => $category->id, 'fullname' => 'Own course']);
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_course::instance($own->id)->id, 'component' => 'course', 'filearea' => 'overviewfiles',
+            'itemid' => 0, 'filepath' => '/', 'filename' => 'cover.png',
+        ], $png);
+        $catalogue = function () use ($category): string {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/index.php', ['categoryid' => $category->id]);
+            $page->set_context(\context_coursecat::instance($category->id));
+            $page->force_theme('educa');
+            return $page->get_renderer('core', 'course')->course_category($category->id);
+        };
+        $coursepage = function (\stdClass $course): \moodle_page {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/view.php', ['id' => $course->id]);
+            $page->set_course($course);
+            $page->set_pagelayout('course');
+            $page->force_theme('educa');
+            return $page;
+        };
+
+        $html = $catalogue();
+        $this->assertSame(1, substr_count($html, 'class="courseimage"'));
+        $this->assertStringNotContainsString('/local/educacore/demo/', $html);
+        $this->assertSame('', theme_educa_course_picture($coursepage($bare)));
+        $this->assertSame('', theme_educa_stock_picture($coursepage($bare)->theme, 2));
+        $this->assertStringContainsString('[[pix:theme|login]]', theme_educa_login_scss($coursepage($bare)->theme));
+
+        set_config('stockphotos', 1, 'theme_educa');
+        $html = $catalogue();
+        $this->assertSame(2, substr_count($html, 'class="courseimage"'));
+        $this->assertSame(1, substr_count($html, '/local/educacore/demo/'));
+        $this->assertStringContainsString('/course/overviewfiles/cover.png', $html);
+        $this->assertStringContainsString('/local/educacore/demo/', theme_educa_course_picture($coursepage($bare)));
+        $this->assertStringContainsString('cover.png', theme_educa_course_picture($coursepage($own)));
+        // The title band of the other pages gets a photo too, and with it the dark layer for its text.
+        $page = $coursepage($bare);
+        $this->assertStringContainsString('/local/educacore/demo/', theme_educa_stock_picture($page->theme, 2));
+        $this->assertStringContainsString('--educa-band-picture: url("', theme_educa_get_setting_scss($page->theme));
+        // The login page shows a photo in place of the artwork of the theme.
+        $login = theme_educa_login_scss($page->theme);
+        $this->assertStringContainsString('/local/educacore/demo/', $login);
+        $this->assertStringNotContainsString('[[pix:theme|login]]', $login);
+    }
+
+    /**
+     * An entry without a picture gets a stock photo on Moodle's own blog pages, in the place of the pictures of an
+     * entry, only where the setting asks for stock photos.
+     */
+    public function test_stock_photo_on_the_blog_pages(): void {
+        global $CFG, $DB, $PAGE;
+
+        require_once($CFG->dirroot . '/blog/lib.php');
+        require_once($CFG->dirroot . '/blog/locallib.php');
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        set_config('enableblogs', 1);
+        // The comments of an entry set up the page a second time, which a test page does not allow.
+        set_config('blogusecomments', 0);
+        $id = $DB->insert_record('post', (object) [
+            'module' => 'blog', 'userid' => get_admin()->id, 'subject' => 'Bare entry', 'summary' => '<p>Text</p>',
+            'summaryformat' => FORMAT_HTML, 'content' => '', 'publishstate' => 'site', 'created' => time(),
+            'lastmodified' => time(),
+        ]);
+        $render = function () use ($id): string {
+            global $PAGE;
+            theme_reset_all_caches();
+            $PAGE = new \moodle_page();
+            $PAGE->set_url('/blog/index.php');
+            $PAGE->set_context(\context_system::instance());
+            $PAGE->force_theme('educa');
+            $renderer = $PAGE->get_renderer('blog');
+            $this->assertInstanceOf(\theme_educa\output\core_blog_renderer::class, $renderer);
+            $entry = new \blog_entry($id);
+            $entry->prepare_render();
+            return $renderer->render($entry);
+        };
+        $html = $render();
+        $this->assertStringContainsString('Bare entry', $html);
+        $this->assertStringNotContainsString('attachedimages', $html);
+
+        set_config('stockphotos', 1, 'theme_educa');
+        $html = $render();
+        $this->assertSame(1, substr_count($html, 'class="attachedimages"><img src="'));
+        $this->assertSame(1, substr_count($html, '/local/educacore/demo/'));
+        $this->assertGreaterThan(strpos($html, 'class="audience"'), strpos($html, 'class="attachedimages"'));
+    }
+
+    /**
+     * The list of all courses shows its categories as cards with their pictures only where the setting asks for it.
+     */
+    public function test_categories_as_cards(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        set_config('theme', 'educa');
+        $generator = $this->getDataGenerator();
+        $design = $generator->create_category(['name' => 'Design <b>one</b>']);
+        $bare = $generator->create_category(['name' => 'Health']);
+        $hidden = $generator->create_category(['name' => 'Archive', 'visible' => 0]);
+        $inside = $generator->create_category(['name' => 'Inside', 'parent' => $design->id]);
+        $course = $generator->create_course(['category' => $design->id]);
+        $generator->create_course(['category' => $design->id]);
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+        get_file_storage()->create_file_from_string([
+            'contextid' => \context_course::instance($course->id)->id, 'component' => 'course', 'filearea' => 'overviewfiles',
+            'itemid' => 0, 'filepath' => '/', 'filename' => 'cover.png',
+        ], $png);
+        $list = function (): string {
+            theme_reset_all_caches();
+            $page = new \moodle_page();
+            $page->set_url('/course/index.php');
+            $page->set_context(\context_system::instance());
+            $page->set_pagetype('course-index');
+            $page->force_theme('educa');
+            return $page->get_renderer('core', 'course')->course_category(0);
+        };
+
+        $html = $list();
+        $this->assertStringNotContainsString('educa-categories__card', $html);
+        $this->assertStringContainsString('collapsible-actions', $html);
+
+        set_config('categorycards', 1, 'theme_educa');
+        $html = $list();
+        $this->assertStringContainsString('class="educa-categories educa-categorylist"', $html);
+        // The category with a course picture shows that one; the three without get a stock photo each.
+        $this->assertSame(4, substr_count($html, 'educa-categories__card educa-categories__card--picture'));
+        $this->assertSame(1, substr_count($html, '/course/overviewfiles/cover.png'));
+        $this->assertSame(3, substr_count($html, '/local/educacore/demo/'));
+        $this->assertStringContainsString('categoryid=' . $bare->id, $html);
+        $this->assertStringContainsString('Courses: 2', $html);
+        $this->assertStringContainsString('Courses: 0', $html);
+        // The name is cleaned, a hidden category is marked, and a category inside another one gets no card here.
+        $this->assertStringNotContainsString('<b>one</b>', $html);
+        $card = 'educa-categories__card educa-categories__card--picture dimmed" data-categoryid="' . $hidden->id;
+        $this->assertStringContainsString($card, $html);
+        $this->assertStringNotContainsString('data-categoryid="' . $inside->id . '"', $html);
+
+        // Somebody who may not see hidden categories gets no card for one.
+        $this->setGuestUser();
+        $html = $list();
+        $this->assertStringContainsString('data-categoryid="' . $bare->id . '"', $html);
+        $this->assertStringNotContainsString('data-categoryid="' . $hidden->id . '"', $html);
+    }
+
+    /**
      * The pages of a course and its activities show the menu of the person only where that is switched on, and never to
      * guests, in a quiet activity or on the pages of the site itself.
      */
@@ -1142,6 +1408,17 @@ final class theme_test extends \advanced_testcase {
 
         $this->setGuestUser();
         $this->assertSame('', theme_educa_work_html($page('course', $course)));
+
+        // Only for people enrolled, where that is chosen: a person who is logged in but not enrolled gets no menu.
+        $visitor = $this->getDataGenerator()->create_user();
+        $this->setUser($visitor);
+        $this->assertStringContainsString(fullname($visitor), theme_educa_work_html($page('course', $course)));
+        set_config('workenrolled', 1, 'theme_educa');
+        $this->assertSame('', theme_educa_work_html($page('course', $course)));
+        $this->assertNotContains('educa-work', theme_educa_page_classes($page('course', $course)));
+        $this->setUser($user);
+        $this->assertStringContainsString(fullname($user), theme_educa_work_html($page('course', $course)));
+        $this->assertContains('educa-work', theme_educa_page_classes($page('course', $course)));
     }
 
     /**
@@ -1271,5 +1548,27 @@ final class theme_test extends \advanced_testcase {
         \theme_educa\privacy\provider::export_user_preferences($user->id);
         $writer = \core_privacy\local\request\writer::with_context(\context_system::instance());
         $this->assertSame('dark', $writer->get_user_preferences('theme_educa')->theme_educa_colourmode->value);
+    }
+
+    /**
+     * Counters count up only when their effect is switched on, and it leaves people alone who ask for less motion.
+     */
+    public function test_counters_that_count_up_are_an_effect(): void {
+        global $CFG;
+        require_once($CFG->dirroot . '/theme/educa/lib.php');
+        $this->resetAfterTest();
+        $this->assertContains('effectcount', theme_educa_effects());
+        $this->assertNotContains('educa-fx-count', theme_educa_effect_classes(\theme_config::load('educa')));
+
+        set_config('effectcount', 1, 'theme_educa');
+        $this->assertContains('educa-fx-count', theme_educa_effect_classes(\theme_config::load('educa')));
+        $this->assertStringContainsString('.educa-fx-count', \theme_config::load('educa')->get_css_content());
+        $this->assertTrue(get_string_manager()->string_exists('effectcount', 'theme_educa'));
+        $this->assertTrue(get_string_manager()->string_exists('effectcount_desc', 'theme_educa'));
+
+        // The script touches the numbers only on a page with the class of the effect.
+        $script = file_get_contents($CFG->dirroot . '/theme/educa/javascript/blocks.js');
+        $this->assertStringContainsString('body.educa-fx-count [data-educa-count]', $script);
+        $this->assertStringContainsString('(prefers-reduced-motion: reduce)', $script);
     }
 }

@@ -48,7 +48,30 @@ class block_educa_users_slider_round extends \local_educacore\block\items_block 
                 'color_title' => ['type' => 'colour'],
                 'color_subtitle' => ['type' => 'colour'],
                 'users' => ['type' => 'users'],
+                'profile_views' => ['type' => 'select', 'options' => $this->yesno_options()],
             ],
         ];
+    }
+
+    /**
+     * Adds the number of views of each profile, where the block asks for it. The theme counts the views.
+     *
+     * @return array
+     */
+    protected function template_data(): array {
+        global $DB;
+
+        $data = parent::template_data();
+        if (empty($data['profile_views']) || empty($data['users'])) {
+            return $data;
+        }
+        [$insql, $params] = $DB->get_in_or_equal(array_column($data['users'], 'id'), SQL_PARAMS_NAMED);
+        $params['name'] = 'theme_educa_profileviews';
+        $counts = $DB->get_records_select_menu('user_preferences', "name = :name AND userid $insql", $params, '', 'userid, value');
+        foreach ($data['users'] as $index => $card) {
+            $views = (int) ($counts[$card['id']] ?? 0);
+            $data['users'][$index]['views'] = get_string('viewcount', 'block_educa_users_slider_round', $views);
+        }
+        return $data;
     }
 }

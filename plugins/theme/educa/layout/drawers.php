@@ -37,6 +37,7 @@ $work = $quiet ? '' : theme_educa_work_html($PAGE);
 $fullwidthbottom = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'fullwidth-bottom')
     . theme_educa_footer_html($PAGE->theme) . theme_educa_tabbar_html($PAGE->theme);
 $fullwidthbottom .= theme_educa_login_dialog_html($PAGE) . theme_educa_liveedit_html($PAGE);
+$fullwidthbottom .= theme_educa_side_column_html($PAGE);
 $left = $quiet ? '' : theme_educa_region_html($OUTPUT, $PAGE, 'left');
 $hero = theme_educa_opens_hero($fullwidthtop);
 $OUTPUT->educa_hero($hero);

@@ -105,6 +105,24 @@ final class migration_test extends \advanced_testcase {
         $this->assertSame('', edumy::convert('parallax', ['style' => '1'], $style, 0)[0]['style']);
         $this->assertSame('teal', edumy::convert('programs', ['style2' => 'box4'], $style, 0)[0]['style2']);
         $this->assertSame('', edumy::convert('programs', ['style2' => 'x" onload="y'], $style, 0)[0]['style2']);
+
+        // The gallery of the original stores the position of the choice, Educa the number of pictures side by side.
+        $columns = ['block' => ['columns' => ['type' => 'select']], 'item' => []];
+        $positions = ['0' => '1', '1' => '2', '2' => '3', '3' => '4', '4' => '6', '5' => '', 'x' => '', '' => ''];
+        foreach ($positions as $position => $pictures) {
+            $converted = edumy::convert('gallery', ['columns' => (string) $position], $columns, 0)[0];
+            $this->assertSame($pictures, $converted['columns']);
+        }
+
+        // The counters of the original have their numbers at the start of the line or in the middle.
+        $align = ['block' => ['align' => ['type' => 'select']], 'item' => []];
+        $this->assertSame('center', edumy::convert('simple_counters', ['style' => '1'], $align, 0)[0]['align']);
+        $this->assertSame('', edumy::convert('simple_counters', ['style' => '0'], $align, 0)[0]['align']);
+        $this->assertArrayNotHasKey('style', edumy::convert('simple_counters', ['style' => '1'], $align, 0)[0]);
+
+        // The featured event of the original always has the picture beside the text.
+        $layout = ['block' => ['title' => ['type' => 'text'], 'layout' => ['type' => 'select']], 'item' => []];
+        $this->assertSame('side', edumy::convert('featured_event', ['title' => 'Open day'], $layout, 0)[0]['layout']);
     }
 
     /**

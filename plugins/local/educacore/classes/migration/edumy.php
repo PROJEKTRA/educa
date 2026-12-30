@@ -233,6 +233,24 @@ class edumy {
                     }
                 }
                 break;
+            case 'gallery':
+                // The original stores the position of the choice, not the number of pictures side by side.
+                if (isset($config['columns'])) {
+                    $position = is_scalar($config['columns']) ? (string) $config['columns'] : '';
+                    $config['columns'] = ['0' => '1', '1' => '2', '2' => '3', '3' => '4', '4' => '6'][$position] ?? '';
+                }
+                break;
+            case 'simple_counters':
+                // The original has the numbers at the start of the line (0) or in the middle (1).
+                if (isset($config['style'])) {
+                    $config['align'] = (string) (is_scalar($config['style']) ? $config['style'] : '') === '1' ? 'center' : '';
+                    unset($config['style']);
+                }
+                break;
+            case 'featured_event':
+                // The original always puts the picture beside the text.
+                $config['layout'] = 'side';
+                break;
             case 'contact_form':
                 $move('feature_1_subtitle', 'address');
                 $move('feature_2_subtitle', 'phone');

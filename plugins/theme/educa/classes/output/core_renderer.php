@@ -71,7 +71,7 @@ class core_renderer extends \theme_boost\output\core_renderer {
      * @return string
      */
     public function standard_head_html() {
-        $html = parent::standard_head_html();
+        $html = parent::standard_head_html() . theme_educa_page_meta_html($this->page) . theme_educa_prefetch_html($this->page);
         if (theme_educa_colour_mode($this->page->theme) === '') {
             return $html;
         }
@@ -211,6 +211,9 @@ JS);
                 $text = get_string('liveedit_open', 'theme_educa');
                 $icon = new \pix_icon('i/preview', '', 'moodle', ['class' => 'iconsmall']);
                 $actions[] = new \action_menu_link_secondary($url, $icon, $text, ['class' => 'editing_liveedit']);
+                $label = get_string('liveedit_button', 'theme_educa', $block->get_title());
+                $button = \html_writer::link($url, $text, ['class' => 'btn btn-sm educa-liveedit-open', 'aria-label' => $label]);
+                return $button . parent::block_controls($actions, $blockid);
             }
         }
         return parent::block_controls($actions, $blockid);

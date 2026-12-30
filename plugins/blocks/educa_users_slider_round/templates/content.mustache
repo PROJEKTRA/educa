@@ -40,6 +40,7 @@
             {{^profileurl}}<div class="educa-users__card" data-educa-item>{{/profileurl}}
                 <img class="educa-users__picture" src="{{picture}}" alt="" loading="lazy">
                 <span class="educa-users__name">{{name}}</span>
+                {{#views}}<span class="educa-users__views">{{views}}</span>{{/views}}
             {{#profileurl}}</a>{{/profileurl}}
             {{^profileurl}}</div>{{/profileurl}}
         {{/users}}

@@ -1,0 +1,101 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_educacore/demo
+
+    The page on which an administrator chooses a finished home page, adds sample content and takes both away again.
+
+    Context variables required for this template:
+    * action - address the form is sent to
+    * sesskey - key of the session
+    * selectclass - class of the select, of the Bootstrap the Moodle version has
+    * pages - the home pages: name, title, text, picture, checked, current
+    * languages - languages of the texts: code, name, selected
+    * removepage - button that removes the demo page, empty when there is none
+    * contentbutton - button that adds or removes the sample content
+    * hascontent - whether the sample content is there
+
+    Example context (json):
+    {
+        "action": "https://example.org/local/educacore/demo.php",
+        "sesskey": "abc",
+        "selectclass": "form-select",
+        "pages": [
+            {"name": "academy", "title": "Academy that offers courses", "text": "For a provider of courses.",
+             "picture": "https://example.org/local/educacore/demo/group.jpg", "checked": true, "current": false}
+        ],
+        "languages": [{"code": "en", "name": "English", "selected": true}],
+        "removepage": "",
+        "contentbutton": "<button>Add the sample content</button>",
+        "hascontent": false
+    }
+}}
+<div class="educa-demo">
+    <p class="educa-demo__intro">{{#str}}demo_intro, local_educacore{{/str}}</p>
+    <form method="post" action="{{action}}" class="educa-demo__form">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="install" value="1">
+        <fieldset class="educa-demo__pages">
+            <legend class="h4">{{#str}}demo_page, local_educacore{{/str}}</legend>
+            <div class="educa-demo__grid">
+                {{#pages}}
+                    <label class="educa-demo__card" for="educa-demo-{{name}}">
+                        <img class="educa-demo__picture" src="{{picture}}" alt="" loading="lazy" width="640" height="400">
+                        <span class="educa-demo__body">
+                            <span class="educa-demo__title">
+                                <input type="radio" name="page" id="educa-demo-{{name}}" value="{{name}}" {{#checked}}checked{{/checked}}>
+                                {{title}}
+                            </span>
+                            <span class="educa-demo__text">{{text}}</span>
+                            {{#current}}<span class="badge bg-success text-white educa-demo__current">{{#str}}demo_current, local_educacore{{/str}}</span>{{/current}}
+                        </span>
+                    </label>
+                {{/pages}}
+            </div>
+        </fieldset>
+        <div class="educa-demo__options">
+            <div>
+                <label class="form-label" for="educa-demo-lang">{{#str}}demo_language, local_educacore{{/str}}</label>
+                <select class="{{selectclass}}" name="lang" id="educa-demo-lang">
+                    {{#languages}}<option value="{{code}}" {{#selected}}selected{{/selected}}>{{name}}</option>{{/languages}}
+                </select>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="settings" id="educa-demo-settings" value="1" checked>
+                <label class="form-check-label" for="educa-demo-settings">{{#str}}demo_settings, local_educacore{{/str}}</label>
+            </div>
+        </div>
+        <p class="educa-demo__note">{{#str}}demo_samples, local_educacore{{/str}}</p>
+        <button type="submit" class="btn btn-primary btn-lg">{{#str}}demo_install, local_educacore{{/str}}</button>
+    </form>
+
+    <div class="educa-demo__panels">
+        <section class="educa-demo__panel">
+            <h3 class="h4">{{#str}}demo_content, local_educacore{{/str}}</h3>
+            {{^hascontent}}<p>{{#str}}demo_content_info, local_educacore{{/str}}</p>{{/hascontent}}
+            {{#hascontent}}<p>{{#str}}demo_content_removeinfo, local_educacore{{/str}}</p>{{/hascontent}}
+            {{{contentbutton}}} {{! A button drawn by Moodle; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+        </section>
+        {{#removepage}}
+            <section class="educa-demo__panel">
+                <h3 class="h4">{{#str}}demo_remove, local_educacore{{/str}}</h3>
+                <p>{{#str}}demo_removeinfo, local_educacore{{/str}}</p>
+                {{{removepage}}} {{! A button drawn by Moodle; nosemgrep: javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape }}
+            </section>
+        {{/removepage}}
+    </div>
+</div>

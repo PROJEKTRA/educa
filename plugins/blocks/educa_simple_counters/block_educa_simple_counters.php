@@ -40,6 +40,10 @@ class block_educa_simple_counters extends \local_educacore\block\items_block {
             'max' => 0,
             'block' => [
                 'title' => ['type' => 'text'],
+                'align' => ['type' => 'select', 'options' => [
+                    '' => get_string('align_left', 'block_educa_simple_counters'),
+                    'center' => get_string('align_center', 'block_educa_simple_counters'),
+                ]],
                 'counter_1' => ['type' => 'text'],
                 'counter_1_after' => ['type' => 'text'],
                 'counter_1_text' => ['type' => 'text'],

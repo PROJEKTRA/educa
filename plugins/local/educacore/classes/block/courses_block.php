@@ -173,6 +173,9 @@ abstract class courses_block extends items_block {
                         break;
                     }
                 }
+                if ($card['image'] === '' && self::stock_enabled()) {
+                    $card['image'] = self::stock_picture((int) $course->id, 3);
+                }
             }
             if ($summary !== '0') {
                 $text = format_text($course->summary, $course->summaryformat, ['context' => $context]);

@@ -672,8 +672,10 @@ function theme_educa_header_scss(string $colour): string {
         background-color: transparent !important;
         &:hover { text-decoration: underline; }
         &:focus-visible { outline: 2px solid {$text}; outline-offset: -2px; box-shadow: none; }
-        &.active, &[aria-current] { border-bottom-color: {$text}; text-decoration: underline; }
+        &.active, &[aria-current] { border-bottom-color: {$text}; }
+        &.active:not(:hover), &[aria-current]:not(:hover) { text-decoration: none; }
     }
+    .primary-navigation .mds-nav-pill__indicator { background-color: {$text}; }
     .navbar-toggler-icon { background-image: url("{$icon}"); }
     .educa-contacts__button { border-color: {$text}; }
     .dropdown-menu, .popover-region-container { color: var(--bs-body-color, #{\$body-color}); }
@@ -727,15 +729,206 @@ function theme_educa_contact_link(string $href, string $icon, string $text, stri
 }
 
 /**
- * The picture of the login page: the one of the settings, or the artwork of the theme.
+ * The picture of the login page: the one of the settings, a stock photo where the setting asks for one, or the
+ * artwork of the theme.
  *
  * @param theme_config $theme The theme.
  * @return string
  */
 function theme_educa_login_scss($theme): string {
     $image = $theme->setting_file_url('loginbackgroundimage', 'loginbackgroundimage');
+    $image = empty($image) ? theme_educa_stock_picture($theme, 10) : $image;
     $image = empty($image) ? '[[pix:theme|login]]' : $image;
     return ".pagelayout-login { --educa-login-picture: url(\"{$image}\"); }\n";
+}
+
+/**
+ * A short cross-fade from one page to the next, where the setting asks for it. The top bar stays in its place.
+ * Browsers that do not know the rule, and visitors who ask for less motion, change pages as before.
+ *
+ * @param theme_config $theme The theme.
+ * @return string
+ */
+function theme_educa_transition_scss($theme): string {
+    if (empty($theme->settings->pagetransitions)) {
+        return '';
+    }
+    return <<<SCSS
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) { animation-duration: 0.22s; }
+    .navbar.fixed-top { view-transition-name: educa-bar; }
+}
+
+SCSS;
+}
+
+/**
+ * What a page says about itself to search engines, link previews and AI tools, where the setting asks for it:
+ * its title, a short description and a picture (Open Graph), and the same as structured data (schema.org).
+ *
+ * Only what the page shows anyway is described: the site on the front page, the course on its pages, a public blog
+ * entry on its page, and the path of the page.
+ *
+ * @param moodle_page $page The page.
+ * @return string Tags for the head of the page; empty without the setting.
+ */
+function theme_educa_page_meta_html($page): string {
+    global $DB, $SITE;
+
+    if (empty($page->theme->settings->pagemeta)) {
+        return '';
+    }
+    $plain = function ($html): string {
+        // Not html_to_text(): it writes bold words in capitals. Blocks of the text stay apart as words.
+        $spaced = preg_replace('~<(/?(?:p|div|br|li|h[1-6]|tr|td)\b)~i', ' <$1', (string) $html);
+        $text = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($spaced), ENT_QUOTES)));
+        return core_text::strlen($text) > 300 ? core_text::substr($text, 0, 297) . '...' : $text;
+    };
+    // Names come escaped for a page; the tags and the script below escape for themselves.
+    $name = function (string $text, $context): string {
+        return html_entity_decode(format_string($text, true, ['context' => $context]), ENT_QUOTES);
+    };
+    $sitename = $name($SITE->fullname, context_system::instance());
+    $home = (new moodle_url('/'))->out(false);
+    $organisation = ['@type' => 'Organization', 'name' => $sitename, 'url' => $home];
+    $logo = $page->get_renderer('core')->get_logo_url();
+    if ($logo) {
+        $organisation['logo'] = $logo->out(false);
+    }
+    $meta = [];
+    $things = [];
+    $entryid = $page->pagetype === 'blog-index' ? optional_param('entryid', 0, PARAM_INT) : 0;
+    if ($page->pagetype === 'site-index') {
+        $meta = ['type' => 'website', 'title' => $sitename, 'description' => $plain($SITE->summary), 'image' => $logo];
+        $things[] = ['@type' => 'WebSite', 'name' => $sitename, 'url' => $home];
+        $things[] = $organisation;
+    } else if ($page->course->id != SITEID && $page->course->visible && $page->context->get_course_context(false)) {
+        $course = $page->course;
+        $context = context_course::instance($course->id);
+        $title = $name($course->fullname, $context);
+        $description = $plain(format_text((string) $course->summary, $course->summaryformat, ['context' => $context]));
+        $url = (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false);
+        $image = \core_course\external\course_summary_exporter::get_course_image($course)
+            ?: theme_educa_stock_picture($page->theme, (int) $course->id, 3);
+        $meta = ['type' => 'website', 'title' => $title, 'description' => $description, 'image' => $image, 'url' => $url];
+        $thing = ['@type' => 'Course', 'name' => $title, 'description' => $description, 'url' => $url];
+        $things[] = array_filter($thing + ['image' => (string) $image, 'provider' => $organisation]);
+    } else if ($entryid) {
+        $entry = $DB->get_record('post', ['id' => $entryid, 'module' => 'blog', 'publishstate' => 'public']);
+        if ($entry) {
+            $title = $name($entry->subject, context_system::instance());
+            $description = $plain(format_text($entry->summary, $entry->summaryformat));
+            $url = (new moodle_url('/blog/index.php', ['entryid' => $entry->id]))->out(false);
+            $meta = ['type' => 'article', 'title' => $title, 'description' => $description, 'url' => $url];
+            $thing = ['@type' => 'BlogPosting', 'headline' => $title, 'description' => $description, 'url' => $url];
+            $thing['datePublished'] = date('c', (int) $entry->created);
+            $thing['dateModified'] = date('c', (int) $entry->lastmodified);
+            $things[] = array_filter($thing + ['publisher' => $organisation]);
+        }
+    }
+    $path = [];
+    foreach ($page->navbar->get_items() as $item) {
+        if ($item->has_action() && $item->action instanceof moodle_url) {
+            $step = ['@type' => 'ListItem', 'position' => count($path) + 1, 'name' => $plain($item->get_content())];
+            $path[] = $step + ['item' => $item->action->out(false)];
+        }
+    }
+    if (count($path) > 1) {
+        $things[] = ['@type' => 'BreadcrumbList', 'itemListElement' => $path];
+    }
+
+    $html = '';
+    if ($meta) {
+        $meta += ['url' => $page->url->out(false)];
+        $tags = ['og:site_name' => $sitename, 'og:type' => $meta['type'], 'og:title' => $meta['title'], 'og:url' => $meta['url']];
+        if ($meta['description'] !== '') {
+            $tags['og:description'] = $meta['description'];
+            $html .= html_writer::empty_tag('meta', ['name' => 'description', 'content' => $meta['description']]) . "\n";
+        }
+        if (!empty($meta['image'])) {
+            $tags['og:image'] = (string) (is_object($meta['image']) ? $meta['image']->out(false) : $meta['image']);
+        }
+        foreach ($tags as $property => $content) {
+            $html .= html_writer::empty_tag('meta', ['property' => $property, 'content' => $content]) . "\n";
+        }
+        $card = empty($tags['og:image']) || $page->pagetype === 'site-index' ? 'summary' : 'summary_large_image';
+        $html .= html_writer::empty_tag('meta', ['name' => 'twitter:card', 'content' => $card]) . "\n";
+    }
+    if ($things) {
+        // The flags keep any text of the site from ending the script.
+        $flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP;
+        $json = json_encode(['@context' => 'https://schema.org', '@graph' => $things], $flags);
+        $html .= html_writer::tag('script', $json, ['type' => 'application/ld+json']) . "\n";
+    }
+    return $html;
+}
+
+/**
+ * Whether the blocks at the side stand open as a column on this page: with the setting, on the pages that visitors
+ * read before they learn (list of courses, category, search, information about a course, blog, calendar). Inside a
+ * course the content keeps the full width and the blocks stay in their drawer.
+ *
+ * @param moodle_page $page The page.
+ * @return bool
+ */
+function theme_educa_has_side_column($page): bool {
+    if (empty($page->theme->settings->sidecolumn)) {
+        return false;
+    }
+    $type = (string) $page->pagetype;
+    $types = ['course-index', 'course-index-category', 'course-search', 'course-info', 'enrol-index', 'calendar-view'];
+    return in_array($type, $types, true) || strpos($type, 'blog-') === 0;
+}
+
+/**
+ * Opens the drawer of the blocks as a column before the page is drawn, on a screen that is wide enough for both.
+ * It is opened the way Moodle opens it for a user who has left it open, so its button, the keyboard and screen
+ * readers work as always; nothing is stored for the user. On narrower screens it stays a drawer.
+ *
+ * @param moodle_page $page The page.
+ * @return string A script; empty where the blocks stay in their drawer.
+ */
+function theme_educa_side_column_html($page): string {
+    if (!theme_educa_has_side_column($page)) {
+        return '';
+    }
+    return html_writer::script("(function() {
+        var drawer = document.getElementById('theme_boost-drawers-blocks'), page = document.getElementById('page');
+        if (drawer && page && window.matchMedia('(min-width: 1200px)').matches) {
+            drawer.dataset.forceopen = '1';
+            drawer.classList.add('show');
+            page.classList.add('show-drawer-right');
+        }
+    })();");
+}
+
+/**
+ * Lets the browser fetch a page of the site as soon as the visitor aims at its link, where the setting asks for it.
+ * Links that change something (log out, delete, anything with a session key) and the administration are left out.
+ * Browsers that do not know the rules ignore them.
+ *
+ * @param moodle_page $page The page.
+ * @return string A script with the rules; empty without the setting.
+ */
+function theme_educa_prefetch_html($page): string {
+    global $CFG;
+
+    if (empty($page->theme->settings->prefetch)) {
+        return '';
+    }
+    $skip = 'a[href*="sesskey"], a[href*="logout"], a[href*="delete"], a[href*="action="], a[href*="/admin/"], '
+        . 'a[href*="pluginfile.php"], a[download], a[target="_blank"]';
+    $rules = ['prefetch' => [[
+        'where' => ['and' => [
+            ['href_matches' => $CFG->wwwroot . '/*'],
+            ['not' => ['selector_matches' => $skip]],
+        ]],
+        'eagerness' => 'moderate',
+    ]]];
+    $json = json_encode($rules, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+    return html_writer::tag('script', $json, ['type' => 'speculationrules']) . "\n";
 }
 
 /**
@@ -785,7 +978,8 @@ function theme_educa_page_classes($page, bool $hero = false): array {
         $band = in_array($page->pagelayout, ['incourse', 'mydashboard'], true) ? 'small' : $band;
         $classes = ['educa-band', 'educa-band-' . $band];
         $plain = $page->pagelayout === 'course' && theme_educa_style_number($theme, 'coursestyle', 3) === 3;
-        $picture = theme_educa_course_picture($page) !== '' || $theme->setting_file_url('headingimage', 'headingimage');
+        $picture = theme_educa_course_picture($page) !== '' || $theme->setting_file_url('headingimage', 'headingimage')
+            || theme_educa_stock_picture($theme, 2) !== '';
         if ($picture && !$plain) {
             $classes[] = 'educa-band-pictured';
         }
@@ -806,6 +1000,9 @@ function theme_educa_page_classes($page, bool $hero = false): array {
     if ($page->pagelayout === 'course' && $page->course->id != SITEID) {
         $classes[] = 'educa-coursepage-' . theme_educa_style_number($theme, 'coursestyle', 3);
     }
+    if (theme_educa_has_side_column($page)) {
+        $classes[] = 'educa-sidecolumn';
+    }
     return $classes;
 }
 
@@ -815,7 +1012,7 @@ function theme_educa_page_classes($page, bool $hero = false): array {
  * @return string[]
  */
 function theme_educa_effects(): array {
-    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow', 'effectloadline'];
+    return ['effectframe', 'effectveil', 'effectcardglow', 'effectglow', 'effectloadline', 'effectcount'];
 }
 
 /**
@@ -897,7 +1094,27 @@ function theme_educa_course_picture($page): string {
         return '';
     }
     $picture = \core_course\external\course_summary_exporter::get_course_image($page->course);
+    $picture = $picture ?: theme_educa_stock_picture($page->theme, (int) $page->course->id, 3);
     return $picture ? str_replace(["'", '\\'], ['%27', '%5C'], (string) $picture) : '';
+}
+
+/**
+ * A stock photo for a place that has no picture of its own, where the setting asks for stock photos.
+ *
+ * @param theme_config $theme The theme.
+ * @param int $id Number of the thing the photo is for; the same number always gives the same photo.
+ * @param int $shift Moves the choice on, so that a course and a category with the same number differ.
+ * @return string Address of the photo; empty without the setting or without the photos of local_educacore.
+ */
+function theme_educa_stock_picture($theme, int $id, int $shift = 0): string {
+    global $CFG;
+
+    if (empty($theme->settings->stockphotos)) {
+        return '';
+    }
+    require_once($CFG->dirroot . '/blocks/moodleblock.class.php');
+    $source = '\local_educacore\block\items_block';
+    return is_callable([$source, 'stock_picture']) ? $source::stock_picture($id, $shift) : '';
 }
 
 /**
@@ -1018,7 +1235,8 @@ function theme_educa_setting_tabs(): array {
     }
     return [
         'general' => array_merge(
-            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop'],
+            ['brandcolor', 'secondarycolor', 'gradientstart', 'gradientend', 'backgroundimage', 'backtotop', 'pagetransitions',
+                'prefetch', 'pagemeta', 'sidecolumn'],
             // From Moodle 5.3 on the colour modes are a setting of Boost.
             theme_educa_core_has_colour_modes() ? [] : ['darkmode'],
             theme_educa_effects(),
@@ -1029,7 +1247,8 @@ function theme_educa_setting_tabs(): array {
         ],
         'header' => [
             'headerstyle', 'headercolour', 'logolight', 'logoheight', 'primarymenu', 'categorymenu', 'headeremail',
-            'headerphone', 'headerctatext', 'headerctaurl', 'titleband', 'headingimage', 'hidebreadcrumb', 'breadcrumbcaps',
+            'headerphone', 'headerctatext', 'headerctaurl', 'titleband', 'headingimage', 'stockphotos', 'hidebreadcrumb',
+            'breadcrumbcaps',
         ],
         'footer' => array_merge(
             ['footerstyle', 'footercolour', 'footerlogo', 'footercall'],
@@ -1038,14 +1257,14 @@ function theme_educa_setting_tabs(): array {
         ),
         'social' => array_map(fn($name) => 'social_' . $name, array_keys(theme_educa_social_networks())),
         'courses' => [
-            'coursestyle', 'coursegrid', 'cardprice', 'cardrating', 'cardparticipants', 'cardupdated', 'showcoursecategory',
-            'showcoursestart', 'activitynavigation', 'quietactivities',
+            'coursestyle', 'coursegrid', 'categorycards', 'cardprice', 'cardrating', 'cardparticipants', 'cardupdated',
+            'showcoursecategory', 'showcoursestart', 'activitynavigation', 'quietactivities',
         ],
         'pages' => array_merge(
             [
                 'loginposition', 'loginpopup', 'liveeditor', 'loginbackgroundimage', 'blogstyle', 'blogbyline',
-                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'workcourse', 'worksticky',
-                'workhead',
+                'profilecourses', 'profileviews', 'workdashboard', 'workprofile', 'workcourse', 'workenrolled',
+                'worksticky', 'workhead',
             ],
             $tiles
         ),
@@ -1185,7 +1404,8 @@ function theme_educa_get_setting_scss($theme): string {
         $scss .= ".educa-footer a:not(.btn), .educa-footer a:not(.btn):hover { color: {$text}; "
             . "text-decoration: underline; }\n";
     }
-    $image = $theme->setting_file_url('headingimage', 'headingimage');
+    // Without a picture of its own the band gets a stock photo, where the setting asks for stock photos.
+    $image = $theme->setting_file_url('headingimage', 'headingimage') ?: theme_educa_stock_picture($theme, 2);
     if (!empty($image)) {
         // Read by the title band, which lays a dark layer over it. Pages without a band stay as they are.
         $scss .= "body { --educa-band-picture: url(\"{$image}\"); }\n";
@@ -1199,6 +1419,7 @@ function theme_educa_get_setting_scss($theme): string {
     }
     $scss .= theme_educa_logo_scss($theme, $colour === '' ? $style['colour'] : $colour);
     $scss .= theme_educa_login_scss($theme);
+    $scss .= theme_educa_transition_scss($theme);
     for ($i = 1; $i <= 4; $i++) {
         $tile = trim((string) ($theme->settings->{'tilecolour' . $i} ?? ''));
         if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $tile)) {
@@ -1532,7 +1753,11 @@ function theme_educa_is_workspace($page): bool {
     }
     if (in_array($page->pagelayout, ['course', 'incourse'], true)) {
         // The pages of the site itself are no course, and a quiet activity leaves out everything beside the work.
-        return !empty($settings->workcourse) && $page->course->id != SITEID && !theme_educa_is_quiet($page);
+        if (empty($settings->workcourse) || $page->course->id == SITEID || theme_educa_is_quiet($page)) {
+            return false;
+        }
+        // Where the setting asks for it, only people enrolled in the course get the menu.
+        return empty($settings->workenrolled) || is_enrolled(context_course::instance($page->course->id), null, '', true);
     }
     return $page->pagelayout === 'mypublic' && !empty($settings->workprofile);
 }
@@ -1589,8 +1814,9 @@ function theme_educa_work_html($page): string {
 }
 
 /**
- * The live editor: beside the settings form of an Educa block stands its preview, which follows the form while it is
- * filled in. Empty on every other page, and when the setting is off.
+ * The live editor: a workspace over the whole window, with the preview of an Educa block at one side and its settings
+ * form at the other. The preview follows the form while it is filled in. Empty on every other page, and when the
+ * setting is off.
  *
  * @param moodle_page $page The page.
  * @return string
@@ -1616,18 +1842,53 @@ function theme_educa_liveedit_html($page): string {
             'aria-pressed' => $width === '' ? 'true' : 'false',
         ]);
     }
-    $bar = html_writer::tag('strong', $s('liveedit'));
+    $bar = html_writer::tag('strong', $s('liveedit_open'), ['class' => 'educa-liveedit__name']);
+    $bar .= html_writer::span(format_string(get_string('pluginname', 'block_' . $name)), 'educa-liveedit__block');
+    $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
     $bar .= html_writer::div($widths, 'educa-liveedit__widths', ['role' => 'group', 'aria-label' => $s('liveedit_width')]);
-    $bar .= html_writer::tag('button', $s('liveedit_hide'), [
+    $steps = '';
+    foreach (['undo', 'redo'] as $step) {
+        $steps .= html_writer::tag('button', $s('liveedit_' . $step), [
+            'type' => 'button',
+            'class' => 'btn btn-sm btn-outline-secondary',
+            'data-educa-liveedit-step' => $step,
+            'disabled' => 'disabled',
+        ]);
+    }
+    $bar .= html_writer::div($steps, 'educa-liveedit__steps');
+    $bar .= html_writer::tag('button', $s('liveedit_panel_hide'), [
         'type' => 'button',
         'class' => 'btn btn-sm btn-outline-secondary',
-        'data-educa-liveedit-toggle' => $s('liveedit_show'),
+        'data-educa-liveedit-panel' => $s('liveedit_panel_show'),
         'aria-expanded' => 'true',
     ]);
-    $bar .= html_writer::span('', 'educa-liveedit__state', ['role' => 'status', 'data-educa-updating' => $s('liveedit_updating')]);
+    $bar .= html_writer::tag('button', $s('liveedit_close'), [
+        'type' => 'button',
+        'class' => 'btn btn-sm btn-outline-secondary',
+        'data-educa-liveedit-close' => 1,
+    ]);
+    // The settings are in three parts, as in a page builder: what the block says, how it looks, and where it stands.
+    $tabs = '';
+    foreach (['content', 'style', 'advanced'] as $tab) {
+        $tabs .= html_writer::tag('button', $s('liveedit_tab_' . $tab), [
+            'type' => 'button',
+            'class' => 'educa-liveedit__tab',
+            'data-educa-tab' => $tab,
+            'aria-pressed' => $tab === 'content' ? 'true' : 'false',
+        ]);
+    }
+    $tabs = html_writer::div($tabs, 'educa-liveedit__tabs', ['role' => 'group', 'aria-label' => $s('liveedit_tabs')]);
+    $search = html_writer::empty_tag('input', [
+        'type' => 'search',
+        'class' => 'form-control educa-liveedit__search',
+        'placeholder' => $s('liveedit_search'),
+        'aria-label' => $s('liveedit_search'),
+        'autocomplete' => 'off',
+    ]);
+    $tabs = html_writer::div($search . $tabs, 'educa-liveedit__head', ['data-educa-canvas-hint' => $s('liveedit_canvas')]);
     $url = (new moodle_url('/local/educacore/preview.php', ['id' => $id]))->out(false);
     $frame = html_writer::tag('iframe', '', ['name' => 'educa-liveedit-frame', 'title' => $s('liveedit_frame'), 'src' => $url]);
-    $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage');
+    $html = html_writer::div($bar, 'educa-liveedit__bar') . html_writer::div($frame, 'educa-liveedit__stage') . $tabs;
     return html_writer::div($html, 'educa-liveedit', ['data-educa-liveedit' => $url, 'hidden' => 'hidden']);
 }
 

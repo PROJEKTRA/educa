@@ -70,7 +70,8 @@ Feature: Layout settings of Educa
 
   Scenario: The login page speaks for the site, not for Moodle
     When I visit "/login/index.php"
-    Then I should not see "Welcome to Moodle"
+    Then what is typed into the password field of the Educa login page survives its rebuilding
+    And I should not see "Welcome to Moodle"
     And I should not see "500M"
     And the Educa theme page has no layout or accessibility defects
 
@@ -99,6 +100,7 @@ Feature: Layout settings of Educa
     When I log in as "admin"
     Then the Educa top bar has the background "<background>"
     And the Educa main menu shows "Home"
+    And the open page has one mark in the Educa main menu
     And the Educa theme page has no layout or accessibility defects
 
     Examples:
@@ -182,6 +184,13 @@ Feature: Layout settings of Educa
     And I visit "/admin/settings.php?section=themesettingeduca"
     And I save an Educa screenshot "options_settings" of "1400" by "2600" pixels
 
+  Scenario: The menu "More" of the main menu is a tidy list
+    Given the Educa main menu has more entries than fit in the top bar
+    When I log in as "admin"
+    And I change window size to "1000x800"
+    And I visit "/course/index.php"
+    Then the entries of the Educa menu "More" stand one below the other without gaps
+
   Scenario Outline: The main menu stands in its line in headers with a row, a frame or a floating bar
     Given the following config values are set as admin:
       | headerstyle | <style> | theme_educa |
@@ -189,6 +198,7 @@ Feature: Layout settings of Educa
     When I log in as "admin"
     And I am on site homepage
     Then the Educa main menu shows "Home"
+    And the open page has one mark in the Educa main menu
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "header_<style>" of "1400" by "500" pixels
 
@@ -241,3 +251,41 @@ Feature: Layout settings of Educa
     And the Educa theme page has no layout or accessibility defects
     And I save an Educa screenshot "options_receipt" of "1000" by "900" pixels
     And the Educa receipt is ready for paper
+
+  Scenario: Counters count up only when the effect is switched on
+    Given the following config values are set as admin:
+      | forcelogin | 0 |
+    And the front page shows an Educa counter of "6,500"
+    When I am on site homepage
+    Then I should see "6,500" in the ".educa-simple_counters" "css_element"
+    And "[data-educa-count] span" "css_element" should not exist
+    And the following config values are set as admin:
+      | effectcount | 1 | theme_educa |
+    And I am on site homepage
+    And the Educa counter counts up to "6,500"
+    And the Educa page has no layout or accessibility defects
+
+  Scenario: Category cards show a picture when the setting asks for it
+    Given the following config values are set as admin:
+      | forcelogin | 0 |
+    And the Educa courses have pictures
+    And the front page shows Educa category cards with pictures
+    When I am on site homepage
+    Then ".educa-categories__card--picture img.educa-categories__picture" "css_element" should exist
+    And I should see "Courses: 3" in the ".educa-categories__card--picture" "css_element"
+    And the Educa page has no layout or accessibility defects
+
+  Scenario: The list of all courses shows the categories as cards
+    Given the following config values are set as admin:
+      | forcelogin | 0 |
+    And the following config values are set as admin:
+      | categorycards | 1 | theme_educa |
+    And the following "categories" exist:
+      | name   | category | idnumber |
+      | Design | 0        | DES      |
+    And the Educa courses have pictures
+    When I am on course index
+    Then "Design" "link" should exist in the ".educa-categorylist" "css_element"
+    And ".educa-categorylist .educa-categories__card--picture img" "css_element" should exist
+    And ".collapsible-actions" "css_element" should not be visible
+    And the Educa theme page has no layout or accessibility defects

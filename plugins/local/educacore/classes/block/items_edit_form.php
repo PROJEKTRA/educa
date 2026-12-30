@@ -26,6 +26,9 @@ use local_educacore\safe;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class items_edit_form extends edit_form {
+    /** @var bool Whether the colour picker has been asked for on this page. */
+    private $colourpicker = false;
+
     /**
      * Label of a field: the string of the block when it has one, else the shared one.
      *
@@ -141,8 +144,9 @@ abstract class items_edit_form extends edit_form {
                 $mform->setType($element, PARAM_TEXT);
                 break;
             case 'colour':
-                $mform->addElement('text', $element, $label, ['placeholder' => '#336699']);
+                $mform->addElement('text', $element, $label, ['placeholder' => '#336699', 'data-educa-colour' => 1]);
                 $mform->setType($element, PARAM_TEXT);
+                $this->colourpicker = true;
                 break;
             default:
                 $mform->addElement('text', $element, $label);
@@ -151,6 +155,69 @@ abstract class items_edit_form extends edit_form {
         if (isset($def['default']) && !in_array($def['type'], ['editor', 'image', 'images'])) {
             $mform->setDefault($element, $def['default']);
         }
+    }
+
+    /**
+     * Shows the form. The script of the colour pickers is asked for here and not while the form is built: a form in
+     * a dialog is built before Moodle starts to collect the scripts it sends with it.
+     */
+    public function display() {
+        if ($this->colourpicker) {
+            $this->colour_picker();
+        }
+        parent::display();
+    }
+
+    /**
+     * Puts a colour picker of the browser beside every colour field; the field itself stays, for values typed by hand.
+     */
+    private function colour_picker(): void {
+        global $PAGE;
+
+        $label = json_encode(get_string('colourpick', 'local_educacore'));
+        $PAGE->requires->js_amd_inline(<<<JS
+var educaColourPickers = function() {
+document.querySelectorAll('input[data-educa-colour]').forEach(function(field) {
+    if (field.dataset.educaColour === 'set') {
+        return;
+    }
+    field.dataset.educaColour = 'set';
+    var hex = function(value) {
+        value = value.trim();
+        var short = value.match(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i);
+        if (short) {
+            return ('#' + short[1] + short[1] + short[2] + short[2] + short[3] + short[3]).toLowerCase();
+        }
+        var rgb = value.match(/^rgb\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*\\)$/i);
+        if (rgb) {
+            return '#' + rgb.slice(1).map(function(part) {
+                return ('0' + Math.min(255, Number(part)).toString(16)).slice(-2);
+            }).join('');
+        }
+        return /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : '';
+    };
+    var picker = document.createElement('input');
+    picker.type = 'color';
+    picker.className = 'educa-colourpick';
+    picker.setAttribute('aria-label', {$label});
+    picker.value = hex(field.value) || '#336699';
+    picker.addEventListener('input', function() {
+        field.value = picker.value;
+        field.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+    field.addEventListener('input', function() {
+        var value = hex(field.value);
+        if (value) {
+            picker.value = value;
+        }
+    });
+    field.after(picker);
+});
+};
+educaColourPickers();
+// A form in a dialog may reach the page after this script has run: the fields that come later get their picker too.
+new MutationObserver(educaColourPickers).observe(document.body, {childList: true, subtree: true});
+JS);
     }
 
     /**

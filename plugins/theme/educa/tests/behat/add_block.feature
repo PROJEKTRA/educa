@@ -29,7 +29,11 @@ Feature: Adding an Educa block
     And I am on site homepage
     And I keep block drawer closed
     And I turn editing mode on
+    And I should see "Example content" in the ".educa-region--fullwidth-top" "css_element"
+    And I should see "Learn at your own pace" in the ".educa-region--fullwidth-top" "css_element"
     And I configure the "[Educa] Features" block
+    And the field "config_title2" matches value "Teachers who answer"
+    And "input.educa-colourpick[type='color']" "css_element" should exist in the ".modal-body" "css_element"
     And I set the following fields to these values:
       | config_title  | Why Educa |
       | config_title1 | Quick     |
@@ -37,6 +41,7 @@ Feature: Adding an Educa block
     When I press "Save changes"
     Then I should see "Why Educa" in the ".educa-region--fullwidth-top" "css_element"
     And I should see "Quick" in the ".educa-region--fullwidth-top" "css_element"
+    And I should not see "Example content" in the ".educa-region--fullwidth-top" "css_element"
 
   @javascript
   Scenario Outline: Settings of blocks with special fields can be opened and saved
