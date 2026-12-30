@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript @accessibility
+@theme @theme_educa @javascript @accessibility @educa_s3
 Feature: Educa blocks in the dark colour mode
   In order to read the site whatever colour mode is chosen
   As a visitor

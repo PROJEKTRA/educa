@@ -1,4 +1,4 @@
-@theme @theme_educa
+@theme @theme_educa @educa_s3
 Feature: Educa block regions
   In order to build landing pages
   As an administrator

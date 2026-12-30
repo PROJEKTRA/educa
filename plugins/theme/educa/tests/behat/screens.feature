@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript @accessibility
+@theme @theme_educa @javascript @accessibility @educa_s3
 Feature: Looking at the Educa blocks
   In order to check the design
   As the developer

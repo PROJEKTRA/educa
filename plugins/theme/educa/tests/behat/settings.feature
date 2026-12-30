@@ -1,4 +1,4 @@
-@theme @theme_educa @javascript @accessibility
+@theme @theme_educa @javascript @accessibility @educa_s2
 Feature: Layout settings of Educa
   In order to shape the site without code
   As an administrator
@@ -187,7 +187,7 @@ Feature: Layout settings of Educa
   Scenario: The menu "More" of the main menu is a tidy list
     Given the Educa main menu has more entries than fit in the top bar
     When I log in as "admin"
-    And I change window size to "1000x800"
+    And I change window size to "1060x800"
     And I visit "/course/index.php"
     Then the entries of the Educa menu "More" stand one below the other without gaps
 

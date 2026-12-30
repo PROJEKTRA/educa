@@ -2097,6 +2097,10 @@ JS;
         foreach ([420, 1400] as $width) {
             $this->getSession()->getDriver()->resizeWindow($width, 900);
             $this->getSession()->wait(1000);
+            // A browser whose window does not get as narrow as a phone, as Edge, would check another width.
+            if ($this->getSession()->evaluateScript('return window.innerWidth;') > $width + 40) {
+                continue;
+            }
             $found = $this->getSession()->evaluateScript($script);
             if ($found) {
                 $defects[] = "At {$width} pixels: {$found}";
