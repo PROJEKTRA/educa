@@ -715,7 +715,72 @@
         }
     });
 
+    // The list of the blocks that can be added becomes a library: a search above it, and every block of Educa is a
+    // card with a picture of the block, so that a block is chosen by its look. The links stay those of Moodle.
+    const startLibrary = (list) => {
+        const links = Array.from(list.querySelectorAll('a[data-blockname]'));
+        if (list.dataset.educaLibrary || !links.some((link) => link.dataset.blockname.startsWith('educa_'))) {
+            return;
+        }
+        list.dataset.educaLibrary = '1';
+        list.classList.add('educa-blocklib');
+        links.forEach((link) => {
+            const name = document.createElement('span');
+            name.className = 'educa-blocklib__name';
+            name.append(...link.childNodes);
+            link.append(name);
+            link.classList.add('educa-blocklib__item');
+            if (!link.dataset.blockname.startsWith('educa_')) {
+                return;
+            }
+            const frame = document.createElement('span');
+            frame.className = 'educa-blocklib__picture';
+            const picture = document.createElement('img');
+            picture.alt = '';
+            picture.loading = 'lazy';
+            // A block without a picture, as one that shows only what the current user has, keeps the empty frame.
+            picture.addEventListener('error', () => picture.remove());
+            picture.src = M.util.image_url('preview', 'block_' + link.dataset.blockname);
+            frame.append(picture);
+            link.prepend(frame);
+        });
+        const search = document.createElement('input');
+        search.type = 'search';
+        search.className = 'form-control educa-blocklib__search';
+        search.placeholder = M.util.get_string('blocklib_search', 'theme_educa');
+        search.setAttribute('aria-label', search.placeholder);
+        const none = document.createElement('p');
+        none.className = 'educa-blocklib__none';
+        none.textContent = M.util.get_string('blocklib_none', 'theme_educa');
+        none.hidden = true;
+        none.setAttribute('role', 'status');
+        list.before(search);
+        list.after(none);
+        const find = () => {
+            const wanted = search.value.trim().toLowerCase();
+            let found = 0;
+            links.forEach((link) => {
+                link.hidden = !(link.dataset.blocktitle || link.textContent).toLowerCase().includes(wanted);
+                found += link.hidden ? 0 : 1;
+            });
+            none.hidden = found > 0;
+        };
+        ['input', 'change', 'search'].forEach((type) => search.addEventListener(type, find));
+    };
+    const libraries = () => {
+        document.querySelectorAll('.list-group').forEach((list) => {
+            if (!list.dataset.educaLibrary && list.querySelector(':scope > a[data-blockname]')) {
+                startLibrary(list);
+            }
+        });
+    };
+
     const start = () => {
+        // The list of blocks arrives in a dialog when the editor asks for it.
+        if (document.body.classList.contains('editing')) {
+            libraries();
+            new MutationObserver(libraries).observe(document.body, {childList: true, subtree: true});
+        }
         document.querySelectorAll('[data-educa-liveedit]').forEach(startLiveEdit);
         document.querySelectorAll('[data-educa-login]').forEach(startLogin);
         document.querySelectorAll('[data-educa-map]').forEach(startMap);

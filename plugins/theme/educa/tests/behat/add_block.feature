@@ -118,3 +118,42 @@ Feature: Adding an Educa block
     And I click on "Amina Hodzic" item in the autocomplete list
     And I press "Save changes"
     Then I should see "Amina Hodzic" in the ".block_educa_course_instructor" "css_element"
+
+  @javascript
+  Scenario: The list of the blocks to add is a library with pictures and a search
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+    And I log in as "admin"
+    And I am on site homepage
+    And I keep block drawer closed
+    And I turn editing mode on
+    When I click on "[data-key='addblock']" "css_element"
+    Then "input.educa-blocklib__search" "css_element" should exist
+    And "a[data-blockname='educa_faqs'] .educa-blocklib__picture" "css_element" should exist
+    And I set the field "Search the blocks" to "FAQ"
+    And "a[data-blockname='educa_faqs']" "css_element" should be visible
+    And "a[data-blockname='educa_hero_1']" "css_element" should not be visible
+    And I set the field "Search the blocks" to "no such block"
+    And I should see "No block has this name."
+
+  @javascript
+  Scenario: The live editor of a new block starts with its example
+    Given the following config values are set as admin:
+      | theme           | educa |
+      | defaulthomepage | 0     |
+      | enablemyhome    | 1     |
+    And the following "blocks" exist:
+      | blockname  | contextlevel | reference | pagetypepattern | showinsubcontexts | defaultregion |
+      | educa_faqs | System       |           | site-index      | 1                 | fullwidth-top |
+    And I log in as "admin"
+    And I am on site homepage
+    And I keep block drawer closed
+    And I turn editing mode on
+    When I click on ".educa-liveedit-open" "css_element" in the "[Educa] FAQs" "block"
+    Then the field "config_title" matches value "Questions we hear often"
+    And I switch to "educa-liveedit-frame" iframe
+    And I should see "How do I enrol in a course?"
+    And I switch to the main frame
+    And I press "Cancel"

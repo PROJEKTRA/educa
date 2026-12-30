@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 $string['activitynavigation'] = 'Veze na prethodnu i sljedeću aktivnost';
 $string['backtotop'] = 'Nazad na vrh';
 $string['backtotop_desc'] = 'U podnožje dodaje vezu na vrh stranice.';
+$string['blocklib_none'] = 'Nijedan blok nema taj naziv.';
+$string['blocklib_search'] = 'Pretraži blokove';
 $string['blog1'] = 'Kartice u tri kolone';
 $string['blog2'] = 'Velike kartice u dvije kolone';
 $string['blog3'] = 'Lista, slika lijevo';

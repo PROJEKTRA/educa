@@ -200,6 +200,19 @@ JS;
         // Give the page a moment to lay itself out at the new size.
         $this->getSession()->wait(1000);
         file_put_contents($folder . '/' . $name . '.png', $this->getSession()->getDriver()->getScreenshot());
+        // Where every block is in the picture: the pictures of the library of blocks are cut from it.
+        $script = <<<'JS'
+return JSON.stringify({
+    width: window.innerWidth,
+    height: window.innerHeight,
+    blocks: Array.prototype.map.call(document.querySelectorAll('[data-block^="educa_"]'), function(block) {
+        var part = block.querySelector('.content') || block;
+        var box = part.getBoundingClientRect();
+        return {name: block.getAttribute('data-block'), x: box.left, y: box.top, width: box.width, height: box.height};
+    })
+});
+JS;
+        file_put_contents($folder . '/' . $name . '.json', (string) $this->evaluate_script($script));
         file_put_contents($folder . '/' . $name . '.html', $this->getSession()->getPage()->getOuterHtml());
     }
 
