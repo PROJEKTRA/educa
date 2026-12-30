@@ -44,9 +44,9 @@ Datum: 30. 12. 2026. Stavke su iz `QA-RELEASE-CHECKLIST.md`. Ta lista važi za i
 
 | Stavka | Stanje | Dokaz ili razlog |
 |---|---|---|
-| Cijeli tok samo tastaturom, fokus vidljiv | djelimično | axe u Behatu na svim stranicama s blokovima; ručni prolaz tastaturom nije urađen za 0.4.8 |
+| Cijeli tok samo tastaturom, fokus vidljiv | djelimično | axe u Behatu na svim stranicama s blokovima. Lokalno izmjereno 30. 12. 2026. (Chrome, Moodle 5.2, 1400 px): tipkom Tab kroz naslovnicu kao gost (39 stajališta), prijavu (14) i kontrolnu ploču kao administrator (39); svako stajalište je vidljivo i ima okvir fokusa. Stranica kursa i cijeli tok (npr. upis, slanje forme) samo tastaturom nisu prošli ručno |
 | Uzorak s čitačem ekrana | nije urađeno | traži osobu s NVDA ili VoiceOverom |
-| Zoom 200 % bez odsječenog sadržaja | nije urađeno | automatski se provjerava samo širina 420 px bez vodoravnog pomicanja |
+| Zoom 200 % bez odsječenog sadržaja | djelimično | lokalno izmjereno 30. 12. 2026. (Chrome, Moodle 5.2) na širini 700 px, što odgovara zoomu 200 % na ekranu od 1400 px: naslovnica, prijava i lista kurseva kao gost; kontrolna ploča, moji kursevi, profil i postavke teme kao administrator. Nigdje vodoravnog pomicanja ni elementa izvan ekrana. Mjereno brojem, nije pregledano okom; stranica kursa nije mjerena |
 
 ## Odobrenje
 
