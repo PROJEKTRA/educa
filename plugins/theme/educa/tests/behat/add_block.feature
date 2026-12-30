@@ -33,7 +33,7 @@ Feature: Adding an Educa block
     And I should see "Learn at your own pace" in the ".educa-region--fullwidth-top" "css_element"
     And I configure the "[Educa] Features" block
     And the field "config_title2" matches value "Teachers who answer"
-    And "input[data-educa-colour] + input.educa-colourpick[type='color']" "css_element" should exist
+    And "input.educa-colourpick[type='color']" "css_element" should exist in the ".modal-body" "css_element"
     And I set the following fields to these values:
       | config_title  | Why Educa |
       | config_title1 | Quick     |
