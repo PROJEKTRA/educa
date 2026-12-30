@@ -66,15 +66,17 @@ jobs:
             def behat(db; php; browser): ("s1", "s2", "s3") as $s
               | {branch, php: php, db: db, behat: browser, shard: $s, base: false, perf: false};'
           case "$TIER" in
-            full) f='[.[] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
+            full) f='([.[] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
               base("mariadb"; .php[-1]; false), behat("mariadb"; .php[-1]; "firefox"))]
-              + [.[0] | behat("pgsql"; .php[0]; "edge")]' ;;
+              + [.[0] | behat("pgsql"; .php[0]; "edge")])' ;;
             standard) f='[.[0] | (base("pgsql"; .php[0]; true), behat("pgsql"; .php[0]; "chrome"),
               behat("pgsql"; .php[0]; "edge"), base("mariadb"; .php[-1]; false),
               behat("mariadb"; .php[-1]; "firefox"))]' ;;
             *) f='[.[0] | base("pgsql"; .php[0]; false)]' ;;
           esac
-          echo "matrix=$(echo "$MOODLE_MATRIX" | jq -c "$defs {include: $f}")" >> "$GITHUB_OUTPUT"
+          # Ohne Matrix würde kein Test laufen: ein Fehler in der Abfrage bricht hier ab.
+          matrix=$(echo "$MOODLE_MATRIX" | jq -ce "$defs {include: $f}")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   moodle:
     needs: plan

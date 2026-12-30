@@ -42,6 +42,7 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
+| `release/0.4.8` | Izdanje 0.4.8 (30. 12. 2026.; broj i objavu odredio naručilac): tema na izdanju 0.4.8, `CHANGELOG.md`, QA izvještaj `docs/qa/QA-IZVJESTAJ-0.4.8.md`, lista `docs/qa/QA-RELEASE-CHECKLIST-0.4.8.md`, puna matrica zelena, paket u `dist/educa-0.4.8/` (nije u gitu). Naručilac je zatražio spajanje i tag `v0.4.8` i time prihvatio neurađene ručne stavke (staging, Safari, telefon, čitač ekrana). Deployment nije zatražen | nema | spojeno pull requestom 19, tag `v0.4.8` |
 | nema | brži CI s Chromeom, Edgeom i Firefoxom (pull request 17) i biblioteka blokova sa slikama, izbor "Blokovi ove stranice" u uređivaču uživo i popravka bloka `faqs` (pull request 18) su spojeni 30. 12. 2026. Otvoreno iz tog rada stoji u QA izvještaju: 30 blokova bez slike u biblioteci, pregled cijele stranice u uređivaču, gornja traka na 477 px u Edgeu | | |
 | nema | pregled funkcija Edumyja i Educe s gradnjom razlika (pull request 16, do commita `ded702a`) je spojen 30. 12. 2026. | | |
 | nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11), ikone demo stranice (12), zapis o paketima (13) i provjera teksta na bijelim slikama (14) su spojeni | | |

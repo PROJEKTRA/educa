@@ -17,3 +17,4 @@
 90004	IGNORE	Header des Webservers
 90005	IGNORE	Header der Anfrage, den ZAP selbst nicht sendet
 110009	IGNORE	Meldet /lib/ in Webadressen von Moodle; echte Pfade prüft moodle-ci.yml vor dem Scan
+20020	IGNORE	PHP-Version des CI-Runners (setup-php); auf Staging sperrt .zap/rules.tsv
