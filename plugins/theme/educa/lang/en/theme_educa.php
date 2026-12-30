@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 $string['activitynavigation'] = 'Links to the previous and next activity';
 $string['backtotop'] = 'Back to top';
 $string['backtotop_desc'] = 'Adds a link to the top of the page to the footer.';
+$string['blocklib_none'] = 'No block has this name.';
+$string['blocklib_search'] = 'Search the blocks';
 $string['blog1'] = 'Cards in three columns';
 $string['blog2'] = 'Large cards in two columns';
 $string['blog3'] = 'List, picture on the left';

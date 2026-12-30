@@ -2065,6 +2065,7 @@ function theme_educa_social_links($theme): string {
  */
 function theme_educa_page_init(moodle_page $page): void {
     $page->requires->strings_for_js(['trackprevious', 'tracknext', 'trackpause', 'trackplay'], 'theme_educa');
+    $page->requires->strings_for_js(['blocklib_none', 'blocklib_search'], 'theme_educa');
     $fonts = theme_educa_google_fonts_url($page->theme);
     if ($fonts && !$page->requires->is_head_done()) {
         $page->requires->css($fonts);
