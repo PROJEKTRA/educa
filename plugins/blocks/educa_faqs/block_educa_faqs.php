@@ -69,6 +69,11 @@ class block_educa_faqs extends \local_educacore\block\items_block {
      */
     protected function template_data(): array {
         $data = parent::template_data();
+        if (empty((array) $this->config)) {
+            // A block that was never set up has no questions: visitors would read numbered placeholders.
+            $data['items'] = [];
+            $data['hasitems'] = false;
+        }
         foreach ($data['items'] as $index => $item) {
             $first = $data['open_items'] === 'first' && $index === 0;
             $data['items'][$index]['isopen'] = $first || $data['open_items'] === 'all';

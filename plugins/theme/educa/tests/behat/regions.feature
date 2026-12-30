@@ -116,6 +116,7 @@ Feature: Educa block regions
     And no field that has the focus is behind the Educa preview
     And I click on "Style" "button" in the ".educa-liveedit__tabs" "css_element"
     And I should see "Top margin"
+    And a margin chosen in the Educa live editor shows in the preview at once
     And I should not see "Where this block appears"
     And I click on "Advanced" "button" in the ".educa-liveedit__tabs" "css_element"
     And I should see "Where this block appears"
