@@ -2,7 +2,7 @@
 
 Jedini zajednički zapis o tome gdje je rad stao i kuda ide. Svaka sesija, na bilo kojem računaru, čita ga na početku s `origin/main` i dopunjava na kraju svakog završenog zadatka, u istom pull requestu kao i sam rad. Šta je testirano stoji u `docs/qa/QA-IZVJESTAJ-razvoj.md`, poređenje s originalom u `docs/analysis/POREDJENJE-edumy-educa.md`; ovdje se to ne ponavlja.
 
-Zadnja izmjena: 29. 12. 2026.
+Zadnja izmjena: 30. 12. 2026.
 
 ## Smjer
 
@@ -42,7 +42,9 @@ Jedna linija razvoja je `main`. Sve što je ovdje navedeno ulazi u `main` pull r
 
 | Grana | Šta | Fajlovi | Stanje |
 |---|---|---|---|
-| `feature/edumy-parity-review` | Potpuni pregled funkcija Edumyja i Educe (stavka 4 iz reda rada; naručilac je 28. 12. 2026. tražio da počne): ponovljeno poređenje na sadašnjem `main`, spisak onoga što nedostaje, pa gradnja toga s testom | `docs/analysis/POREDJENJE-edumy-educa.md`, `docs/qa/QA-IZVJESTAJ-razvoj.md`; tema: `lib.php`, `settings.php`, `version.php`, `classes/output/core/course_renderer.php`, `classes/output/core_blog_renderer.php`, `javascript/blocks.js`, `scss/educa/blocks.scss`, `scss/educa/extras.scss`, `lang`, `tests`; blokovi `educa_faqs`, `educa_gallery`, `educa_simple_counters`, `educa_parallax_counters`, `educa_live_counters`, `educa_course_categories`, `educa_course_categories_4`, `educa_featured_event`; `local/educacore`: `classes/block/courses_block.php`, `tests/cards_test.php`, `demo/`, `classes/migration/edumy.php`, `classes/block/items_block.php`, `lang`, `tests/migration_test.php` | nacrt: šesti prolaz poređenja upisan, osam funkcija napravljeno (brojači koji odbrojavaju, stupci galerije, otvoreno pitanje, slike kategorija, raspored istaknutog događaja, radni prostor kursa samo za upisane, brojači u sredini, kartice kategorija na listi kurseva) i jedna nova: fotografije iz paketa gdje slika nedostaje (postavka `stockphotos`). Poređenje 31 para stranica nije ponovljeno: lokalna Educa više nema prenesene demo stranice originala. Otvoreno i potvrđeno: bočna kolona. Od 29. 12. 2026. grana drži i `plugins/local/projektra_formbuilder` (provjera vanjskog servisa na formama). Novi testovi još nisu prošli CI |
+| `ci/faster-browser-tests` | Brži CI (naručilac, 30. 12. 2026.): Behat u tri istovremena dijela, jedan run po commitu, Chrome, Edge i Firefox na svakom pull requestu; uz to trenutne margine u uređivaču uživo | `.github/workflows/moodle-ci.yml`, `TESTING.md`, prvi red svih `plugins/theme/educa/tests/behat/*.feature`, `plugins/theme/educa/javascript/blocks.js`, `docs/qa/QA-IZVJESTAJ-razvoj.md` | nacrt pull requesta |
+| `feature/block-library` | Biblioteka blokova sa slikama (lista "Dodaj blok" s pretragom i slikom svakog bloka), zatim uređivanje cijele stranice u jednom radnom prostoru; grana stoji na `ci/faster-browser-tests` | tema: `javascript/blocks.js`, `lib.php`, `scss/educa/extras.scss`, `lang/*/theme_educa.php`, `version.php`, `tests/behat/add_block.feature`, `tests/behat/behat_theme_educa.php`; `plugins/blocks/educa_*/pix/preview.jpg`; `docs/qa/QA-IZVJESTAJ-razvoj.md` | nacrt pull requesta |
+| nema | pregled funkcija Edumyja i Educe s gradnjom razlika (pull request 16, do commita `ded702a`) je spojen 30. 12. 2026. | | |
 | nema | tamni način (pull request 9), lijeva regija (10), popravka testa (11), ikone demo stranice (12), zapis o paketima (13) i provjera teksta na bijelim slikama (14) su spojeni | | |
 
 ## Red rada (naručeno, još nije započeto)
