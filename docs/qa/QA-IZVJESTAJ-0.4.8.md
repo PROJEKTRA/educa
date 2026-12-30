@@ -49,7 +49,6 @@ Otvoreno, niska ozbiljnost:
 - Opterećenje s mnogo korisnika i na stvarnom serveru; aktivno ZAP skeniranje i skeniranje kao prijavljen korisnik.
 - Sve ostalo s liste "Nije testirano" u `docs/qa/QA-IZVJESTAJ-razvoj.md` vrijedi i za ovo izdanje.
 
-## Šta još treba za objavu
+## Odobrenje
 
-- Odluka naručioca o stavkama iz `QA-RELEASE-CHECKLIST.md` koje nisu urađene (staging, Safari, telefon, čitač ekrana): uraditi ih ili ih pismeno prihvatiti.
-- Spajanje pull requesta 19, tag i objava: samo na izričit zahtjev naručioca.
+Naručilac je 30. 12. 2026. izričito zatražio spajanje pull requesta 19 i tag `v0.4.8`, uz prihvatanje neurađenih ručnih stavki (staging, Safari, stvarni telefon, čitač ekrana). Puna matrica je prošla i na `f61cb7c` (run `52812171874`) i `a9ba46a` (run `52823800679`); od `28655bb` su se mijenjali samo dokumenti. Deployment nije dio ovog zahtjeva.

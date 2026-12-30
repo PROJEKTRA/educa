@@ -53,11 +53,11 @@ Datum: 30. 12. 2026. Stavke su iz `QA-RELEASE-CHECKLIST.md`. Ta lista važi za i
 | Stavka | Stanje | Dokaz ili razlog |
 |---|---|---|
 | Otvorene greške ocijenjene | urađeno | nema otvorenog kritičnog, visokog ni srednjeg nalaza; tri niska su u `CHANGELOG.md` i `QA-IZVJESTAJ-0.4.8.md` |
-| Odobrenje voditelja projekta ili naručioca | nije urađeno | čeka naručioca |
+| Odobrenje voditelja projekta ili naručioca | urađeno | naručilac je 30. 12. 2026. izričito zatražio spajanje pull requesta 19 i tag `v0.4.8` ("Spoji i taguj"), nakon što mu je rečeno da time pismeno prihvata neurađene ručne stavke s ove liste |
 | Termin izdanja i kontakt za prvih 48 sati | nije urađeno | čeka naručioca |
 
 ## Zaključak
 
-Automatski dio je potpun i zelen. Stavke označene "nije urađeno" traže osobu, staging ili odluku naručioca; izdanje se može objaviti kad ih naručilac uradi ili pismeno prihvati.
+Automatski dio je potpun i zelen. Stavke označene "nije urađeno" ili "djelimično" naručilac je prihvatio 30. 12. 2026. zahtjevom za spajanje i tag; one ostaju neurađene i vrijede kao poznato ograničenje izdanja 0.4.8 (Safari, stvarni telefon, čitač ekrana, staging, plan povratka, termin i kontakt).
 
 Odvojeno od ove liste, tri odluke naručioca i dalje čekaju i nisu dio 0.4.8: opcije pristupačnosti, `llms.txt` i oznaka "[Educa]" u nazivima blokova.
