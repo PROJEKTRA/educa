@@ -127,9 +127,8 @@ Feature: Adding an Educa block
       | enablemyhome    | 1     |
     And I log in as "admin"
     And I am on site homepage
-    And I keep block drawer closed
     And I turn editing mode on
-    When I click on "[data-key='addblock']" "css_element"
+    When I click on "Add a block" "link_exact" in the "[data-region='add-block-button']" "css_element"
     Then "input.educa-blocklib__search" "css_element" should exist
     And "a[data-blockname='educa_faqs'] .educa-blocklib__picture" "css_element" should exist
     And I set the field "Search the blocks" to "FAQ"

@@ -2149,7 +2149,8 @@ body.educa-preview {
 
 // The library of blocks: the list of the blocks that can be added, as cards with a picture of each block of Educa.
 .modal-dialog:has(.educa-blocklib) {
-    max-width: min(1080px, calc(100vw - 2rem));
+    width: calc(100vw - 2rem);
+    max-width: 1080px;
 }
 
 .educa-blocklib__search {

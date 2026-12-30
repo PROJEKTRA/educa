@@ -1905,7 +1905,9 @@ function theme_educa_liveedit_blocks(int $id, string $name): string {
 
     $options = [];
     $chosen = '';
-    $source = theme_educa_first_page();
+    // The settings of a block are a page of their own; the page the block is on, with its blocks, is kept by the block.
+    $open = \local_educacore\block\edit_form::$open;
+    $source = $open && (int) $open->instance->id === $id ? $open->page : null;
     foreach ($source ? $source->blocks->get_regions() : [] as $region) {
         foreach ($source->blocks->get_blocks_for_region($region) as $block) {
             if (!($block instanceof \local_educacore\block\base) || !$block->user_can_edit()) {
@@ -2097,27 +2099,11 @@ function theme_educa_social_links($theme): string {
 }
 
 /**
- * The first page of the request that uses the theme. The settings of a block are a page of their own, made by
- * Moodle in place of the page the block is on; that page, with its blocks, is the first one.
- *
- * @param moodle_page|null $page A page that starts to use the theme.
- * @return moodle_page|null
- */
-function theme_educa_first_page(?moodle_page $page = null): ?moodle_page {
-    static $first = null;
-    if ($page && !$first) {
-        $first = $page;
-    }
-    return $first;
-}
-
-/**
  * Called for every page that uses the theme: the texts of the script with the arrows.
  *
  * @param moodle_page $page The page.
  */
 function theme_educa_page_init(moodle_page $page): void {
-    theme_educa_first_page($page);
     $page->requires->strings_for_js(['trackprevious', 'tracknext', 'trackpause', 'trackplay'], 'theme_educa');
     $page->requires->strings_for_js(['blocklib_none', 'blocklib_search'], 'theme_educa');
     $fonts = theme_educa_google_fonts_url($page->theme);
