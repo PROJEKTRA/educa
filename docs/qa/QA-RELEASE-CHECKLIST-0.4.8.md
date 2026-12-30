@@ -25,10 +25,10 @@ Datum: 30. 12. 2026. Stavke su iz `QA-RELEASE-CHECKLIST.md`. Ta lista važi za i
 
 | Stavka | Stanje | Dokaz ili razlog |
 |---|---|---|
-| Nadogradnja s produkcijskog stanja na stagingu, s trajanjem | nije urađeno | nema produkcije ni staginga; lokalna stranica (Moodle 5.2) je nadograđena bez greške, trajanje nije mjereno |
-| Backup i vraćanje na praznom okruženju | djelimično | backup i vraćanje kursa s blokovima pokriva PHPUnit na pet verzija; backup cijele stranice nije isproban |
+| Nadogradnja s produkcijskog stanja na stagingu, s trajanjem | djelimično | nema produkcije ni staginga. Lokalna proba 30. 12. 2026.: demo paket 0.4.8 (baza stanja 0.4.7, Moodle 4.5, MariaDB 10.11, PHP 8.1) postavljen po uputstvu u privremenu bazu; `upgrade.php` je podigao svih 125 dodataka na 0.4.8 bez greške za 44 s. Poslije toga: `demo.php --page=academy --lang=bs` i `purge_caches.php` bez greške, naslovnica, lista kurseva i prijava otvorene u Chromeu (odgovor 200, tema Educa, 8 blokova na naslovnici, nijedna slika ni fajl s greškom, bez greške JavaScripta) |
+| Backup i vraćanje na praznom okruženju | djelimično | backup i vraćanje kursa s blokovima pokriva PHPUnit na pet verzija. Lokalna proba 30. 12. 2026.: baza nadograđene demo stranice izvezena i vraćena u praznu bazu za 41 s; isti broj tabela (497), kurseva, blokova, korisnika, fajlova i postavki. Stranica nije pokrenuta nad vraćenom bazom, a folder `moodledata` nije vraćan iz backupa |
 | Nadzor, logovi i alarmi na stagingu | nije urađeno | nema staginga |
-| Cron, cache, zakazani zadaci, pregled dodataka bez upozorenja | nije urađeno | na stvarnoj stranici nije provjereno; CI instalira sve dodatke bez greške na pet verzija |
+| Cron, cache, zakazani zadaci, pregled dodataka bez upozorenja | djelimično | na lokalnoj probi demo paketa cron je prošao jednom bez greške i cache je očišćen; na stvarnoj stranici nije provjereno. CI instalira sve dodatke bez greške na pet verzija |
 
 ## Sigurnost i zaštita podataka
 

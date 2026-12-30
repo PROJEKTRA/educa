@@ -41,8 +41,7 @@ Otvoreno, niska ozbiljnost:
 
 ## Nije testirano
 
-- Demo instalacija iz paketa 0.4.8 nije instalirana na probu. Baza i `moodledata` su preuzeti iz paketa 0.4.7; u fajlovima su zamijenjeni samo Educa dodaci, a `upgrade.php` iz uputstva ih podiže na 0.4.8.
-- Nadogradnja postojeće stranice s 0.4.7 na 0.4.8 na stvarnom serveru.
+- Demo instalacija iz paketa 0.4.8 i nadogradnja s 0.4.7 isprobane su samo lokalno (Moodle 4.5, MariaDB, PHP 8.1): bez greške, 44 s; pojedinosti su u listi za izdanje. Na stvarnom serveru, na Moodleu 5.x i na PostgreSQL-u nadogradnja postojeće stranice nije isprobana (CI na tim verzijama radi samo čistu instalaciju).
 - Staging i ručne provjere: stanje svake stavke iz `QA-RELEASE-CHECKLIST.md` je u `docs/qa/QA-RELEASE-CHECKLIST-0.4.8.md`; stavke koje traže osobu ili staging nisu urađene.
 - Safari i stvarni telefon. Edge je ispitan samo na Moodleu 5.3 i bez telefonske širine.
 - Stvarni čitač ekrana (npr. NVDA). Zoom 200 % i fokus tastature izmjereni su samo lokalno u Chromeu, bez stranice kursa (vidi listu za izdanje).
